@@ -5,13 +5,13 @@
 // parcial, as páginas funcionam mesmo assim: o KaTeX desenha as fórmulas no navegador,
 // como o Pandoc deixou preparado.
 //
-// Vem do livro-base (tools/prerender-math.ts), com duas diferenças:
-// - o KaTeX é o vendor/katex/katex.min.js, o mesmo arquivo que as páginas e os applets
-//   carregam (e que tests/check-site.mjs usa), lido como módulo CommonJS: o livro não tem o
-//   katex.mjs, que lá serve só ao Node;
-// - numa página do laboratório, uma fórmula que o KaTeX não desenha não para o render:
-//   fica para o KaTeX do navegador, que a mostra em vermelho, como antes (teste.qmd tem
-//   macros do MathJax, de um experimento). tests/check-site.mjs a lista, sem reprovar.
+// O KaTeX é o vendor/katex/katex.min.js, o mesmo arquivo que as páginas e os applets
+// carregam (e que tests/check-site.mjs usa), lido como módulo CommonJS.
+//
+// Num rascunho (rascunhos/, no site de autoria), uma fórmula que o KaTeX não desenha não
+// para o render: um rascunho só precisa deixar o site ser gerado. Ela fica para o KaTeX
+// do navegador, que a mostra em vermelho, e tests/check-site.mjs a lista como aviso. Em
+// qualquer outra página, o render para.
 
 const katexSource = Deno.readTextFileSync(new URL('../vendor/katex/katex.min.js', import.meta.url));
 const katexModule = { exports: {} as any };
@@ -43,13 +43,13 @@ const trust = ({ command, attributes }: { command: string; attributes?: Record<s
   command === '\\htmlData' && Object.keys(attributes ?? {}).every((key) => key === 'data-note');
 
 // O Quarto dá a pasta de saída com o caminho completo, e as páginas a partir da pasta
-// do projeto (docs-lab/laboratorio/teste.html).
+// do projeto (docs-autoria/rascunhos/teste.html).
 const outputDir = Deno.env.get('QUARTO_PROJECT_OUTPUT_DIR') ?? '';
-const inLab = (file: string) => (file.startsWith('/') ? file : `${Deno.cwd()}/${file}`).startsWith(`${outputDir}/laboratorio/`);
+const inDrafts = (file: string) => (file.startsWith('/') ? file : `${Deno.cwd()}/${file}`).startsWith(`${outputDir}/rascunhos/`);
 const outputFiles = (Deno.env.get('QUARTO_PROJECT_OUTPUT_FILES') ?? '').split('\n').filter((file) => file.endsWith('.html'));
 let drawn = 0;
 const failures: string[] = [];
-const leftInLab: string[] = [];
+const leftInDrafts: string[] = [];
 
 for (const file of outputFiles) {
   const html = Deno.readTextFileSync(file);
@@ -76,7 +76,7 @@ for (const file of outputFiles) {
   // Uma fórmula que falhou ainda precisa do KaTeX do navegador para aparecer como erro.
   const clean = pageFailures.length ? written : browserKatex.reduce((page, pattern) => page.replace(pattern, ''), written);
   Deno.writeTextFileSync(file, clean);
-  if (pageFailures.length && inLab(file)) leftInLab.push(`${file}: ${pageFailures.length}`);
+  if (pageFailures.length && inDrafts(file)) leftInDrafts.push(`${file}: ${pageFailures.length}`);
   else failures.push(...pageFailures);
 }
 
@@ -85,4 +85,4 @@ if (failures.length) {
   Deno.exit(1);
 }
 console.log(`Fórmulas desenhadas: ${drawn}.`);
-if (leftInLab.length) console.log(`No laboratório, fórmulas que ficaram para o KaTeX do navegador:\n${leftInLab.join('\n')}`);
+if (leftInDrafts.length) console.log(`Nos rascunhos, fórmulas que ficaram para o KaTeX do navegador:\n${leftInDrafts.join('\n')}`);

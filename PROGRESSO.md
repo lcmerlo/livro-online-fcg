@@ -9,7 +9,7 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
 - [x] 1. O site de autoria: o perfil `autoria` no lugar do `lab`, as páginas do `livro-base`
   (apêndices, modelos, capítulos de exemplo, applets, imagens) e o fim do laboratório (itens 1
   a 3 da seção 2 do plano, com os destinos da seção 3).
-- [ ] 2. Os rascunhos: `_quarto-rascunhos.yml` e `rascunhos/` fora do git, as cópias da pasta
+- [x] 2. Os rascunhos: `_quarto-rascunhos.yml` e `rascunhos/` fora do git, as cópias da pasta
   Conteúdo FCG e `teste.qmd`; a tolerância do render e do verificador (item 4).
 - [ ] 3. As verificações: testes de unidade do `livro-base`, `browser.mjs` do `livro-base` com
   as páginas em paralelo, a impressão digital no `publish.yml` e as ações no Node 24 (item 5 e
@@ -51,6 +51,14 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
   (`def-modelo-norma`, `eq-modelo-multiplo`). Os dos apêndices ficam (não são modelos).
 - O texto dos apêndices ainda fala do laboratório, de `_site/` e do `livro-base` como base:
   vai na etapa 5, com os outros documentos.
+
+- Rascunhos: os 10 `.qmd` da pasta Conteúdo FCG copiados para `rascunhos/` (9 iguais aos
+  originais; `primeiras-nocoes` na versão das 18h28, como acima), mais `teste.qmd`. O site de
+  autoria com os rascunhos é gerado (23 s); o verificador dá 60 avisos, todos neles (43 do
+  `teste.qmd`, que usa macros do MathJax; um link para `coordenadas-operacoes-geometricas.qmd`,
+  nome antigo de `operacoes-geometricas-com-coordenadas.qmd`; uma âncora; um título de
+  definição). Conferido numa cópia: um applet em `applets/rascunhos/` funciona num rascunho, e
+  usado fora deles é erro.
 
 ## O pedido (copiado)
 

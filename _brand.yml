@@ -133,7 +133,7 @@ color:
 
   # Cores semânticas do tema
   foreground: graphite-2
-  background: sand-1
+  background: sand-0
   
   primary: blue-2
   secondary: gray-6 # blue-5

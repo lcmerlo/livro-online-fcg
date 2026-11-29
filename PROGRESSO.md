@@ -14,7 +14,7 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
 - [x] 3. As verificações: testes de unidade do `livro-base`, `browser.mjs` do `livro-base` com
   as páginas em paralelo, a impressão digital no `publish.yml` e as ações no Node 24 (item 5 e
   as mudanças 2 e 3 do pedido).
-- [ ] 4. O `livro-base` congelado: registros em `_interno/livro-base/`, o glossário em
+- [x] 4. O `livro-base` congelado: registros em `_interno/livro-base/`, o glossário em
   `_interno/glossario.md`, a E7 em `pendencias.md` (item 6, menos o commit de lá).
 - [ ] 5. Comentários, regras e documentos (item 7, seção 5 do plano), com a linha em
   `decisoes.md`.

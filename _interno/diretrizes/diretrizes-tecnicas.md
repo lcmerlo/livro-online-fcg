@@ -110,9 +110,9 @@ Não contam: mudar por gosto, trocar uma ferramenta por outra equivalente sem um
 
 ### 2.2 Registrar
 
-Cada decisão vira uma linha em `decisoes.md`: data, decisão, motivo e material ajustado. Uma decisão substituída não é apagada: recebe a marca *substituída em AAAA-MM-DD*.
+Cada decisão vira uma linha curta em `decisoes.md`: data, decisão, motivo e material ajustado; o detalhe fica no commit. Uma decisão substituída não é apagada: recebe a marca *substituída em AAAA-MM-DD*.
 
-Mudanças que não criam nem alteram uma regra (trocar um valor, corrigir um erro, ajustar um texto) não precisam de registro: bastam o commit e sua mensagem.
+Mudanças que não criam nem alteram uma regra (trocar um valor, testar uma ideia, corrigir um erro, ajustar um texto) não precisam de registro: bastam o commit e sua mensagem. Uma regra só nasce de uma decisão do autor.
 
 ### 2.3 Aplicar a todo o material
 
@@ -275,10 +275,10 @@ Onde o livro faz diferente, e por quê:
 
 ## 8. Verificação e publicação
 
-- **Antes de integrar uma mudança:** os comandos do `guia-editorial.md`, §8 (render, verificações, laboratório, `git diff`); numa mudança de applet, estilo ou código de `src/`, também os testes do navegador.
+- **Antes de integrar uma mudança:** os comandos do `guia-editorial.md`, §8 (render, verificações, laboratório, `git diff`); numa mudança de applet ou de código de `src/`, e no caminho longo, também os testes do navegador; nas outras, o GitHub os roda antes de publicar.
 - **As verificações** são três, vindas do `livro-base`: os testes de unidade (`tests/unit/`), a das fontes e do site gerado (`tests/check-site.mjs`) e a do navegador (`tests/browser.mjs`). As duas primeiras separam erros, que bloqueiam a publicação, de avisos, que não bloqueiam. O que cada uma confere está em `arquitetura.md`. Passar nelas sem erros é fundamental (regra 7); as regras delas, como as outras, são provisórias (§2.4).
 - **Publicação:** o GitHub Actions publica a cada push na `main`, depois dos testes de unidade, do render, das verificações do livro e do laboratório e dos testes do navegador. Um erro interrompe a publicação, e o site anterior continua no ar.
-- **Branch:** cada mudança num branch, integrada à `main` depois de verificada, de preferência por pull request. Num pull request para a `main`, o GitHub Actions faz as mesmas verificações, sem publicar, e mostra o resultado na página do pull request; integre só com o resultado verde.
+- **Caminho curto e caminho longo:** uma mudança que fica pronta num commit, de um assunto só, vai direto à `main`: o GitHub a verifica antes de publicar, e um `git revert` a desfaz. Trabalho em etapas, que passa por estados que não devem ir ao ar, ou que muda como o site é publicado, vai num branch, integrado por pull request com a verificação verde; num pull request, o GitHub faz as mesmas verificações, sem publicar.
 - **Commits:** mensagem curta, no imperativo, um assunto por commit.
 
 ## 9. Assistentes de IA

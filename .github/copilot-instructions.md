@@ -28,4 +28,4 @@ Quando sugerir mudanças relevantes, indique como testar:
 - `quarto preview --profile lab`, com os applets das páginas de teste de `laboratorio/`
 - `node tests/check-site.mjs`, depois de `quarto render --to html`
 - `node tests/check-site.mjs --lab`, depois de `quarto render --profile lab --to html`, quando a mudança afetar as páginas de teste de `laboratorio/`
-- `(cd tests && npm ci && node browser.mjs)`, depois do render do laboratório, quando a mudança afetar os applets, os estilos ou `src/`
+- `(cd tests && npm ci && node browser.mjs)`, depois do render do laboratório, quando a mudança afetar os applets ou `src/`

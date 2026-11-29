@@ -55,6 +55,16 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 - Registre a decisão em `_interno/diretrizes/decisoes.md` (data, decisão, motivo, material ajustado). Trocar um valor ou uma técnica sem mudar uma regra não precisa de registro: basta o commit.
 - Dependências que chegam ao estudante só entram por decisão; ferramentas de desenvolvimento entram quando automatizam uma verificação útil (`diretrizes-tecnicas.md`, §3).
 
+## Caminho curto e caminho longo
+
+O GitHub só publica depois de todas as verificações (se algo falha, o site anterior fica no ar), e um `git revert` desfaz um commit. Por isso, o caminho curto é o normal.
+
+- **Curto:** a mudança fica pronta num commit, de um assunto só. Commit direto na `main` e push, sem branch, pull request nem registro; o pedido do autor já autoriza os dois. Antes, as verificações de "Ao terminar"; depois, acompanhe a do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
+- **Longo:** trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída). Branch e pull request, integrado com a verificação verde.
+- **Teste não vira regra.** Testar uma ideia ou trocar um valor fica no commit. Só vira regra, com linha em `decisoes.md` e todo o material de acordo, o que o autor disser que é regra; vale também para a memória do assistente.
+- **Alteração do autor.** Quando o autor pede para publicar uma alteração que ele mesmo fez, é o caminho curto, sem pedir explicação. Ela só muda num erro de forma (tabela "O que se pode mudar"), mostrado no diff; se uma verificação reprovar por outro motivo, diga ao autor o que reprovou e proponha o conserto.
+- **Alterações sem commit** que o pedido não menciona, do autor ou de outra rodada (o git não guarda quem as fez), ficam como estão: fora do commit e sem ser desfeitas. Ao fazer um commit, diga numa linha quais ficaram de fora; se uma delas estiver num arquivo que o pedido muda, pergunte ao autor se ela vai junto.
+
 ## Ao terminar
 
 - Verifique, quando possível:
@@ -62,7 +72,7 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
   - `quarto render --to html`
   - `node tests/check-site.mjs`
   - `quarto render --profile lab --to html` e `node tests/check-site.mjs --lab` (o laboratório, em `docs-lab/`)
-  - numa mudança de applet, estilo ou `src/`: `(cd tests && npm ci && node browser.mjs)`, que lê `docs-lab/` (alguns minutos; não edite nada enquanto roda)
+  - numa mudança de applet ou de `src/`, e no caminho longo: `(cd tests && npm ci && node browser.mjs)`, que lê `docs-lab/` (alguns minutos; não edite nada enquanto roda)
   - `git diff`
 - Mostre o diff: o resumo (arquivos e linhas) e os trechos relevantes; o diff completo quando pedido.
-- Trabalhe em branch. Mensagens de commit curtas, no imperativo, com um assunto por commit.
+- Mensagens de commit curtas, no imperativo, com um assunto por commit.

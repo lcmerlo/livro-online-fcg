@@ -211,9 +211,9 @@ node tests/check-site.mjs --lab
 git diff
 ```
 
-Numa mudança de applet ou de estilo, também os testes do navegador, que levam alguns minutos e leem o laboratório: `(cd tests && npm ci && node browser.mjs)`.
+Numa mudança de applet ou de `src/`, também os testes do navegador, que levam alguns minutos e leem o laboratório: `(cd tests && npm ci && node browser.mjs)`.
 
-- Trabalhar em branch e integrar à `main` depois da verificação, de preferência por pull request (`diretrizes-tecnicas.md`, §8).
+- Uma mudança pequena vai num commit direto na `main`, que o GitHub verifica antes de publicar; trabalho em etapas vai num branch, com pull request (`diretrizes-tecnicas.md`, §8).
 - Corrigir os erros e os avisos. O que fazer com cada mensagem está no Apêndice B do livro-base, "Quando algo dá errado".
 - Mensagens de commit curtas, no imperativo, com um assunto por commit.
 

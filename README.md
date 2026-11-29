@@ -57,7 +57,7 @@ vendor/ 		- KaTeX, JSXGraph, fontes e um recorte da fonte de ícones, copiados p
 docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-lab/ 		- Site do perfil lab, com o laboratório (não versionado nem publicado)
 _interno/ 		- Material interno fora do livro: diretrizes/ (princípios, guia editorial, diretrizes técnicas, decisões, pendências, mapa arquitetural), referencia/ (material anterior aos princípios, que não orienta o trabalho atual) e oficina/ (nao-publicados/ com capítulos ainda fora do índice do livro, referências)
-.github/workflows/publish.yml - Verifica cada pull request (testes de unidade, render, check-site.mjs e browser.mjs, também no laboratório); renderiza e publica no GitHub Pages a cada push na main
+.github/workflows/publish.yml - Verifica cada push na main e cada pull request (testes de unidade, render, check-site.mjs e browser.mjs, também no laboratório); depois de um push na main, publica no GitHub Pages só se tudo passar
 AGENTS.md 		- Resumo das diretrizes para assistentes de IA
 
 ### Comandos principais
@@ -82,15 +82,14 @@ Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pron
 ## Versionamento e Repositório Remoto - Git e GitHub
 
 ### Fluxo recomendado
-Cada mudança é feita num branch e só depois integrada à `main`; o site é publicado a cada push na `main`.
+Uma mudança pequena, de um assunto só, vai num commit direto na `main`: o GitHub Actions a verifica e só então publica (se algo falhar, o site anterior continua no ar), e `git revert` desfaz o commit.
 
-git switch -c nome-da-mudanca     - cria o branch da mudança
 git status                        - verifica alterações
-git add .                         - adiciona arquivos ao commit
+git add <arquivos>                - adiciona ao commit os arquivos da mudança
 git commit -m "Descrição da alteração realizada"
-git push -u origin nome-da-mudanca  - envia o branch ao repositório remoto
+git push                          - envia à `main`, que o GitHub verifica e publica
 
-Depois, no GitHub, abrir um pull request do branch para a `main`. O GitHub Actions verifica o pull request (sem publicar) e mostra o resultado na página dele; integrá-lo só com a verificação aprovada.
+Trabalho em etapas vai num branch (`git switch -c nome-da-mudanca`, `git push -u origin nome-da-mudanca`) e entra por pull request, integrado só com a verificação aprovada.
 
 ### Mensagens de commit devem ser curtas e descritivas, por exemplo:
 - Adiciona capítulo sobre segmentos
@@ -101,7 +100,7 @@ Depois, no GitHub, abrir um pull request do branch para a `main`. O GitHub Actio
 ### Checklist antes de commit
 - [ ] O projeto renderiza sem erro.
 - [ ] `node tests/check-site.mjs` (e, com `--lab`, no laboratório) não acusa erros, e `node --test "tests/unit/*.test.mjs"` passa.
-- [ ] Numa mudança de applet ou de estilo, `node browser.mjs` (em `tests/`) passa.
+- [ ] Numa mudança de applet ou de `src/`, `node browser.mjs` (em `tests/`) passa.
 - [ ] O laboratório renderiza sem erro (`quarto render --profile lab --to html`).
 - [ ] O capítulo novo está listado em `_quarto.yml`.
 - [ ] Fórmulas, imagens e links funcionam.

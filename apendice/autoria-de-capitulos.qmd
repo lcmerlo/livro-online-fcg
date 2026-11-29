@@ -43,8 +43,10 @@ Macro
 
 | Arquivo | O que é |
 |---|-------|
-| `capitulos/` | o texto, um arquivo por capítulo; o nome do arquivo aparece no endereço da página: em português, sem acento nem espaço, como `combinacao-linear.qmd` |
-| `_quarto.yml` | a lista dos capítulos, na ordem do livro, em `chapters`; um capítulo novo entra no sumário quando é listado aí |
+| `rascunhos/` | o capítulo enquanto é rascunho, fora do git; a lista dos rascunhos fica em `_quarto-rascunhos.yml` |
+| `em-teste/` | o capítulo que saiu do rascunho e se prepara para o livro, listado em `_quarto-autoria.yml` |
+| `capitulos/` | o texto publicado, um arquivo por capítulo; o nome do arquivo aparece no endereço da página: em português, sem acento nem espaço, como `combinacao-linear.qmd` |
+| `_quarto.yml` | a lista dos capítulos publicados, na ordem do livro, em `chapters`; um capítulo entra no sumário do site público quando é listado aí |
 | `math/macros.json` | as macros, como `\vet` e `\norm`; uma mudança aqui vale para o livro inteiro: o texto, as prévias e os applets |
 | `assets/img/` | as imagens |
 | `applets/` | um arquivo por applet, com o nome usado no capítulo; as primeiras linhas dizem as partes dele (os quadros e as expressões), com os nomes que o capítulo usa |
@@ -52,9 +54,9 @@ Macro
 
 ## Um capítulo novo
 
-1. **Copie o modelo.** `modelos/capitulo.qmd` para `capitulos/`, com outro nome, e apague o que não precisar. O [modelo de capítulo](../modelos/capitulo.qmd) mostra todos os blocos funcionando, e cada um tem uma forma só.
-2. **Liste o capítulo** em `chapters`, no `_quarto.yml`, dentro da parte "Capítulos de exemplo" ou de outra.
-3. **Veja enquanto escreve.** Rode `quarto preview` e abra o endereço que aparece no terminal. A cada arquivo salvo, a página se atualiza sozinha. O menu lateral das outras páginas só mostra um título de seção novo depois de `quarto render --to html`.
+1. **Copie o modelo.** `modelos/capitulo.qmd` para `rascunhos/`, com outro nome, e apague o que não precisar; troque os rótulos, que nos modelos começam por `modelo-` (num capítulo, nunca). O [modelo de capítulo](../modelos/capitulo.qmd) mostra todos os blocos funcionando, e cada um tem uma forma só; o [esqueleto](../modelos/esqueleto.qmd) traz as quatro ênfases do §22 dos Princípios, com colchetes para preencher.
+2. **Liste o rascunho** em `_quarto-rascunhos.yml`, fora do git, na parte "Rascunhos". Um rascunho só precisa deixar o site de autoria ser gerado: os outros problemas são avisos. Pronto para o livro, ele passa a `em-teste/` (e a `_quarto-autoria.yml`), onde todas as verificações valem; aprovado, a `capitulos/`, com a linha em `chapters`, no `_quarto.yml`. As três pastas ficam no mesmo nível: os caminhos das imagens não mudam.
+3. **Veja enquanto escreve.** Rode `quarto preview --profile autoria,rascunhos` e abra o endereço que aparece no terminal. A cada arquivo salvo, a página se atualiza sozinha. O menu lateral das outras páginas só mostra um título de seção novo depois de `quarto render --to html`.
 4. **Escreva**, com o [esqueleto](#esqueleto) abaixo, cada bloco na forma de [Blocos](#blocos), as fórmulas como em [Fórmulas](#formulas) e o applet como em [Um applet no capítulo](#applet-no-capitulo).
 5. **Confira**, como em [Antes de dar por pronto](#antes-de-dar-por-pronto).
 6. **Se aparecer uma mensagem**, [Quando algo dá errado](#quando-algo-da-errado) diz o que ela quer dizer e o que fazer.
@@ -266,10 +268,13 @@ Vetor
 Norma e conjuntos
 :   `\norm{\vec{u}}`; `\N`, `\Z`, `\Q`, `\R` e `\C`.
 
+Seno e ponto médio
+:   `\sen\theta`, e não `\sin` nem `\operatorname{sen}` escritos à mão; `\med{AB}`, o ponto médio de $AB$.
+
 Números
 :   Com ponto decimal, `1.5`, e as coordenadas separadas por vírgula, `(2.5, 3)`. Nas expressões dos applets, um número da malha dos décimos sai como fração, $\tfrac{3}{2}$ (escolha ainda a confirmar, questão E7).
 
-As macros são uma lista só, `math/macros.json`: `\vet`, `\norm`, `\N`, `\Z`, `\Q`, `\R` e `\C`. Para mudar a notação em todo o livro, edite esse arquivo, e o texto, as prévias e os applets mudam juntos. Uma macro nova entra nessa lista, e só nela. Os exemplos estão em [Fórmulas](../modelos/formulas.qmd), nos modelos.
+As macros são uma lista só, `math/macros.json`: `\vet`, `\norm`, `\N`, `\Z`, `\Q`, `\R`, `\C`, `\sen` e `\med`. Para mudar a notação em todo o livro, edite esse arquivo, e o texto, as prévias e os applets mudam juntos. Uma macro nova entra nessa lista, e só nela. Os exemplos estão em [Fórmulas](../modelos/formulas.qmd), nos modelos.
 
 ### Fórmulas comentadas {#formulas-comentadas}
 
@@ -428,7 +433,7 @@ node tests/check-site.mjs
 
 O primeiro gera o site; o segundo confere imagens, `fig-alt`, títulos, fórmulas, links e âncoras. Um erro impede a publicação; um aviso, não, mas aponta algo a corrigir. Depois, abra a página numa janela estreita (320 px) ou no celular.
 
-Numa página do laboratório, rode também `quarto render --profile lab --to html` e `node tests/check-site.mjs --lab`: o laboratório não está no site público, e só esses dois geram e conferem a página dele.
+Numa página de `em-teste/` ou dos modelos, rode também `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria`: o site de autoria não é publicado, e só esses dois geram e conferem a página dele. Num rascunho, basta o site de autoria ser gerado; com `--autoria`, os problemas dele aparecem como avisos.
 
 Quem mexeu num applet, ou em qualquer outro código, roda também os testes de unidade e os do navegador, como diz o [Apêndice C](autoria-de-applets.qmd#antes-de-dar-por-pronto).
 
@@ -446,27 +451,28 @@ Quem mexeu num applet, ou em qualquer outro código, roda também os testes de u
 | `.beside e .legend não se combinam` | um bloco de fórmula comentada com as duas classes; o bloco fica com `.beside`: tire uma das duas |
 | `NotFound`, com `rename` ou `copy` | a prévia e o `quarto render` escreveram no site ao mesmo tempo: repita o `quarto render` |
 
-**Na verificação do site.** O `node tests/check-site.mjs` escreve uma linha por problema, começando pelo arquivo. Nas fontes, vem também a linha; no site gerado, o arquivo é a página em `_site/`, com o mesmo nome do capítulo. Com `--lab`, a verificação é a das páginas do laboratório, em `_site-lab/`, o site do perfil `lab`.
+**Na verificação do site.** O `node tests/check-site.mjs` escreve uma linha por problema, começando pelo arquivo. Nas fontes, vem também a linha; no site gerado, o arquivo é a página em `docs/`, com o mesmo nome do capítulo. Com `--autoria`, a verificação é a do site de autoria, em `docs-autoria/`, o site do perfil `autoria`; num rascunho, todo erro vale como aviso.
 
 | Mensagem | O que quer dizer e o que fazer |
 |----|------|
 | `título de definição: use um bloco {#def-…} ou {#prp-…}` | um título de seção começa com "Definição" ou "Proposição": ponha o texto num bloco `::: {#def-nome}`; o nome, se houver, vai num título dentro dele |
 | `"…" no texto do site: diga quadro, faixa de valores, ponto livre, ponto restrito ou estado` | um nome do código em inglês na prosa: troque pelo nome em português; se é preciso escrever o nome do código, escreva-o como código, entre crases |
 | `"texto de estado" no texto do site: diga descrição; …` | o que a figura mostra em palavras, para o leitor de tela, se chama descrição, como no painel de acessibilidade; "estado" é só o dos valores que o estudante controla |
-| `imagem não encontrada` | o caminho está errado; ele parte da pasta do capítulo: de `capitulos/`, a imagem está em `../assets/img/…` |
+| `imagem não encontrada` | o caminho está errado; ele parte da pasta do capítulo: de `capitulos/` (ou de `rascunhos/`, `em-teste/`), a imagem está em `../assets/img/…` |
 | `imagem sem alt` | falta o `fig-alt` |
 | `fórmula que o KaTeX não desenha` | um erro de TeX: uma chave sem par, um comando com erro de digitação, uma macro que não existe; a mensagem traz o começo da fórmula |
-| `fórmula em TeX, sem desenhar`, `página que carrega o KaTeX no navegador sem precisar dele` | a página não passou pelo passo que desenha as fórmulas depois do render (`tools/prerender-math.ts`), como numa prévia interrompida: rode `quarto render --to html` (com `--profile lab`, para o laboratório) |
+| `fórmula em TeX, sem desenhar`, `página que carrega o KaTeX no navegador sem precisar dele` | a página não passou pelo passo que desenha as fórmulas depois do render (`tools/prerender-math.ts`), como numa prévia interrompida: rode `quarto render --to html` (com `--profile autoria`, para o site de autoria) |
 | `cor hexadecimal sem #` | escreva `\color{#993300}`, com `#`: sem ele, só o KaTeX aplica a cor |
 | `caractere desconhecido` | um símbolo dentro de uma fórmula que o KaTeX não conhece, em geral colado de outro programa: troque pelo do teclado ou pelo comando TeX |
 | `comando TeX suspeito` | um comando todo em maiúsculas, com quatro letras ou mais: em geral, uma marca de trabalho esquecida no texto |
 | `link para uma página que não existe`, `link para uma âncora que não existe` | o endereço ou o `#nome` da seção mudou, ou tem um erro de digitação |
-| `link para um arquivo-fonte, que o Quarto copiou em vez de gerar a página` | o link aponta para uma página que não está na lista do livro, como uma do laboratório num texto do site público: o Quarto não a gera e publica o arquivo `.qmd` no lugar dela. Tire o link (o laboratório não está no site público) ou ponha a página na lista, em `_quarto.yml` |
-| `página do laboratório que não foi gerada` | só com `--lab`: um arquivo de `laboratorio/` que não está em `_quarto-lab.yml`, ou um site do laboratório gerado antes do arquivo existir. Ponha o arquivo na parte "Laboratório" de `_quarto-lab.yml` e rode `quarto render --profile lab --to html` |
+| `link para um arquivo-fonte, que o Quarto copiou em vez de gerar a página` | o link aponta para uma página que não está na lista do livro, como uma do site de autoria num texto do site público: o Quarto não a gera e publica o arquivo `.qmd` no lugar dela. Tire o link (o site de autoria não é publicado) ou ponha a página na lista, em `_quarto.yml` |
+| `página do site de autoria que não foi gerada` | só com `--autoria`: um arquivo de `modelos/`, `apendice/` ou `em-teste/` que não está em `_quarto-autoria.yml` (ou um rascunho fora de `_quarto-rascunhos.yml`, como aviso), ou um site gerado antes do arquivo existir. Ponha o arquivo na lista que a mensagem diz e gere o site de novo |
+| `applet de rascunho fora dos rascunhos` | uma página fora de `rascunhos/` usa um applet de `applets/rascunhos/`: passe o applet para `applets/`, com os `import` em `../src/`, e a ficha dele para o [catálogo](applets.qmd) |
 | `id repetido` | dois blocos ou seções com o mesmo nome na página, como `#def-norma` duas vezes: troque um deles |
 | `salto de título` | um nível pulado, como `####` logo depois de `##` |
 | `que saiu com a questão E15`, `que saiu em 2026-11-25`, `um aviso do Quarto, que saiu` | um bloco que não existe mais: `.resolution` ou `.answer`, que deixariam a solução à vista, `.checkpoint`, `#exrr-…`, `.prerequisites`, `.interaction`, `.pitfall` ou um aviso do Quarto (`.callout-note` e os outros); a mensagem diz a forma nova |
 | `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova, e a tabela completa está no [Apêndice F](migracao.qmd). Só `modelos/` e `apendice/` a mostram, de propósito |
 | `depende de outro servidor` | uma imagem ou um vídeo vem de outro site: ponha o arquivo no projeto, em `assets/`. Numa folha de estilo, é uma fonte ou imagem pedida pelo tema: confira `_brand.yml` e `styles/` |
 | `não chegou ao site: confira resources, em _quarto.yml` | um arquivo que os applets carregam (o do applet, o JSXGraph, o KaTeX, as macros) não foi copiado para o site: a lista `resources` de `_quarto.yml` não o inclui |
-| `página do laboratório no site público` | uma página de `laboratorio/` em `_site/`: ela só entra pelo perfil `lab`. Apague `_site/` e rode `quarto render --to html` de novo |
+| `página do site de autoria no site público` | uma página de `modelos/`, `apendice/`, `em-teste/` ou `rascunhos/` em `docs/`: ela só entra pelo perfil `autoria`. Apague `docs/` e rode `quarto render --to html` de novo |

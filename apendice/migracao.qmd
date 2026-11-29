@@ -1,6 +1,6 @@
 # Migração
 
-Tabelas de conversão para trazer à base o que hoje está no `livro-quarto`: a marcação dos capítulos, os applets JSXGraph de teste e os 16 applets do GeoGebra, que serão reescritos aos poucos, junto com cada capítulo. As fases e a ordem estão no plano de migração, no repositório (`_interno/plano-de-migracao.md`). Este apêndice é provisório: sai quando o último applet do GeoGebra for reescrito.
+Tabelas de conversão para trazer ao sistema atual o que está nos capítulos antigos (`_interno/oficina/nao-publicados/`): a marcação dos capítulos, os applets JSXGraph de teste e os 16 applets do GeoGebra, que serão reescritos aos poucos, junto com cada capítulo. O sistema atual foi escrito no `livro-base` e trazido ao livro pelas fases do plano de migração (`_interno/livro-base/plano-de-migracao.md`); nas tabelas, "o `livro-quarto`" é o livro de antes dele, e "a base", o sistema atual. Este apêndice é provisório: sai quando o último applet do GeoGebra for reescrito.
 
 Em cada tabela, a primeira coluna é o que está no `livro-quarto` ou no GeoGebra, e a segunda, o que se escreve aqui. Como escrever um capítulo está no [Guia de autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B; como escrever um applet, com os elementos novos, no [Guia de autoria de applets](autoria-de-applets.qmd), no Apêndice C; e os applets que já existem, no [Catálogo dos applets](applets.qmd), que convém ver antes de reescrever um.
 
@@ -27,7 +27,7 @@ Em cada tabela, a primeira coluna é o que está no `livro-quarto` ou no GeoGebr
 | `.solucao` e `.resposta` | `.solution` |
 | `.fig-leg` | `.figure-note` |
 
-Nenhum bloco da primeira coluna funciona aqui: todos dão erro em `node tests/check-site.mjs`, num capítulo ou no laboratório (só `modelos/` e este apêndice os mostram, de propósito). Os avisos do Quarto foram os últimos a sair, em 2026-11-27; no `livro-quarto`, já tinham saído na fase 7 da migração. Duas trocas mexem no texto didático, e cada uma passa pelo autor, capítulo a capítulo: a interação que vira parágrafo e os pré-requisitos que viram uma frase do objetivo.
+Nenhum bloco da primeira coluna funciona aqui: todos dão erro em `node tests/check-site.mjs`, num capítulo ou em `em-teste/` (só `modelos/` e este apêndice os mostram, de propósito). Os avisos do Quarto foram os últimos a sair, em 2026-11-27; no `livro-quarto`, já tinham saído na fase 7 da migração. Duas trocas mexem no texto didático, e cada uma passa pelo autor, capítulo a capítulo: a interação que vira parágrafo e os pré-requisitos que viram uma frase do objetivo.
 
 ### No applet {#no-applet}
 

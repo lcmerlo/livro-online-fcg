@@ -3,7 +3,7 @@
 // modelo do livro (papéis enxutos, decisoes.md, 2026-11-04); os outros, alternativas.
 // Mover a ponta de u ou de v num board (com o mouse, o dedo, o teclado ou os campos)
 // move a mesma ponta nos outros, para que todos mostrem sempre a mesma situação.
-// Página: laboratorio/teste-cores.qmd.
+// Página: modelos/teste-cores.qmd, no site de autoria.
 // Partes: os boards `book`, `highlight` e `okabe`, todos opcionais: um modelo que o
 // capítulo não pôs fica de fora.
 
@@ -11,7 +11,7 @@ import { text } from '../src/math/format.js';
 import { add } from '../src/math/vec.js';
 
 // O papel (role) dá o traço de cada elemento; nas alternativas, a cor vem pelo nome da
-// paleta de _brand.yml, o que só vale no laboratório. Num capítulo, a cor é a do papel.
+// paleta de _brand.yml, o que só vale fora dos capítulos. Num capítulo, a cor é a do papel.
 const models = [
   { name: 'book', spoken: 'Modelo 1, o do livro', colors: {} },
   { name: 'highlight', spoken: 'Modelo 2, neutro com um destaque', colors: { u: 'graphite-2', v: 'graphite-2', sum: 'orange-2', support: 'gray-5' } },

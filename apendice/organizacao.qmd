@@ -4,39 +4,44 @@ subtitle: "As partes do livro, as pastas do projeto, as regras gerais, o caminho
 
 # Organização do material
 
-Este apêndice diz como o material está organizado: as partes do livro, as pastas do projeto e como as peças do código se ligam. É para quem vai mexer na base: escrever um capítulo, criar um applet, mudar um estilo. O que escrever em cada caso está nos dois guias: o de [autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B, e o de [autoria de applets](autoria-de-applets.qmd), no Apêndice C, com cada elemento novo do JSXGraph.
+Este apêndice diz como o material está organizado: as partes do livro, as pastas do projeto e como as peças do código se ligam. É para quem vai mexer no livro: escrever um capítulo, criar um applet, mudar um estilo. O que escrever em cada caso está nos dois guias: o de [autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B, e o de [autoria de applets](autoria-de-applets.qmd), no Apêndice C, com cada elemento novo do JSXGraph.
 
-O que cada arquivo faz está num comentário no início dele. Aqui fica só a visão de conjunto, para não repetir o código. As decisões que deram origem a estas regras estão registradas no repositório, em `_interno/decisoes-para-o-autor.md`.
+O que cada arquivo faz está num comentário no início dele. Aqui fica só a visão de conjunto, para não repetir o código. As decisões que deram origem a estas regras estão registradas no repositório, em `_interno/diretrizes/decisoes.md` e, as do `livro-base`, de onde o sistema veio, em `_interno/livro-base/decisoes-para-o-autor.md`.
 
 ## As partes do livro
 
 | Parte | O que tem | Para quê |
 |---|---|---|
-| Apresentação e Acessibilidade | a página de entrada e a das opções de acessibilidade | para o leitor |
+| Apresentação, capítulos e Acessibilidade | a página de entrada, os capítulos publicados e a página das opções de acessibilidade | para o leitor: é o site público |
+| Rascunhos | os capítulos em andamento, com os applets deles; fora do git (abaixo) | para escrever |
+| Em teste | o que saiu de um rascunho e se prepara para o livro, com todas as verificações; a parte aparece com a primeira página | para conferir |
+| Modelos | cada recurso funcionando, com o que se escreve para tê-lo: o [modelo de capítulo](../modelos/capitulo.qmd), o esqueleto, os blocos, as fórmulas, as fórmulas comentadas, os arranjos, a interação, os elementos novos e o teste de cores | para ver e copiar |
 | Capítulos de exemplo | três capítulos curtos, com texto de exemplo e um applet cada | o resultado, como o estudante vai ler |
-| Modelos | cada recurso funcionando, com o que se escreve para tê-lo: o [modelo de capítulo](../modelos/capitulo.qmd), os blocos, as fórmulas, as fórmulas comentadas, os arranjos, a interação e os elementos novos | para ver e copiar |
-| Laboratório | testes livres: o que se decide lá não vira regra; fica fora do site público (abaixo) | para experimentar |
 | Apêndices | as instruções: esta organização (A), a autoria de capítulos (B) e a de applets (C), as [cores](cores.qmd) (D), o [catálogo dos applets](applets.qmd) (E) e a [migração](migracao.qmd) (F), provisória | para seguir |
 
-Os modelos mostram; os apêndices dizem a regra. Um teste do laboratório que vira regra sai de lá: o exemplo vai para os modelos, e a instrução, para os apêndices.
+Os modelos mostram; os apêndices dizem a regra. Um teste num rascunho não vira regra: só o que o autor decide vai para os apêndices, com o exemplo nos modelos.
 
-**O laboratório não está no site público.** Ele é um perfil do Quarto, `lab`, descrito em `_quarto-lab.yml`: esse arquivo acrescenta a parte Laboratório ao fim dos capítulos de `_quarto.yml` e grava o site com ela numa pasta à parte, `_site-lab/`. Quem escreve vê o laboratório no próprio computador:
+**Só o livro é publicado.** O site público, em `docs/`, tem a Apresentação, os capítulos e Acessibilidade. As outras partes formam o site de autoria, um perfil do Quarto, `autoria`, descrito em `_quarto-autoria.yml`: esse arquivo acrescenta as partes ao fim dos capítulos de `_quarto.yml`, mais os apêndices, e grava o site numa pasta à parte, `docs-autoria/`, que fica no computador de quem escreve. Os rascunhos ficam fora do git, e a lista deles também, num perfil à parte, `rascunhos` (`_quarto-rascunhos.yml`):
 
 ```bash
-quarto preview --profile lab
+quarto preview --profile autoria              # o site de autoria
+quarto preview --profile autoria,rascunhos    # também os rascunhos
 ```
 
-Sem `--profile lab`, o Quarto não gera as páginas de `laboratorio/`, e `_site/` é só o site público. Por isso nenhuma página do site público leva link para o laboratório: o Quarto publicaria, no lugar da página, o arquivo `.qmd` dela.
+Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o site público. Por isso nenhuma página do site público leva link para o site de autoria: o Quarto publicaria, no lugar da página, o arquivo `.qmd` dela.
+
+**O caminho de um capítulo.** Ele nasce em `rascunhos/`, com o applet em `applets/rascunhos/`: um rascunho só precisa deixar o site de autoria ser gerado, e os outros problemas são avisos. Passa a `em-teste/`, e o applet a `applets/`, com a ficha dele no [catálogo](applets.qmd): daí em diante, todas as verificações valem. Publicado, vai para `capitulos/`, com a linha no `_quarto.yml`. As três pastas ficam no mesmo nível, e os caminhos das imagens não mudam.
 
 ## As pastas
 
 | Pasta ou arquivo | O que tem |
 |---|---|
 | `capitulos/` | o texto, um arquivo por capítulo; o nome do arquivo aparece no endereço da página |
-| `modelos/` | as páginas da parte Modelos |
-| `laboratorio/` | as páginas do laboratório, fora do site público |
-| `apendice/` | estes apêndices: a única versão destes textos |
-| `applets/` | um arquivo por applet; o nome do arquivo é o nome usado no capítulo |
+| `em-teste/` | as páginas da parte Em teste, só no site de autoria |
+| `rascunhos/` | os rascunhos, fora do git (só o `_metadata.yml` vai para lá) |
+| `modelos/` | as páginas das partes Modelos e Capítulos de exemplo, só no site de autoria; os rótulos começam por `modelo-` |
+| `apendice/` | estes apêndices, só no site de autoria |
+| `applets/` | um arquivo por applet; o nome do arquivo é o nome usado no capítulo; os dos rascunhos, em `applets/rascunhos/`, fora do git |
 | `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu |
 | `src/applet/` | o que roda onde há applet: quadro, estado, controles, alternativas ao arraste |
 | `src/elements/` | os elementos novos do JSXGraph |
@@ -48,9 +53,10 @@ Sem `--profile lab`, o Quarto não gera as páginas de `laboratorio/`, e `_site/
 | `vendor/` | JSXGraph, KaTeX e fontes, com versão fixa (`vendor/VERSIONS.md`) |
 | `assets/` | as imagens |
 | `tests/` | os testes: `unit/`, `check-site.mjs` e `browser.mjs` |
-| `_interno/` | o que não vai para o site: decisões, plano de migração, glossário dos nomes do código |
+| `_interno/` | o que não vai para o site: as diretrizes, as decisões e as pendências, o glossário dos nomes do código e os registros do `livro-base` |
 | `_quarto.yml` | a lista das páginas, na ordem do livro, e as escolhas que valem para o livro inteiro |
-| `_quarto-lab.yml` | o perfil `lab`: o que o Quarto acrescenta ao `_quarto.yml` com `--profile lab`, a parte Laboratório e a pasta do site com ela, `_site-lab/` |
+| `_quarto-autoria.yml` | o perfil `autoria`: o que o Quarto acrescenta ao `_quarto.yml` com `--profile autoria`, as partes do site de autoria, os apêndices, a folha `styles/autoria.scss` e a pasta do site, `docs-autoria/` |
+| `_quarto-rascunhos.yml` | o perfil `rascunhos`, fora do git: a parte Rascunhos, usada junto com o perfil `autoria` |
 
 ## Diretrizes
 
@@ -78,7 +84,7 @@ Do arquivo `.qmd` ao applet desenhado, uma página passa por quatro etapas.
 - `filters/annotations.lua` prepara as fórmulas comentadas: marca as partes e monta a lista de comentários e os rótulos.
 - `filters/applet.lua` transforma o bloco `.applet` e as partes dele em HTML simples.
 
-**2. Depois de gerar** (`post-render` em `_quarto.yml`), dois programas trabalham sobre as páginas de `_site/`, com o Deno que vem com o Quarto:
+**2. Depois de gerar** (`post-render` em `_quarto.yml`), dois programas trabalham sobre as páginas de `docs/` (ou de `docs-autoria/`), com o Deno que vem com o Quarto:
 
 - `tools/prerender-math.ts` desenha as fórmulas uma vez, ao gerar o site: o navegador do leitor não precisa do KaTeX para mostrar o texto, e o leitor nunca vê TeX cru enquanto a página carrega. Confere também cada fórmula.
 - `tools/sidebar-sections.ts` põe as seções de cada capítulo (os títulos `##`) no menu lateral; um título marcado com `.unlisted` fica de fora. Numa prévia (`quarto preview`), só a página salva é refeita: o menu das outras mostra as seções antigas dela até o próximo `quarto render --to html`.
@@ -191,7 +197,7 @@ As fórmulas são escritas em TeX no texto. O KaTeX as desenha ao gerar o site, 
 
 ### Por que o KaTeX, e onde entra o Typst {#katex-typst}
 
-As mesmas fórmulas foram desenhadas de quatro modos. A avaliação completa, com as medições, está em `_interno/avaliacao-typst.md`.
+As mesmas fórmulas foram desenhadas de quatro modos. A avaliação completa, com as medições, está em `_interno/livro-base/avaliacao-typst.md`.
 
 ::: {.figure-note #fig-katex-typst}
 ![](../assets/img/apendice/katex-typst.png){fig-alt="Tabela com oito fórmulas desenhadas de três modos. KaTeX e Typst em imagem saem bem; Typst em MathML, no navegador, mostra setas largas demais sobre as letras e barras de norma altas demais."}
@@ -222,30 +228,30 @@ Todas as 82 cores do `livro-quarto` continuam em `_brand.yml`, com os mesmos val
 
 ## Verificação
 
-`node --test tests/unit/`
+`node --test "tests/unit/*.test.mjs"`
 :   Confere as contas, os formatos, os valores exatos, as 82 cores e as macros. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado nos [elementos novos](autoria-de-applets.qmd#elementos-novos) do Apêndice C, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](applets.qmd) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria, as funções que pede e as páginas que o põem. Só precisa do Node.
 
 `quarto render --to html`
 :   Gera o site e, com `tools/prerender-math.ts`, confere cada fórmula.
 
 `node tests/check-site.mjs`
-:   Depois de gerar o site. Confere imagens, `alt`, atributos `id` repetidos, applets sem arquivo e o que eles carregam, títulos, links internos e âncoras, pedidos a outros servidores (também nas folhas de estilo), as fórmulas (cada uma desenhada de novo pelo KaTeX; uma que ficou em TeX é erro) e o contraste dos papéis. Acusa também um link para um arquivo `.qmd`: é o que o Quarto deixa quando a página de destino não está na lista do livro, como as do laboratório no site público, e ele copia o arquivo-fonte no lugar dela. Cada mensagem, com o que fazer, está em [Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado), no Apêndice B. Só precisa do Node.
+:   Depois de gerar o site. Confere imagens, `alt`, atributos `id` repetidos, applets sem arquivo e o que eles carregam, títulos, links internos e âncoras, pedidos a outros servidores (também nas folhas de estilo), as fórmulas (cada uma desenhada de novo pelo KaTeX; uma que ficou em TeX é erro) e o contraste dos papéis. Acusa também um link para um arquivo `.qmd`: é o que o Quarto deixa quando a página de destino não está na lista do livro, como as do site de autoria no site público, e ele copia o arquivo-fonte no lugar dela. Cada mensagem, com o que fazer, está em [Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado), no Apêndice B. Só precisa do Node.
 
-`quarto render --profile lab --to html` e `node tests/check-site.mjs --lab`
-:   O mesmo para o laboratório, que não está no site público: geram o site com ele, em `_site-lab/`, e conferem as páginas de `laboratorio/`. Acusam também um arquivo de `laboratorio/` que ficou fora de `_quarto-lab.yml` e, por isso, nunca é gerado. As fontes do laboratório já são conferidas sem `--lab`.
+`quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria`
+:   O mesmo para o site de autoria, que não é publicado: geram o site, em `docs-autoria/`, e conferem as páginas dele. Acusam também um arquivo de `modelos/`, `apendice/` ou `em-teste/` que ficou fora de `_quarto-autoria.yml` e, por isso, nunca é gerado. As fontes dessas pastas já são conferidas sem `--autoria`; as dos rascunhos, só com ele, e nelas, como num rascunho gerado com `--profile autoria,rascunhos`, todo erro vira aviso, menos um applet de `applets/rascunhos/` usado fora dos rascunhos.
 
 `(cd tests && npm ci && node browser.mjs)`
-:   Faz mais de 70 verificações no Chrome: larguras, grade da página, cabeçalho, menu, painel, abas, arraste, teclado, toque, campos, botões acima do quadro, figuras, animação, frações, expressões que não pulam, casos especiais, fórmulas comentadas e axe-core. O `npm ci` instala o que ele usa, na pasta `tests/`. Com `node browser.mjs --lab`, as mesmas verificações rodam no site do laboratório, com as páginas de `laboratorio/` na lista: vale rodá-lo quando um teste do laboratório tiver applet.
+:   Faz mais de 70 verificações no Chrome: larguras, grade da página, cabeçalho, menu, painel, abas, arraste, teclado, toque, campos, botões acima do quadro, figuras, animação, frações, expressões que não pulam, casos especiais, fórmulas comentadas e axe-core. O `npm ci` instala o que ele usa, na pasta `tests/`. Lê o site de autoria, sem os rascunhos, e confere até quatro páginas ao mesmo tempo nas verificações que passam por todas elas. No GitHub, não roda de novo quando o site de autoria gerado, a pasta `tests/` e o Chrome são iguais aos de uma verificação aprovada.
 
 ::: {.note title="Importante"}
-Com `quarto preview` aberto, salvar um arquivo refaz páginas de `_site/` (com `--profile lab`, de `_site-lab/`). Não edite nada enquanto os testes do navegador rodam: eles leriam páginas pela metade.
+Com `quarto preview` aberto, salvar um arquivo refaz páginas de `docs/` (com `--profile autoria`, de `docs-autoria/`). Não edite nada nem gere o site enquanto os testes do navegador rodam: eles leriam páginas pela metade.
 :::
 
-## O que mudou em relação às diretrizes do `livro-quarto`
+## O que mudou com o sistema do `livro-base`
 
-Nestes pontos, a base nova prevaleceu sobre as diretrizes do `livro-quarto`. Desde a fase 8 da migração (2026-11-27; plano em `_interno/plano-de-migracao.md`), as diretrizes de lá dizem o mesmo que a base em todos eles.
+O sistema atual foi escrito no `livro-base` e trazido ao livro nas fases da migração; em 2026-11-29, os dois projetos se juntaram (`_interno/diretrizes/decisoes.md`). Nestes pontos, o sistema do `livro-base` prevaleceu sobre as diretrizes de antes, e desde a fase 8 da migração (2026-11-27; plano em `_interno/livro-base/plano-de-migracao.md`) as diretrizes dizem o mesmo em todos eles.
 
-| Ponto das diretrizes | No `livro-quarto`, antes | Na base | Motivo |
+| Ponto das diretrizes | Antes | Com o `livro-base` | Motivo |
 |-----|-----|--------|----|
 | Nomes no código (§4.5) | em português | em inglês, com os comentários em português | pedido do autor |
 | Descrição (regra 6 e §4.4) | sempre à vista | à vista só por escolha; o leitor de tela a recebe sempre | o pedido de uma página enxuta |

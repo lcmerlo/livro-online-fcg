@@ -14,7 +14,7 @@
 -- Rodar antes também quer dizer: rodar antes dos outros filtros do projeto (macros,
 -- fórmulas comentadas, applets), que recebem as abas já montadas.
 --
--- Vem do livro-base (filters/blocks.lua), igual a menos dos comentários. Os blocos do
+-- Veio do livro-base na fase 7 do plano de migração. Os blocos do
 -- livro de antes da fase 7 da migração (.bloco-*, .dica, .solucao, .resposta, #exrr-…),
 -- os três de antes que o livro-base tinha (.prerequisites, .interaction, .pitfall, que
 -- saíram de lá em 2026-11-25) e os avisos do Quarto (.callout-…) não têm filtro nem
@@ -22,7 +22,7 @@
 -- por exemplo, sairia com a solução à vista.
 --
 -- Duas escolhas valem para o livro todo, em _quarto.yml, e podem ser trocadas num
--- trecho com um atributo no div que o envolve (é assim que o laboratório compara):
+-- trecho com um atributo no div que o envolve (é assim que modelos/blocos.qmd compara):
 --   reveal: tabs | inline | steps | accordion      como dicas e soluções aparecem
 --   block-labels: run-in | above                   rótulo na frase ou em linha própria
 

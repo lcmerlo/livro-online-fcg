@@ -3,7 +3,7 @@
 <!-- Exemplo da base. Reproduz, na sintaxe nova, o piloto que o livro-quarto teve até
 2026-11-22 (_interno/oficina/testes/piloto-combinacao-linear.qmd, apagado lá no branch
 capitulos-nao-publicados). Não é mais o piloto: o novo será um capítulo novo, escrito já
-no livro (_interno/plano-de-migracao.md, seção "O piloto"). Instruções, rótulos e textos
+no livro (_interno/livro-base/plano-de-migracao.md, seção "O piloto"). Instruções, rótulos e textos
 do applet continuam rascunhos. -->
 
 ::: {.objective}

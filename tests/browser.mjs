@@ -1197,7 +1197,7 @@ await check('reiniciar em cada quadro: com "tocar e destino", o botão não é t
   await page.context().close();
 });
 
-// O vetor u do laboratório: as pontas, e o meio da seta na tela.
+// O vetor u de Interação (o drag-figures): as pontas, e o meio da seta na tela.
 const freeVector = (page) =>
   page.evaluate((selector) => {
     const board = window.bookApplets.get(document.querySelector(selector)).boards[0];

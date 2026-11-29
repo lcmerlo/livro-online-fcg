@@ -16,7 +16,7 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
   as mudanças 2 e 3 do pedido).
 - [x] 4. O `livro-base` congelado: registros em `_interno/livro-base/`, o glossário em
   `_interno/glossario.md`, a E7 em `pendencias.md` (item 6, menos o commit de lá).
-- [ ] 5. Comentários, regras e documentos (item 7, seção 5 do plano), com a linha em
+- [x] 5. Comentários, regras e documentos (item 7, seção 5 do plano), com a linha em
   `decisoes.md`.
 - [ ] 6. Antes do pull request: as verificações completas, a comparação do `docs/` com a
   referência, os tempos; depois, push, pull request e a verificação do GitHub.
@@ -33,7 +33,8 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
   `docs-lab/`).
 - Depois da etapa 3, neste computador: testes do navegador em 334 s (84 de 84, 20 páginas de
   `docs-autoria/`), com até 4 páginas juntas; os laços por todas as páginas (larguras, painel,
-  axe, capturas) somam uns 244 s. Testes de unidade: 90 (eram 47).
+  axe, capturas) somam uns 244 s. Sem o paralelo (`PARALLEL=1`), 720 s (12 min), perto dos 13
+  que o plano estimava. Testes de unidade: 90 (eram 47).
 - Depois da etapa 1, o `docs/` difere da referência só nos 7 applets novos em
   `docs/applets/` (o `resources` do `_quarto.yml` copia todo `applets/*.js`; nenhuma página
   pública os carrega). O trecho só de autoria da `index.qmd` não deixa rastro no `docs/`.
@@ -72,6 +73,15 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
   daqui tinha e os laços por todas as páginas em paralelo (`PARALLEL`, padrão até 4).
 - Repositório privado `lcmerlo/livro-base` criado em 2026-11-29 com o `main` em `818d200`
   (remote `origin` acrescentado lá); as alterações sem commit de lá ficaram como estavam.
+
+- Etapa 5: o `docs/` comparado com a referência (script em
+  `compara-docs.py`, na pasta temporária): `index.html`, `acessibilidade.html`, `search.json`
+  e o CSS iguais; 7 applets a mais em `docs/applets/`; 4 arquivos diferentes só nos
+  comentários (`src/applet/applet.js`, `src/site/annotations.js`, `src/site/boot.js`,
+  `applets/color-models.js`). A explicar ao autor antes do pull request.
+- Ações desligadas no repositório `lcmerlo/livro-base`: o workflow de lá nunca rodou no GitHub
+  e falhou no primeiro push (`node --test tests/unit/`, que o Node 22 não aceita); um arquivo
+  congelado não precisa dele, e o commit de congelamento falharia de novo.
 
 ## O pedido (copiado)
 

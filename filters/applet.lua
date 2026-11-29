@@ -10,7 +10,7 @@
 -- cols="auto"; com .middle, as células ficam centradas na altura.
 -- Este filtro só normaliza a marcação; src/applet/ faz o resto.
 --
--- Vem do livro-base (filters/applet.lua), igual a menos dos comentários.
+-- Veio do livro-base na fase 5 do plano de migração.
 
 local project = quarto.project.directory or '.'
 local offset = quarto.project.offset or '.'
@@ -116,7 +116,7 @@ local function prepare_applet(div)
   div.attributes.name = nil
   div.attributes.role = 'group'
   -- `controls` quer dizer outra coisa em HTML, e o Pandoc o deixaria como está.
-  -- show="fields": no laboratório, mostra uma alternativa de acessibilidade sem que o
+  -- show="fields": num modelo, mostra uma alternativa de acessibilidade sem que o
   -- leitor precise escolhê-la.
   if div.attributes.reset then
     warn('reset= não existe mais: os botões de reiniciar e de acessibilidade ficam acima de cada quadro')

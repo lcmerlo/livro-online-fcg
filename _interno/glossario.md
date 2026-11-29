@@ -1,10 +1,10 @@
 # Glossário dos nomes do código
 
-Para quem escreve applets ou mexe na base. Diz como escolher um nome novo, o que significam os nomes que já existem e com o que cada um pode ser confundido. Os nomes são em inglês; as explicações, em português (`AGENTS.md`, seção "Língua").
+Para quem escreve applets ou mexe na base. Diz como escolher um nome novo, o que significam os nomes que já existem e com o que cada um pode ser confundido. Os nomes são em inglês; as explicações, em português (Apêndice A, "Diretrizes"; `diretrizes-tecnicas.md`, §4.5). Veio do `livro-base` com a fusão dos dois projetos (2026-11-29) e continua ativo aqui.
 
 A explicação completa de cada elemento novo e de cada atributo, e a de cada função do applet, estão no Apêndice C, `apendice/autoria-de-applets.qmd` (seções "Elementos novos" e "O que o applet recebe"), que também explica os termos do JavaScript e do JSXGraph ("Os termos"). Aqui ficam o critério de cada nome e os cuidados.
 
-**Situação em 2026-11-15.** As oito regras estão em vigor no código e nos textos (decisões E10, E11 e E12, em `_interno/decisoes-para-o-autor.md`), e `tests/unit/names.test.mjs` confere as que um teste alcança. Não há pendência aberta: a última, P10, levou o `spoken` do código para o capítulo. As pendências resolvidas ficam na tabela de [Pendências](#pendências), com o que mudou: é onde se acha o nome antigo de cada coisa.
+**Situação em 2026-11-15.** As oito regras estão em vigor no código e nos textos (decisões E10, E11 e E12, em `_interno/livro-base/decisoes-para-o-autor.md`), e `tests/unit/names.test.mjs` confere as que um teste alcança. Não há pendência aberta: a última, P10, levou o `spoken` do código para o capítulo. As pendências resolvidas ficam na tabela de [Pendências](#pendências), com o que mudou: é onde se acha o nome antigo de cada coisa.
 
 ## As regras
 
@@ -136,7 +136,7 @@ Nenhum dos sete elementos do livro tem o nome de um elemento do JSXGraph. Os par
 |---|---|---|
 | `describe` | `node:test`, Jest, Mocha; a preferência "descrição em texto visível" | Não é nome de função do applet. |
 | `render` | `quarto render` | Não é nome de função do applet. |
-| `lab` | o perfil do Quarto que acrescenta o laboratório (`--profile lab`, `_quarto-lab.yml`), a pasta do site dele (`_site-lab/`) e a opção `--lab` de `tests/check-site.mjs` e `tests/browser.mjs`, com a variável `lab` dentro deles | Desde 2026-11-22, o nome que o autor deu ao perfil. A pasta das páginas continua `laboratorio/`, em português, porque o nome aparece no endereço; `lab` é nome de código e de comando, e não aparece no site. "Perfil" é o *profile* do Quarto: um arquivo `_quarto-<nome>.yml` que se junta ao `_quarto.yml` (as listas se somam). |
+| `autoria` | o perfil do Quarto que gera o site de autoria (`--profile autoria`, `_quarto-autoria.yml`), a pasta do site dele (`docs-autoria/`) e a opção `--autoria` de `tests/check-site.mjs`, com a variável `autoria` dentro dele; junto com ele, o perfil `rascunhos` (`_quarto-rascunhos.yml`) acrescenta os rascunhos | Desde 2026-11-29, no lugar de `lab`, o perfil do laboratório (de 2026-11-22 até a fusão dos dois projetos; a pasta das páginas era `laboratorio/`). As pastas do site de autoria têm nome em português (`modelos/`, `apendice/`, `em-teste/`, `rascunhos/`), porque o nome aparece no endereço. "Perfil" é o *profile* do Quarto: um arquivo `_quarto-<nome>.yml` que se junta ao `_quarto.yml` (as listas se somam). |
 | `solution` | o ambiente `.solution` do Quarto, do tipo da demonstração, que deixa o texto à vista | Aqui, a classe do que se abre com a solução (`filters/blocks.lua`; no site, a aba "Solução"), no lugar de `.resolution` e `.answer` desde 2026-11-19 (questão E15). O filtro de blocos roda antes do Quarto (`at: pre-ast`, em `_quarto.yml`) para ficar com ela. Os nomes antigos, e também `.checkpoint` e `#exrr`, não voltam: `tests/check-site.mjs` dá erro. |
 
 ### Dentro do próprio projeto
@@ -178,7 +178,7 @@ No código e nos comentários, o nome do código; no texto que o leitor do site 
 | `status`, `addStatus` | descrição | O que a figura mostra, em palavras, com os pontos: não é o estado. É a palavra do painel ("Mostrar a descrição em texto do que muda"); "texto de estado" saiu dos apêndices com a questão E20 (2026-11-22). |
 | `element` (`src/elements/`, `registerElements`) | elemento | O que `board.create` cria, nativo ou novo. "Objeto" fica para o sentido do JavaScript: `{ ... }`, uma lista, uma função, o estado (pedido de 2026-11-21). Num texto sobre a página, "elemento" pode ser também um elemento do HTML. |
 
-`tests/check-site.mjs` falha se a prosa das fontes disser um dos nomes do código, ou os nomes de antes (ponto móvel, ponto deslizante, texto de estado). "Ponto móvel" fica de fora no texto didático, em `capitulos/` e `laboratorio/`: ali é o ponto variável da geometria analítica, e não o `handle` (o autor, em 2026-11-26).
+`tests/check-site.mjs` falha se a prosa das fontes disser um dos nomes do código, ou os nomes de antes (ponto móvel, ponto deslizante, texto de estado). "Ponto móvel" fica de fora no texto didático, em `capitulos/`, `em-teste/` e `rascunhos/`: ali é o ponto variável da geometria analítica, e não o `handle` (o autor, em 2026-11-26).
 
 ## Pendências
 
@@ -207,6 +207,6 @@ No código e nos comentários, o nome do código; no texto que o leitor do site 
 
 Como foi feito em 2026-11-15, na decisão E11:
 
-1. Um commit por troca, com o nome tirado de todo lugar de uma vez: código, applets, apêndices, laboratório, plano de migração e este glossário (regra 6). A linha da troca vai para a tabela de [Pendências](#pendências) ou para a seção do nome, com "até tal data, `nome antigo`".
+1. Um commit por troca, com o nome tirado de todo lugar de uma vez: código, applets, apêndices, modelos, plano de migração e este glossário (regra 6). A linha da troca vai para a tabela de [Pendências](#pendências) ou para a seção do nome, com "até tal data, `nome antigo`".
 2. Uma troca só de nome não muda nada para quem lê. Para conferir, compare uma impressão digital dos applets antes e depois da troca: em cada página com applet e com três conjuntos de preferências (o padrão; campos, toque e descrição ligados; menos movimento), o que se vê e se ouve (rótulos, `aria-label`, descrições, valores dos campos) e a aparência de cada elemento do JSXGraph (forma, tamanho, cores, traço, malha). As duas devem ser iguais. Uma diferença é um erro ou uma mudança de comportamento, que precisa de aprovação: em P6, foi assim que apareceu o ponto de um glider que perdia a cor.
 3. O nome antigo entra na lista `retired` de `tests/unit/names.test.mjs`, para não voltar.

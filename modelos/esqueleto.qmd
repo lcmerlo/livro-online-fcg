@@ -4,8 +4,7 @@
 <!--
 Modelo de capítulo. Condensa em seções as quatro ênfases de uso do §22 dos Princípios
 (conteúdo, exemplo e prática, exploração e síntese), usando os componentes atuais do
-livro (guia-editorial.md §3), na sintaxe do Apêndice B do livro-base (desde a fase 7 da
-migração). Origem: _scratch/rascunhos-antigos/gemini-code-*.qmd.
+livro (guia-editorial.md §3), na sintaxe do Apêndice B (desde a fase 7 da migração). Origem: _scratch/rascunhos-antigos/gemini-code-*.qmd.
 
 Como usar: copiar para rascunhos/nome.qmd, listar em _quarto-rascunhos.yml, substituir
 os [colchetes] e apagar o que não se aplica: ordem e presença dos componentes variam com o

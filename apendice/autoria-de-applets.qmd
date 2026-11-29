@@ -1210,20 +1210,22 @@ O limite
 
 ## Antes de dar por pronto {#antes-de-dar-por-pronto}
 
-Quem mexeu num applet, ou em qualquer outro código, roda os quatro comandos; os testes do navegador levam de 9 a 20 minutos:
+Quem mexeu num applet, ou em qualquer outro código, roda estes comandos; os testes do navegador leem o site de autoria, onde estão os applets (os modelos e os capítulos de exemplo), e levam alguns minutos:
 
 ```bash
 quarto render --to html
-node --test tests/unit/
 node tests/check-site.mjs
+quarto render --profile autoria --to html
+node tests/check-site.mjs --autoria
+node --test "tests/unit/*.test.mjs"
 (cd tests && npm ci && node browser.mjs)
 ```
 
-O código vale também para o laboratório, que não está no site público. Rode ainda `quarto render --profile lab --to html` e `node tests/check-site.mjs --lab`, que geram e conferem as páginas de `laboratorio/`, e, se um teste de lá tiver applet, `node browser.mjs --lab`, na pasta `tests/`.
+Um applet num rascunho (`applets/rascunhos/`) não passa por eles: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Eles valem quando o applet passa a `applets/`, com a ficha dele no [Catálogo dos applets](applets.qmd), e a página a `em-teste/`.
 
 Com `quarto preview` aberto, não salve arquivos enquanto os testes do navegador rodam: a prévia refaz as páginas que eles estão lendo.
 
-Depois, à mão, a ficha do `livro-quarto` (`diretrizes-tecnicas.md`, §4.6):
+Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
 
 - cada caso especial, como diz a ficha do applet no [Catálogo dos applets](applets.qmd);
 - a página a 320 px de largura;

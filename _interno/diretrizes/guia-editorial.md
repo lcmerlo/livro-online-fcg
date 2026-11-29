@@ -109,10 +109,12 @@ Pela @prp-formula-distancia-ponto-reta, temos …
   | `\vet{AB}` | `\overrightarrow{AB}`, com a seta ajustada | vetor representado pelo segmento orientado `AB` |
   | `\norm{\vec{u}}` | `\lVert \vec{u} \rVert` | norma |
   | `\N`, `\Z`, `\Q`, `\R`, `\C` | `\mathbb{N}` … `\mathbb{C}` | conjuntos numéricos |
+  | `\sen` | `\operatorname{sen}` | seno, como em `\sen\theta` |
+  | `\med` | `\operatorname{Med}` | ponto médio, como em `\med{AB}` |
 
   Para alterar a notação em todo o livro, edite a lista de `math/macros.json`, em que cada barra invertida aparece dobrada (`"\\R": "\\mathbb{R}"`). Por que num só lugar: `diretrizes-tecnicas.md`, §5.
 - Cor não pode ser o único modo de distinguir termos em uma fórmula: se usar `\color`, indicar o sentido também no texto. Cores hexadecimais são escritas com `#`: `\color{#993300}`, forma que vale em qualquer motor de fórmulas. O KaTeX também aplica `\color{993300}`, mas o MathJax não; `\color[HTML]{993300}` produz erro nos dois (testado no KaTeX em 05/11/2026 e no MathJax em 04/10/2026).
-- Use as macros: não escrever `\overrightarrow`, `\vec{AB}`, `\lVert`, `\|…\|` ou `\mathbb{R}` à mão.
+- Use as macros: não escrever `\overrightarrow`, `\vec{AB}`, `\lVert`, `\|…\|`, `\mathbb{R}`, `\sin` ou `\operatorname{sen}` à mão.
 - **Fórmula comentada**, quando as partes de uma fórmula pedem explicação: um bloco `::: {.annotated}` com a fórmula em destaque, cada parte marcada com `\note{n}{…}`, e logo depois a lista numerada dos comentários, um por número. As formas (`.annotated`, `.annotated .beside`, `.annotated .legend`, e a chave `\underbrace`) e quando usar cada uma: Apêndice B do livro-base, "Fórmulas comentadas"; funcionando, `laboratorio/formulas-comentadas.qmd`.
 - Introduzir a notação antes de usá-la com frequência.
 - Alterações de conteúdo matemático e de texto didático só entram com a aprovação do autor responsável. O que conta como cada tipo de mudança está em `diretrizes-tecnicas.md`, §9.

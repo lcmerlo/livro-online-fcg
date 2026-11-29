@@ -47,7 +47,7 @@ src/elements/ 	- Os elementos novos do JSXGraph: handle, vector, marcas
 src/math/ 		- Contas e escrita de números, sem desenho
 applets/ 		- Um arquivo por applet; o nome do arquivo é o nome usado no capítulo
 tests/ 			- As verificações, do livro-base: testes de unidade (tests/unit/), as fontes e o site gerado (tests/check-site.mjs) e o site no Chrome (tests/browser.mjs, com o Playwright e o axe-core de tests/package.json)
-math/macros.json 	- Macros de matemática (`\vet`, `\norm`, `\N`, `\Z`, `\Q`, `\R`, `\C`), expandidas em toda fórmula por filters/macros.lua
+math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: guia editorial, §4)
 tools/prerender-math.ts - Desenha as fórmulas depois do render (post-render em '_quarto.yml'): as páginas não levam o KaTeX ao navegador; os applets o carregam quando precisam
 tools/sidebar-sections.ts - Depois do render, põe as seções de cada capítulo no menu lateral (não há coluna "Neste capítulo")
 filters/ 		- Filtros Lua, vindos do livro-base: as macros (macros.lua), os blocos (blocks.lua: objetivo, observação, dicas e soluções em abas), as fórmulas comentadas (annotations.lua) e os applets (applet.lua, que também põe o script de toda página)

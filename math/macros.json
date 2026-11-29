@@ -5,5 +5,7 @@
   "\\Z": "\\mathbb{Z}",
   "\\Q": "\\mathbb{Q}",
   "\\R": "\\mathbb{R}",
-  "\\C": "\\mathbb{C}"
+  "\\C": "\\mathbb{C}",
+  "\\sen": "\\operatorname{sen}",
+  "\\med": "\\operatorname{Med}"
 }

@@ -39,7 +39,7 @@ Recebe
 :   `addBoard`, `makeState`, `makeAnimation`, `addSlider`, `addCheckbox`, `addPlayButton`, `addLive`, `addStatus`.
 
 Onde aparece
-:   [Múltiplo de um vetor](../modelos/multiplo-escalar.qmd); nos modelos, em [Modelo de capítulo](../modelos/capitulo.qmd), em [Arranjos](../modelos/arranjos.qmd), um exemplo de cada arranjo, e em [Interação](../modelos/interacao.qmd).
+:   [Múltiplo de um vetor](../modelos/multiplo-escalar.qmd); nos modelos, em [Modelo de capítulo](../modelos/capitulo.qmd), no [esqueleto de capítulo](../modelos/esqueleto.qmd), em [Arranjos](../modelos/arranjos.qmd), um exemplo de cada arranjo, e em [Interação](../modelos/interacao.qmd).
 
 Código
 :   `applets/scalar-multiple.js`
@@ -222,3 +222,27 @@ Onde aparece
 
 Código
 :   `applets/color-samples.js`
+
+## `color-models`: a soma de vetores em três modelos de cor {#applet-color-models .catalog}
+
+O que mostra
+:   A soma $\vec{u} + \vec{v}$, com o paralelogramo, em até três quadros iguais, cada um com um modelo de cor: o do livro (os papéis dado, resultado e apoio), um neutro com um destaque e um com uma cor por elemento (Okabe–Ito). As pontas de $\vec{u}$ e de $\vec{v}$ se arrastam, presas aos inteiros, e mover uma num quadro move a mesma ponta nos outros. É um applet de teste, para nenhum capítulo: as alternativas usam cores de teste de `_brand.yml`, que o verificador acusa num applet de capítulo.
+
+Partes
+:   - Quadros: `book`, `highlight` e `okabe`, todos opcionais: um modelo que a página não põe fica de fora.
+    - Nenhuma expressão nem controle.
+
+Casos especiais
+:   Não tratados: $\vec{u}$ ou $\vec{v}$ nulo, e $\vec{u}$ paralelo a $\vec{v}$.
+
+Elementos
+:   `handle`, `vector`; nativos: `point`, `segment`.
+
+Recebe
+:   `addBoard`, `addStatus`, `JXG`.
+
+Onde aparece
+:   Nos modelos, em [Teste de cores](../modelos/teste-cores.qmd).
+
+Código
+:   `applets/color-models.js`

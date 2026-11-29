@@ -5,7 +5,7 @@
   "description": "Só ferramentas de desenvolvimento: nada daqui chega ao leitor.",
   "scripts": {
     "unit": "node --test \"unit/*.test.mjs\"",
-    "site": "node check-site.mjs && node check-site.mjs --lab",
+    "site": "node check-site.mjs && node check-site.mjs --autoria",
     "browser": "node browser.mjs",
     "all": "npm run unit && npm run site && npm run browser"
   },

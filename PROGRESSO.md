@@ -11,7 +11,7 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
   a 3 da seção 2 do plano, com os destinos da seção 3).
 - [x] 2. Os rascunhos: `_quarto-rascunhos.yml` e `rascunhos/` fora do git, as cópias da pasta
   Conteúdo FCG e `teste.qmd`; a tolerância do render e do verificador (item 4).
-- [ ] 3. As verificações: testes de unidade do `livro-base`, `browser.mjs` do `livro-base` com
+- [x] 3. As verificações: testes de unidade do `livro-base`, `browser.mjs` do `livro-base` com
   as páginas em paralelo, a impressão digital no `publish.yml` e as ações no Node 24 (item 5 e
   as mudanças 2 e 3 do pedido).
 - [ ] 4. O `livro-base` congelado: registros em `_interno/livro-base/`, o glossário em
@@ -31,6 +31,9 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
 - Antes da fusão, no GitHub (push `1171a94`): 362 s no total, 310 s nos testes do navegador.
 - Antes da fusão, neste computador: testes do navegador em 242 s (70 de 70, 8 páginas de
   `docs-lab/`).
+- Depois da etapa 3, neste computador: testes do navegador em 334 s (84 de 84, 20 páginas de
+  `docs-autoria/`), com até 4 páginas juntas; os laços por todas as páginas (larguras, painel,
+  axe, capturas) somam uns 244 s. Testes de unidade: 90 (eram 47).
 - Depois da etapa 1, o `docs/` difere da referência só nos 7 applets novos em
   `docs/applets/` (o `resources` do `_quarto.yml` copia todo `applets/*.js`; nenhuma página
   pública os carrega). O trecho só de autoria da `index.qmd` não deixa rastro no `docs/`.
@@ -59,6 +62,16 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
   nome antigo de `operacoes-geometricas-com-coordenadas.qmd`; uma âncora; um título de
   definição). Conferido numa cópia: um applet em `applets/rascunhos/` funciona num rascunho, e
   usado fora deles é erro.
+
+- Ações do `publish.yml` no Node 24 (conferido o `runs.using` de cada versão):
+  `checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `upload-pages-artifact@v5` (usa o
+  `upload-artifact@v7`), `deploy-pages@v5`, `cache/restore@v6` e `cache/save@v6`. A
+  `quarto-dev/quarto-actions/setup@v2` é composta e não usa outra ação.
+- `browser.mjs`: o do `livro-base`, com as páginas lidas do site gerado (sem os rascunhos), os
+  caminhos de `capitulos/` trocados por `modelos/`, a verificação do `color-models` que só o
+  daqui tinha e os laços por todas as páginas em paralelo (`PARALLEL`, padrão até 4).
+- Repositório privado `lcmerlo/livro-base` criado em 2026-11-29 com o `main` em `818d200`
+  (remote `origin` acrescentado lá); as alterações sem commit de lá ficaram como estavam.
 
 ## O pedido (copiado)
 

@@ -1,21 +1,6 @@
----
-title: "Fórmulas comentadas"
-format:
-  html:
-    # As linhas longas de código quebram, e o código aparece inteiro também a 320 px
-    # (no livro-base, o _metadata.yml de modelos/).
-    code-overflow: wrap
----
+# Fórmulas comentadas
 
-<!-- Página de conferência das fórmulas comentadas: a de modelos/formulas-comentadas.qmd
-     do livro-base, sem os links para os apêndices de lá (o painel de
-     acessibilidade, que a página cita, está em toda página desde a fase 6 da
-     migração). Serve à fase 7 do plano de
-     migração (filters/annotations.lua, src/site/annotations.js,
-     styles/annotations.scss).
-     Ver: quarto preview --profile lab (_quarto-lab.yml) -->
-
-As quatro formas de comentar as partes de uma fórmula, com a mesma fórmula, e outros casos de cada uma: as de `modelos/formulas-comentadas.qmd` do livro-base. Cada parte marcada ganha uma caixa na cor do seu comentário, e uma linha da mesma cor liga a caixa ao comentário (ou, na legenda, ao número dele). Os comentários são exemplos para ver o mecanismo, e não texto revisado do livro. Como se escreve, e qual forma escolher, está no Apêndice B do livro-base, seção "Fórmulas comentadas".
+As quatro formas de comentar as partes de uma fórmula, com a mesma fórmula, e outros casos de cada uma. Cada parte marcada ganha uma caixa na cor do seu comentário, e uma linha da mesma cor liga a caixa ao comentário (ou, na legenda, ao número dele). Os comentários são exemplos para ver o mecanismo, e não texto revisado do livro. Como se escreve, e qual forma escolher, está em [Fórmulas comentadas](../apendice/autoria-de-capitulos.qmd#formulas-comentadas), no Apêndice B.
 
 | Forma | Como aparece | O que se escreve |
 |---|---|---|

@@ -23,3 +23,30 @@ Cada lição busca trabalhar uma ideia principal por vez, seguindo, sempre que p
 * Exercícios de fixação
 
 Recomenda-se abordar os conteúdos na ordem apresentada. Lendo atentamente as orientações e explorando os applets.  
+
+::: {.content-visible when-profile="autoria"}
+## O site de autoria {.unnumbered}
+
+Este trecho só aparece no site de autoria, que fica no computador de quem escreve e não é publicado: `quarto preview --profile autoria`, ou, com os rascunhos, `quarto preview --profile autoria,rascunhos`. Além das páginas do livro, ele tem:
+
+| Parte | Página | O que ela mostra |
+|---|---|---|
+| Modelos | [Modelo de capítulo](modelos/capitulo.qmd) | todos os blocos didáticos, para copiar |
+| | [Esqueleto de capítulo](modelos/esqueleto.qmd) | as quatro ênfases do §22 dos Princípios, com colchetes para preencher |
+| | [Blocos](modelos/blocos.qmd) | as quatro formas de dicas e soluções; os blocos de antes ao lado dos de agora |
+| | [Fórmulas](modelos/formulas.qmd) | as macros do livro, a seta de `\vet` e as referências cruzadas |
+| | [Fórmulas comentadas](modelos/formulas-comentadas.qmd) | quatro maneiras de ligar partes de uma fórmula a comentários |
+| | [Arranjos](modelos/arranjos.qmd) | cada arranjo de um applet na página, com o que se escreve |
+| | [Interação](modelos/interacao.qmd) | o que todo applet tem sem escrever nada: botões, campos, reinício, figuras que se arrastam, números na animação, valores exatos |
+| | [Elementos novos](modelos/elementos.qmd) | os elementos que o livro acrescenta ao JSXGraph |
+| | [Teste de cores](modelos/teste-cores.qmd) | o modelo de cor do livro ao lado de duas alternativas |
+| Capítulos de exemplo | [Múltiplo de um vetor](modelos/multiplo-escalar.qmd) | o applet mais simples e uma expressão no meio do texto |
+| | [Combinação linear](modelos/combinacao-linear.qmd) | três quadros de um mesmo applet, em lugares diferentes da página |
+| | [Seno e cosseno](modelos/seno-cosseno.qmd) | quadros de formatos diferentes, com escalas livres |
+| Apêndices | [A. Organização do material](apendice/organizacao.qmd) | as partes, as pastas e as camadas do código |
+| | [B. Guia de autoria de capítulos](apendice/autoria-de-capitulos.qmd) | o esqueleto, os blocos, as fórmulas e os applets no texto |
+| | [C. Guia de autoria de applets](apendice/autoria-de-applets.qmd) | os termos, como projetar um applet, as funções e os elementos novos |
+| | [D. Cores](apendice/cores.qmd), [E. Catálogo dos applets](apendice/applets.qmd), [F. Migração](apendice/migracao.qmd) | as cores, uma ficha por applet e as tabelas de conversão |
+
+Os rascunhos ficam em `rascunhos/`, com os applets em `applets/rascunhos/`, fora do git; a lista deles, no menu, está em `_quarto-rascunhos.yml`.
+:::

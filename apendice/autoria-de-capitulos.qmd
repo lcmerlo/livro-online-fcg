@@ -1,0 +1,472 @@
+---
+subtitle: "O necessário para escrever um capítulo: o esqueleto, os blocos, as fórmulas, as figuras e os applets; como conferir e o que fazer quando aparece um aviso"
+---
+
+# Guia de autoria de capítulos
+
+Para quem escreve e revisa o texto dos capítulos. Não é preciso abrir nenhum arquivo de código: um capítulo é um arquivo de texto, com marcações simples para os blocos, as fórmulas e os applets. Quem programa os applets lê também o [Guia de autoria de applets](autoria-de-applets.qmd), no Apêndice C; a visão de conjunto do material está no [Apêndice A](organizacao.qmd).
+
+Os modelos mostram tudo funcionando, com o que se escreve ao lado: o [modelo de capítulo](../modelos/capitulo.qmd), os [blocos](../modelos/blocos.qmd), as [fórmulas](../modelos/formulas.qmd), as [fórmulas comentadas](../modelos/formulas-comentadas.qmd) e os [arranjos](../modelos/arranjos.qmd) de um applet na página.
+
+## Os termos {#termos}
+
+Um capítulo é escrito em Markdown, a forma de texto do Quarto. Fora o texto comum, há quatro marcações, e elas têm nomes que este guia usa:
+
+Bloco
+:   Um trecho entre duas linhas de dois-pontos, `::: {…}` e `:::`, como uma definição ou um exercício. O Quarto o chama de *div*. O que vai entre as chaves diz o que o bloco é. Um bloco pode ter outros dentro; o de fora tem mais dois-pontos que os de dentro, para ficar claro onde cada um termina.
+
+Classe
+:   Uma palavra com ponto entre as chaves, como `.objective` ou `.applet`: diz o tipo do bloco. Não tem relação com a classe do JavaScript, que aparece no [Apêndice C](autoria-de-applets.qmd#termos).
+
+Identificador
+:   Uma palavra com `#` entre as chaves, como `#def-norma`: dá ao bloco um nome único na página, para o livro numerá-lo e para o texto citá-lo (`@def-norma`). O começo do nome (`def-`, `exr-`, `fig-`) diz o tipo; o resto é livre, em português, sem acento nem espaço.
+
+Atributo
+:   Um par `nome="valor"` entre as chaves, como `title="Erro comum"` ou `name="scalar-multiple"`: uma opção do bloco. No JSXGraph, a palavra tem o mesmo espírito: as opções de um elemento.
+
+Trecho em linha
+:   `[texto]{…}`: o mesmo que um bloco, dentro de uma frase. `[$\vec{u}$]{.mark-given}` marca uma palavra; `[answer]{.live}` põe na frase uma expressão escrita pelo applet; `[]{.board name="..."}`, sem texto, marca o lugar de um quadro. O Quarto o chama de *span*.
+
+Macro
+:   Um comando do livro dentro de uma fórmula, como `\vet{AB}`, que vira TeX comum ao gerar o site.
+
+## Diretrizes
+
+- **Nada de CSS, `style=` ou HTML para arrumar a página.** Os arranjos prontos estão em [Arranjos](../modelos/arranjos.qmd). Se nenhum serve, peça um novo.
+- **Dois blocos com rótulo:** objetivo e observação. Uma pergunta para conferir é um exercício. Dos blocos de antes, só os avisos do Quarto ainda funcionam, durante a migração.
+- **Toda imagem com `fig-alt`, todo applet com `spoken`.**
+- **Tudo vem deste site:** imagem, vídeo ou página de outro servidor não entra.
+- **Números com ponto decimal**, no texto e nas fórmulas.
+- **Os nomes em português:** quadro, faixa de valores, ponto livre, ponto restrito, estado. O nome do código aparece só como código, entre crases.
+
+## Onde mexer
+
+| Arquivo | O que é |
+|---|-------|
+| `capitulos/` | o texto, um arquivo por capítulo; o nome do arquivo aparece no endereço da página: em português, sem acento nem espaço, como `combinacao-linear.qmd` |
+| `_quarto.yml` | a lista dos capítulos, na ordem do livro, em `chapters`; um capítulo novo entra no sumário quando é listado aí |
+| `math/macros.json` | as macros, como `\vet` e `\norm`; uma mudança aqui vale para o livro inteiro: o texto, as prévias e os applets |
+| `assets/img/` | as imagens |
+| `applets/` | um arquivo por applet, com o nome usado no capítulo; as primeiras linhas dizem as partes dele (os quadros e as expressões), com os nomes que o capítulo usa |
+| `src/`, `filters/`, `styles/`, `tools/`, `vendor/` | código: não é preciso abri-los para escrever |
+
+## Um capítulo novo
+
+1. **Copie o modelo.** `modelos/capitulo.qmd` para `capitulos/`, com outro nome, e apague o que não precisar. O [modelo de capítulo](../modelos/capitulo.qmd) mostra todos os blocos funcionando, e cada um tem uma forma só.
+2. **Liste o capítulo** em `chapters`, no `_quarto.yml`, dentro da parte "Capítulos de exemplo" ou de outra.
+3. **Veja enquanto escreve.** Rode `quarto preview` e abra o endereço que aparece no terminal. A cada arquivo salvo, a página se atualiza sozinha. O menu lateral das outras páginas só mostra um título de seção novo depois de `quarto render --to html`.
+4. **Escreva**, com o [esqueleto](#esqueleto) abaixo, cada bloco na forma de [Blocos](#blocos), as fórmulas como em [Fórmulas](#formulas) e o applet como em [Um applet no capítulo](#applet-no-capitulo).
+5. **Confira**, como em [Antes de dar por pronto](#antes-de-dar-por-pronto).
+6. **Se aparecer uma mensagem**, [Quando algo dá errado](#quando-algo-da-errado) diz o que ela quer dizer e o que fazer.
+
+## O esqueleto de um capítulo {#esqueleto}
+
+Um capítulo tem um título, um objetivo e seções. Dentro das seções, a ordem e a presença dos blocos variam com o conteúdo; este é um esqueleto comum, para copiar e apagar o que não servir:
+
+```markdown
+# Combinação linear
+
+::: {.objective}
+O que o estudante vai saber fazer no fim do capítulo.
+Antes de começar: o que é preciso saber.
+:::
+
+## Primeira seção
+
+Um parágrafo que prepara a ideia, com a notação ao lado das palavras.
+
+::: {#def-combinacao-linear}
+A definição.
+:::
+
+Arraste as pontas de $\vec{u}$ e de $\vec{v}$ e veja o que acontece.
+
+::: {.applet name="linear-combination" spoken="Combinação linear"}
+:::
+
+::: {#exm-combinacao}
+Um exemplo resolvido.
+:::
+
+## Segunda seção
+
+::: {#prp-unicidade}
+Um resultado.
+:::
+
+A demonstração, em texto corrido.
+
+::: {#exr-decomposicao}
+Um exercício.
+
+::: {.hint}
+Uma dica.
+:::
+
+::: {.solution}
+A solução.
+:::
+:::
+
+## Síntese
+
+| Conceito | Símbolo | Ideia principal |
+|---|---|---|
+| combinação linear | $a\vec{u} + b\vec{v}$ | ... |
+```
+
+Título
+:   `# Título`, um por arquivo, na primeira linha. O número do capítulo vem da posição dele em `_quarto.yml`; uma página sem número leva `{.unnumbered}` no título.
+
+Objetivo
+:   Logo depois do título, um bloco `.objective`, que termina com a frase "Antes de começar: ..." quando há o que saber antes.
+
+Seções
+:   `## Título` e, dentro dela, `### Título`, sem pular nível. As seções `##` aparecem no menu lateral, como subitens do capítulo; `## Título {.unlisted}` fica fora do menu. Para dar à seção um nome fixo no endereço, `## Título {#nome}`, em português.
+
+Dentro de uma seção
+:   O texto prepara; a definição ou o resultado fixa; o applet explora, com a instrução num parágrafo antes dele; o exemplo aplica; o exercício confere. Os capítulos de exemplo usam só parte disso.
+
+Síntese
+:   Uma tabela no fim, com os conceitos, os símbolos e a ideia de cada um. É opcional.
+
+## Blocos {#blocos}
+
+Um bloco dá a um trecho uma forma que o leitor reconhece de longe: um rótulo, como "Definição 1.2", um número para citar, uma aba que se abre. Cada bloco tem um uso, e o mesmo bloco aparece igual em todos os capítulos, no leitor de tela e no PDF. Os que o livro usa:
+
+| Bloco | Escreve-se | Para quê | Aparece como |
+|---|---|---|---|
+| Objetivo | `::: {.objective}` | o que o estudante vai saber fazer, e o que precisa saber antes | **Objetivo.**, na linha do texto |
+| Observação | `::: {.note}` ou `::: {.note title="Erro comum"}` | um comentário à parte do raciocínio: um erro comum, um cuidado, um destaque | **Observação.**, ou o título dado, na linha do texto |
+| Definição e proposição | `::: {#def-nome}`, `::: {#prp-nome}` | o que se define; o que se afirma e se prova | **Definição 1.2**, numerada, citável |
+| Teorema, lema e corolário | `::: {#thm-nome}`, `::: {#lem-nome}`, `::: {#cor-nome}` | os resultados de mais peso, os auxiliares e os que decorrem de outro | numerados, citáveis |
+| Demonstração | `::: {.proof}` | a prova de um resultado, quando ela não fica em texto corrido | **Demonstração.**, à vista |
+| Exemplo | `::: {#exm-nome}` | um caso resolvido no próprio texto | **Exemplo 1.3**, numerado |
+| Exercício | `::: {#exr-nome}` | o que o estudante faz: um exercício com dica, um resolvido ou uma pergunta para conferir a leitura | **Exercício 1.2**, numerado |
+| Dica e solução | `::: {.hint}`, `::: {.solution}`, dentro de um exercício ou de um exemplo | uma pista; a resposta, com o caminho | abas fechadas |
+| Figura | `::: {.figure-note #fig-nome}` | uma imagem com legenda ([Figuras](#figuras)) | **Figura 1.1**, numerada |
+| Fórmula comentada | `::: {.annotated}` | uma fórmula com as partes explicadas ([Fórmulas](#formulas)) | a fórmula, com os comentários em volta |
+| Applet | `::: {.applet name="..." spoken="..."}` | uma figura que o estudante move ([Um applet no capítulo](#applet-no-capitulo)) | o quadro, com os controles |
+
+### Os tipos e os usos
+
+Objetivo, com o que é preciso saber antes
+:   `::: {.objective}`, um por capítulo, logo depois do título. No fim dele, uma frase: "Antes de começar: ...".
+
+Uma observação, com o título que o trecho pedir
+:   `::: {.note}` (sem título, o rótulo é "Observação"), `::: {.note title="Erro comum"}`, `::: {.note title="Importante"}` ou outro título. O título diz o que o trecho é: não há uma lista fixa de tipos de aviso.
+
+Definição e proposição
+:   `::: {#def-nome}` e `::: {#prp-nome}`. O nome, se houver, é um título dentro do bloco (`## Combinação linear`). A numeração e a referência vêm do bloco: um título de seção "Definição" fora dele não conta.
+
+Teorema, lema e corolário
+:   `::: {#thm-nome}`, `::: {#lem-nome}` e `::: {#cor-nome}`, como a proposição.
+
+Demonstração
+:   Em texto corrido, logo depois do resultado, ou num bloco `::: {.proof}`.
+
+Exemplo
+:   `::: {#exm-nome}`. Pode ter uma solução em aba (`.solution`), quando convém que o estudante tente antes.
+
+Exercício
+:   `::: {#exr-nome}`, que aparece como "Exercício 1.2". O exercício com dica, o resolvido e a pergunta para conferir a leitura são todos `#exr`: o que os distingue são as abas de dentro. Uma pergunta de múltipla escolha tem as alternativas como texto e a resposta numa `.solution`.
+
+Dica e solução
+:   `::: {.hint}` e `::: {.solution}`, dentro de um exercício ou de um exemplo, como em [Dicas e soluções](#dicas-e-solucoes).
+
+Os dois blocos com rótulo, objetivo e observação, têm o rótulo na linha do texto, como "Definição 1.1": **Objetivo.** e **Erro comum.**
+
+### Dicas e soluções {#dicas-e-solucoes}
+
+Dicas e soluções viram abas que começam fechadas: uma linha de botões e, embaixo, a parte aberta. Abrir uma aba fecha as outras, e um segundo toque a recolhe. Um exercício com uma dica e uma solução:
+
+```markdown
+::: {#exr-norma-do-multiplo}
+Calcule a norma de $2\vec{u}$, com $\vec{u} = (3, 4)$.
+
+::: {.hint}
+Calcule primeiro $\norm{\vec{u}}$.
+:::
+
+::: {.solution}
+$\norm{2\vec{u}} = 2\norm{\vec{u}} = 10$.
+:::
+:::
+```
+
+Com mais de uma, a ordem em que se escreve decide o que fica ao lado do quê: uma dica pertence à solução escrita **depois** dela.
+
+```markdown
+::: {.hint}
+Pista para a primeira solução.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Pista para outro caminho.
+:::
+
+::: {.solution}
+Outra solução.
+:::
+```
+
+Isso dá quatro abas: Dica 1, Solução 1, Dica 2, Solução 2. Duas dicas seguidas antes de uma solução ficam na mesma aba, numa sanfona, como Dica a e Dica b. Sem JavaScript, dicas e soluções ficam à vista, cada uma com o seu nome.
+
+### As escolhas do livro {#escolhas-do-livro}
+
+Duas escolhas valem para o livro inteiro e ficam em `_quarto.yml`. Um bloco em volta de um trecho troca a escolha só nele, como `:::: {reveal="steps"}`.
+
+`reveal` (padrão `tabs`)
+:   Como aparecem dicas e soluções: `tabs`, as abas; `inline`, palavras sublinhadas logo abaixo do enunciado, sem a linha das abas; `steps`, como as abas, mas as dicas de uma solução aparecem uma de cada vez, a seguinte só quando o estudante pede (serve quando a ordem das dicas importa); `accordion`, um item embaixo do outro. As quatro estão funcionando em [Blocos](../modelos/blocos.qmd#dicas), nos modelos.
+
+`block-labels` (padrão `run-in`)
+:   Onde fica o rótulo do objetivo e da observação: `run-in`, na linha do texto; `above`, numa linha só dele, acima, como em [O rótulo acima do texto](../modelos/blocos.qmd#rotulo-acima), nos modelos.
+
+O que pesar na escolha de `reveal`:
+
+| | Abas | Em linha | Dicas uma a uma | Sanfona |
+|---|---|---|---|---|
+| Altura, tudo fechado | 1 linha | 1 linha | 1 linha | 1 linha por parte |
+| Várias dicas | sanfona dentro da aba | sanfona dentro da parte | uma de cada vez, na ordem | sanfona dentro do item |
+| Celular | os botões quebram a linha, se preciso | o mesmo | o mesmo | igual à tela grande |
+| Sem JavaScript | tudo à vista, cada parte com o nome | o mesmo | o mesmo | funciona, fechada |
+| Teclado e leitor de tela | cada botão diz se a parte está aberta | o mesmo | o mesmo; a nova dica recebe o foco | o do navegador |
+| JavaScript que o site carrega | 12 linhas, uma vez só, para a página inteira | o mesmo | mais 12 linhas | nenhum |
+
+### Quando não usar {#quando-nao-usar}
+
+| Para | Não use | Use |
+|---|---|---|
+| dar destaque a uma frase do raciocínio | um bloco: ele tira a frase do fio do texto | o texto corrido, com **negrito** se for preciso |
+| arrumar a página, pôr lado a lado, mudar uma cor | CSS, `style=` ou HTML | um [arranjo pronto](../modelos/arranjos.qmd); se nenhum serve, peça um novo |
+| a instrução de um applet | um bloco em volta dela | um parágrafo antes do applet, que já se apresenta |
+| o que é preciso saber antes | um bloco próprio (`.prerequisites`, que saiu) | a frase "Antes de começar: ..." no fim do objetivo |
+| um erro comum, um aviso, um cuidado | `.pitfall` ou os avisos do Quarto (`.callout-note` e os outros), que saíram | `::: {.note title="Erro comum"}`, com o título que o trecho pedir |
+| uma pergunta para conferir a leitura | `.checkpoint`, que saiu | um exercício, `::: {#exr-nome}`, com a resposta numa `.solution` |
+| uma definição com nome | um título de seção "Definição: ..." | `::: {#def-nome}`, com o nome num título dentro dele |
+| um exercício resolvido | `#exrr-…`, `.resolution` ou `.answer`, que saíram | `::: {#exr-nome}`, com a solução numa `.solution` |
+| uma dica solta no texto | `.hint` fora de um exercício ou exemplo | a dica dentro do exercício a que ela pertence |
+
+Os blocos que saíram dão erro em `node tests/check-site.mjs`, que diz a forma nova: com a questão E15, `.checkpoint`, `.resolution`, `.answer` e `#exrr-…`; em 2026-11-25, `.prerequisites`, `.interaction` e `.pitfall`, e em 2026-11-27, os avisos `callout-…` do Quarto, que serviam à migração aos poucos dos capítulos do `livro-quarto`, agora reescritos do zero. Os dois lado a lado estão em [Blocos](../modelos/blocos.qmd#menos-blocos), nos modelos.
+
+## Fórmulas {#formulas}
+
+### Fórmulas no texto
+
+Fórmula
+:   Em TeX: `$...$` no meio da frase; `$$...$$` em destaque, num parágrafo só dela. O KaTeX a desenha ao gerar o site. Uma fórmula longa rola dentro da coluna, sem levar a página junto.
+
+Vetor
+:   `\vec{u}` para um nome de uma letra; `\vet{AB}` para um nome de dois pontos.
+
+Norma e conjuntos
+:   `\norm{\vec{u}}`; `\N`, `\Z`, `\Q`, `\R` e `\C`.
+
+Números
+:   Com ponto decimal, `1.5`, e as coordenadas separadas por vírgula, `(2.5, 3)`. Nas expressões dos applets, um número da malha dos décimos sai como fração, $\tfrac{3}{2}$ (escolha ainda a confirmar, questão E7).
+
+As macros são uma lista só, `math/macros.json`: `\vet`, `\norm`, `\N`, `\Z`, `\Q`, `\R` e `\C`. Para mudar a notação em todo o livro, edite esse arquivo, e o texto, as prévias e os applets mudam juntos. Uma macro nova entra nessa lista, e só nela. Os exemplos estão em [Fórmulas](../modelos/formulas.qmd), nos modelos.
+
+### Fórmulas comentadas {#formulas-comentadas}
+
+Uma fórmula comentada explica as partes dela: cada parte marcada ganha uma caixa colorida, ligada ao comentário por uma linha da mesma cor.
+
+```markdown
+::: {.annotated}
+$$
+d(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+$$
+
+1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$.
+2. A norma de $(a, b)$, vetor perpendicular a $r$.
+:::
+```
+
+`\note{1}{...}`
+:   Marca a parte que o comentário 1 explica. O mesmo número em duas partes liga as duas ao mesmo comentário. Fora de um bloco `.annotated`, `\note` não existe: a geração do site para com um erro que aponta a fórmula.
+
+A lista numerada
+:   Logo depois da fórmula, um comentário por número, na ordem. Cada `\note{n}` precisa do comentário n, e cada comentário, da sua marca.
+
+As formas
+:   `::: {.annotated}`, os comentários em volta da fórmula, cada um perto da sua parte; `::: {.annotated .beside}`, a lista ao lado da fórmula, com uma linha de cada parte até o número do comentário; `::: {.annotated .legend}`, só os números em volta da fórmula, e os comentários numa lista embaixo. `.beside` e `.legend` não se combinam: com as duas, o filtro avisa e o bloco fica com `.beside`. Onde não couber, as três viram a lista embaixo, e cada comentário começa pela parte a que se refere.
+
+A chave
+:   Para um comentário de poucas palavras, colado na parte, `\underbrace{...}_{...}` ou `\overbrace{...}^{...}`, do próprio KaTeX, sem bloco.
+
+As quatro formas, com a mesma fórmula, estão em [Fórmulas comentadas](../modelos/formulas-comentadas.qmd), nos modelos. Qual escolher:
+
+| | Linhas | Ao lado | Legenda | Chave |
+|---|---|---|---|---|
+| Comentário longo | cabe até uns três por fórmula; com mais, vira lista | quantos forem | quantos forem | não cabe |
+| Celular e texto grande | vira a lista embaixo | vira a lista embaixo, sem as linhas | os números em volta da fórmula, enquanto ela couber na linha; senão, só a lista embaixo | a fórmula rola para o lado |
+| Altura que ocupa | a fórmula e uma ou duas fileiras de comentários | a da fórmula ou a da lista, a maior | a fórmula, uma fileira de números e a lista | só a fórmula, mais alta |
+| Sem JavaScript | a lista embaixo | o mesmo | o mesmo | completa |
+| Depende da cor | não: a linha liga a caixa ao comentário | não: a linha, o número e a cópia da parte no início do comentário | não: a linha, o número e a cópia da parte no início do comentário | não |
+| Leitor de tela | a fórmula e, depois, cada comentário com a sua parte | o mesmo | o mesmo: os números em volta da fórmula ficam fora da leitura, e a lista repete cada um | a chave e o texto dela, dentro da fórmula |
+| PDF | a fórmula sem marcas e a lista | o mesmo | o mesmo | igual ao site |
+
+As linhas mostram de perto a que parte cada comentário se refere, enquanto os comentários cabem em volta da fórmula. A forma ao lado aceita comentários de qualquer tamanho e mantém a fórmula sozinha na linha dela. A legenda também aceita comentários de qualquer tamanho, e deixa em volta da fórmula só os números: quem lê o comentário o procura na lista pelo número.
+
+## Figuras {#figuras}
+
+Figura com legenda
+:   Um bloco `::: {.figure-note #fig-nome}` com a imagem e, depois dela, a legenda. Logo depois da imagem, `{fig-alt="..."}` descreve a figura para quem não a vê. O caminho da imagem parte da pasta do capítulo: `../assets/img/…`. A largura, de `.w30` a `.w100` (padrão `.w70`), é a porcentagem da coluna; com `.column-page-right`, uma figura larga cresce até o fim da coluna da direita. As figuras do [Apêndice A](organizacao.qmd#fig-katex-typst) foram escritas assim:
+
+    ```markdown
+    ::: {.figure-note #fig-katex-typst}
+    ![](../assets/img/apendice/katex-typst.png){fig-alt="Tabela com oito fórmulas..."}
+
+    As mesmas oito fórmulas no Chrome.
+    :::
+    ```
+
+Palavra ligada a um elemento da figura
+:   `[$\vec{u}$]{.mark-given}`, `.mark-result` ou `.mark-support`: a palavra ganha um sublinhado na cor do papel do elemento (dado, resultado ou apoio). O exemplo funcionando está em [Arranjos](../modelos/arranjos.qmd#texto-e-cor), nos modelos.
+
+## Referências e links
+
+Referência a um bloco
+:   `@def-nome`, `@prp-nome`, `@exr-nome`, `@fig-nome`: vira "Definição 1.2", com o número certo, e mostra o bloco ao passar o mouse.
+
+Link para outro capítulo
+:   `[combinação linear](combinacao-linear.qmd)`; para uma seção dele, `combinacao-linear.qmd#nome`.
+
+## Um applet no capítulo {#applet-no-capitulo}
+
+Antes de pedir um applet novo, veja no [Catálogo dos applets](applets.qmd), no Apêndice E, se um que já existe faz o que o capítulo pede: a ficha de cada um diz o que ele mostra, as partes que o capítulo pode pôr e o que ele faz nos casos especiais. Às vezes basta escolher as partes.
+
+### O caso mais simples
+
+Duas linhas. O applet põe o quadro e, logo abaixo dele, os controles.
+
+```markdown
+Arraste a ponta de $\vec{u}$ e veja o que acontece com $a\vec{u}$.
+
+::: {.applet name="scalar-multiple" spoken="Múltiplo de um vetor"}
+:::
+```
+
+A instrução é um parágrafo antes do applet, sem bloco em volta: o applet já se apresenta. Os botões de reiniciar e de acessibilidade ficam sempre logo acima de cada quadro, e o teclado, o leitor de tela e as alternativas ao arraste vêm junto: não há nada a escrever para eles.
+
+### Escolher onde as partes ficam
+
+Para escolher o lugar das partes, escrevem-se as partes, na ordem e no lugar desejados. O bloco é o mesmo; só ganhou linhas:
+
+```markdown
+::::: {.applet name="linear-combination" spoken="Combinação linear"}
+:::: {.middle cols="7fr 5fr"}
+[]{.board name="decomposition" spoken="O vetor w e a decomposição"}
+
+::: {}
+O quadro responde: [answer]{.live}
+
+[]{.controls}
+:::
+::::
+:::::
+
+Fora do bloco, a frase também acompanha: agora, [sum]{.live}.
+```
+
+Os dois-pontos: o bloco de fora tem mais `:` que os de dentro, para ficar claro onde cada um termina. As partes que um applet oferece, com os nomes, estão no campo "Partes" da ficha dele no catálogo, e nas primeiras linhas do arquivo do applet.
+
+### As partes e as opções {#partes}
+
+`::: {.applet name="..." spoken="..."}`
+:   O bloco. `name` é o nome do arquivo em `applets/`, sem o `.js`. `spoken` é o nome que o leitor de tela diz, e todo applet precisa de um; no código do applet, a mesma ideia tem o mesmo nome, `spoken`. Aceita também `controls="none"`, sem controles (os botões de reiniciar e de acessibilidade continuam acima de cada quadro), `.column-page-right`, mais largo que o texto, até o fim da coluna da direita, e um identificador, `#nome`, para uma expressão de fora apontar para ele.
+
+`[]{.board name="..."}`
+:   Um quadro. `name` é um dos nomes de quadro que o applet declara nas primeiras linhas do arquivo; só os quadros escritos são desenhados. Aceita `spoken` (padrão: o que o applet dá ao quadro), `width` (padrão: a largura da coluna; como `20rem`), `ratio` (padrão: o formato do applet; como `3 / 1`, que solta as escalas dos eixos) e as classes `.center`, `.float-right` e `.float-left`.
+
+`[]{.controls}`
+:   O lugar dos controles (padrão: abaixo dos quadros). Aceita as classes `.center` e `.stack` (um embaixo do outro), e `name`, para o applet mandar controles para lá (o `part` dos controles, no [Apêndice C](autoria-de-applets.qmd#controles)).
+
+`[nome]{.live}`
+:   Uma expressão escrita pelo applet, que acompanha a figura; `nome` é uma das expressões que o applet declara nas primeiras linhas do arquivo. Sozinha na linha, fica em destaque; numa frase, fica em linha. Fora do bloco, pertence ao applet anterior na página, ou ao applet indicado por `of="id"`.
+
+`cols="2"`, `cols="7fr 5fr"` e `cols="auto"`
+:   Colunas, em qualquer bloco: iguais, nessa proporção, ou tantas quantas couberem. Desfazem-se conforme a largura disponível. Uma célula pode ser um quadro, os controles ou um texto; para vários parágrafos na mesma célula, `::: {}`. Com `.middle`, as células ficam centradas na altura.
+
+`.board-group`
+:   Em volta de quadros: quadros de tamanho fixo, juntos e no centro.
+
+Sem nenhuma parte escrita, aparecem os quadros que não são opcionais, com os controles embaixo; as expressões só aparecem onde o capítulo as marca. Se o capítulo escreve algum quadro, aparecem só os quadros escritos; se ele não diz onde ficam os controles, eles vêm logo abaixo dos quadros, para não sumirem por esquecimento.
+
+### Receitas de arranjo
+
+| Para | Escreva |
+|----|-----|
+| só alguns quadros | só esses; os outros não são desenhados |
+| um quadro mais estreito ou no centro | `width="20rem"` e `.center` no quadro |
+| outro formato de quadro | `ratio="3 / 1"`; as escalas dos eixos ficam livres |
+| partes lado a lado | `cols="2"`, `cols="7fr 5fr"` ou `cols="auto"` |
+| texto ao lado do quadro | uma célula de `cols` com o texto; para vários parágrafos na mesma célula, `::: {}` |
+| células centradas na altura | `.middle`, junto de `cols` |
+| texto contornando o quadro | `.float-right` ou `.float-left` no quadro |
+| quadros de tamanho fixo, juntos | `::: {.board-group}` em volta deles |
+| mais largo que o texto | `.column-page-right` no bloco do applet |
+| sem controles | `controls="none"` no bloco do applet |
+| controles em outro lugar | `[]{.controls}` onde eles devem ficar, com `.center` ou `.stack` se quiser |
+| uma expressão no meio da frase | `[nome]{.live}`, dentro do bloco ou depois dele |
+| uma expressão de outro applet | `[nome]{.live of="id-do-applet"}` |
+
+Cada receita está funcionando em [Arranjos](../modelos/arranjos.qmd), nos modelos, com o que se escreve ao lado.
+
+## Antes de dar por pronto
+
+Quem mexeu só no texto roda dois comandos:
+
+```bash
+quarto render --to html
+node tests/check-site.mjs
+```
+
+O primeiro gera o site; o segundo confere imagens, `fig-alt`, títulos, fórmulas, links e âncoras. Um erro impede a publicação; um aviso, não, mas aponta algo a corrigir. Depois, abra a página numa janela estreita (320 px) ou no celular.
+
+Numa página do laboratório, rode também `quarto render --profile lab --to html` e `node tests/check-site.mjs --lab`: o laboratório não está no site público, e só esses dois geram e conferem a página dele.
+
+Quem mexeu num applet, ou em qualquer outro código, roda também os testes de unidade e os do navegador, como diz o [Apêndice C](autoria-de-applets.qmd#antes-de-dar-por-pronto).
+
+## Quando algo dá errado {#quando-algo-da-errado}
+
+**Ao gerar as páginas.** As mensagens aparecem no terminal, no `quarto render` e na prévia. As dos applets começam por `[applet]`, as das fórmulas comentadas por `[annotated]`, e as duas dizem o arquivo.
+
+| Mensagem | O que quer dizer e o que fazer |
+|----|------|
+| `applet "…" sem spoken` | falta o nome lido: acrescente `spoken="..."` ao bloco do applet |
+| `applet sem arquivo: applets/….js` | o `name` não corresponde a nenhum arquivo de `applets/`: confira a grafia |
+| `label= foi trocado por spoken=, e não é lido` | troque `label=` por `spoken=` |
+| `reset= não existe mais` | apague o `reset=`: o botão de reiniciar já fica acima de cada quadro |
+| `\note{2} sem o comentário 2 na lista`, `comentário 2 sem parte marcada` | numa fórmula comentada, as marcas e a lista não batem: cada `\note{n}` precisa do comentário n, e cada comentário, da sua marca |
+| `.beside e .legend não se combinam` | um bloco de fórmula comentada com as duas classes; o bloco fica com `.beside`: tire uma das duas |
+| `NotFound`, com `rename` ou `copy` | a prévia e o `quarto render` escreveram no site ao mesmo tempo: repita o `quarto render` |
+
+**Na verificação do site.** O `node tests/check-site.mjs` escreve uma linha por problema, começando pelo arquivo. Nas fontes, vem também a linha; no site gerado, o arquivo é a página em `_site/`, com o mesmo nome do capítulo. Com `--lab`, a verificação é a das páginas do laboratório, em `_site-lab/`, o site do perfil `lab`.
+
+| Mensagem | O que quer dizer e o que fazer |
+|----|------|
+| `título de definição: use um bloco {#def-…} ou {#prp-…}` | um título de seção começa com "Definição" ou "Proposição": ponha o texto num bloco `::: {#def-nome}`; o nome, se houver, vai num título dentro dele |
+| `"…" no texto do site: diga quadro, faixa de valores, ponto livre, ponto restrito ou estado` | um nome do código em inglês na prosa: troque pelo nome em português; se é preciso escrever o nome do código, escreva-o como código, entre crases |
+| `"texto de estado" no texto do site: diga descrição; …` | o que a figura mostra em palavras, para o leitor de tela, se chama descrição, como no painel de acessibilidade; "estado" é só o dos valores que o estudante controla |
+| `imagem não encontrada` | o caminho está errado; ele parte da pasta do capítulo: de `capitulos/`, a imagem está em `../assets/img/…` |
+| `imagem sem alt` | falta o `fig-alt` |
+| `fórmula que o KaTeX não desenha` | um erro de TeX: uma chave sem par, um comando com erro de digitação, uma macro que não existe; a mensagem traz o começo da fórmula |
+| `fórmula em TeX, sem desenhar`, `página que carrega o KaTeX no navegador sem precisar dele` | a página não passou pelo passo que desenha as fórmulas depois do render (`tools/prerender-math.ts`), como numa prévia interrompida: rode `quarto render --to html` (com `--profile lab`, para o laboratório) |
+| `cor hexadecimal sem #` | escreva `\color{#993300}`, com `#`: sem ele, só o KaTeX aplica a cor |
+| `caractere desconhecido` | um símbolo dentro de uma fórmula que o KaTeX não conhece, em geral colado de outro programa: troque pelo do teclado ou pelo comando TeX |
+| `comando TeX suspeito` | um comando todo em maiúsculas, com quatro letras ou mais: em geral, uma marca de trabalho esquecida no texto |
+| `link para uma página que não existe`, `link para uma âncora que não existe` | o endereço ou o `#nome` da seção mudou, ou tem um erro de digitação |
+| `link para um arquivo-fonte, que o Quarto copiou em vez de gerar a página` | o link aponta para uma página que não está na lista do livro, como uma do laboratório num texto do site público: o Quarto não a gera e publica o arquivo `.qmd` no lugar dela. Tire o link (o laboratório não está no site público) ou ponha a página na lista, em `_quarto.yml` |
+| `página do laboratório que não foi gerada` | só com `--lab`: um arquivo de `laboratorio/` que não está em `_quarto-lab.yml`, ou um site do laboratório gerado antes do arquivo existir. Ponha o arquivo na parte "Laboratório" de `_quarto-lab.yml` e rode `quarto render --profile lab --to html` |
+| `id repetido` | dois blocos ou seções com o mesmo nome na página, como `#def-norma` duas vezes: troque um deles |
+| `salto de título` | um nível pulado, como `####` logo depois de `##` |
+| `que saiu com a questão E15`, `que saiu em 2026-11-25`, `um aviso do Quarto, que saiu` | um bloco que não existe mais: `.resolution` ou `.answer`, que deixariam a solução à vista, `.checkpoint`, `#exrr-…`, `.prerequisites`, `.interaction`, `.pitfall` ou um aviso do Quarto (`.callout-note` e os outros); a mensagem diz a forma nova |
+| `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova, e a tabela completa está no [Apêndice F](migracao.qmd). Só `modelos/` e `apendice/` a mostram, de propósito |
+| `depende de outro servidor` | uma imagem ou um vídeo vem de outro site: ponha o arquivo no projeto, em `assets/`. Numa folha de estilo, é uma fonte ou imagem pedida pelo tema: confira `_brand.yml` e `styles/` |
+| `não chegou ao site: confira resources, em _quarto.yml` | um arquivo que os applets carregam (o do applet, o JSXGraph, o KaTeX, as macros) não foi copiado para o site: a lista `resources` de `_quarto.yml` não o inclui |
+| `página do laboratório no site público` | uma página de `laboratorio/` em `_site/`: ela só entra pelo perfil `lab`. Apague `_site/` e rode `quarto render --to html` de novo |

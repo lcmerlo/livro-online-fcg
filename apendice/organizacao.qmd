@@ -1,0 +1,264 @@
+---
+subtitle: "As partes do livro, as pastas do projeto, as regras gerais, o caminho de uma página e as camadas do código"
+---
+
+# Organização do material
+
+Este apêndice diz como o material está organizado: as partes do livro, as pastas do projeto e como as peças do código se ligam. É para quem vai mexer na base: escrever um capítulo, criar um applet, mudar um estilo. O que escrever em cada caso está nos dois guias: o de [autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B, e o de [autoria de applets](autoria-de-applets.qmd), no Apêndice C, com cada elemento novo do JSXGraph.
+
+O que cada arquivo faz está num comentário no início dele. Aqui fica só a visão de conjunto, para não repetir o código. As decisões que deram origem a estas regras estão registradas no repositório, em `_interno/decisoes-para-o-autor.md`.
+
+## As partes do livro
+
+| Parte | O que tem | Para quê |
+|---|---|---|
+| Apresentação e Acessibilidade | a página de entrada e a das opções de acessibilidade | para o leitor |
+| Capítulos de exemplo | três capítulos curtos, com texto de exemplo e um applet cada | o resultado, como o estudante vai ler |
+| Modelos | cada recurso funcionando, com o que se escreve para tê-lo: o [modelo de capítulo](../modelos/capitulo.qmd), os blocos, as fórmulas, as fórmulas comentadas, os arranjos, a interação e os elementos novos | para ver e copiar |
+| Laboratório | testes livres: o que se decide lá não vira regra; fica fora do site público (abaixo) | para experimentar |
+| Apêndices | as instruções: esta organização (A), a autoria de capítulos (B) e a de applets (C), as [cores](cores.qmd) (D), o [catálogo dos applets](applets.qmd) (E) e a [migração](migracao.qmd) (F), provisória | para seguir |
+
+Os modelos mostram; os apêndices dizem a regra. Um teste do laboratório que vira regra sai de lá: o exemplo vai para os modelos, e a instrução, para os apêndices.
+
+**O laboratório não está no site público.** Ele é um perfil do Quarto, `lab`, descrito em `_quarto-lab.yml`: esse arquivo acrescenta a parte Laboratório ao fim dos capítulos de `_quarto.yml` e grava o site com ela numa pasta à parte, `_site-lab/`. Quem escreve vê o laboratório no próprio computador:
+
+```bash
+quarto preview --profile lab
+```
+
+Sem `--profile lab`, o Quarto não gera as páginas de `laboratorio/`, e `_site/` é só o site público. Por isso nenhuma página do site público leva link para o laboratório: o Quarto publicaria, no lugar da página, o arquivo `.qmd` dela.
+
+## As pastas
+
+| Pasta ou arquivo | O que tem |
+|---|---|
+| `capitulos/` | o texto, um arquivo por capítulo; o nome do arquivo aparece no endereço da página |
+| `modelos/` | as páginas da parte Modelos |
+| `laboratorio/` | as páginas do laboratório, fora do site público |
+| `apendice/` | estes apêndices: a única versão destes textos |
+| `applets/` | um arquivo por applet; o nome do arquivo é o nome usado no capítulo |
+| `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu |
+| `src/applet/` | o que roda onde há applet: quadro, estado, controles, alternativas ao arraste |
+| `src/elements/` | os elementos novos do JSXGraph |
+| `src/math/` | contas e escrita de números, sem desenho |
+| `filters/` | os filtros Lua, que trabalham sobre o texto ao gerar o site |
+| `styles/` | o estilo, em SCSS; os valores ficam em `tokens.scss` e `_brand.yml` |
+| `math/macros.json` | as macros do livro: uma lista, lida pelo texto, pelos applets e pelos testes |
+| `tools/` | o que roda depois de `quarto render` |
+| `vendor/` | JSXGraph, KaTeX e fontes, com versão fixa (`vendor/VERSIONS.md`) |
+| `assets/` | as imagens |
+| `tests/` | os testes: `unit/`, `check-site.mjs` e `browser.mjs` |
+| `_interno/` | o que não vai para o site: decisões, plano de migração, glossário dos nomes do código |
+| `_quarto.yml` | a lista das páginas, na ordem do livro, e as escolhas que valem para o livro inteiro |
+| `_quarto-lab.yml` | o perfil `lab`: o que o Quarto acrescenta ao `_quarto.yml` com `--profile lab`, a parte Laboratório e a pasta do site com ela, `_site-lab/` |
+
+## Diretrizes
+
+- **Nomes do código em inglês, comentários em português.** Os nomes do código são em inglês: variáveis, funções, classes, atributos e arquivos. Os comentários são em português do Brasil, em todo arquivo (módulos, filtros, estilos, testes e configuração), e não traduzem a nomenclatura do código: o quadro é o `board`, a faixa de valores é o `slider`, o ponto livre é o `handle`, o ponto restrito é o `glider`, e o estado é o `state`.
+- **O que o leitor do site vê é português**, inclusive os nomes lidos pelo leitor de tela e os nomes dos arquivos de capítulo, que aparecem no endereço. O nome do código aparece, como código, só quando é preciso escrevê-lo.
+- **As funções do applet têm nome de verbo.** `add…` põe uma parte na página (`addBoard`, `addSlider`, `addLive`), e `make…` constrói um objeto sem pôr nada nela (`makeState`, `makeAnimation`). Ficam de fora os prefixos que já têm dono em outros programas: `create` é do JSXGraph, `use` começa o nome das funções especiais do React (`useState`, `useEffect`), e `describe` agrupa testes. As regras, e as palavras que se confundem com as do JSXGraph, do HTML e do React, estão em `_interno/glossario.md`.
+- **Um elemento novo só entra com três condições:** dois applets precisam dele; ele significa uma ideia matemática só; ele aceita tudo o que o JSXGraph aceita. Construções maiores ficam no arquivo do applet ([O que não é elemento](autoria-de-applets.qmd#nao-e-elemento)); quando duas delas repetirem um trecho, ele vira uma função em `src/` ou um elemento, nessa ordem.
+
+## As ideias que organizam tudo
+
+1. **Uma sintaxe só, do simples ao complexo.** O mesmo bloco serve a um quadro ou a cinco. Passar de um para o outro é acrescentar linhas, nunca reescrever.
+2. **O applet diz só o que é dele.** Quadros ligados, redesenho, reinício, descrição, teclado, alternativas ao arraste e tamanhos vêm prontos. Um applet novo ganha tudo isso sem uma linha a mais.
+3. **O arquivo que se edita é o que o estudante recebe.** Não há compilação de JavaScript nem servidores alheios. O Quarto é a única ferramenta necessária para gerar o site.
+4. **Cada coisa num só lugar.** As cores ficam em `_brand.yml`; os papéis, em `styles/tokens.scss`; a notação, em `math/macros.json`; a escrita dos números, em `src/math/format.js`; os textos das opções de acessibilidade, em `src/site/`.
+5. **Só se baixa o que se usa.** Uma página de texto não baixa JSXGraph nem KaTeX. Um applet é baixado quando chega perto da tela.
+
+## O caminho de uma página
+
+Do arquivo `.qmd` ao applet desenhado, uma página passa por quatro etapas.
+
+**1. Ao gerar o site** (`quarto render`), quatro filtros Lua, listados em `filters` no `_quarto.yml`, trabalham sobre o texto. O de blocos roda antes do Quarto (`at: pre-ast`), e por isso antes dos outros três, que rodam na ordem da lista:
+
+- `filters/blocks.lua` põe o rótulo dos blocos na linha do texto e transforma dicas e soluções em abas ([Blocos](autoria-de-capitulos.qmd#blocos), no Apêndice B).
+- `filters/macros.lua` transforma as macros do livro, como `\vet{AB}`, em TeX comum, em qualquer formato de saída: a fórmula chega ao KaTeX, às prévias e ao PDF sem depender de uma definição que só o navegador conheça. A lista das macros é `math/macros.json`, que os applets e os testes também leem.
+- `filters/annotations.lua` prepara as fórmulas comentadas: marca as partes e monta a lista de comentários e os rótulos.
+- `filters/applet.lua` transforma o bloco `.applet` e as partes dele em HTML simples.
+
+**2. Depois de gerar** (`post-render` em `_quarto.yml`), dois programas trabalham sobre as páginas de `_site/`, com o Deno que vem com o Quarto:
+
+- `tools/prerender-math.ts` desenha as fórmulas uma vez, ao gerar o site: o navegador do leitor não precisa do KaTeX para mostrar o texto, e o leitor nunca vê TeX cru enquanto a página carrega. Confere também cada fórmula.
+- `tools/sidebar-sections.ts` põe as seções de cada capítulo (os títulos `##`) no menu lateral; um título marcado com `.unlisted` fica de fora. Numa prévia (`quarto preview`), só a página salva é refeita: o menu das outras mostra as seções antigas dela até o próximo `quarto render --to html`.
+
+**3. No navegador, em toda página:**
+
+- `src/site/apply-prefs.html`, posto no cabeçalho por `include-in-header`, aplica as preferências de acessibilidade antes de a página aparecer, e marca o menu recolhido.
+- `src/site/boot.js` liga o painel de acessibilidade (`settings.js`), as abas de dica e solução e a marcação da seção atual no menu, e deixa ao alcance do teclado o que rola dentro da coluna (`scrollers.js`). É pequeno: uma página sem applets e sem fórmulas comentadas não carrega mais nada.
+- Só se houver fórmula comentada, `src/site/annotations.js` desenha as linhas que vão das caixas coloridas aos comentários (ou aos números deles). Sem ele, a página mostra a lista, que se lê bem no celular e no leitor de tela.
+- Só se houver applet, `src/applet/runtime.js` observa quando cada applet se aproxima da tela.
+
+**4. Quando um applet chega perto da tela**, o navegador baixa `vendor/jsxgraph`, `vendor/katex`, `src/applet` e `src/elements`. O arquivo `applets/nome.js` recebe `{ addBoard, makeState, addSlider, addLive, addStatus, ... }` e desenha. Quando muda uma preferência que afeta o desenho, `runtime.js` remonta o applet com o que o estudante já fez.
+
+## As camadas do código {#camadas}
+
+O código que roda no navegador se divide em camadas. A tabela diz o que cada uma tem e o que ela usa; o grafo, logo abaixo, mostra o mesmo de uma vez.
+
+| Camada | Arquivos | Conteúdo | Usa |
+|----|------|------------|----|
+| Contas | `src/math/vec.js`, `format.js`, `exact.js` | vetores, escrita de números e valores exatos, sem desenho | nada |
+| Página | `src/site/prefs.js`, `settings.js`, `scrollers.js`, `annotations.js`, `boot.js` | preferências, painel de acessibilidade, abas, menu e fórmulas comentadas; pequena, vai para toda página | nada; carrega a partida, só onde há applet |
+| Aparência | `src/applet/theme.js`, `icons.js`, `tex.js` | os papéis e as medidas do CSS em atributos do JSXGraph; os desenhos dos botões; o TeX dos applets | o CSS; carrega o KaTeX |
+| Quadro | `src/applet/board.js` | a região, o plano fixo (sem deslocar nem ampliar), o toque, o ponto que não sai do quadro, as figuras que se arrastam inteiras, a escala comum a vários quadros | JSXGraph, aparência |
+| Elementos | `src/elements/` | os elementos novos: `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure` e `leaders` | JSXGraph, quadro, contas |
+| Estado e controles | `src/applet/state.js`, `controls.js` | o estado (os valores que o estudante controla), a animação, as faixas de valores, as caixas e os campos | contas, aparência |
+| Alternativas | `src/applet/access.js` | os campos com ▲ e ▼ e o tocar-e-destino, montados a partir dos pontos livres e restritos (`handle`) | estado e controles, aparência, contas |
+| Applet | `src/applet/applet.js` | o que o arquivo de um applet recebe; liga as camadas acima | quadro, estado e controles, alternativas, aparência, página |
+| Partida | `src/applet/runtime.js` | encontra os applets da página, carrega cada um quando ele se aproxima da tela e o remonta quando uma preferência muda | aparência; carrega o JSXGraph, os elementos, o applet e o conteúdo |
+| Conteúdo | `applets/*.js` | a matemática de cada applet | applet, elementos, contas |
+| Geração | `tools/*.ts` | o que roda depois de `quarto render`, com o Deno que vem com o Quarto | nada |
+
+::: {.figure-note .w100 .column-page-right #fig-camadas}
+![](../assets/img/apendice/camadas.svg){fig-alt="Grafo das camadas do código, com uma seta de cada camada para as que ela usa, como na tabela acima. No alto, a Página, que carrega a Partida; a Partida carrega o Applet, o Conteúdo, os Elementos e o JSXGraph. No meio, o Applet, que usa as Alternativas, o Estado e controles, o Quadro e a Aparência, e o Conteúdo, que usa o Applet, os Elementos e as Contas. Embaixo, a Aparência, as Contas e o JSXGraph, que não usam nenhuma outra camada. A Geração fica à parte."}
+
+As camadas e o que cada uma usa. A seta cheia vai de uma camada a outra que ela usa; a tracejada, a uma que ela carrega só quando precisa, isto é, só onde há applet. As caixas tracejadas vêm de fora, de `vendor/`.
+:::
+
+Cada camada usa só as que vêm antes dela na tabela. Só duas setas tracejadas vão para uma camada de depois: a página carrega a partida, e a partida carrega o conteúdo, as duas só quando há applet na página. Um applet só conhece `src/math/` e o que recebe de `applet.js`: por isso, mudar o quadro, a aparência ou as alternativas ao arraste não exige mexer em nenhum applet.
+
+O grafo é gerado por `assets/img/apendice/camadas.mjs`, a partir dos `import` de cada arquivo: uma camada nova, ou um `import` novo entre duas camadas, pede uma linha na tabela e uma seta no grafo.
+
+## Telas grandes e pequenas
+
+A grade da página está em `styles/page.scss`, com os nomes de linha do Quarto, e é a mesma em todas as páginas. Tudo foi conferido de 320 a 1920 px, com todas as opções de acessibilidade ligadas e o texto a 150%.
+
+Coluna de texto
+:   Tem a largura de `body-width` em `_quarto.yml`: cerca de 670 px de texto, uns 80 caracteres por linha. Numa tela grande, as linhas não ficam mais longas.
+
+Menu lateral
+:   As seções de cada capítulo são subitens que se recolhem, postos por `tools/sidebar-sections.ts`; não há coluna "Neste capítulo". O menu fica preso à esquerda, com margem fixa e 200 px de largura (`sidebar-width`). Dá para ver as seções de um capítulo antes de abri-lo, e numa janela maior nada muda de lugar.
+
+Coluna da direita
+:   Tem 240 px (`margin-width`), em todas as páginas, a partir de 1224 px de janela. Só serve à parte larga dos applets e das figuras largas: `.column-page-right` deixa o bloco crescer até o fim dela. Não há applet nem nota na margem (`.column-margin`, retirado em 2026-11-19). O texto fica no mesmo lugar em todas as páginas.
+
+Menu recolhido
+:   O ícone do menu, à esquerda do título, é o modo de leitura do Quarto: o menu e a coluna da direita saem, e o texto vai para o meio (`data-reader` no elemento `<html>`). Quem quer só o texto tem uma página como a do tablet.
+
+Colunas
+:   Usam consultas de contêiner (`@container`, do CSS): o bloco olha o próprio espaço, e não a janela. Funcionam com o menu aberto e dentro de outra coluna.
+
+Telas pequenas
+:   Tudo fica em uma coluna, o cabeçalho troca texto por ícone e os controles quebram linha.
+
+Quadro de escalas livres
+:   Tem altura mínima: um gráfico largo não vira uma fita de 55 px no celular.
+
+Quadros do mesmo plano
+:   O applet os declara com `shareScale`. A escala comum é a maior em que todos mostram a região pedida, e é refeita quando a janela muda. Um vetor tem o mesmo tamanho em todos, com os quadros lado a lado, um embaixo do outro ou um ao lado do texto.
+
+Marcas dos eixos
+:   Os números se alternam quando não cabem, e não se atropelam no celular.
+
+Fórmula ou tabela larga
+:   Rola dentro da coluna, e dá para chegar a ela pelo teclado. A página nunca rola para o lado.
+
+Toque
+:   O dedo fora dos pontos rola a página; sobre um ponto, arrasta. É o comportamento que já havia no `livro-quarto`.
+
+## Acessibilidade por escolha {#acessibilidade-por-escolha}
+
+O padrão é enxuto. Quem precisa de outra coisa escolhe uma vez, num painel que se abre de quatro lugares:
+
+- pelo botão no cabeçalho, em toda página, para quem está lendo;
+- pela primeira parada da tecla Tab, para quem usa teclado ou leitor de tela;
+- pelo ícone ao lado do de reiniciar, em cada applet, para quem está com dificuldade naquele applet;
+- pela página [Acessibilidade](../acessibilidade.qmd), no sumário, para quem quer entender as opções. Sem JavaScript, o botão do cabeçalho leva para ela.
+
+As opções, o efeito de cada uma e o que custam para quem escreve um applet:
+
+| Opção | Efeito | O que custa ao applet |
+|-----|---------|------|
+| Tocar no ponto e depois no destino | move um ponto sem arrastar e sem digitar, o que cumpre o critério 2.5.7 do WCAG | nada |
+| Campos com ▲ e ▼ | as coordenadas de cada ponto abaixo do applet ("$P = ($ campo $,$ campo $)$") e o valor de cada faixa de valores ao lado dela ("$a =$" e o campo); aceitam 3/2 e pi/6, e servem também para reproduzir um exemplo do capítulo | nada; só uma faixa de valores que guarda um número diferente do que mostra diz como converter (`field`) |
+| Pontos maiores | o raio do ponto passa de 4 para 6 px, e a área de captura de 10 para 20 px | nada |
+| Descrição em texto visível | mostra a descrição, que o leitor de tela já recebe | uma linha: `addStatus(() => ...)` |
+| Reduzir movimento | a animação avança em passos | nada |
+| Contraste alto | outras cores e traços mais grossos | nada |
+| Mais espaço entre as linhas e tamanho do texto | valem também nos nomes escritos dentro do quadro | nada |
+
+**Como funciona.** A escolha fica no navegador (`localStorage`) e vira um atributo no elemento `<html>`, aplicado antes de a página aparecer, para ela não piscar. O CSS reage a esse atributo. Mudar uma opção que afeta o desenho remonta os applets com o que o estudante já fez: valores e posições voltam ao lugar. Onde o armazenamento está bloqueado, as opções valem até a página ser fechada.
+
+Teclado, foco visível, nome em todo controle e descrição para o leitor de tela valem sempre, sem opção. O teclado chega também às figuras que se arrastam inteiras.
+
+## Fórmulas {#formulas}
+
+As fórmulas são escritas em TeX no texto. O KaTeX as desenha ao gerar o site, e só roda no navegador onde há applet. O Typst fica só para o PDF.
+
+- **`\vet{AB}`** é $\overrightarrow{AB}$. O desenho da seta é ajustado em `styles/page.scss`, por três números: o tamanho da ponta (`--arrow-scale`), a distância das letras (`--arrow-lift`) e o quanto a seta é mais curta que a expressão (`--arrow-inset`). Vale no texto, nas prévias, nos nomes dentro dos quadros e nas expressões dos applets; o PDF recebe `\overrightarrow`, que o Typst e o LaTeX desenham do modo deles. A comparação com a seta de antes está em [Fórmulas](../modelos/formulas.qmd#vet), nos modelos.
+- **Fórmulas comentadas:** cada parte marcada ganha uma caixa na cor do comentário, e uma linha da mesma cor liga a caixa ao comentário, que vai para perto da parte; fórmula e comentários ficam juntos no centro. As linhas são sempre curvas, e as de um mesmo comentário chegam juntas. Com `.beside`, a lista fica ao lado da fórmula, e as linhas vão até o número de cada comentário. Com `.legend`, só os números ficam em volta da fórmula, cada um ligado às suas caixas, e os comentários ficam na lista de sempre, embaixo. Onde não couber, a lista fica embaixo, sem linhas. Passar o cursor por uma caixa ou por um comentário não realça nada. Como se escreve, e qual forma escolher, está em [Fórmulas](autoria-de-capitulos.qmd#formulas), no Apêndice B; os exemplos, em [Fórmulas comentadas](../modelos/formulas-comentadas.qmd), nos modelos.
+
+### Por que o KaTeX, e onde entra o Typst {#katex-typst}
+
+As mesmas fórmulas foram desenhadas de quatro modos. A avaliação completa, com as medições, está em `_interno/avaliacao-typst.md`.
+
+::: {.figure-note #fig-katex-typst}
+![](../assets/img/apendice/katex-typst.png){fig-alt="Tabela com oito fórmulas desenhadas de três modos. KaTeX e Typst em imagem saem bem; Typst em MathML, no navegador, mostra setas largas demais sobre as letras e barras de norma altas demais."}
+
+As mesmas oito fórmulas no Chrome. Na coluna do meio, quem desenha é o navegador, com a fonte matemática dele.
+:::
+
+| | KaTeX, gerando o site | Typst, MathML no navegador | Typst, imagem SVG | Typst, compilador no navegador |
+|---|---|---|---|---|
+| Aparência | boa | ruim, e muda com o navegador | muito boa | muito boa |
+| Peso para o estudante | fontes: até 27 KB cada, só as usadas | fonte matemática: algumas centenas de KB | cerca de 8.8 KB por fórmula | 10.8 MB, mais 5 MB de fontes |
+| Leitor de tela | lê (MathML embutido) | lê | não lê, sem descrição à mão | não lê, sem descrição à mão |
+| Zoom e seleção de texto | sim | sim | só zoom | só zoom |
+| Expressões que mudam, nos applets | sim, em 0.1 ms | não há como gerar | não há como gerar | sim, depois do download |
+| Situação | estável | experimental, "não use em produção" | estável, sem semântica | projeto de terceiros |
+
+O Typst entra no PDF. O mesmo texto gera um PDF em poucos segundos, sem mudar nenhuma fórmula:
+
+```bash
+quarto render --to typst --output-dir _pdf
+```
+
+As macros do livro funcionam também aí, porque são expandidas antes de qualquer formato ser gerado. Cada applet vira um aviso de que há conteúdo interativo na versão online.
+
+## Cores
+
+Todas as 82 cores do `livro-quarto` continuam em `_brand.yml`, com os mesmos valores, para testes (`tests/unit/palette.test.mjs`). Num applet, a cor vem do papel do elemento: dado, resultado ou apoio; num applet de teste, vale `{ color: 'blue-oi' }`, e num applet usado em capítulo o verificador avisa e pede `role`. Todas as cores, com a paleta, o contraste, o papel, a aparência nos quadros e a simulação de daltonismo, estão numa tabela do Apêndice D, [Cores](cores.qmd).
+
+## Verificação
+
+`node --test tests/unit/`
+:   Confere as contas, os formatos, os valores exatos, as 82 cores e as macros. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado nos [elementos novos](autoria-de-applets.qmd#elementos-novos) do Apêndice C, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](applets.qmd) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria, as funções que pede e as páginas que o põem. Só precisa do Node.
+
+`quarto render --to html`
+:   Gera o site e, com `tools/prerender-math.ts`, confere cada fórmula.
+
+`node tests/check-site.mjs`
+:   Depois de gerar o site. Confere imagens, `alt`, atributos `id` repetidos, applets sem arquivo e o que eles carregam, títulos, links internos e âncoras, pedidos a outros servidores (também nas folhas de estilo), as fórmulas (cada uma desenhada de novo pelo KaTeX; uma que ficou em TeX é erro) e o contraste dos papéis. Acusa também um link para um arquivo `.qmd`: é o que o Quarto deixa quando a página de destino não está na lista do livro, como as do laboratório no site público, e ele copia o arquivo-fonte no lugar dela. Cada mensagem, com o que fazer, está em [Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado), no Apêndice B. Só precisa do Node.
+
+`quarto render --profile lab --to html` e `node tests/check-site.mjs --lab`
+:   O mesmo para o laboratório, que não está no site público: geram o site com ele, em `_site-lab/`, e conferem as páginas de `laboratorio/`. Acusam também um arquivo de `laboratorio/` que ficou fora de `_quarto-lab.yml` e, por isso, nunca é gerado. As fontes do laboratório já são conferidas sem `--lab`.
+
+`(cd tests && npm ci && node browser.mjs)`
+:   Faz mais de 70 verificações no Chrome: larguras, grade da página, cabeçalho, menu, painel, abas, arraste, teclado, toque, campos, botões acima do quadro, figuras, animação, frações, expressões que não pulam, casos especiais, fórmulas comentadas e axe-core. O `npm ci` instala o que ele usa, na pasta `tests/`. Com `node browser.mjs --lab`, as mesmas verificações rodam no site do laboratório, com as páginas de `laboratorio/` na lista: vale rodá-lo quando um teste do laboratório tiver applet.
+
+::: {.note title="Importante"}
+Com `quarto preview` aberto, salvar um arquivo refaz páginas de `_site/` (com `--profile lab`, de `_site-lab/`). Não edite nada enquanto os testes do navegador rodam: eles leriam páginas pela metade.
+:::
+
+## O que mudou em relação às diretrizes do `livro-quarto`
+
+Nestes pontos, a base nova prevaleceu sobre as diretrizes do `livro-quarto`. Desde a fase 8 da migração (2026-11-27; plano em `_interno/plano-de-migracao.md`), as diretrizes de lá dizem o mesmo que a base em todos eles.
+
+| Ponto das diretrizes | No `livro-quarto`, antes | Na base | Motivo |
+|-----|-----|--------|----|
+| Nomes no código (§4.5) | em português | em inglês, com os comentários em português | pedido do autor |
+| Descrição (regra 6 e §4.4) | sempre à vista | à vista só por escolha; o leitor de tela a recebe sempre | o pedido de uma página enxuta |
+| Base (§3) | applets empacotados pelo Vite | módulos servidos como estão | menos um passo |
+| Arranjos (§4.7) | sem texto em colunas nem contorno | disponíveis, sem CSS no capítulo; o applet na margem chegou a existir e saiu em 2026-11-19, a pedido do autor | versatilidade, a pedido do autor |
+| Alternativa ao arraste (§1.3, nota à regra 4) | adiada | para todos os applets e para as faixas de valores | pedido do autor |
+| Abas recolhíveis (decisão de 2026-10-11) | um script por grupo de abas | um script para a página | pedido do autor |
+| Seções do capítulo | na coluna "Neste capítulo", à direita | no menu lateral | pedido do autor |
+
+## O que falta, de propósito
+
+- **A faixa de valores vertical e `fmt.equation`, do JSX-quarto:** entram com o primeiro applet que precisar deles.
+- **3D:** nenhum applet pede ainda.
+- **Tema escuro:** não é usado nesta versão (decisão do autor, 2026-11-24). As decisões sobre ele, a começar por medir de novo o contraste de todas as cores, só se tomam se e quando ele for escolhido.
+- **Estilo do PDF:** não é meta atual.
+- **Tocar e destino para uma figura inteira:** os pontos da figura já têm; move-se um de cada vez.

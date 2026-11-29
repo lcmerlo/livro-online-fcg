@@ -1,0 +1,98 @@
+# Elementos novos
+
+Os sete elementos que o livro acrescenta ao JSXGraph, lado a lado, cada um com o que se escreve. Todos usam a mesma forma de qualquer elemento do JSXGraph, `board.create(type, parents, attributes)`. A ficha de cada um, com os pais, os atributos, o que vem pronto e os casos especiais, está em [Elementos novos](../apendice/autoria-de-applets.qmd#elementos-novos), no Apêndice C.
+
+::::: {.applet .column-page-right name="object-gallery" spoken="Galeria dos elementos novos" cols="auto"}
+
+:::: {}
+## `handle` {.unnumbered .unlisted}
+
+O ponto livre, que o estudante move, ou, preso a uma reta ou curva, o ponto restrito. A forma diz que ele se move; o teclado, o nome lido pelo leitor de tela, a volta ao início, a permanência dentro do quadro e as alternativas ao arraste vêm junto.
+
+[]{.board name="handle"}
+
+```js
+board.create('handle', [1, 1], { name: 'A' });
+board.create('handle', [3, 1], { face: '[]', color: 'result' });
+board.create('handle', [2, 3, line], { name: 'P' });
+```
+::::
+
+:::: {}
+## `vector` {.unnumbered .unlisted}
+
+A seta com nome. O nome nunca encosta na seta, qualquer que seja a inclinação.
+
+[]{.board name="vector"}
+
+```js
+board.create('vector', [A, B], { name: '\\vec{a}' });
+board.create('vector', [A, B], { role: 'result', side: 'right' });
+```
+::::
+
+:::: {}
+## `freevector` {.unnumbered .unlisted}
+
+Um vetor com as duas extremidades móveis. Na ponta, a própria seta faz o papel do ponto. Quando as duas extremidades coincidem, o nome passa para o ponto. Com `translatable: true`, a seta também se arrasta inteira, e o vetor muda de lugar sem mudar: veja em [Interação](interacao.qmd#figuras).
+
+[]{.board name="freevector"}
+
+```js
+const u = board.create('freevector', [[0, 0], [3, 2]],
+  { name: '\\vec{u}' });
+```
+::::
+
+:::: {}
+## `vectorcopy` {.unnumbered .unlisted}
+
+Um vetor, ou um múltiplo dele, desenhado a partir de outro ponto. Acompanha o original.
+
+[]{.board name="vectorcopy"}
+
+```js
+board.create('vectorcopy', [u, [2, 2.5]], { name: '\\vec{u}' });
+board.create('vectorcopy', [u, O, 2], { role: 'result' });
+```
+::::
+
+:::: {}
+## `rightangle` {.unnumbered .unlisted}
+
+A marca de ângulo reto, com o mesmo tamanho em qualquer escala. Some quando o ângulo não existe.
+
+[]{.board name="rightangle"}
+
+```js
+board.create('rightangle', [A, V, C]);
+```
+::::
+
+:::: {}
+## `measure` {.unnumbered .unlisted}
+
+Um texto preso a um ponto, ao meio de um segmento ou à bissetriz de um ângulo.
+
+[]{.board name="measure"}
+
+```js
+board.create('measure', [A, B], {
+  tex: () => `d(A,B) \\approx ${tex.number(A.Dist(B))}`,
+});
+```
+::::
+
+:::: {}
+## `leaders` {.unnumbered .unlisted}
+
+As linhas de um ponto até os eixos, com as marcas e os valores.
+
+[]{.board name="leaders"}
+
+```js
+board.create('leaders', [P]);
+```
+::::
+
+:::::

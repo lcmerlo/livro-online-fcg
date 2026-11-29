@@ -1,0 +1,86 @@
+# Fórmulas
+
+As fórmulas do livro, com o que se escreve para tê-las. Como se escreve uma fórmula, e quais são as macros, está em [Fórmulas](../apendice/autoria-de-capitulos.qmd#formulas), no Apêndice B; por que o KaTeX, e onde entra o Typst, no [Apêndice A](../apendice/organizacao.qmd#katex-typst).
+
+## No texto e em destaque
+
+Uma fórmula no meio da frase, como $\norm{a\vec{u}} = |a|\,\norm{\vec{u}}$, e uma em destaque, num parágrafo só dela:
+
+$$
+\vet{AB} = B - A
+$$
+
+```markdown
+Uma fórmula no meio da frase, como $\norm{a\vec{u}} = |a|\,\norm{\vec{u}}$,
+e uma em destaque, num parágrafo só dela:
+
+$$
+\vet{AB} = B - A
+$$
+```
+
+## A notação, num só lugar
+
+As macros estão em `math/macros.json`. O texto, as prévias de referências, os quadros, os controles e o PDF leem a mesma lista: $\vet{AB}$, $\norm{\vec{u}}$, $\N$, $\Z$, $\Q$, $\R$, $\C$, $\sen\theta$ e $\med{AB}$.
+
+```markdown
+$\vet{AB}$, $\norm{\vec{u}}$, $\N$, $\Z$, $\Q$, $\R$, $\C$, $\sen\theta$ e $\med{AB}$
+```
+
+## A seta de `\vet` {#vet}
+
+A macro `\vet` escreve `\overrightarrow`, o comando comum do TeX para uma seta sobre uma expressão, e o desenho da seta é ajustado num só lugar do estilo do site (os três números estão no [Apêndice A](../apendice/organizacao.qmd#formulas)).
+
+| | O que a macro escreve | Como aparece |
+|---|---|---|
+| Antes | `\overset{\rightarrow}{AB}` | $\overset{\rightarrow}{AB}$, $\overset{\rightarrow}{P_1P_2}$, $x_{\overset{\rightarrow}{AB}}$ |
+| A seta do KaTeX, sem ajuste | `\overrightarrow{AB}` | [$\overrightarrow{AB}$, $\overrightarrow{P_1P_2}$, $x_{\overrightarrow{AB}}$]{.arrow-default} |
+| Agora | `\overrightarrow{AB}`, com o ajuste | $\vet{AB}$, $\vet{P_1P_2}$, $x_{\vet{AB}}$ |
+
+A seta de agora acompanha a largura da expressão, é um pouco mais curta que ela e centrada nela, tem a ponta 20% menor que a do KaTeX e fica perto das letras sem tocá-las; nos índices, diminui junto com as letras:
+
+$$
+\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \operatorname{Proj}_{\vet{A'B'}}\,\vec{v}
+$$
+
+```markdown
+$$
+\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \operatorname{Proj}_{\vet{A'B'}}\,\vec{v}
+$$
+```
+
+As setas escritas à mão, `\overrightarrow`, `\overleftarrow` e `\overleftrightarrow`, recebem o mesmo ajuste: $\overleftrightarrow{AB}$.
+
+## Uma fórmula longa
+
+Uma fórmula longa rola dentro da coluna, sem levar a página junto:
+
+$$
+\vet{AB} + \vet{BC} + \vet{CD} + \vet{DE} + \vet{EF} + \vet{FG} + \vet{GH} + \vet{HI} = \vet{AI}
+$$
+
+## Referências cruzadas
+
+Uma referência a um bloco ou a uma fórmula numerada leva o número dele, e a prévia, ao passar o mouse, mostra o bloco com as fórmulas já desenhadas.
+
+::: {#def-modelo-norma}
+A norma de $\vec{u} = (x, y)$ em $\R^2$ é $\norm{\vec{u}} = \sqrt{x^2 + y^2}$.
+:::
+
+$$
+\norm{a\vec{u}} = |a|\,\norm{\vec{u}}
+$$ {#eq-modelo-multiplo}
+
+Pela @def-modelo-norma, $\norm{(3, 4)} = 5$; pela @eq-modelo-multiplo, $\norm{(1.5, 2)} = \norm{0.5\,(3, 4)} = 0.5 \cdot 5 = 2.5$.
+
+```markdown
+::: {#def-modelo-norma}
+A norma de $\vec{u} = (x, y)$ em $\R^2$ é $\norm{\vec{u}} = \sqrt{x^2 + y^2}$.
+:::
+
+$$
+\norm{a\vec{u}} = |a|\,\norm{\vec{u}}
+$$ {#eq-modelo-multiplo}
+
+Pela @def-modelo-norma, $\norm{(3, 4)} = 5$; pela @eq-modelo-multiplo, …
+```

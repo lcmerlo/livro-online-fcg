@@ -4,7 +4,7 @@ title: "Teste de cores"
 
 <!-- Página de teste de cores dos applets: o modelo do livro (papéis
      enxutos, decisoes.md, 2026-11-04) ao lado de alternativas.
-     Ver com quarto preview --profile lab (_quarto-lab.yml).
+     Ver com quarto preview --profile autoria (_quarto-autoria.yml).
      O applet é applets/color-models.js; as cores de cada modelo estão na lista
      models de lá, pelo nome da paleta de _brand.yml. -->
 

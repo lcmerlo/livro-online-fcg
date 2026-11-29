@@ -1,0 +1,18 @@
+# Múltiplo de um vetor
+
+::: {.objective}
+Ver o que acontece com um vetor quando ele é multiplicado por um número.
+:::
+
+Arraste a ponta de $\vec{u}$ e mude o número $a$.
+
+::: {.applet name="scalar-multiple" spoken="Múltiplo de um vetor"}
+:::
+
+Com $a =$ [a]{.live}, a conta é [product]{.live}.
+
+Depois de mexer, responda: para que valores de $a$ o vetor $a\vec{u}$ tem o sentido contrário ao de $\vec{u}$?
+
+::: {.note title="Como isto foi escrito"}
+Duas linhas fazem o applet aparecer; os controles, o reinício, a descrição para o leitor de tela e as alternativas ao arraste vêm junto. As duas expressões da frase "Com $a = \ldots$, a conta é…" são `[a]{.live}` e `[product]{.live}`: estão fora do bloco do applet e pertencem ao último applet antes delas na página.
+:::

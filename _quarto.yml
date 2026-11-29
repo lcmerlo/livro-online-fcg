@@ -5,7 +5,7 @@ project:
   # compilação; apply-prefs.html vai dentro de cada página), os applets, o KaTeX e o
   # JSXGraph, que vêm com o site (vendor/VERSIONS.md), e as macros, que os applets leem.
   # A barra inicial prende o padrão à raiz: sem ela, o padrão vale em qualquer subpasta,
-  # e o render do perfil lab levaria docs/vendor/ para dentro de docs-lab/.
+  # e o render do perfil autoria levaria docs/vendor/ para dentro de docs-autoria/.
   resources:
     - /src/**/*.js
     - /applets/*.js
@@ -58,8 +58,8 @@ format:
     # fora do site publicado.
     # Fórmulas: o KaTeX de vendor/katex/, que vem com o site, e não de outro
     # servidor; o verificador desenha as fórmulas com o mesmo arquivo. O caminho é
-    # relativo à página: as páginas de uma pasta (capitulos/, laboratorio/) sobem um
-    # nível, no _metadata.yml de cada pasta.
+    # relativo à página: as páginas de uma pasta (capitulos/, modelos/, apendice/…)
+    # sobem um nível, no _metadata.yml de cada pasta.
     html-math-method:
       method: katex
       url: "vendor/katex/"
@@ -139,4 +139,5 @@ book:
     # ela quando o painel não abre (sem JavaScript). Sem número, depois dos capítulos,
     # como no livro-base.
     - acessibilidade.qmd
-    # O perfil lab (_quarto-lab.yml) acrescenta a parte Laboratório no fim desta lista.
+    # O perfil autoria (_quarto-autoria.yml) acrescenta as partes do site de autoria no
+    # fim desta lista, e os apêndices.

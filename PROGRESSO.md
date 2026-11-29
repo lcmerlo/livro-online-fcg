@@ -6,7 +6,7 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
 
 ## Etapas
 
-- [ ] 1. O site de autoria: o perfil `autoria` no lugar do `lab`, as páginas do `livro-base`
+- [x] 1. O site de autoria: o perfil `autoria` no lugar do `lab`, as páginas do `livro-base`
   (apêndices, modelos, capítulos de exemplo, applets, imagens) e o fim do laboratório (itens 1
   a 3 da seção 2 do plano, com os destinos da seção 3).
 - [ ] 2. Os rascunhos: `_quarto-rascunhos.yml` e `rascunhos/` fora do git, as cópias da pasta
@@ -29,12 +29,28 @@ arquivo, o plano (`_scratch/fusao-dos-projetos-plano.md`) e conferir o disco (`g
   sessão (`docs-ref/`). A data de `index.html` ("29 de novembro de 2026") muda se o render for
   em outro dia; se a pasta temporária sumir, refazer com um `git worktree` da `1171a94`.
 - Antes da fusão, no GitHub (push `1171a94`): 362 s no total, 310 s nos testes do navegador.
+- Antes da fusão, neste computador: testes do navegador em 242 s (70 de 70, 8 páginas de
+  `docs-lab/`).
+- Depois da etapa 1, o `docs/` difere da referência só nos 7 applets novos em
+  `docs/applets/` (o `resources` do `_quarto.yml` copia todo `applets/*.js`; nenhuma página
+  pública os carrega). O trecho só de autoria da `index.qmd` não deixa rastro no `docs/`.
 
 ## Decisões e achados
 
 - `primeiras-nocoes`: vai para `rascunhos/` a versão escolhida pelo autor (resposta 2 do plano,
   "retas iguais como paralelas"), a das 18h28 de 25/11, que está no laboratório do
   `livro-base`; a da pasta Conteúdo FCG (18h21) fica lá, como os outros originais.
+
+- Modelo de capítulo (resposta do autor, 2026-11-29): fica o texto do `livro-base`, com as
+  duas figuras daqui (escritas no estilo do texto de lá); sem o exercício só com solução.
+- `laboratorio/arranjos.qmd` tinha uma seção a mais, "Num capítulo: entre a instrução e a
+  pergunta", que nenhum teste conferia e que o modelo de capítulo já mostra: não veio
+  (seção 3 do plano: fica o do `livro-base`, mais o que a página daqui confere).
+- Rótulos com o prefixo `modelo-`: `esqueleto.qmd` (todos), `blocos.qmd`
+  (`exr-modelo-blocos-…`), `combinacao-linear.qmd` e os novos de `formulas.qmd`
+  (`def-modelo-norma`, `eq-modelo-multiplo`). Os dos apêndices ficam (não são modelos).
+- O texto dos apêndices ainda fala do laboratório, de `_site/` e do `livro-base` como base:
+  vai na etapa 5, com os outros documentos.
 
 ## O pedido (copiado)
 

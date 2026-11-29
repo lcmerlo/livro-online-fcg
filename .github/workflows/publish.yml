@@ -49,15 +49,15 @@ jobs:
       - name: Verificar fontes e site gerado
         run: node tests/check-site.mjs
 
-      # O laboratório (_quarto-lab.yml) não é publicado, mas, se ele não renderizar ou não
-      # passar na verificação, a publicação para: é onde tema, filtros e applets se
-      # conferem enquanto não há capítulos. Só as fórmulas de teste.qmd (o experimento das
-      # setas) são listadas, sem reprovar.
-      - name: Renderizar o laboratório
-        run: quarto render --profile lab --to html
+      # O site de autoria (_quarto-autoria.yml) não é publicado, mas, se ele não renderizar
+      # ou não passar na verificação, a publicação para: é onde tema, filtros e applets se
+      # conferem, nos modelos, nos capítulos de exemplo e nos apêndices. Os rascunhos ficam
+      # fora do git e não chegam aqui.
+      - name: Renderizar o site de autoria
+        run: quarto render --profile autoria --to html
 
-      - name: Verificar o laboratório
-        run: node tests/check-site.mjs --lab
+      - name: Verificar o site de autoria
+        run: node tests/check-site.mjs --autoria
 
       # O site do laboratório (docs-lab/, que tem também as páginas do site público) no
       # Chrome: larguras, teclado, toque, painel, applets e o axe-core. Leva alguns

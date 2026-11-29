@@ -7,10 +7,11 @@ Modelo de capítulo. Condensa em seções as quatro ênfases de uso do §22 dos 
 livro (guia-editorial.md §3), na sintaxe do Apêndice B do livro-base (desde a fase 7 da
 migração). Origem: _scratch/rascunhos-antigos/gemini-code-*.qmd.
 
-Como usar: copiar para capitulos/NN-nome.qmd, listar em _quarto.yml, substituir os
-[colchetes] e apagar o que não se aplica: ordem e presença dos componentes variam com o
-conteúdo (§5, §22). Os rótulos {#def-…} e {#exr-…} são globais no livro e devem ser únicos,
-também entre o capítulo e esta página, que o perfil lab põe no mesmo livro.
+Como usar: copiar para rascunhos/nome.qmd, listar em _quarto-rascunhos.yml, substituir
+os [colchetes] e apagar o que não se aplica: ordem e presença dos componentes variam com o
+conteúdo (§5, §22). Os rótulos ({#def-…}, {#exr-…}) são globais no livro e devem ser
+únicos, também entre o capítulo e esta página, que o perfil autoria põe no mesmo livro:
+aqui, todos começam por "modelo-", e os de um capítulo, nunca.
 Navegação anterior/próxima é gerada pelo livro; não escrever links de navegação.
 -->
 
@@ -32,7 +33,7 @@ $$
 [\text{expressão central}]
 $$
 
-::: {#def-nome-do-conceito}
+::: {#def-modelo-nome-do-conceito}
 O **[nome do conceito]** é [definição precisa e rigorosa, mantendo clareza didática].
 :::
 
@@ -41,7 +42,7 @@ O **[nome do conceito]** é [definição precisa e rigorosa, mantendo clareza di
 1. **Primeira etapa:** [apresentação da relação básica].
 2. **Segunda etapa:** [conexão entre a notação simbólica e a representação].
 
-Pela @def-nome-do-conceito, [consequência].
+Pela @def-modelo-nome-do-conceito, [consequência].
 
 ::: {.note title="Erro comum"}
 É frequente confundir $A$ com $B$. Lembre-se de que [explicação da distinção].
@@ -55,7 +56,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 ::: {.applet name="scalar-multiple" spoken="[Nome do applet para o leitor de tela]"}
 :::
 
-::: {#exr-conferir-ideia-central}
+::: {#exr-modelo-conferir-ideia-central}
 [Pergunta de verificação rápida sobre a ideia central.]
 
 (A) [alternativa]
@@ -71,7 +72,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 
 ### Exemplo resolvido
 
-::: {#exm-resolvido}
+::: {#exm-modelo-resolvido}
 **Problema.** [Enunciado.]
 
 **Estratégia.** [Ideia que guia a resolução, em uma ou duas frases.]
@@ -94,7 +95,7 @@ Por que [justificativa de um passo-chave da resolução]?
 
 ### Prática guiada
 
-::: {#exr-nome-do-exercicio}
+::: {#exr-modelo-nome-do-exercicio}
 [Enunciado de um exercício análogo ao exemplo, com outros dados.]
 
 ::: {.hint}
@@ -132,7 +133,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 2. [Para quais valores … ?]
 :::
 
-::: {#exr-conferir-observacao}
+::: {#exr-modelo-conferir-observacao}
 [Pergunta que consolida o que foi observado.]
 
 (A) [alternativa]
@@ -156,7 +157,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 
 ### Prática de recuperação
 
-::: {#exr-nome-da-questao-integradora}
+::: {#exr-modelo-nome-da-questao-integradora}
 [Questão que integra conteúdos deste e de capítulos anteriores, em itens quando útil.]
 
 a) [Primeiro item.]
@@ -170,7 +171,7 @@ b) [Solução do segundo item.]
 
 ### Desafio
 
-::: {#exr-nome-do-desafio}
+::: {#exr-modelo-nome-do-desafio}
 [Enunciado de aprofundamento, além do que o capítulo exige.]
 
 ::: {.solution}
@@ -202,37 +203,37 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 
 ## Definições, Proposições, etc
 
-::: {#def-rotulo}
+::: {#def-modelo-rotulo}
 Aqui vai a definição
 :::
 
-::: {#prp-rotulo}
+::: {#prp-modelo-rotulo}
 Aqui vai a proposição 
 :::
 
-::: {#thm-rotulo}
+::: {#thm-modelo-rotulo}
 Aqui vai o teorema
 :::
 
-::: {#lem-rotulo}
+::: {#lem-modelo-rotulo}
 Aqui vai o lema
 :::
 
-::: {#cor-rotulo}
+::: {#cor-modelo-rotulo}
 Aqui vai o corolário
 :::
 
-::: {#exm-função-1}
+::: {#exm-modelo-função-1}
 Aqui vai o exemplo
 ::: 
 
-::: {#exr-coprimento-segmento-deg}
+::: {#exr-modelo-coprimento-segmento-deg}
 O comprimento de um segmento não degenerado pode ser zero? 
 :::
 
 ::: {.proof}
 Aqui vai a demonstração!!!!
 
-Veja @cor-rotulo, @def-rotulo, lllslslsls
+Veja @cor-modelo-rotulo, @def-modelo-rotulo, lllslslsls
 :::
 

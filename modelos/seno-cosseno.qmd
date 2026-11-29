@@ -1,0 +1,23 @@
+# Seno e cosseno
+
+O ponto $P$ percorre o círculo trigonométrico conforme o ângulo $x$. O cosseno de $x$ é a abscissa de $P$, e o seno é a ordenada. O ângulo pode ser negativo ou passar de uma volta: a espiral junto ao vértice mostra o giro total.
+
+::::: {.applet .column-page-right name="sine-cosine" spoken="Seno e cosseno no círculo e nos gráficos"}
+
+[]{.controls}
+
+:::: {cols="5fr 7fr"}
+[]{.board name="circle"}
+
+::: {}
+[]{.board name="graph"}
+
+[cos]{.live}
+
+[sin]{.live}
+
+No quadro dos gráficos, as escalas de $x$ e de $y$ são diferentes: ele é largo e baixo, e o do círculo é quadrado. O formato de cada quadro está no applet (`ratio`) e pode ser trocado no capítulo.
+:::
+::::
+
+:::::

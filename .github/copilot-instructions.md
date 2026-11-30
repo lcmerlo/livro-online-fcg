@@ -24,8 +24,8 @@ As regras das diretrizes são fundamentais (uma lista curta, que não se contorn
 
 Quando sugerir mudanças relevantes, indique como testar:
 
-- `node --test "tests/unit/*.test.mjs"`, quando a mudança afetar `src/math/` ou as cores
-- `quarto preview --profile lab`, com os applets das páginas de teste de `laboratorio/`
+- `node --test "tests/unit/*.test.mjs"`, quando a mudança afetar `src/math/`, as cores, os nomes do código (`_interno/glossario.md`) ou um applet (a ficha dele no Apêndice E)
+- `quarto preview --profile autoria`, com os applets dos modelos e dos capítulos de exemplo (`modelos/`); com `--profile autoria,rascunhos`, também os rascunhos
 - `node tests/check-site.mjs`, depois de `quarto render --to html`
-- `node tests/check-site.mjs --lab`, depois de `quarto render --profile lab --to html`, quando a mudança afetar as páginas de teste de `laboratorio/`
-- `(cd tests && npm ci && node browser.mjs)`, depois do render do laboratório, quando a mudança afetar os applets ou `src/`
+- `node tests/check-site.mjs --autoria`, depois de `quarto render --profile autoria --to html`, quando a mudança afetar o site de autoria (`modelos/`, `apendice/`, `em-teste/`)
+- `(cd tests && npm ci && node browser.mjs)`, depois do render do site de autoria, quando a mudança afetar os applets ou `src/`

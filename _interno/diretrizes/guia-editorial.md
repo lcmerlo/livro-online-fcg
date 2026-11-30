@@ -21,7 +21,7 @@ A lista de dez itens do `README.md` e do `index.qmd` é um repertório, não um 
 
 ## 3. Componentes
 
-Use as classes e os blocos, sem formatar à mão (§23, §35). Desde a fase 7 da migração (25/11/2026), os blocos são os do Apêndice B do livro-base ("Blocos"), e os de antes (`.bloco-*`, `.dica`, `.solucao`, `.resposta`, `#exrr-…`, `.fig-leg` e os avisos `.callout-…` do Quarto) dão erro no verificador; a troca de cada um está no Apêndice F do livro-base ("No capítulo").
+Use as classes e os blocos, sem formatar à mão (§23, §35). Desde a fase 7 da migração (25/11/2026), os blocos são os do Apêndice B ("Blocos", no site de autoria), e os de antes (`.bloco-*`, `.dica`, `.solucao`, `.resposta`, `#exrr-…`, `.fig-leg` e os avisos `.callout-…` do Quarto) dão erro no verificador; a troca de cada um está no Apêndice F ("No capítulo").
 
 | Para | Use |
 |---|---|
@@ -115,7 +115,7 @@ Pela @prp-formula-distancia-ponto-reta, temos …
   Para alterar a notação em todo o livro, edite a lista de `math/macros.json`, em que cada barra invertida aparece dobrada (`"\\R": "\\mathbb{R}"`). Por que num só lugar: `diretrizes-tecnicas.md`, §5.
 - Cor não pode ser o único modo de distinguir termos em uma fórmula: se usar `\color`, indicar o sentido também no texto. Cores hexadecimais são escritas com `#`: `\color{#993300}`, forma que vale em qualquer motor de fórmulas. O KaTeX também aplica `\color{993300}`, mas o MathJax não; `\color[HTML]{993300}` produz erro nos dois (testado no KaTeX em 05/11/2026 e no MathJax em 04/10/2026).
 - Use as macros: não escrever `\overrightarrow`, `\vec{AB}`, `\lVert`, `\|…\|`, `\mathbb{R}`, `\sin` ou `\operatorname{sen}` à mão.
-- **Fórmula comentada**, quando as partes de uma fórmula pedem explicação: um bloco `::: {.annotated}` com a fórmula em destaque, cada parte marcada com `\note{n}{…}`, e logo depois a lista numerada dos comentários, um por número. As formas (`.annotated`, `.annotated .beside`, `.annotated .legend`, e a chave `\underbrace`) e quando usar cada uma: Apêndice B do livro-base, "Fórmulas comentadas"; funcionando, `laboratorio/formulas-comentadas.qmd`.
+- **Fórmula comentada**, quando as partes de uma fórmula pedem explicação: um bloco `::: {.annotated}` com a fórmula em destaque, cada parte marcada com `\note{n}{…}`, e logo depois a lista numerada dos comentários, um por número. As formas (`.annotated`, `.annotated .beside`, `.annotated .legend`, e a chave `\underbrace`) e quando usar cada uma: Apêndice B, "Fórmulas comentadas"; funcionando, `modelos/formulas-comentadas.qmd`.
 - Introduzir a notação antes de usá-la com frequência.
 - Alterações de conteúdo matemático e de texto didático só entram com a aprovação do autor responsável. O que conta como cada tipo de mudança está em `diretrizes-tecnicas.md`, §9.
 
@@ -141,7 +141,7 @@ Pela @prp-formula-distancia-ponto-reta, temos …
 
 No capítulo, todo applet tem: título ou identificação, objetivo breve, instrução de interação, área interativa e uma pergunta ou atividade associada (uma pergunta para conferir, por exemplo). Começa em estado compreensível e com poucos controles. Os botões de reiniciar e de acessibilidade, o texto que descreve a figura (para o leitor de tela, e à vista para quem o pede), o teclado e as alternativas ao arraste vêm com todo applet: o capítulo não escreve nada para tê-los.
 
-Desde a fase 5 da migração (25/11/2026), a sintaxe é a do Apêndice B do livro-base ("Um applet no capítulo"); a de antes (os shortcodes `applet` e `geogebra`, o bloco com `nome=` e as partes `.quadro`, `.controles` e `.leitura`) saiu, e o verificador dá erro onde ela estiver. A troca de cada uma está no Apêndice F do livro-base, seção "No capítulo".
+Desde a fase 5 da migração (25/11/2026), a sintaxe é a do Apêndice B ("Um applet no capítulo"); a de antes (os shortcodes `applet` e `geogebra`, o bloco com `nome=` e as partes `.quadro`, `.controles` e `.leitura`) saiu, e o verificador dá erro onde ela estiver. A troca de cada uma está no Apêndice F, seção "No capítulo".
 
 - **O caso mais simples:** a instrução num parágrafo antes, a pergunta depois, sem bloco em volta. O applet põe o quadro e, logo abaixo, os controles.
 
@@ -194,7 +194,7 @@ Desde a fase 5 da migração (25/11/2026), a sintaxe é a do Apêndice B do livr
   | controles em outro lugar | `[]{.controls}` onde eles devem ficar |
 
 - Cada quadro tem um nome lido diferente dos outros quadros da página.
-- Cada arranjo funcionando, com o que se escreve no `.qmd`: `laboratorio/arranjos.qmd` (ver com `quarto preview --profile lab`).
+- Cada arranjo funcionando, com o que se escreve no `.qmd`: `modelos/arranjos.qmd` (ver com `quarto preview --profile autoria`).
 - Como criar, testar e aceitar um applet, e como reescrever um GeoGebra: `diretrizes-tecnicas.md`, §4.
 
 ## 7. Acessibilidade e responsividade (§15, §32)
@@ -208,20 +208,20 @@ Na raiz do projeto:
 ```bash
 quarto render --to html
 node tests/check-site.mjs                    # os erros também bloqueiam a publicação no GitHub Actions
-quarto render --profile lab --to html        # o laboratório: se não renderizar, a publicação também para
-node tests/check-site.mjs --lab
+quarto render --profile autoria --to html    # o site de autoria: se não renderizar, a publicação também para
+node tests/check-site.mjs --autoria
 git diff
 ```
 
-Numa mudança de applet ou de `src/`, também os testes do navegador, que levam alguns minutos e leem o laboratório: `(cd tests && npm ci && node browser.mjs)`.
+Numa mudança de applet ou de `src/`, também os testes do navegador, que levam alguns minutos e leem o site de autoria: `(cd tests && npm ci && node browser.mjs)`. Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile autoria,rascunhos`): as verificações só o cobram na passagem para `em-teste/`.
 
 - Uma mudança pequena vai num commit direto na `main`, que o GitHub verifica antes de publicar; trabalho em etapas vai num branch, com pull request (`diretrizes-tecnicas.md`, §8).
-- Corrigir os erros e os avisos. O que fazer com cada mensagem está no Apêndice B do livro-base, "Quando algo dá errado".
+- Corrigir os erros e os avisos. O que fazer com cada mensagem está no Apêndice B, "Quando algo dá errado".
 - Mensagens de commit curtas, no imperativo, com um assunto por commit.
 
 ## 9. Página-modelo
 
-A página-modelo do §37 é `laboratorio/modelo-capitulo-completo.qmd`: reúne os componentes deste guia com texto de exemplo (objetivo com os pré-requisitos, definições em blocos, figuras com `fig-alt` e legenda, applet, erro comum, pergunta para conferir, exercícios com dica e solução) e se vê com `quarto preview --profile lab`. Para começar um capítulo, copie um dos dois modelos do laboratório, este ou `laboratorio/modelo-capitulo.qmd` (organizado pelas quatro ênfases do §22 dos Princípios), e troque os rótulos (`#def-…`, `#exr-…`). Um capítulo novo, escolhido pelo autor, pode passar a ser a página-modelo. Onde a página e as diretrizes divergem, valem as diretrizes.
+A página-modelo do §37 é `modelos/capitulo.qmd`: reúne os componentes deste guia com texto de exemplo (objetivo com os pré-requisitos, definições em blocos, figuras com `fig-alt` e legenda, applet, erro comum, pergunta para conferir, exercícios com dica e solução) e se vê no site de autoria, com `quarto preview --profile autoria`. Para começar um capítulo, copie um dos dois modelos para `rascunhos/`, este ou `modelos/esqueleto.qmd` (organizado pelas quatro ênfases do §22 dos Princípios, com colchetes para preencher), ponha-o em `_quarto-rascunhos.yml` e troque os rótulos: os dos modelos começam por `modelo-`, e os de um capítulo, nunca. O caminho de um capítulo é rascunho (`rascunhos/`, fora do git), em teste (`em-teste/`, com todas as verificações e a ficha de aceitação dos applets) e publicado (`capitulos/`, com a linha em `_quarto.yml`). Um capítulo novo, escolhido pelo autor, pode passar a ser a página-modelo. Onde a página e as diretrizes divergem, valem as diretrizes.
 
 ## 10. Exemplo mínimo de trecho correto
 

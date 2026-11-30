@@ -1,0 +1,9 @@
+# O KaTeX vem com o site. Este caminho é relativo à página, e as páginas de uma
+# pasta precisam subir um nível.
+format:
+  html:
+    # As linhas longas de código quebram, e o código aparece inteiro também a 320 px.
+    code-overflow: wrap
+    html-math-method:
+      method: katex
+      url: "../vendor/katex/"

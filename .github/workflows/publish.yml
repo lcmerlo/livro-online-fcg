@@ -18,17 +18,20 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('verificacao-{0}', github.head_ref) || 'github-pages' }}
   cancel-in-progress: true
 
+# As ações do GitHub nas versões que rodam no Node 24 (o Node 20 das anteriores está
+# sendo aposentado pelo GitHub). O node-version: 22 abaixo é outro: o Node que roda os
+# testes do livro.
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Os applets são servidos como estão, sem compilação: o Node só roda os testes.
       - name: Instalar Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -49,39 +52,86 @@ jobs:
       - name: Verificar fontes e site gerado
         run: node tests/check-site.mjs
 
-      # O laboratório (_quarto-lab.yml) não é publicado, mas, se ele não renderizar ou não
-      # passar na verificação, a publicação para: é onde tema, filtros e applets se
-      # conferem enquanto não há capítulos. Só as fórmulas de teste.qmd (o experimento das
-      # setas) são listadas, sem reprovar.
-      - name: Renderizar o laboratório
-        run: quarto render --profile lab --to html
+      # O site de autoria (_quarto-autoria.yml) não é publicado, mas, se ele não renderizar
+      # ou não passar na verificação, a publicação para: é onde tema, filtros e applets se
+      # conferem, nos modelos, nos capítulos de exemplo e nos apêndices. Os rascunhos ficam
+      # fora do git e não chegam aqui.
+      - name: Renderizar o site de autoria
+        run: quarto render --profile autoria --to html
 
-      - name: Verificar o laboratório
-        run: node tests/check-site.mjs --lab
+      - name: Verificar o site de autoria
+        run: node tests/check-site.mjs --autoria
 
-      # O site do laboratório (docs-lab/, que tem também as páginas do site público) no
-      # Chrome: larguras, teclado, toque, painel, applets e o axe-core. Leva alguns
-      # minutos. O Chrome é o que a máquina do GitHub já tem (/usr/bin/google-chrome, que
-      # tests/lib.mjs procura); o npm ci instala o Playwright e o axe-core, com versão fixa.
+      # Os testes do navegador só leem três coisas: o site de autoria gerado, a pasta
+      # tests/ e o Chrome. A impressão digital delas (um hash) é a chave de um cache do
+      # GitHub que só se grava no fim, com tudo verde: se a chave já existe, o mesmo
+      # conteúdo, byte a byte, já passou nesses testes, e eles não rodam de novo (num
+      # push que só muda documentos, como as regras ou o README.md). A comparação é com
+      # o que já foi aprovado, e nunca com o commit anterior, que pode ter reprovado. A
+      # data da página inicial muda a cada dia, e com ela a chave; um cache sem uso por 7
+      # dias some; o de um pull request não vale para o push na main. Nesses casos, os
+      # testes rodam.
+      - name: Impressão digital do que os testes do navegador leem
+        id: fingerprint
+        run: |
+          {
+            find docs-autoria tests -type f -not -path 'tests/node_modules/*' -not -path 'tests/output/*' -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum
+            google-chrome --version
+          } > "$RUNNER_TEMP/impressao-digital.txt"
+          echo "key=navegador-aprovado-$(sha256sum "$RUNNER_TEMP/impressao-digital.txt" | cut -c1-40)" >> "$GITHUB_OUTPUT"
+          tail -1 "$RUNNER_TEMP/impressao-digital.txt"
+
+      - name: Procurar a impressão digital entre as aprovadas
+        id: approved
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/aprovado
+          key: ${{ steps.fingerprint.outputs.key }}
+          lookup-only: true
+
+      # No Chrome: larguras, teclado, toque, painel, applets e o axe-core, com até quatro
+      # páginas ao mesmo tempo. O Chrome é o que a máquina do GitHub já tem
+      # (/usr/bin/google-chrome, que tests/lib.mjs procura); o npm ci instala o Playwright
+      # e o axe-core, com versão fixa.
       - name: Testes no navegador
+        if: steps.approved.outputs.cache-hit != 'true'
         working-directory: tests
         run: |
           npm ci
           node browser.mjs
 
+      - name: Testes no navegador já aprovados para este conteúdo
+        if: steps.approved.outputs.cache-hit == 'true'
+        run: |
+          echo "::notice::Os testes do navegador não rodaram: o site de autoria, tests/ e o Chrome são iguais aos de uma verificação aprovada (${{ steps.fingerprint.outputs.key }})."
+
       # As capturas de tela dos testes do navegador, para olhar na página da verificação,
       # também quando algo falha.
       - name: Guardar as capturas de tela
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: capturas
           path: tests/output
           if-no-files-found: ignore
 
+      # Só chega aqui com todas as verificações verdes: a impressão digital passa a valer
+      # como aprovada.
+      - name: Guardar a impressão digital aprovada
+        if: steps.approved.outputs.cache-hit != 'true'
+        run: echo "${{ steps.fingerprint.outputs.key }}" > "$RUNNER_TEMP/aprovado"
+
+      - name: Gravar no cache a impressão digital aprovada
+        if: steps.approved.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/aprovado
+          key: ${{ steps.fingerprint.outputs.key }}
+
       - name: Enviar artefato para GitHub Pages
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
@@ -101,4 +151,4 @@ jobs:
     steps:
       - name: Publicar no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

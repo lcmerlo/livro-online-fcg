@@ -15,6 +15,13 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 
 Os 20 capítulos de antes da reescrita estão em `_interno/oficina/nao-publicados/`, fora do livro, como modelo: não aponte nem corrija desvios neles, e não os leve a revisões ou a `pendencias.md` (diretrizes, §1.4). A linha `estado: prototipo` do cabeçalho deles é de antes e não tem mais efeito. Os capítulos novos, em `capitulos/`, seguem as diretrizes desde o primeiro rascunho.
 
+## O site de autoria e os rascunhos
+
+- O site publicado é o `docs/`, gerado sem perfil. O perfil `autoria` (`_quarto-autoria.yml`, em `docs-autoria/`) gera o site de autoria, só no computador do autor: o livro, mais os modelos (`modelos/`: cada recurso funcionando, com o que se escreve, e os capítulos de exemplo), os apêndices A a F (`apendice/`: as instruções para quem escreve) e o que está em teste (`em-teste/`). Nenhuma página pública leva link para ele.
+- Um capítulo nasce em `rascunhos/`, com o applet em `applets/rascunhos/`, fora do git, listado em `_quarto-rascunhos.yml` (`quarto preview --profile autoria,rascunhos`): um rascunho só precisa deixar o site de autoria ser gerado. Daí vai para `em-teste/`, com todas as verificações, e para `capitulos/`. Nunca rode `git clean` nem `git add -f` nos rascunhos: o git não os protege.
+- Os modelos mostram, os apêndices dizem a regra. Os rótulos dos modelos começam por `modelo-`, para não coincidir com os de um capítulo.
+- Os registros do `livro-base`, de onde veio o sistema atual, estão congelados em `_interno/livro-base/` (as questões D1–D10 e E1–E20 que os comentários citam).
+
 ## Antes de mudar
 
 - Leia o documento do assunto (mapa em `diretrizes-tecnicas.md`, §1.5).
@@ -46,7 +53,8 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 
 - Os applets são JSXGraph. Os applets GeoGebra são inspiração, não modelo: reescreva-os do zero em JSXGraph nativo, sem rastros do GeoGebra (nomes, ids, textos, cores, pixels, ordem de construção, funções de conversão).
 - Expressões do GeoGebra usadas pelo autor num pedido são lidas pela intenção e escritas em JSXGraph. Imite o GeoGebra só se o autor pedir explicitamente.
-- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (o sistema do `livro-base`, desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (`guia-editorial.md`, §6).
+- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (`guia-editorial.md`, §6). Ele nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E, conferido por `tests/unit/catalog.test.mjs`).
+- **Nomes novos seguem `_interno/glossario.md`:** função com verbo, `add…` quando põe uma parte na página e `make…` quando constrói sem pôr (`addBoard`, `makeState`); objeto ou valor com substantivo. `create`, `use`, `set`/`get` e `describe` já têm dono no JSXGraph, no React e nos testes. Antes de dar um nome, procure a ideia no glossário; depois, registre o nome lá.
 - Garantias e ficha de aceitação: `diretrizes-tecnicas.md`, §4. Lista dos applets a reescrever: `_interno/diretrizes/pendencias.md`, §5.
 
 ## Decisões e consistência
@@ -60,7 +68,12 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 O GitHub só publica depois de todas as verificações (se algo falha, o site anterior fica no ar), e um `git revert` desfaz um commit. Por isso, o caminho curto é o normal.
 
 - **Curto:** a mudança fica pronta num commit, de um assunto só. Commit direto na `main` e push, sem branch, pull request nem registro; o pedido do autor já autoriza os dois. Antes, as verificações de "Ao terminar"; depois, acompanhe a do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
-- **Longo:** trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída). Branch e pull request, integrado com a verificação verde.
+- **Longo:** trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída). Branch e pull request, integrado com a verificação verde. A sessão pode cair no meio, e o que só estava na conversa se perde; por isso, no branch:
+  - antes de começar, um `PROGRESSO.md` na raiz, com o pedido copiado e a lista de etapas, cada uma marcável;
+  - uma etapa por vez: ao terminá-la, os testes que a cobrem, o commit e a marca no arquivo; decisões e achados vão para ele assim que surgem;
+  - antes de uma alteração em muitos arquivos de uma vez (troca em massa, script), um commit, para que uma queda no meio se desfaça com `git checkout`;
+  - ao retomar, leia o `PROGRESSO.md` e confira o disco (`git status`, `git diff`): a última edição pode ter ficado pela metade;
+  - ao concluir, rode "Ao terminar", leve ao `_interno/` o que o arquivo tiver de útil e apague-o num commit.
 - **Teste não vira regra.** Testar uma ideia ou trocar um valor fica no commit. Só vira regra, com linha em `decisoes.md` e todo o material de acordo, o que o autor disser que é regra; vale também para a memória do assistente.
 - **Alteração do autor.** Quando o autor pede para publicar uma alteração que ele mesmo fez, é o caminho curto, sem pedir explicação. Ela só muda num erro de forma (tabela "O que se pode mudar"), mostrado no diff; se uma verificação reprovar por outro motivo, diga ao autor o que reprovou e proponha o conserto.
 - **Alterações sem commit** que o pedido não menciona, do autor ou de outra rodada (o git não guarda quem as fez), ficam como estão: fora do commit e sem ser desfeitas. Ao fazer um commit, diga numa linha quais ficaram de fora; se uma delas estiver num arquivo que o pedido muda, pergunte ao autor se ela vai junto.
@@ -71,8 +84,8 @@ O GitHub só publica depois de todas as verificações (se algo falha, o site an
   - `node --test "tests/unit/*.test.mjs"`
   - `quarto render --to html`
   - `node tests/check-site.mjs`
-  - `quarto render --profile lab --to html` e `node tests/check-site.mjs --lab` (o laboratório, em `docs-lab/`)
-  - numa mudança de applet ou de `src/`, e no caminho longo: `(cd tests && npm ci && node browser.mjs)`, que lê `docs-lab/` (alguns minutos; não edite nada enquanto roda)
+  - `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria` (o site de autoria, em `docs-autoria/`)
+  - numa mudança de applet ou de `src/`, e no caminho longo: `(cd tests && npm ci && node browser.mjs)`, que lê `docs-autoria/`, sem os rascunhos (alguns minutos; não edite nada nem rode `quarto render` enquanto roda)
   - `git diff`
 - Mostre o diff: o resumo (arquivos e linhas) e os trechos relevantes; o diff completo quando pedido.
 - Mensagens de commit curtas, no imperativo, com um assunto por commit.

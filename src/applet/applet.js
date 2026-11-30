@@ -2,7 +2,7 @@
 // o que é dele: os boards de um applet são ligados entre si, o state os redesenha, e
 // o reset, o status e as alternativas ao arraste vêm prontos.
 //   export default function ({ addBoard, makeState, addSlider, addLive, addStatus }) { ... }
-// Os nomes seguem o glossário do livro-base (_interno/glossario.md): add… põe uma
+// Os nomes seguem o glossário (_interno/glossario.md): add… põe uma
 // parte na página; make… constrói um objeto sem pôr nada nela.
 
 import { linkBoards, createBoard, shareScale } from './board.js';
@@ -31,7 +31,7 @@ export function createApplet(block, JXG, customElements) {
   let currentState = null;
   let describe = null;
 
-  // O que o leitor escolheu no painel de acessibilidade. No laboratório, show="fields"
+  // O que o leitor escolheu no painel de acessibilidade. Num modelo, show="fields"
   // no bloco mostra uma alternativa sem mexer nas preferências de quem está lendo.
   const wants = (key) => isOn(key) || (block.dataset.show ?? '').split(' ').includes(key);
 
@@ -349,7 +349,7 @@ export function createApplet(block, JXG, customElements) {
   }
 
   // O que o applet recebe. Nenhum nome antigo (board, state, slider...) continua como
-  // apelido: um nome, uma coisa (regra 6 do glossário do livro-base).
+  // apelido: um nome, uma coisa (regra 6 do glossário).
   const api = {
     addBoard,
     // shareScale(a, b, c): boards que mostram o mesmo plano, com a mesma escala; a

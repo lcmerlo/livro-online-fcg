@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" font-family="'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif">
+<title>As camadas do código e o que cada uma usa</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+<path d="M 221.1 70 L 313.3 107.7" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<path d="M 335 160 L 250.2 207.1" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<path d="M 433.8 160 L 535.8 207.5" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<path d="M 445 158 C 500 250, 535 300, 590 318" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<path d="M 482 135 C 755 135, 755 455, 723 455" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<path d="M 278 140 C 0 150, 0 455, 107 455" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 518 235 L 298 235" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 605.2 260 L 627.5 314.4" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 552 260 C 548 330, 548 390, 516 425" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 194.7 210 L 166.5 75.9" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 183.6 260 L 147.6 315" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 226.1 260 L 284.5 315.9" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 261.4 260 L 407.4 319.5" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 203.4 260 L 225.8 424.1" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 195 345 L 211 345" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 151.2 370 L 202.7 425.6" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 195 366.5 L 402.3 433.2" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 295.7 370 L 253 425.3" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 350.2 370 L 429.9 426.5" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 415.5 370 L 290 427.5" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 508.6 370 L 596.3 426.7" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 568 345 L 533 345" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 601.4 370 L 513.7 426.7" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M 640 370 L 640 424" fill="none" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect x="85" y="22" width="150" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="160" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Página</text>
+<text x="160" y="59" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">src/site/</text>
+<rect x="565" y="22" width="150" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="640" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Geração</text>
+<text x="640" y="59" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">tools/*.ts</text>
+<rect x="280" y="112" width="200" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="380" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Partida</text>
+<text x="380" y="149" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">src/applet/runtime.js</text>
+<rect x="110" y="212" width="180" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="200" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Applet</text>
+<text x="200" y="249" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">src/applet/applet.js</text>
+<rect x="520" y="212" width="150" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="595" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Conteúdo</text>
+<text x="595" y="249" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">applets/*.js</text>
+<rect x="63" y="322" width="130" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="128" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Alternativas</text>
+<text x="128" y="359" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">access.js</text>
+<rect x="219" y="322" width="192" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="315" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Estado e controles</text>
+<text x="315" y="359" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">state.js, controls.js</text>
+<rect x="415" y="322" width="110" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="470" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Quadro</text>
+<text x="470" y="359" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">board.js</text>
+<rect x="570" y="322" width="140" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="640" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Elementos</text>
+<text x="640" y="359" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">src/elements/</text>
+<rect x="115" y="432" width="230" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="230" y="451" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Aparência</text>
+<text x="230" y="469" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">theme.js, icons.js, tex.js</text>
+<rect x="410" y="432" width="120" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
+<text x="470" y="451" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Contas</text>
+<text x="470" y="469" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">src/math/</text>
+<rect x="565" y="432" width="150" height="46" rx="6" fill="none" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="640" y="451" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">JSXGraph</text>
+<text x="640" y="469" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">vendor/jsxgraph/</text>
+<line x1="560" y1="505" x2="596" y2="505" stroke="#495057" stroke-width="1.4" marker-end="url(#tip)"/>
+<text x="608" y="510" font-size="13" fill="#212529">usa</text>
+<line x1="560" y1="531" x2="596" y2="531" stroke="#495057" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<text x="608" y="536" font-size="13" fill="#212529">carrega quando precisa</text>
+</svg>

@@ -28,7 +28,7 @@
     "**/.DS_Store": true,
     "**/.quarto": true,
     "**/docs": true,
-    "**/docs-lab": true,
+    "**/docs-autoria": true,
     "**/node_modules": true
   },
 

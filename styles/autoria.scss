@@ -1,0 +1,278 @@
+/*-- scss:rules --*/
+
+// O que só as páginas do site de autoria usam: as fichas dos apêndices C e E e a tabela
+// das cores do Apêndice D. O perfil autoria (_quarto-autoria.yml) acrescenta esta folha
+// ao tema; o site público não carrega regras de páginas que não tem. As cores, as
+// medidas e o resto vêm das folhas de _quarto.yml, que valem nos dois sites.
+
+// ---- As fichas (apendice/autoria-de-applets.qmd e apendice/applets.qmd) ----
+
+// Fichas (as funções do applet e os elementos novos, no Apêndice C, e o Catálogo dos
+// applets, no E; o estilo é o dos apêndices D e E do JSX-quarto). Numa seção .catalog, o
+// nome de uma função do applet é um título um pouco maior que o texto; os campos da
+// ficha (uma lista de definições) ficam recuados, o rótulo em negrito e o conteúdo um
+// nível mais para dentro. Num celular, o recuo cai pela metade, para sobrar coluna ao
+// código.
+.catalog {
+  h4 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  dt {
+    margin: 0.5rem 0 0 1.5rem;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0.1rem 0 0 3rem;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    dt {
+      margin-left: 0.75rem;
+    }
+
+    dd {
+      margin-left: 1.5rem;
+    }
+  }
+}
+
+// ---- O apêndice de cores (apendice/cores.qmd) ----
+
+// A tabela de todas as cores (applets/color-samples.js), uma cor por linha. Rola dentro
+// da coluna quando não cabe, como as do texto (styles/page.scss), e a coluna Cor fica
+// presa à esquerda.
+.samples {
+  // Os textos só para o leitor de tela (.visually-hidden) têm posição absoluta: sem
+  // isto, eles escapam da tabela que rola e alargam a página.
+  position: relative;
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.25rem 0 1.5rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+
+  th,
+  td {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  thead th {
+    vertical-align: bottom;
+    border-bottom-width: 2px;
+  }
+
+  tbody th {
+    font-weight: 400;
+  }
+
+  tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bs-body-bg);
+  }
+
+  // O Quarto quebra o código das células (td code:not(.sourceCode)); um nome de cor fica inteiro.
+  code:not(.sourceCode) {
+    white-space: nowrap;
+    font-size: 0.95em;
+  }
+}
+
+// As subcélulas da coluna Cor: nome e paleta numa linha; código, contraste e papel na
+// outra. O cabeçalho repete a grade com o nome de cada uma. As medidas são em rem, para
+// o cabeçalho, com letra menor, ter as mesmas colunas.
+.color-facts {
+  display: grid;
+  grid-template-columns: 7.6rem 6.9rem;
+  column-gap: 0.75rem;
+  white-space: nowrap;
+
+  .code-ratio {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hex {
+    font-family: var(--bs-font-monospace);
+    font-size: 0.95em;
+    color: var(--color-text-soft);
+  }
+
+  &.legend {
+    margin-top: 2px;
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--color-text-soft);
+  }
+
+  // Numa tela estreita, as subcélulas ficam uma embaixo da outra: a coluna presa à
+  // esquerda deixa lugar para uma visão inteira ao lado.
+  @media (max-width: 600px) {
+    grid-template-columns: 7.6rem;
+  }
+}
+
+// Sólido, região e curva lado a lado; o Δ, quando a coluna usa a cor de referência.
+.samples .figures {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  svg {
+    display: block;
+    flex: none;
+  }
+}
+
+.samples .delta {
+  margin-left: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// O botão de cada cabeçalho abre o menu da coluna: sem moldura até o cursor ou o foco
+// chegar; com a cor de destaque quando a coluna ordena ou filtra. 28 px de altura, acima
+// dos 24 px de um alvo (WCAG 2.5.8).
+.samples-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 28px;
+  margin-left: -6px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--color-text-strong);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  i {
+    font-size: 0.85em;
+    color: var(--color-text-soft);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+  }
+
+  &.is-active,
+  &.is-active i {
+    color: var(--color-accent);
+  }
+}
+
+.samples-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 2rem;
+
+  p {
+    margin: 0;
+  }
+
+  .samples-reset {
+    min-height: 28px;
+    padding: 0 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.4rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+}
+
+// O menu de uma coluna: na camada de cima da página (popover), logo abaixo do botão;
+// applets/color-samples.js dá a posição e a largura.
+.samples-menu {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-support);
+  border-radius: 0.6rem;
+  background: var(--color-board);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+
+  .samples-menu-title {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  fieldset {
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    float: none;
+    margin: 0 0 0.15rem;
+    font-size: 1em;
+    font-weight: 700;
+  }
+
+  // Cada opção numa linha de 24 px ou mais, a altura de um alvo (WCAG 2.5.8).
+  .samples-radio {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 26px;
+  }
+
+  .samples-field {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+
+    select,
+    input {
+      width: 100%;
+      min-width: 0;
+      min-height: 30px;
+      font-weight: 400;
+      font-size: 1em;
+    }
+  }
+
+  .samples-menu-close {
+    min-height: 28px;
+    margin-top: 0.25rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.4rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+}

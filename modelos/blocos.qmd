@@ -1,0 +1,242 @@
+# Blocos
+
+Os blocos que têm mais de uma forma, funcionando, com o que se escreve: as quatro formas de dicas e soluções, os blocos do `livro-quarto` ao lado dos de agora e o rótulo acima do texto. Todos os outros blocos estão no [modelo de capítulo](capitulo.qmd). O que cada bloco é, para que serve e quando não usar está no [Guia de autoria de capítulos](../apendice/autoria-de-capitulos.qmd#blocos), no Apêndice B.
+
+## Dicas e soluções {#dicas}
+
+O mesmo exercício nas quatro formas de `reveal`. Cada dica pertence à solução escrita logo depois dela: aqui, a primeira solução tem duas dicas, e a segunda, uma.
+
+### Abas, a forma do livro {.unnumbered .unlisted}
+
+Uma linha de botões e, embaixo, a parte aberta. Tudo começa fechado; abrir uma parte fecha as outras. As duas dicas da primeira solução viram uma sanfona dentro da aba.
+
+::: {#exr-modelo-blocos-abas}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+
+```markdown
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+```
+
+### As outras três formas {.unnumbered .unlisted}
+
+O mesmo exercício, escrito do mesmo jeito, com um bloco em volta que troca a forma só nele, como `:::: {reveal="inline"}`.
+
+**Em linha** (`reveal="inline"`). As partes são palavras sublinhadas logo abaixo do enunciado, sem a linha das abas; o que está aberto fica marcado por um fio à esquerda.
+
+:::: {reveal="inline"}
+::: {#exr-modelo-blocos-linha}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+::::
+
+**Dicas uma a uma** (`reveal="steps"`). Como as abas, mas as dicas de uma solução aparecem em sequência: a segunda só depois que o estudante pede mais uma.
+
+:::: {reveal="steps"}
+::: {#exr-modelo-blocos-passos}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+::::
+
+**Sanfona** (`reveal="accordion"`). Um item embaixo do outro, uma linha por parte.
+
+:::: {reveal="accordion"}
+::: {#exr-modelo-blocos-sanfona}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+::::
+
+A forma do livro inteiro é uma linha de `_quarto.yml`, `reveal: tabs`. O que pesar na escolha de cada uma está em [As escolhas do livro](../apendice/autoria-de-capitulos.qmd#escolhas-do-livro), no Apêndice B.
+
+## Os blocos de antes e os de agora {#menos-blocos}
+
+O `livro-quarto` tinha um bloco para cada coisa: objetivo, pré-requisitos, interação, erro comum, pergunta para conferir e os avisos do Quarto. Agora são dois blocos com rótulo, o objetivo e a observação; o resto é uma frase, um parágrafo ou um exercício (questões E3 e E15). Na coluna da esquerda, o que se escrevia lá; na da direita, o mesmo conteúdo como se escreve aqui, funcionando.
+
+:::::: {.column-page-right cols="2"}
+::::: {}
+**Antes**, no `livro-quarto`
+
+```markdown
+::: {.bloco-objetivo}
+Reconhecer cada componente de um capítulo;
+escrever um capítulo sem formatar nada à mão.
+:::
+
+::: {.bloco-pre-requisitos}
+Vetores no plano e a norma de um vetor.
+:::
+
+::: {.bloco-erro}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro
+é um vetor, e o segundo, um número.
+:::
+
+::: {.callout-note title="Nota"}
+Uma observação complementar.
+:::
+
+::: {.callout-important title="Importante"}
+Um destaque.
+:::
+```
+:::::
+
+::::: {}
+**Agora**
+
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
+:::
+
+::: {.note title="Erro comum"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+
+::: {.note}
+Uma observação complementar.
+:::
+
+::: {.note title="Importante"}
+Um destaque.
+:::
+:::::
+::::::
+
+O que se escreve na coluna da direita:
+
+```markdown
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem
+formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
+:::
+
+::: {.note title="Erro comum"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+
+::: {.note}
+Uma observação complementar.
+:::
+```
+
+A troca de cada bloco de antes pelo de agora está em [Quando não usar](../apendice/autoria-de-capitulos.qmd#quando-nao-usar), no Apêndice B, e na tabela [No capítulo](../apendice/migracao.qmd#no-capitulo), no Apêndice F.
+
+## O rótulo acima do texto {#rotulo-acima}
+
+Com `block-labels="above"` num bloco em volta, o rótulo do objetivo e da observação fica numa linha só dele, acima do texto; sem ele, fica na linha do texto, a forma do livro. A escolha do livro inteiro é uma linha de `_quarto.yml`, `block-labels: run-in`.
+
+:::: {block-labels="above"}
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
+:::
+
+::: {.note title="Erro comum"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+::::
+
+```markdown
+:::: {block-labels="above"}
+::: {.objective}
+Reconhecer cada componente de um capítulo; ...
+:::
+::::
+```

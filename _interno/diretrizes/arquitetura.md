@@ -8,8 +8,9 @@ de um capítulo percorre até virar uma página publicada**, **como se verifica*
 **O que cada arquivo faz está num comentário no início dele.** Este mapa não
 repete esses comentários: diz onde procurar e guarda a visão de conjunto. Se o
 mapa e o código divergirem, vale o código, e o mapa é corrigido na mesma mudança.
-O sistema veio do `livro-base`, pelas fases da migração (desde 2026-11-22); o
-Apêndice A de lá, "Organização do material", é o original deste mapa.
+O sistema veio do `livro-base`, pelas fases da migração (desde 2026-11-22), e os
+dois projetos se juntaram em 2026-11-29: o Apêndice A, "Organização do material",
+no site de autoria, é o original deste mapa.
 
 Os diagramas usam [Mermaid](https://mermaid.js.org/): aparecem desenhados no
 GitHub e no VS Code com a extensão *Markdown Preview Mermaid Support*.
@@ -64,7 +65,7 @@ As ideias que organizam tudo:
 | **JSXGraph** | Biblioteca de geometria dinâmica dos applets. |
 | **Elemento** | O que `board.create(tipo, pais, atributos)` cria no JSXGraph. Os elementos novos do livro (`handle`, `vector`…) ficam em `src/elements/`. |
 | **KaTeX** | Biblioteca que desenha as fórmulas. As do texto são desenhadas quando o site é gerado; o KaTeX só vai ao navegador quando um applet o pede. |
-| **Perfil lab** | O laboratório: `quarto render --profile lab` acrescenta as páginas de `laboratorio/` e grava em `docs-lab/`, que não vai ao ar. |
+| **Perfil autoria** | O site de autoria: `quarto render --profile autoria` acrescenta os modelos, os capítulos de exemplo, os apêndices e o que está em teste, e grava em `docs-autoria/`, que não vai ao ar. Com o perfil `rascunhos` junto (`--profile autoria,rascunhos`), também os rascunhos. |
 
 ## 3. As pastas
 
@@ -74,7 +75,8 @@ editar, não versionado) · 🔒 local (não vai para o Git)
 ```text
 livro-quarto/
 ├── _quarto.yml                 ⚙️  O livro: capítulos, tema, filtros, cabeçalho, menu, resources
-├── _quarto-lab.yml             ⚙️  Perfil lab: acrescenta a parte Laboratório e grava em docs-lab/
+├── _quarto-autoria.yml         ⚙️  Perfil autoria: modelos, apêndices e em teste, em docs-autoria/
+├── _quarto-rascunhos.yml       🔒  Perfil rascunhos: a lista dos rascunhos (fora do git)
 ├── _quarto-axe.yml             ⚙️  Perfil axe: a verificação de acessibilidade do Quarto, no console
 ├── _brand.yml                  ⚙️  Paleta de cores, fontes, tamanho e entrelinha do texto
 ├── _language.yml               ⚙️  Traduções de rótulos ("Demonstração", "Solução"…)
@@ -83,7 +85,10 @@ livro-quarto/
 ├── cspell.json                 ⚙️  Corretor ortográfico (pt-BR + termos técnicos)
 │
 ├── capitulos/                  ✏️  Um .qmd por capítulo publicado (ordem em _quarto.yml)
-├── laboratorio/                ✏️  Páginas de teste e modelos de capítulo, só no perfil lab
+├── em-teste/                   ✏️  O que sai de um rascunho, com todas as verificações; só no site de autoria
+├── rascunhos/                  🔒  Textos em andamento, fora do git (menos o _metadata.yml)
+├── modelos/                    ✏️  Cada recurso funcionando, e os capítulos de exemplo; só no site de autoria
+├── apendice/                   ✏️  As instruções para quem escreve (Apêndices A a F); só no site de autoria
 ├── assets/img/<capítulo>/      ✏️  Figuras, uma subpasta por capítulo
 │
 ├── filters/                    ✏️  Filtros Lua: macros, blocos, fórmulas comentadas, applets
@@ -96,24 +101,26 @@ livro-quarto/
 │   ├── elements/               ✏️  Os elementos novos do JSXGraph
 │   └── math/                   ✏️  Contas e escrita de números, sem desenho
 ├── applets/                    ✏️  Um arquivo por applet; o nome do arquivo é o nome usado no capítulo
+│   └── rascunhos/              🔒  Os applets dos rascunhos (fora do git)
 ├── vendor/                     JSXGraph, KaTeX, fontes e o recorte de ícones (versões e licenças em VERSIONS.md)
 │
 ├── tests/                      ✏️  check-site.mjs, browser.mjs, unit/ (§6)
 │
 ├── _interno/                   ✏️  Material interno, ignorado pelo Quarto (começa com "_")
 │   ├── diretrizes/             ✏️  Princípios, guia editorial, diretrizes técnicas, decisões, pendências, este mapa
+│   ├── glossario.md            ✏️  Os nomes do código (tests/unit/names.test.mjs confere parte das regras)
+│   ├── livro-base/             ✏️  Os registros do livro-base, congelados (D1–D10, E1–E20, plano de migração)
 │   ├── referencia/             ✏️  Material anterior aos Princípios, que não orienta o trabalho atual
 │   └── oficina/                ✏️  Os capítulos antigos (nao-publicados/) e a bibliografia, inativa
 │
 ├── .github/workflows/publish.yml ⚙️  Robô de verificação e publicação
-├── docs/, docs-lab/            🏭  Os sites gerados (só docs/ vai ao ar)
+├── docs/, docs-autoria/        🏭  Os sites gerados (só docs/ vai ao ar)
 ├── tests/node_modules/, tests/output/ 🏭  O que npm ci instala; as capturas de tela dos testes do navegador
 └── _scratch/, .claude/         🔒  Rascunhos; configurações locais do Claude Code
 ```
 
-Os arquivos de `src/`, `filters/`, `styles/`, `tools/` e `tests/` vêm do
-`livro-base`, iguais a menos dos comentários (uma diferença maior está escrita
-no alto do arquivo). Uma mudança neles começa no `livro-base` e chega aqui à mão.
+Os arquivos de `src/`, `filters/`, `styles/`, `tools/` e `tests/` vieram do
+`livro-base`, que está congelado desde a fusão: uma mudança neles se faz aqui.
 
 **Regra prática:** uma pasta com 🏭 pode ser apagada sem medo, porque é recriada
 pelo comando correspondente. Nunca edite arquivos dentro de `docs/`: a alteração
@@ -202,48 +209,53 @@ do JSX-quarto (`blue-oi`, `red-tb`…), que um applet de teste chama pelo nome.
 
 ## 6. As verificações
 
-As três do `livro-base`. As duas primeiras separam erros, que impedem a
-publicação, de avisos.
+Três verificações. As duas primeiras separam erros, que impedem a publicação, de
+avisos; nos rascunhos, todo erro vale como aviso: um rascunho só precisa deixar o
+site de autoria ser gerado.
 
 `node --test "tests/unit/*.test.mjs"`
-:   A paleta (nenhuma das 82 cores se perdeu), as macros, as contas das fórmulas comentadas e as de `src/math/`. Só precisa do Node.
+:   A paleta (nenhuma das 82 cores se perdeu), as macros, as contas das fórmulas comentadas e as de `src/math/`; o catálogo dos applets (cada applet de `applets/` tem uma ficha no Apêndice E, com os elementos, as funções e as páginas que o põem); e as regras dos nomes de `_interno/glossario.md`. Não leem os rascunhos. Só precisa do Node.
 
 `node tests/check-site.mjs`, depois de `quarto render --to html`
-:   Nas fontes: imagens que não existem, títulos usados como definições, TeX mal escrito, os nomes do código na prosa (questão E16 do livro-base), os blocos e a marcação dos applets de antes da migração. No site gerado: `alt`, `title`, applets sem arquivo ou sem nome lido, o que os applets carregam e não chegou ao site, ids repetidos, títulos, links internos e âncoras, fórmulas que ficaram sem desenhar, pedidos a outros servidores (também nas folhas de estilo), o contraste dos papéis sobre o quadro. Com `--lab`, as páginas de `docs-lab/laboratorio/`, como erro; a exceção é `laboratorio/teste.qmd`, o experimento das setas, cujas fórmulas que o KaTeX não desenha são só listadas. Com `--strict`, os avisos também reprovam. O que fazer com cada mensagem: Apêndice B do livro-base, "Quando algo dá errado".
+:   Nas fontes: imagens que não existem, títulos usados como definições, TeX mal escrito, os nomes do código na prosa (questão E16 do livro-base), os blocos e a marcação dos applets de antes da migração. No site gerado: `alt`, `title`, applets sem arquivo ou sem nome lido, o que os applets carregam e não chegou ao site, ids repetidos, títulos, links internos e âncoras, fórmulas que ficaram sem desenhar, pedidos a outros servidores (também nas folhas de estilo), o contraste dos papéis sobre o quadro. Com `--autoria`, o site de autoria (`docs-autoria/`) e as fontes dos rascunhos: uma página de `modelos/`, `apendice/` ou `em-teste/` que o perfil não gerou é erro, e uma delas no site público também; nos rascunhos, tudo é aviso, menos um applet de `applets/rascunhos/` usado fora deles. Com `--strict`, os avisos também reprovam. O que fazer com cada mensagem: Apêndice B, "Quando algo dá errado".
 
-`(cd tests && npm ci && node browser.mjs)`, depois de `quarto render --profile lab --to html`
-:   O site no Chrome: larguras de 320 a 1920 px, cabeçalho, menu, painel, abas, fórmulas comentadas e, nos applets, arraste, teclado, toque, campos, animação, reiniciar, menos movimento, contraste alto e o console; o axe-core (WCAG 2.2 A e AA) em toda página. Lê o site do laboratório (`docs-lab/`), que tem as páginas do site público e as do laboratório, onde estão os applets. Vem do livro-base, adaptado às páginas daqui: as verificações dos applets que o livro não tem ficaram lá. Leva alguns minutos; grava capturas de tela em `tests/output/`, para olhar.
+`(cd tests && npm ci && node browser.mjs)`, depois de `quarto render --profile autoria --to html`
+:   O site no Chrome: larguras de 320 a 1920 px, cabeçalho, menu, painel, abas, fórmulas comentadas e, nos applets, arraste, teclado, toque, campos, animação, reiniciar, menos movimento, contraste alto e o console; o axe-core (WCAG 2.2 A e AA) em toda página. Lê o site de autoria (`docs-autoria/`), que tem as páginas do site público e as dos modelos, dos apêndices e de `em-teste/`, sem os rascunhos. As verificações que passam por todas as páginas conferem até quatro ao mesmo tempo (`PARALLEL=1 node browser.mjs`, uma de cada vez). Leva alguns minutos; grava capturas de tela em `tests/output/`, para olhar.
 
 No GitHub (`.github/workflows/publish.yml`), a cada pull request e a cada push na
-`main`: os testes de unidade, o render e as verificações do livro e do laboratório,
-e os testes do navegador, com as capturas de tela guardadas na página da
+`main`: os testes de unidade, o render e as verificações do livro e do site de
+autoria, e os testes do navegador, com as capturas de tela guardadas na página da
 verificação; só então, e só num push na `main`, a publicação. Um erro para tudo, e o
-site anterior continua no ar.
+site anterior continua no ar. Os testes do navegador não rodam quando a impressão
+digital (um hash) do site de autoria gerado, de `tests/` e da versão do Chrome já está
+no cache do GitHub, que só a grava no fim de uma verificação verde: o mesmo conteúdo já
+passou neles. A data da página inicial muda a chave a cada dia.
 
 ## 7. Trabalho local: qual comando usar
 
 | Quero… | Comando | Onde |
 |---|---|---|
 | Ver o livro enquanto escrevo | `quarto preview` | raiz |
-| Ver o laboratório (páginas de teste e modelos de capítulo) | `quarto preview --profile lab` (com `--profile lab,axe`, também a verificação de acessibilidade do Quarto, no console) | raiz |
-| Editar um applet e ver no livro | `quarto preview --profile lab`, com o applet numa página do laboratório. A prévia não copia um `.js` salvo: salve também a página que o usa | raiz |
+| Ver o site de autoria (modelos, capítulos de exemplo, apêndices) | `quarto preview --profile autoria` (com `--profile autoria,axe`, também a verificação de acessibilidade do Quarto, no console) | raiz |
+| Ver também os rascunhos | `quarto preview --profile autoria,rascunhos` | raiz |
+| Editar um applet e ver no livro | `quarto preview --profile autoria,rascunhos`, com o applet num rascunho. A prévia não copia um `.js` salvo: salve também a página que o usa | raiz |
 | Gerar e verificar o site | `quarto render --to html` e `node tests/check-site.mjs` | raiz |
-| Gerar e verificar o laboratório | `quarto render --profile lab --to html` e `node tests/check-site.mjs --lab` | raiz |
+| Gerar e verificar o site de autoria | `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria` | raiz |
 | Rodar os testes de unidade | `node --test "tests/unit/*.test.mjs"` | raiz |
-| Rodar os testes do navegador, depois de gerar o laboratório (sem editar nada enquanto rodam) | `npm ci` (uma vez) e `node browser.mjs`; uma verificação só: `node browser.mjs "trecho do nome"` | `tests/` |
+| Rodar os testes do navegador, depois de gerar o site de autoria (sem editar nada nem gerar o site enquanto rodam) | `npm ci` (uma vez) e `node browser.mjs`; uma verificação só: `node browser.mjs "trecho do nome"` | `tests/` |
 
 ## 8. Receitas comuns
 
 ### Adicionar um capítulo
-1. Copiar um dos modelos de `laboratorio/` (`modelo-capitulo-completo.qmd` ou `modelo-capitulo.qmd`) para `capitulos/<nome>.qmd`, com um único título `#`, e trocar os rótulos (`#def-…`, `#exr-…`).
-2. Incluir `capitulos/<nome>.qmd` em `book.chapters` no `_quarto.yml`, na posição desejada.
-3. Imagens em `assets/img/<nome>/`, referenciadas por `../assets/img/<nome>/arquivo.png`.
-4. Rodar `quarto preview` e, depois de `quarto render --to html`, `node tests/check-site.mjs`.
+1. **Rascunho.** Copiar um dos modelos (`modelos/capitulo.qmd` ou `modelos/esqueleto.qmd`) para `rascunhos/<nome>.qmd`, com um único título `#`, e trocar os rótulos (`#def-…`, `#exr-…`): os dos modelos começam por `modelo-`, e os de um capítulo, nunca. Listar o arquivo em `_quarto-rascunhos.yml` e ver com `quarto preview --profile autoria,rascunhos`. Fora do git: só precisa deixar o site ser gerado.
+2. **Em teste.** Mover o arquivo para `em-teste/<nome>.qmd`, listado em `_quarto-autoria.yml`, numa parte "Em teste" (a primeira página a cria). Daqui em diante, todas as verificações valem: `quarto render --profile autoria --to html`, `node tests/check-site.mjs --autoria` e os testes do navegador.
+3. **Publicado.** Mover para `capitulos/<nome>.qmd` e passar a linha para `book.chapters` no `_quarto.yml`, na posição desejada, antes de Acessibilidade.
+4. Imagens em `assets/img/<nome>/`, referenciadas por `../assets/img/<nome>/arquivo.png`: o mesmo caminho nas três pastas, que ficam no mesmo nível.
 
 ### Adicionar um applet JSXGraph
 O que o applet deve garantir, a ficha de aceitação e como reescrever um applet
 GeoGebra estão em `diretrizes-tecnicas.md`, §4. A ficha de cada função e de cada
-elemento novo está no Apêndice C do livro-base ("Guia de autoria de applets").
+elemento novo está no Apêndice C ("Guia de autoria de applets").
 
 1. Criar `applets/<nome>.js`, com o nome em inglês e minúsculas, separado por
    hífens: é o nome usado no capítulo. A exportação padrão recebe o que o applet
@@ -276,11 +288,17 @@ elemento novo está no Apêndice C do livro-base ("Guia de autoria de applets").
 
    A figura, a expressão e a descrição leem a mesma conta (regra fundamental 1).
    Os valores iniciais do `makeState` e dos pontos são também os do reinício.
-2. Testar numa página de `laboratorio/` (listada em `_quarto-lab.yml`), com
-   `quarto preview --profile lab`; com `show="fields"` (ou `"tapMove"`) no bloco,
-   a página mostra a alternativa ao arraste sem mexer nas preferências do leitor.
-3. `quarto render --profile lab --to html`, `node tests/check-site.mjs --lab` e,
-   em `tests/`, `node browser.mjs`.
+   Enquanto o capítulo é um rascunho, o applet fica em `applets/rascunhos/<nome>.js` (fora do git), com
+   os `import` subindo dois níveis (`'../../src/math/format.js'`), e o capítulo o
+   chama de `name="rascunhos/<nome>"`.
+2. Testar no rascunho, com `quarto preview --profile autoria,rascunhos`; com
+   `show="fields"` (ou `"tapMove"`) no bloco, a página mostra a alternativa ao
+   arraste sem mexer nas preferências do leitor.
+3. Ao passar a teste: o applet vai para `applets/<nome>.js`, com os `import` em
+   `'../src/…'`, e ganha a sua ficha no catálogo (Apêndice E, `apendice/applets.qmd`;
+   `tests/unit/catalog.test.mjs` confere); depois, `quarto render --profile autoria
+   --to html`, `node tests/check-site.mjs --autoria` e, em `tests/`,
+   `node browser.mjs`, e a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6).
 4. No capítulo, com a instrução num parágrafo antes:
    `::: {.applet name="<nome>" spoken="Nome para o leitor de tela"}` e `:::`
    (`guia-editorial.md`, §6).
@@ -298,7 +316,7 @@ if (line) line.create('point', [() => s.a, 0], { color: 'given', name: 'a', with
 
 Os boards de um applet se redesenham juntos; os que mostram o mesmo plano levam
 `shareScale(a, b)`. No capítulo, as partes e os arranjos estão no
-`guia-editorial.md`, §6, e na página Arranjos do laboratório.
+`guia-editorial.md`, §6, e na página Arranjos dos modelos.
 
 ### Adicionar controles a um applet
 Faixas de valores, caixas de seleção, botões de opção, campos e botões, ligados
@@ -322,26 +340,26 @@ quem prefere digitar o escolhe no painel.
 
 ### Testar cores num applet
 1. No applet, peça as cores pelo nome da paleta de `_brand.yml`: `{ color: 'blue-oi' }`, junto do papel, que dá o traço (`{ role: 'result', color: 'teal-oi' }`).
-2. Use o applet numa página de `laboratorio/` e veja-a com `quarto preview --profile lab`. Um nome errado deixa o elemento sem a cor pedida: confira na página.
+2. Use o applet num rascunho e veja-o com `quarto preview --profile autoria,rascunhos`. Um nome errado deixa o elemento sem a cor pedida: confira na página.
 3. Antes de o applet ir para um capítulo, troque as cores pelos papéis (`role`); se a cor testada deve ficar, isso é uma decisão (`diretrizes-tecnicas.md`, §6). A verificação avisa se um applet de capítulo pedir uma cor de teste.
-4. Para comparar modelos de cor, use a página `teste-cores.qmd` (a lista `models` de `applets/color-models.js`).
+4. Para comparar modelos de cor, use a página `modelos/teste-cores.qmd` (a lista `models` de `applets/color-models.js`).
 
 ### Criar um novo tipo de bloco didático
 Antes, ver se uma `.note` com outro título não basta: o título diz o que o trecho é,
 e não há uma lista fixa de tipos de aviso.
 1. Rótulo em `labels` de `filters/blocks.lua`.
 2. Estilo em `styles/blocks.scss`, junto ao `.objective` e à `.note`.
-3. Documentar em `guia-editorial.md` e acrescentar aos modelos de `laboratorio/`.
-4. Registrar a decisão em `decisoes.md` (`diretrizes-tecnicas.md`, §2). O filtro vem
-   do livro-base: um bloco novo vale também lá, ou fica como diferença escrita no
-   alto do arquivo.
+3. Documentar em `guia-editorial.md` e no Apêndice B, e acrescentar ao modelo de
+   capítulo (`modelos/capitulo.qmd`).
+4. Registrar a decisão em `decisoes.md` (`diretrizes-tecnicas.md`, §2).
 
 ## 9. Pontos de atenção
 
-- **O laboratório é o mesmo livro.** `_quarto-lab.yml` só acrescenta a parte Laboratório e a pasta `docs-lab/`; tema, filtros e macros vêm de `_quarto.yml`, sem cópia. Por isso, um rótulo (`#def-…`, `#exr-…`) de um capítulo igual a um de `laboratorio/` se repete no perfil lab: ao copiar um modelo para `capitulos/`, troque os rótulos.
-- **Uma pasta nova de páginas** precisa de um `_metadata.yml` com o caminho do KaTeX (`../vendor/katex/`), como `capitulos/` e `laboratorio/`: o de `_quarto.yml` é relativo à página.
+- **O site de autoria é o mesmo livro.** `_quarto-autoria.yml` só acrescenta partes, os apêndices, uma folha de estilo (`styles/autoria.scss`, a das fichas e da tabela das cores) e a pasta `docs-autoria/`; tema, filtros e macros vêm de `_quarto.yml`, sem cópia, e o que os testes conferem nele é o que o estudante recebe. Por isso, um rótulo (`#def-…`, `#exr-…`) vale para o site inteiro: os dos modelos começam por `modelo-`, e os de um capítulo, nunca.
+- **Os rascunhos ficam fora do git**, e a lista deles também (`_quarto-rascunhos.yml`): um capítulo listado em `_quarto-autoria.yml` que não existisse pararia o render no GitHub. No menu, o Quarto põe a parte Rascunhos antes das outras partes do site de autoria.
+- **Uma pasta nova de páginas** precisa de um `_metadata.yml` com o caminho do KaTeX (`../vendor/katex/`), como `capitulos/` e `modelos/`: o de `_quarto.yml` é relativo à página.
 - **Nome do applet = nome do arquivo.** Código que dois applets usam não fica em `applets/`: vai para `src/` (um elemento novo, em `src/elements/`, só se dois applets precisarem dele e ele significar uma ideia só).
-- **Os arquivos de `resources`.** O Quarto copia para `docs/` o que `resources` lista, sem acusar o que falta; sem `math/macros.json` ou sem o JSXGraph, nenhum applet aparece. A verificação confere que chegaram. Os padrões começam com `/`: sem a barra, `docs/` iria parar dentro de `docs-lab/`.
+- **Os arquivos de `resources`.** O Quarto copia para `docs/` o que `resources` lista, sem acusar o que falta; sem `math/macros.json` ou sem o JSXGraph, nenhum applet aparece. A verificação confere que chegaram. Os padrões começam com `/`: sem a barra, `docs/` iria parar dentro de `docs-autoria/`. O `/applets/*.js` não entra em subpastas: os applets dos rascunhos vão ao site de autoria pelo `resources` de `_quarto-autoria.yml`.
 - **Nomes lidos diferentes.** Dois quadros com o mesmo nome na mesma página confundem quem navega pelo leitor de tela (o axe acusa).
 - **Cores e medidas lidas na montagem.** `src/applet/theme.js` lê as variáveis CSS quando o applet é montado; uma preferência do painel que as muda remonta os applets.
 - **Toque.** No quadro, o dedo fora dos pontos rola a página, e sobre um ponto o arrasta (`src/applet/board.js`): um applet que crie o board sem `addBoard` perde esse cuidado.
@@ -349,4 +367,4 @@ e não há uma lista fixa de tipos de aviso.
 - **A prévia e os arquivos `.js`.** `quarto preview` não copia de novo um arquivo de `src/` ou `applets/` que foi salvo: salve também a página que o usa, ou rode `quarto render`. Com a prévia aberta, não rode os testes do navegador: ela refaz páginas no meio deles.
 - **`docs/` acumula arquivos antigos** (vários `bootstrap-*.min.css`) entre renderizações locais. É normal; o robô publica a partir de uma pasta limpa.
 - **Erros de SCSS.** Quando a compilação do tema falha, o Quarto pode deixar na raiz `_quarto_internal_scss_error.scss`, para diagnóstico; está no `.gitignore` e pode ser apagado depois de corrigido o erro.
-- **`quarto render --profile lab --to typst`** apaga o HTML de `docs-lab/` (deixa só o PDF): renderize o HTML de novo depois.
+- **`quarto render --profile autoria --to typst`** apaga o HTML de `docs-autoria/` (deixa só o PDF): renderize o HTML de novo depois.

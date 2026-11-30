@@ -2,7 +2,7 @@
 // fórmula, com cada parte marcada numa caixa colorida, e os comentários embaixo, cada
 // um com o seu rótulo (o número, na cor da parte) e começando pela parte a que se
 // refere. Lê-se bem em qualquer lugar: no celular, sem JavaScript, no leitor de tela.
-// Este módulo, que vem do livro-base, acrescenta, em cada forma (decisões do
+// Este módulo, que veio do livro-base, acrescenta, em cada forma (decisões do
 // livro-base E1, de 2026-11-12: linha e cor juntas; E18, de 2026-11-17: as formas
 // .beside e .legend):
 //   .annotated            onde os comentários cabem em volta da fórmula, cada um vai

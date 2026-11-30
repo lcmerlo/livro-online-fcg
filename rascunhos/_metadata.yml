@@ -1,0 +1,8 @@
+# O KaTeX vem com o site (vendor/katex/). O caminho é relativo à página, e as
+# páginas desta pasta sobem um nível; o resto da configuração vem do _quarto.yml.
+# Os rascunhos ficam fora do git; só este arquivo vai para lá (.gitignore).
+format:
+  html:
+    html-math-method:
+      method: katex
+      url: "../vendor/katex/"

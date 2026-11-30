@@ -683,13 +683,13 @@ Essa organização é uma referência de funções, **não** uma instrução par
 |---|---|
 | `_quarto.yml`, `_brand.yml` | idem, na raiz |
 | `styles/` | `styles/` (desde 2026-11-25; antes, `assets/css/custom.scss`) |
-| `scripts/` e `applets/` (código-fonte) | `src/` (o que roda no navegador) e `applets/` (um arquivo por applet), servidos como estão, sem compilação (desde 2026-11-25; antes, `applets-src/`, com Vite) |
+| `scripts/` e `applets/` (código-fonte) | `src/` (o que roda no navegador) e `applets/` (um arquivo por applet; os dos rascunhos em `applets/rascunhos/`, fora do git), servidos como estão, sem compilação (desde 2026-11-25; antes, `applets-src/`, com Vite) |
 | `components/` | `filters/` (filtros Lua; desde 2026-11-25, antes `components/`, também com shortcodes) |
 | `assets/images/` | `assets/img/` |
-| `chapters/` | `capitulos/` e `index.qmd` |
+| `chapters/` | `capitulos/` e `index.qmd`; antes de publicados, `rascunhos/` (fora do git) e `em-teste/`, só no site de autoria (desde 2026-11-29) |
 | `references/` | `_interno/oficina/references.*` (bibliografia ainda não ativada) |
 | `tests/` | `tests/` |
-| documentação interna | `_interno/diretrizes/`, `_interno/oficina/` e `_interno/referencia/` |
+| documentação interna | `_interno/diretrizes/`, `_interno/glossario.md`, `_interno/livro-base/` (os registros do `livro-base`, congelados), `_interno/oficina/` e `_interno/referencia/`; as instruções para quem escreve e os exemplos de uso, como páginas do site de autoria: `apendice/` (Apêndices A a F) e `modelos/` (desde 2026-11-29) |
 
 Dentro de `applets/`, deve-se adotar convenção clara de nomes (o nome do arquivo é o usado no capítulo) e separar código reutilizável, que vai para `src/`, de implementações específicas.
 

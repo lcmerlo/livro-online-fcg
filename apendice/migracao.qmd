@@ -1,0 +1,133 @@
+# Migração
+
+Tabelas de conversão para trazer ao sistema atual o que está nos capítulos antigos (`_interno/oficina/nao-publicados/`): a marcação dos capítulos, os applets JSXGraph de teste e os 16 applets do GeoGebra, que serão reescritos aos poucos, junto com cada capítulo. O sistema atual foi escrito no `livro-base` e trazido ao livro pelas fases do plano de migração (`_interno/livro-base/plano-de-migracao.md`); nas tabelas, "o `livro-quarto`" é o livro de antes dele, e "a base", o sistema atual. Este apêndice é provisório: sai quando o último applet do GeoGebra for reescrito.
+
+Em cada tabela, a primeira coluna é o que está no `livro-quarto` ou no GeoGebra, e a segunda, o que se escreve aqui. Como escrever um capítulo está no [Guia de autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B; como escrever um applet, com os elementos novos, no [Guia de autoria de applets](autoria-de-applets.qmd), no Apêndice C; e os applets que já existem, no [Catálogo dos applets](applets.qmd), que convém ver antes de reescrever um.
+
+## Do `livro-quarto` para a base
+
+### No capítulo {#no-capitulo}
+
+| No `livro-quarto` | Na base |
+|---|---|
+| `{{{< applet nome id="…" rotulo="…" arranjo="…" >}}}` | `::: {.applet name="…" spoken="…"}`, fechado com `:::` |
+| `::::: {.applet nome="…" id="…" rotulo="…"}` | `::::: {.applet name="…" spoken="…"}`; o `id` só faz falta quando uma expressão de outro applet aponta para este, com `[nome]{.live of="id"}` |
+| `::: {#nda-figura .quadro rotulo="…"}` | `[]{.board name="figura" spoken="…"}` |
+| `::: {#nda-leitura .leitura}` | `[nome]{.live}`, com o nome que o applet dá em `addLive` |
+| `::: {.controles}` | `[]{.controls}` |
+| `:::: {.grid}` com `.g-col-12 .g-col-md-6` nas células | `:::: {cols="2"}`; outros arranjos em [Arranjos](../modelos/arranjos.qmd) |
+| `{{{< geogebra id titulo="…" >}}}` | fica até o applet ser reescrito; depois, `::: {.applet name="…" spoken="…"}` |
+| `.bloco-interacao` | nenhum bloco: a instrução vira um parágrafo antes do applet |
+| `.bloco-objetivo` | `.objective` |
+| `.bloco-pre-requisitos` | uma frase no fim do `.objective`: "Antes de começar: …" |
+| `.bloco-checkpoint` | `::: {#exr-nome}`: a pergunta para conferir é um exercício, com número |
+| `#exrr-…`, o exercício resolvido | `#exr-…`, com a solução em `.solution` |
+| `.bloco-erro` e os avisos do Quarto (`.callout-*`) | `::: {.note title="Erro comum"}`, ou `.note` com o título que o trecho pedir |
+| `.dica` | `.hint` |
+| `.solucao` e `.resposta` | `.solution` |
+| `.fig-leg` | `.figure-note` |
+
+Nenhum bloco da primeira coluna funciona aqui: todos dão erro em `node tests/check-site.mjs`, num capítulo ou em `em-teste/` (só `modelos/` e este apêndice os mostram, de propósito). Os avisos do Quarto foram os últimos a sair, em 2026-11-27; no `livro-quarto`, já tinham saído na fase 7 da migração. Duas trocas mexem no texto didático, e cada uma passa pelo autor, capítulo a capítulo: a interação que vira parágrafo e os pré-requisitos que viram uma frase do objetivo.
+
+### No applet {#no-applet}
+
+Num applet do `livro-quarto`, o estilo vem de funções que devolvem atributos, como em `board.create('point', [x, y], pontoArrastavel(cor))`. Aqui, o elemento diz o papel, e o resto vem do quadro.
+
+| No `livro-quarto` | Na base |
+|---|---|
+| `criarQuadro({ JXG, id, regiao, eixos, grade })` | `addBoard('plane', { region, axis, grid })`, com o nome da parte no lugar do `id` |
+| `ligarQuadros(...)` | nada: mexer num quadro já redesenha os outros do mesmo applet; para a mesma escala em todos, `shareScale` |
+| `criarEstado(inicio, ...quadros)` | `makeState(inicio)` |
+| `criarAnimacao(estado, 'a', { min, max, velocidade, modo })` | `makeAnimation('a', { min, max, speed, mode })`; os modos `'ida-e-volta'`, `'repetir'` e `'uma-vez'` são `'bounce'` (o padrão), `'loop'` e `'once'` |
+| `criarFaixa(onde, estado, 'a', { min, max, passo, nome, tex, texto })` | `addSlider('a', { min, max, step, spoken, tex, text })`: o `nome` de antes, o que o leitor de tela diz, é o `spoken` |
+| `criarCaixa(onde, estado, 'chave', { rotulo, nome })` | `addCheckbox('chave', { caption })`: o leitor de tela lê o `caption` sem os cifrões, e o `nome` sai |
+| `criarCampo(onde, estado, 'chave', { rotulo, min, max, casas })` | `addNumberField('chave', { caption, min, max, digits })` |
+| `criarBotao(onde, rotulo, acao)` | `addButton(caption, action)` |
+| `criarBotaoAnimacao(onde, animacao, { tocar, pausar })` | `addPlayButton(animation, { captions: { play, pause } })` |
+| `criarLeitura({ id, tex, quadros })` | `addLive('nome', () => tex)` |
+| `document.getElementById(id + '-status')` e `setTimeout` | `addStatus(() => texto)` |
+| `reset()` do applet | nada: o botão de reiniciar fica acima de cada quadro |
+| `pontoArrastavel(cor, forma)` | `create('handle', [x, y], { color, face })` |
+| `pontoFixo(cor)`, `pontoAberto(cor)` | `create('point', [x, y], { color })`, e `{ open: true }` |
+| `create('arrow', [A, B], seta(cor, { nome, lado, espessura }))` | `create('vector', [A, B], { color, name, side, weight })` |
+| `ESTILOS.apoio`, `ESTILOS.resultado` | `{ role: 'support' }`, `{ role: 'result' }` |
+| `CORES.dado`, `paleta('blue-oi')` | `{ role: 'given' }`; uma cor de teste, `{ color: 'blue-oi' }` |
+| `tex.numero`, `fracao`, `multiploDePi`, `angulo`, `ponto`, `finito` (e o mesmo em `texto.`) | `tex.number`, `fraction`, `piMultiple`, `angle`, `point`, `finite` (e o mesmo em `text.`) |
+| `casos`, `expressao` | `cases`, `expr` |
+| `equacao` | ainda não existe aqui: entra com o primeiro applet que precisar |
+| `componentes`, `soma`, `multiplicar`, `produtoEscalar`, `norma`, `unitario`, `perpendicular` | `between`, `add`, `scale`, `dot`, `norm`, `unit`, `perp` |
+| `determinante`, `produtoVetorial`, `angulo`, `coeficientesNaBase`, `coeficienteProjecao`, `projecao` | `det`, `cross`, `angle`, `coordsInBasis`, `projectionFactor`, `projection` |
+
+## Do GeoGebra para a base
+
+Reescrever um applet do GeoGebra é refazer a ideia, e não copiar a construção: o que o estudante move, o que muda com isso, o que o texto diz e o que acontece em cada caso especial. As tabelas dizem o destino de cada peça; o que não tem linha aqui fica escrito no arquivo do applet.
+
+### Comandos de construção {#comandos}
+
+| No GeoGebra | Na base | Observação |
+|---|---|---|
+| `A = (1, 2)`, um ponto livre | `handle` | o estudante o move; preso aos décimos, a não ser que o applet peça outra malha |
+| um ponto que depende de outros | `point`, com funções nos pais | nasce parado |
+| `Point(c)`, um ponto sobre um objeto do GeoGebra | `handle` com `c` nos pais | o ponto restrito |
+| `Vector(A, B)`, `Vector(P)` | `vector`, com `[A, B]` ou `[[0, 0], P]` | `freevector` se o estudante move as duas pontas |
+| `Translate(u, P)` | `vectorcopy`, com `[u, P]` | o mesmo vetor a partir de outro ponto |
+| `k * u`, desenhado | `vectorcopy`, com `[u, P, k]`; ou `vector`, com `[[0, 0], () => scale(k, u())]` | |
+| `Segment`, `Line`, `Circle`, `Polygon` | `segment`, `line`, `circle`, `polygon` | sempre com `role` |
+| `Ray` | `line` com `straightFirst: false` | |
+| `Midpoint`, `Intersect` | `midpoint`, `intersection` | nativos do JSXGraph |
+| `PerpendicularLine`, `Line(P, g)` (a paralela) | `perpendicular`, `parallel` | nativos |
+| `AngleBisector` | `bisector` | nativo |
+| `Angle(A, B, C)` | `angle`, com `[A, B, C]`, de 0° a 360°; `nonreflexangle`, até 180° | com `withLabel: false` ou um `name` em TeX ([Elementos nativos](autoria-de-applets.qmd#elementos-nativos)); o ângulo reto marcado é o `rightangle` |
+| `Distance(A, B)`, ou um comprimento escrito na figura | `measure`, com `A.Dist(B)` no `tex` | |
+| linhas tracejadas de um ponto até os eixos | `leaders` | |
+| `f(x) = …`, `Function` | `functiongraph` | a fórmula em JavaScript |
+| `Curve(x(t), y(t), t, a, b)` | `curve`, com `[x, y, a, b]` | |
+| controle deslizante (`Slider`) | `addSlider`, com o valor em `makeState` | fica fora do quadro, com os outros controles |
+| caixa para exibir ou esconder | `addCheckbox`, e `visible: () => s.chave` nos elementos | |
+| botão (`Button`) com um script | `addButton(caption, action)` | |
+| campo de entrada (`InputBox`) | `addNumberField`, só quando digitar é a atividade | para quem prefere digitar, o painel de acessibilidade já dá campos às faixas de valores e aos pontos |
+| animação | `makeAnimation` e `addPlayButton` | começa só quando o estudante pede |
+| texto que muda (`Text`, `FormulaText`) | `[nome]{.live}` no capítulo, com `addLive`; na figura, `measure` ou `text` | a descrição, com `addStatus`, diz o mesmo em palavras |
+| instruções escritas na figura | um parágrafo antes do applet | |
+| `Corner`, `Locus` | sem correspondente | refazer a ideia: a região do quadro é fixa, dada por `region` |
+
+### Expressões {#expressoes}
+
+| No GeoGebra | Em JavaScript |
+|---|---|
+| `x(A)`, `y(A)` | `A.X()`, `A.Y()` |
+| `abs(x)`, `sqrt(x)`, `x^2` | `Math.abs(x)`, `Math.sqrt(x)`, `x ** 2` |
+| `sin(x)`, `cos(x)` | `Math.sin(x)`, `Math.cos(x)`, em radianos: `x°` é `x * Math.PI / 180` |
+| `If(c, a, b)` | `c ? a : b`; num texto que muda com o caso, `cases` |
+| `Length(u)`, `abs(u)` | `norm(u)` |
+| `u * v`, o produto escalar | `dot(u, v)` |
+| `Angle(u, v)` | `angle(u, v)`, de 0 a π; com um vetor nulo, `NaN` |
+| `UnitVector(u)`, `PerpendicularVector(u)` | `unit(u)`, `perp(u)` |
+| o determinante, o produto vetorial | `det(u, v)`, `cross(u, v)` |
+| as coordenadas de um vetor de `A` a `B` | `between(A, B)` |
+| `round(x, 2)` | `tex.number(x)` ou `text.number(x)`, só na escrita: a conta continua com o número inteiro |
+| `Element(lista, i)` | `lista[i - 1]`: o GeoGebra conta a partir de 1 |
+| `a b`, a multiplicação sem sinal | `a * b` |
+
+As funções de vetores estão em `src/math/vec.js`, e as de escrita, em `src/math/format.js`.
+
+### O arquivo do GeoGebra {#arquivo}
+
+Um `.ggb` é um arquivo compactado, e a construção está em `geogebra.xml`, dentro dele. As marcas mais comuns, e o destino de cada uma:
+
+| No `geogebra.xml` | Na base |
+|---|---|
+| `<objColor>` | o papel (`role`): dado, resultado ou apoio; a cor do GeoGebra não vem |
+| `<show>`, `<labelMode>` | `name`, se o nome aparece; num `point`, também `withLabel: true` |
+| `<lineStyle>` | o papel (o apoio é tracejado) ou `weight` |
+| `<pointSize>`, `<pointStyle>` | `face`; o tamanho é o do livro |
+| `<fixed>` | nada: os elementos nascem parados, e só o ponto livre se move |
+| `<condition>` (a condição para mostrar) | `visible: () => …` |
+| `<animation>` | `makeAnimation`, com o botão |
+| `<slider>` | `addSlider` |
+| `<startPoint>` | de um vetor, a origem; de um texto, nada: o texto vai para o capítulo |
+| `<absoluteScreenLocation>` | nada: o texto vai para o capítulo |
+| `<script>` | reescrever no applet, com `onChange` ou `A.on('drag', …)` |
+| `<auxiliary>` | uma função no applet, ou um ponto com `visible: false` |
+| `<decoration>` | num ângulo reto, `rightangle`; as outras marcas não vêm |
+| `<layer>`, `<labelOffset>`, `<font>` | nada: a ordem, o lugar do nome e a fonte são do livro |

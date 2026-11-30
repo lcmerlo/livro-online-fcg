@@ -1,0 +1,153 @@
+# Interação
+
+O que todo applet tem sem escrever nada, funcionando: os botões, os campos para quem não arrasta, o reinício em cada quadro, as figuras que se arrastam inteiras, os números de uma animação e os valores exatos. Onde o applet escreve alguma coisa, o trecho está aqui. A lista do que vem pronto, com o arquivo que faz cada coisa, está em [O que o applet não precisa escrever](../apendice/autoria-de-applets.qmd#no-applet), no Apêndice C.
+
+## Ícones nos botões
+
+Os botões que se repetem em todo applet têm um desenho, sem texto. O nome continua existindo: o leitor de tela o lê, o comando de voz o reconhece, e ele aparece quando o cursor para sobre o botão.
+
+| Desenho | Nome | Onde |
+|---|---|---|
+| triângulo | Animar | onde o applet o puser |
+| duas barras | Pausar | no mesmo botão, durante a animação |
+| triângulo com barra | Avançar um passo | no mesmo botão, para quem escolheu reduzir movimento |
+| seta em volta | Reiniciar | logo acima de cada quadro, à direita |
+| pessoa | Opções de acessibilidade | logo à direita de Reiniciar |
+
+Os dois últimos estão sempre lá, nesta ordem, logo acima do quadro, tenha o applet controles ou não.
+
+::: {.applet name="scalar-multiple" spoken="Exemplo: botões com ícones"}
+[]{.board name="plane" width="24rem"}
+
+[]{.controls}
+:::
+
+Um botão próprio de um applet também pode ter só o desenho: `addButton('Reiniciar', action, { icon: 'reset' })`. Os desenhos disponíveis estão em `src/applet/icons.js`.
+
+## Faixas de valores sem arrastar {#faixas}
+
+Uma faixa de valores já funciona com o teclado: Tab chega a ela, e as setas mudam o valor. Quem marca **Campos para digitar os pontos e os valores** no painel de acessibilidade troca, ao lado de cada faixa de valores, o valor escrito ($a = 1.5$) por um campo, com ▲ e ▼; e cada ponto ganha uma fileira de campos, $P = ($ campo $,$ campo $)$. O leitor pode digitar 1.5, 1,5, 3/2 e, num ângulo, pi/6. Este exemplo mostra a alternativa ligada, sem mexer nas suas preferências:
+
+::: {.applet name="scalar-multiple" spoken="Exemplo: campos para a faixa de valores e para o ponto" show="fields"}
+[]{.board name="plane" width="24rem"}
+
+[]{.controls}
+:::
+
+Na ponta de um vetor que sai da origem, o campo leva o nome do vetor, $\vec{u}$. O nome vem do próprio ponto (`name`); o applet escolhe outro com `caption: '$\\vec{u}$'`. No capítulo [Combinação linear](combinacao-linear.qmd), com a opção marcada, os coeficientes $a$ e $b$ ganham campo.
+
+O applet só escreve alguma coisa quando o valor guardado não é o que o leitor vê. No capítulo [Seno e cosseno](seno-cosseno.qmd), a faixa de valores guarda voltas, e o campo mostra graus ou radianos:
+
+```js
+addSlider('turns', {
+  min: -3, max: 3, step: 1 / 120,
+  name: 'x',                 // o campo aparece como "x ="
+  field: {
+    read: (turns) => (s.unit === 'deg' ? 360 : tau) * turns,
+    write: (shown) => shown / (s.unit === 'deg' ? 360 : tau),
+    text: (shown) => ...,    // "36°", ou "π/6" em radianos
+    step: 1 / 24,            // os triângulos andam 15°
+  },
+});
+```
+
+## Reiniciar e acessibilidade em cada quadro {#reiniciar}
+
+Cada quadro tem, logo acima dele, os dois botões: reiniciar e as opções de acessibilidade. O de reiniciar de qualquer quadro reinicia **todos** os quadros e os valores.
+
+::: {.applet name="scalar-multiple" spoken="Exemplo: os botões acima de cada quadro" cols="3fr 2fr"}
+[]{.board name="plane"}
+
+[]{.board name="number"}
+:::
+
+Os botões ficam fora do desenho: nenhum ponto se esconde atrás deles. Nem o applet nem o capítulo escrevem nada para tê-los.
+
+## Arrastar a figura inteira {#figuras}
+
+No vetor $\vec{u}$ abaixo, arrastar pelo meio da seta leva o vetor para outro lugar, sem mudá-lo: é outro representante do mesmo vetor, e $2\vec{u}$ não se altera. Arrastar por uma das pontas muda o vetor. O triângulo faz o mesmo: pelo meio, muda de lugar; por um vértice, muda de forma. Também com o teclado: Tab chega à figura, e as setas a movem inteira.
+
+::::: {.applet name="drag-figures" spoken="Figuras que se arrastam inteiras: um vetor e um triângulo"}
+:::: {cols="2"}
+::: {}
+[]{.board name="vector"}
+
+[components]{.live}
+:::
+
+::: {}
+[]{.board name="triangle"}
+
+[area]{.live}
+:::
+::::
+:::::
+
+```js
+board.create('freevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', translatable: true });
+board.create('polygon', [A, B, C], { role: 'given', translatable: true, spoken: 'triângulo ABC' });
+```
+
+O que a figura que se arrasta inteira tem, e os casos especiais, estão na ficha de [`translatable`](../apendice/autoria-de-applets.qmd#arrastar-a-figura-inteira), no Apêndice C.
+
+## Números que não tremem na animação {#animacao}
+
+Numa animação, um número que muda de largura a cada passo faria a expressão tremer. Enquanto a animação roda, o livro escreve os números com as casas fixas, guarda o lugar do sinal, escreve menos vezes por segundo e não deixa a caixa da expressão encolher ([Números numa animação](../apendice/autoria-de-applets.qmd#numeros-animacao), no Apêndice C). Anime com a caixa marcada e, depois, desmarcada:
+
+::::: {.applet name="steady-numbers" spoken="Números numa animação, com e sem estabilização"}
+:::: {.middle cols="3fr 2fr"}
+[]{.board name="plane"}
+
+::: {}
+[point]{.live}
+
+[distance]{.live}
+
+[]{.controls .stack}
+:::
+::::
+
+Numa frase também: agora [point]{.live}, e este resto da frase não deve andar para os lados enquanto o ponto se move.
+:::::
+
+Quem marcou **Reduzir movimento** não vê nada disso: a animação avança em passos, um por toque.
+
+## Valores exatos {#exatos}
+
+Com $a = 1$ e $b = -1$, a fórmula $\sqrt{a^2 + b^2}$ deve mostrar $\sqrt{2}$, e não $1.41$. A norma usa o primeiro método, a conta de dentro da raiz; o vetor unitário, o segundo, que reconhece o valor. Arraste a ponta de $\vec{u}$; depois, desmarque a caixa, que solta a ponta da malha dos décimos, e arraste de novo.
+
+::::: {.applet name="exact-values" spoken="A norma de um vetor, exata quando as coordenadas permitem"}
+:::: {.middle cols="2fr 3fr"}
+[]{.board name="plane"}
+
+::: {}
+[vector]{.live}
+
+[norm]{.live}
+
+O vetor unitário de mesma direção e sentido:
+[unit]{.live}
+[]{.controls}
+:::
+::::
+:::::
+
+O trecho de `applets/exact-values.js` que escreve as duas expressões:
+
+```js
+// Primeiro método: o applet sabe que a norma é a raiz de a² + b².
+addLive('norm', () => {
+  const [a, b] = u();
+  const inside = expr.write(expr.sum(expr.power(a, 2), expr.power(b, 2)));
+  return `\\norm{\\vec{u}} = \\sqrt{${inside}} ${tex.equalsSqrt(a * a + b * b)}`;
+});
+
+// Segundo método: só o valor é conhecido, e ele é reconhecido como fração ou raiz.
+addLive('unit', () => {
+  if (isNull()) return '\\text{não existe: } \\vec{u} \\text{ é nulo}';
+  const [x, y] = u().map((c) => c / norm(u()));
+  return `\\left(${tex.exact(x)},\\, ${tex.exact(y)}\\right)`;
+});
+```
+
+Os dois métodos, quando um valor é tratado como exato e como os números são escritos, estão em [Contas e escrita](../apendice/autoria-de-applets.qmd#contas-e-escrita), no Apêndice C.

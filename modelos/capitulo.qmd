@@ -1,0 +1,175 @@
+# Modelo de capítulo
+
+<!-- Todos os tipos de bloco, com texto de exemplo. Copie para rascunhos/, com outro
+     nome, e apague o que não se aplica: a ordem e a presença dos componentes variam
+     com o conteúdo. Dois blocos têm rótulo: .objective e .note (com o título que o
+     trecho pedir). Exercício com dica, exercício resolvido e pergunta para conferir são
+     todos #exr (questão E15). Os rótulos daqui começam por "modelo-", e os de um
+     capítulo, nunca: valem para o livro inteiro, e o site de autoria põe os dois juntos.
+     O que cada bloco é, e quando usar, está no Apêndice B
+     (apendice/autoria-de-capitulos.qmd). -->
+
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: nenhum pré-requisito, porque esta página é só um exemplo de forma.
+:::
+
+## Primeira seção
+
+Um parágrafo de introdução, aproximando a notação verbal da notação matemática, como $\vet{AB}$, $\norm{\vec{u}}$ e $\R$.
+
+::: {#def-modelo-conceito}
+O **conceito** é a definição precisa, escrita neste bloco.
+:::
+
+::: {#def-modelo-com-titulo}
+## Nome opcional
+
+O **outro conceito** é outra definição, agora com título.
+:::
+
+Pela @def-modelo-conceito, segue a consequência. Passe o mouse sobre a referência para ver a prévia, com fórmulas e macros.
+
+::: {.figure-note #fig-modelo}
+![](../assets/img/segmentos/segmento-ab-reta-suporte.png){fig-alt="A descrição da imagem, para quem não a vê."}
+
+A legenda: o que a figura significa no texto.
+:::
+
+::: {.figure-note .w30 #fig-modelo-estreita}
+![](../assets/img/segmentos/segmento-degenerado.png){fig-alt="A descrição de outra imagem."}
+
+Uma figura mais estreita: a classe `.w30` dá a largura da imagem, de `.w30` a `.w100`.
+:::
+
+Na @fig-modelo, um comentário sobre a figura.
+
+::: {.note title="Erro comum"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+
+## Resultados
+
+::: {#prp-modelo-resultado}
+## Nome do resultado, opcional
+
+Se $a \in \R$ e $\vec{u} \neq \vec{0}$, então $\norm{a\vec{u}} = |a|\,\norm{\vec{u}}$.
+:::
+
+De fato, a demonstração fica em texto corrido, fora do bloco.
+
+::: {#thm-modelo-teorema}
+O enunciado de um teorema.
+:::
+
+::: {#lem-modelo-lema}
+O enunciado de um lema.
+:::
+
+::: {#cor-modelo-corolario}
+O enunciado de um corolário.
+:::
+
+::: {.proof}
+A demonstração em bloco, quando preferível. Veja @lem-modelo-lema e @prp-modelo-resultado.
+:::
+
+## Exemplo e prática
+
+::: {#exm-modelo-exemplo}
+Se $\vec{u} = (1, 2)$, então $\norm{\vec{u}} = \sqrt{5}$.
+:::
+
+::: {#exr-modelo-exercicio}
+Um exercício com uma dica.
+
+::: {.hint}
+Uma pista que não entrega a resposta.
+:::
+:::
+
+::: {#exr-modelo-resolvido}
+Um exercício resolvido com dica e solução.
+
+::: {.hint}
+Uma pista.
+:::
+
+::: {.solution}
+1. O primeiro passo.
+2. A conclusão.
+:::
+:::
+
+::: {#exr-modelo-varias}
+Um exercício com duas soluções, cada uma com as suas dicas: cada dica vale para a solução escrita logo depois dela.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+
+## Exploração interativa
+
+**Vetores e múltiplos.** Arraste a ponta de $\vec{u}$. Pelo teclado, use Tab para escolher o ponto e as setas para movê-lo.
+
+::: {.applet name="scalar-multiple" spoken="Um vetor e um múltiplo dele"}
+:::
+
+Uma pergunta de observação, logo depois do applet.
+
+::: {#exr-modelo-pergunta}
+Uma pergunta conceitual breve.
+
+(A) uma alternativa
+(B) outra alternativa
+(C) mais uma alternativa
+
+::: {.solution}
+**Resposta correta: (B).** A explicação.
+:::
+:::
+
+## Avisos
+
+::: {.note}
+Uma observação complementar.
+:::
+
+::: {.note title="Dica"}
+Uma sugestão.
+:::
+
+::: {.note title="Aviso"}
+Um aviso.
+:::
+
+::: {.note title="Cuidado"}
+Um cuidado.
+:::
+
+::: {.note title="Importante"}
+Um destaque.
+:::
+
+## Síntese
+
+| Conceito | Símbolo | Ideia principal |
+|:---|:---|:---|
+| **Vetor** | $\vec{u}$ | direção, sentido e comprimento |
+| **Norma** | $\norm{\vec{u}}$ | o comprimento |

@@ -1,0 +1,248 @@
+# Catálogo dos applets
+
+Uma ficha para cada applet do livro: o que ele mostra, as partes que um capítulo pode pôr na página, o que ele faz em cada caso especial, os elementos que cria, as funções que recebe e onde aparece. Serve para saber se um applet que já existe faz o que um capítulo novo pede, e para rever, num lugar só, o comportamento de cada um nos casos especiais.
+
+Como pôr um applet no capítulo está no [Guia de autoria de capítulos](autoria-de-capitulos.qmd#applet-no-capitulo), no Apêndice B; como projetar e escrever um, no [Guia de autoria de applets](autoria-de-applets.qmd#projetar), no Apêndice C, com os [elementos novos](autoria-de-applets.qmd#elementos-novos).
+
+## Os campos
+
+O que mostra
+:   A figura e o que o estudante pode fazer com ela.
+
+Partes
+:   Os nomes que o capítulo usa para arrumar a página: `[]{.board name="..."}` para um quadro, `[nome]{.live}` para uma expressão, e `[]{.controls}` para os controles. Num bloco do applet sem partes escritas, aparecem os quadros que não são opcionais, com os controles embaixo; as expressões só aparecem onde o capítulo as marca.
+
+Casos especiais
+:   O que o applet mostra quando a conta muda de natureza: um vetor nulo, dois vetores paralelos, um valor que não existe. "Não tratado" marca um caso que ainda não tem comportamento decidido.
+
+Elementos, Recebe e Onde aparece
+:   Os elementos que o applet cria com `board.create`, nativos e novos, as funções que ele pede (as de [O que o applet recebe](autoria-de-applets.qmd#o-que-o-applet-recebe)) e as páginas que o põem. Os testes de unidade conferem os três contra o código e as páginas: um applet sem ficha, um elemento ou uma função a mais, ou uma página que passa a usar o applet fazem o teste falhar até a ficha ser atualizada.
+
+## `scalar-multiple`: o múltiplo de um vetor {#applet-scalar-multiple .catalog}
+
+O que mostra
+:   O vetor $\vec{u}$, com a ponta arrastável e presa aos inteiros, e o vetor $a\vec{u}$, com uma faixa de valores para $a$, de $-2$ a $2$. Uma caixa mostra a reta de $\vec{u}$, e uma animação faz $a$ percorrer a faixa de valores.
+
+Partes
+:   - Quadros: `plane`, os dois vetores; `number`, opcional, o número $a$ na reta numérica.
+    - Expressões: `product`, como $a\vec{u} = \tfrac{3}{2}\vec{u} = (3, \tfrac{3}{2})$, com as coordenadas só no resultado; `a`, o valor de $a$.
+    - Controles: a faixa de valores de `a`, a caixa `showLine` e o botão da animação.
+
+Casos especiais
+:   - $a = 0$: a expressão escreve $0\vec{u}$, que diz de onde vem o vetor nulo; com $a = 1$, só $\vec{u}$.
+    - $\vec{u}$ nulo: a reta de $\vec{u}$ não aparece, mesmo com a caixa marcada, e a descrição diz "u é o vetor nulo, e a vezes u também".
+
+Elementos
+:   `handle`, `vector`; nativos: `point`, `line`.
+
+Recebe
+:   `addBoard`, `makeState`, `makeAnimation`, `addSlider`, `addCheckbox`, `addPlayButton`, `addLive`, `addStatus`.
+
+Onde aparece
+:   [Múltiplo de um vetor](../modelos/multiplo-escalar.qmd); nos modelos, em [Modelo de capítulo](../modelos/capitulo.qmd), no [esqueleto de capítulo](../modelos/esqueleto.qmd), em [Arranjos](../modelos/arranjos.qmd), um exemplo de cada arranjo, e em [Interação](../modelos/interacao.qmd).
+
+Código
+:   `applets/scalar-multiple.js`
+
+## `linear-combination`: a combinação linear de dois vetores {#applet-linear-combination .catalog}
+
+O que mostra
+:   A combinação linear pela geometria, sem coordenadas, em três quadros com a mesma escala: os vetores livres $\vec{u}$ e $\vec{v}$; a partir de um ponto, $a\vec{u}$, $b\vec{v}$ e $a\vec{u} + b\vec{v}$, com o paralelogramo e uma faixa de valores para $a$ e outra para $b$; e o vetor livre $\vec{w}$, decomposto como $a\vec{u} + b\vec{v}$ pelas paralelas a $\vec{u}$ e a $\vec{v}$ traçadas nas extremidades de $\vec{w}$. Os três vetores livres se arrastam pelas duas extremidades.
+
+Partes
+:   - Quadros: `vectors`, $\vec{u}$ e $\vec{v}$; `combination`, a combinação (sem ele, não há faixas de valores); `decomposition`, a decomposição de $\vec{w}$.
+    - Expressões: `answer`, a decomposição de $\vec{w}$; `sum`, $a\vec{u} + b\vec{v}$ com os números no lugar de $a$ e $b$.
+    - Controles: as faixas de valores de `a` e de `b`.
+
+Casos especiais
+:   - $\vec{u}$ e $\vec{v}$ não paralelos: uma decomposição só, construída no quadro, com "=" quando os coeficientes são exatos na precisão escrita e "≈" quando não.
+    - $\vec{u}$ e $\vec{v}$ paralelos (um deles pode ser nulo), com $\vec{w}$ fora da direção comum: "Decomposição impossível"; a descrição diz o motivo ("w não é múltiplo de u").
+    - $\vec{u}$ e $\vec{v}$ paralelos, com $\vec{w}$ na direção comum: "Existem infinitas decomposições", com três exemplos, e a reta da direção comum a partir da origem de $\vec{w}$.
+    - Para se chegar a esses casos sem uma malha, a extremidade arrastada se encaixa na outra extremidade (o vetor nulo) e na direção de outro vetor, a poucos pixels; com o dedo, o alcance dobra.
+    - Um vetor nulo da combinação some com o nome, e o paralelogramo some com ele. Com $\vec{u}$ e $\vec{v}$ paralelos, os nomes de $\vec{u}$ e $\vec{v}$ somem no segundo quadro: cinco nomes numa reta não se leriam.
+
+Elementos
+:   `freevector`, `vector`; nativos: `point`, `segment`, `line`.
+
+Recebe
+:   `addBoard`, `shareScale`, `makeState`, `addSlider`, `addLive`, `addStatus`, `JXG`.
+
+Onde aparece
+:   [Combinação linear](../modelos/combinacao-linear.qmd).
+
+Código
+:   `applets/linear-combination.js`
+
+## `sine-cosine`: o seno e o cosseno {#applet-sine-cosine .catalog}
+
+O que mostra
+:   O ponto $P$ do círculo trigonométrico no ângulo $x$, com o cosseno e o seno como segmentos nos eixos, e, num quadro largo, os gráficos do cosseno e do seno, com o ponto de cada um em $x$. Uma faixa de valores leva $x$ de $-3$ a $3$ voltas, em graus ou em radianos, e uma animação a percorre.
+
+Partes
+:   - Quadros: `circle`, o círculo; `graph`, os gráficos, com escalas livres (`ratio: '5 / 1'`).
+    - Expressões: `cos` e `sin`, o valor de cada um em $x$.
+    - Controles: a faixa de valores de $x$ (`turns`, guardado em voltas), a escolha da unidade (`unit`), as caixas `cos` e `sin` e o botão da animação.
+
+Casos especiais
+:   - Nos múltiplos de 15°, o cosseno e o seno aparecem exatos, como $\tfrac{\sqrt{3}}{2}$; nos outros ângulos, aproximados, com "≈". A faixa de valores anda de 3° em 3° e passa por todos os múltiplos de 15°; o campo da alternativa anda de 15° em 15° e aceita pi/6 ou 36°.
+    - $x$ negativo ou maior que uma volta: o setor mostra o ângulo a menos de voltas inteiras, e uma espiral mostra o giro inteiro.
+    - Caixa desmarcada: some tudo daquela função, no círculo, no gráfico e na expressão.
+    - Os nomes $\cos x$ e $\operatorname{sen} x$ trocam de lado com o quadrante, para ficar fora do triângulo.
+
+Elementos
+:   `measure`, `leaders`; nativos: `point`, `circle`, `segment`, `angle`, `curve`, `text`, `functiongraph`.
+
+Recebe
+:   `addBoard`, `makeState`, `makeAnimation`, `addSlider`, `addRadio`, `addCheckbox`, `addPlayButton`, `addLive`, `addStatus`.
+
+Onde aparece
+:   [Seno e cosseno](../modelos/seno-cosseno.qmd).
+
+Código
+:   `applets/sine-cosine.js`
+
+## `drag-figures`: figuras que se arrastam inteiras {#applet-drag-figures .catalog}
+
+O que mostra
+:   Um vetor livre $\vec{u}$, com a cópia $2\vec{u}$ a partir de um ponto $C$, e um triângulo $ABC$. Arrastada pelo meio, a figura muda de lugar sem mudar; por um ponto, muda de forma.
+
+Partes
+:   - Quadros: `vector` e `triangle`.
+    - Expressões: `components`, as coordenadas de $\vec{u}$; `area`, a área do triângulo.
+    - Sem controles.
+
+Casos especiais
+:   Não tratados: com $\vec{u}$ nulo, a cópia $2\vec{u}$ fica sem comprimento; com os vértices alinhados, a área é 0.
+
+Elementos
+:   `freevector`, `handle`, `vectorcopy`; nativos: `polygon`.
+
+Recebe
+:   `addBoard`, `addLive`, `addStatus`.
+
+Onde aparece
+:   Em [Interação](../modelos/interacao.qmd#figuras) e em [Arrastar a figura inteira](autoria-de-applets.qmd#arrastar-a-figura-inteira), no Apêndice C.
+
+Código
+:   `applets/drag-figures.js`
+
+## `steady-numbers`: números numa animação {#applet-steady-numbers .catalog}
+
+O que mostra
+:   O ponto $P$ percorre uma curva em forma de oito, com o vetor da origem até ele, e as coordenadas mudam de sinal e de tamanho o tempo todo. Com a caixa marcada, o padrão do livro, os números são escritos de modo que as expressões não tremam; desmarcada, a caixa mostra o que aconteceria sem esse cuidado.
+
+Partes
+:   - Quadro: `plane`.
+    - Expressões: `point`, as coordenadas de $P$; `distance`, a distância de $P$ à origem.
+    - Controles: a faixa de valores de `t`, de 0 a 1, a caixa `steady` e o botão da animação, que recomeça do início ao chegar ao fim.
+
+Casos especiais
+:   Não tratado: a curva passa pela origem, e aí o vetor fica sem comprimento.
+
+Elementos
+:   `vector`; nativos: `curve`, `point`.
+
+Recebe
+:   `addBoard`, `makeState`, `makeAnimation`, `addSlider`, `addCheckbox`, `addPlayButton`, `addLive`, `addStatus`.
+
+Onde aparece
+:   Em [Interação](../modelos/interacao.qmd#animacao).
+
+Código
+:   `applets/steady-numbers.js`
+
+## `exact-values`: valores exatos numa fórmula que muda {#applet-exact-values .catalog}
+
+O que mostra
+:   O vetor $\vec{u} = (a, b)$, com a ponta arrastável, a norma $\sqrt{a^2 + b^2}$ e o vetor unitário na direção de $\vec{u}$. Com a ponta presa à malha dos décimos, o padrão do livro, a norma aparece exata, $\sqrt{2}$ e não 1.41; solta, aproximada, com "≈". A norma mostra o primeiro método de escrever um valor exato, em que o applet sabe a conta; o vetor unitário, o segundo, em que só o valor é conhecido e é reconhecido como fração ou raiz.
+
+Partes
+:   - Quadro: `plane`.
+    - Expressões: `vector`, as coordenadas de $\vec{u}$; `norm`, a norma; `unit`, o vetor unitário.
+    - Controles: a caixa `snap`, que prende a ponta à malha dos décimos.
+
+Casos especiais
+:   $\vec{u}$ nulo: a norma é 0, e o vetor unitário "não existe: $\vec{u}$ é nulo"; a descrição diz o mesmo.
+
+Elementos
+:   `handle`, `vector`; nativos: `point`.
+
+Recebe
+:   `addBoard`, `makeState`, `addCheckbox`, `addLive`, `addStatus`.
+
+Onde aparece
+:   Em [Interação](../modelos/interacao.qmd#exatos).
+
+Código
+:   `applets/exact-values.js`
+
+## `object-gallery`: a galeria dos elementos novos {#applet-object-gallery .catalog}
+
+O que mostra
+:   Um quadro pequeno para cada elemento novo do livro, com os eixos e a malha.
+
+Partes
+:   - Quadros: `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure` e `leaders`, cada um com o elemento do mesmo nome. A página escreve os que quer mostrar.
+    - Sem expressões, controles nem descrição.
+
+Casos especiais
+:   Os de cada elemento, descritos na ficha dele, no [Apêndice C](autoria-de-applets.qmd#elementos-novos).
+
+Elementos
+:   `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure`, `leaders`; nativos: `line`, `point`, `segment`.
+
+Recebe
+:   `addBoard`.
+
+Onde aparece
+:   Em [Elementos novos](../modelos/elementos.qmd), todos os quadros juntos, e no [Apêndice C](autoria-de-applets.qmd#elementos-novos), um quadro na ficha de cada elemento.
+
+Código
+:   `applets/object-gallery.js`
+
+## `color-samples`: todas as cores {#applet-color-samples .catalog}
+
+O que mostra
+:   Uma tabela com todas as cores de `_brand.yml`, lidas do CSS da página, uma por linha. A coluna Cor traz o nome, o código, a paleta, o contraste com o branco do quadro e o papel; as colunas Normal, Protanopia, Deuteranopia e Tritanopia mostram a cor como a veem pessoas de visão comum e com cada tipo de daltonismo. Uma cor com 3:1 ou mais aparece como num quadro (preenchimento sólido, região com borda e curva com um ponto livre e um fixo); abaixo disso, só o sólido. O nome de cada coluna abre um menu para ordenar e filtrar. As cores e as medidas vêm do tema dos applets: com o alto contraste ligado, os traços e os papéis do livro mudam junto.
+
+Partes
+:   Nenhum quadro: a tabela vai no lugar marcado com `::: {#color-samples}`, dentro do bloco do applet, e o número de cores, em `[82]{#color-count}`.
+
+Casos especiais
+:   Uma cor sem papel tem o traço de um dado. O contraste à vista é arredondado para baixo, para não dizer que uma cor de 2.98:1 passa dos 3:1. Uma preferência que remonta o applet guarda a ordem e os filtros escolhidos.
+
+Elementos
+:   Nenhum.
+
+Recebe
+:   Nada.
+
+Onde aparece
+:   No [Apêndice D](cores.qmd#todas-as-cores).
+
+Código
+:   `applets/color-samples.js`
+
+## `color-models`: a soma de vetores em três modelos de cor {#applet-color-models .catalog}
+
+O que mostra
+:   A soma $\vec{u} + \vec{v}$, com o paralelogramo, em até três quadros iguais, cada um com um modelo de cor: o do livro (os papéis dado, resultado e apoio), um neutro com um destaque e um com uma cor por elemento (Okabe–Ito). As pontas de $\vec{u}$ e de $\vec{v}$ se arrastam, presas aos inteiros, e mover uma num quadro move a mesma ponta nos outros. É um applet de teste, para nenhum capítulo: as alternativas usam cores de teste de `_brand.yml`, que o verificador acusa num applet de capítulo.
+
+Partes
+:   - Quadros: `book`, `highlight` e `okabe`, todos opcionais: um modelo que a página não põe fica de fora.
+    - Nenhuma expressão nem controle.
+
+Casos especiais
+:   Não tratados: $\vec{u}$ ou $\vec{v}$ nulo, e $\vec{u}$ paralelo a $\vec{v}$.
+
+Elementos
+:   `handle`, `vector`; nativos: `point`, `segment`.
+
+Recebe
+:   `addBoard`, `addStatus`, `JXG`.
+
+Onde aparece
+:   Nos modelos, em [Teste de cores](../modelos/teste-cores.qmd).
+
+Código
+:   `applets/color-models.js`

@@ -1,0 +1,21 @@
+# Cores
+
+Todas as cores ficam em `_brand.yml`: as do livro e, para testes, as das paletas comparadas no projeto `JSX-quarto`, com os mesmos valores do `livro-quarto`. Num applet do livro, a cor vem do papel do elemento: `{ role: 'given' }` (dado), `{ role: 'result' }` (resultado) ou `{ role: 'support' }` (apoio), e o valor de cada papel está em `styles/tokens.scss`. Um applet de teste usa qualquer cor pelo nome: `{ color: 'blue-oi' }`. O modelo e as regras estão em [Organização do material](organizacao.qmd#cores), no Apêndice A.
+
+## Todas as cores {#todas-as-cores}
+
+São [82]{#color-count} cores, uma por linha. A coluna Cor traz, na primeira linha, o nome, a paleta e o contraste com o branco do quadro; na segunda, o código e o papel. A paleta é a de onde a cor veio: Desmos, Okabe–Ito, Tol Bright, Tol Muted, Tol Dark, IBM Carbon ou ColorBrewer Dark2; as cores do livro que não vêm de nenhuma delas formam a paleta Genérica. O papel marcado "(livro)" é o que a cor tem nos applets do livro. Os outros são os papéis em que a cor foi comparada: em cada paleta de teste, dois vetores dados e a soma deles como resultado, com o cinza `gray-5` de apoio; e, na Genérica, um modelo neutro, com o grafite `graphite-2` como dado e o laranja `orange-2` como resultado.
+
+As outras quatro colunas mostram a cor como a veem pessoas de visão comum (Normal) e pessoas com protanopia, deuteranopia e tritanopia (matrizes de Machado, Oliveira e Fernandes, 2009). Uma cor com contraste de 3:1 ou mais com o branco serve para traço num applet, e aparece como nos quadros: preenchimento sólido; região, como um polígono (interior com a opacidade `--region-opacity` e borda com a espessura do papel); e curva com o traço do papel, com um ponto livre no alto e um ponto fixo embaixo. Uma cor sem papel tem o traço de um dado. Abaixo de 3:1, a cor só serve para preenchimento, e aparece só o sólido. O contraste à vista é arredondado para baixo: o de `green-d2`, 2.98:1, aparece como 2.9:1.
+
+O nome de cada coluna abre um menu para ordenar e filtrar as linhas:
+
+- **Cor:** ordena pela ordem de `_brand.yml`, pelo nome, pela paleta, pelo contraste ou pelo papel; filtra pela paleta, pelo papel, pelo uso (as cores viáveis no applet ou as que só servem para preenchimento) e por um trecho do nome ou do código.
+- **Cada visão:** ordena pela claridade, pelo matiz, pela semelhança (as cores parecidas ficam lado a lado) ou pela distância de uma cor de referência; filtra as cores perto dela. A distância, Δ, é a do espaço de cores OKLab vezes 100, medida nas cores como aquela visão as vê: perto de 2, a diferença mal se nota. O Δ de cada cor aparece na coluna que usa a referência.
+
+Os filtros de colunas diferentes valem juntos, e a ordem é a última escolhida. Com o alto contraste ligado no painel de acessibilidade, as figuras mostram os traços dessa opção, e os papéis do livro passam para as cores dela.
+
+::: {.applet .column-page-right name="color-samples" spoken="Tabela de todas as cores"}
+::: {#color-samples}
+:::
+:::

@@ -1,10 +1,14 @@
-// Verificações das fontes e do site gerado: node check-site.mjs [--strict] [--lab]
+// Verificações das fontes e do site gerado: node check-site.mjs [--strict] [--autoria]
 // Roda sem instalar nada. Os erros impedem a publicação; os avisos, não.
-//   --strict: os avisos também reprovam.
-//   --lab:    o laboratório, que não está no site público. Lê o site do perfil lab
-//             (_quarto-lab.yml), depois de `quarto render --profile lab --to html`, e
-//             confere só as páginas de laboratorio/: as fontes, também as do
-//             laboratório, e as outras páginas são conferidas sem --lab.
+//   --strict:  os avisos também reprovam.
+//   --autoria: o site de autoria, que não é publicado. Lê o site do perfil autoria
+//              (_quarto-autoria.yml), depois de `quarto render --profile autoria --to
+//              html`, e confere todas as páginas dele; das fontes, só as dos rascunhos
+//              (as outras são conferidas sem --autoria). Uma página de modelos/,
+//              apendice/ ou em-teste/ que o perfil não gerou é erro.
+//   Rascunhos: em rascunhos/ (fora do git, com o perfil rascunhos), todo erro vira
+//             aviso: um rascunho só precisa deixar o site de autoria ser gerado. Um
+//             applet de applets/rascunhos/ usado fora deles é erro.
 //   Fontes:   imagens que não existem, títulos usados como definições, TeX mal escrito,
 //             cor sem #, nomes do código na prosa (board, slider, handle, glider,
 //             state), blocos que saíram (questão E15; em 2026-11-25, os três de antes
@@ -17,9 +21,7 @@
 //   Fórmulas: as que ficaram em TeX, as que o KaTeX não desenha, caracteres que ele não
 //             conhece, página que carrega o KaTeX sem precisar dele.
 //   Cores:    cores de applet abaixo de 3:1 sobre o board; cores de teste nos capítulos.
-// Vem do livro-base, igual a menos dos comentários, desde a fase 8 do plano de migração
-// (antes, tests/verificar-site.mjs): a pasta do site vem de output-dir, e as regras de
-// pastas que o livro não tem (modelos/, apendice/) não acham nada. Uma mudança começa lá.
+// Veio do livro-base na fase 8 do plano de migração (antes, tests/verificar-site.mjs).
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -28,27 +30,28 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const strict = process.argv.includes('--strict');
-const lab = process.argv.includes('--lab');
+const autoria = process.argv.includes('--autoria');
 
-// A pasta do site é a de output-dir: docs/ e docs-lab/ aqui, que o GitHub Pages publica;
-// _site/ e _site-lab/ no livro-base.
+// A pasta do site é a de output-dir: docs/, que o GitHub Pages publica, e docs-autoria/.
 const outputDir = (file, fallback) => {
   const path = join(root, file);
   return (existsSync(path) && readFileSync(path, 'utf8').match(/^[ \t]+output-dir:[ \t]*["']?([^"'\s#]+)/m)?.[1]) || fallback;
 };
-const siteName = lab ? outputDir('_quarto-lab.yml', '_site-lab') : outputDir('_quarto.yml', '_site');
+const siteName = autoria ? outputDir('_quarto-autoria.yml', 'docs-autoria') : outputDir('_quarto.yml', 'docs');
 const site = join(root, siteName);
+
+// As pastas do site de autoria. Nenhuma página delas vai ao site público.
+const authoring = ['modelos', 'apendice', 'em-teste', 'rascunhos'];
 
 const errors = [];
 const warnings = [];
-// No laboratório, uma fórmula que o KaTeX não desenha é só listada: quem decide se ela
-// passa é o render (tools/prerender-math.ts), que aqui a deixa passar no laboratório: é o
-// experimento das setas de laboratorio/teste.qmd, com macros do MathJax, que o autor
-// mantém (fase 7 do plano de migração). No livro-base, o render para nela.
-const listed = [];
-const fail = (where, message) => errors.push(`${where}: ${message}`);
-const warn = (where, message) => warnings.push(`${where}: ${message}`);
 const rel = (path) => relative(root, path);
+// Num rascunho, o erro vale como aviso, na fonte (rascunhos/…) e na página
+// (docs-autoria/rascunhos/…): uma fórmula que o KaTeX não desenha, por exemplo, chega à
+// página e aparece em vermelho (tools/prerender-math.ts a deixa passar ali).
+const inDrafts = (where) => where.startsWith('rascunhos/') || where.startsWith(`${siteName}/rascunhos/`);
+const fail = (where, message) => (inDrafts(where) ? warnings : errors).push(`${where}: ${message}`);
+const warn = (where, message) => warnings.push(`${where}: ${message}`);
 
 function list(folder, extension) {
   if (!existsSync(folder)) return [];
@@ -67,14 +70,14 @@ const withoutComments = (text) => text.replace(/<!--[\s\S]*?-->/g, blank);
 // é quadro, o slider é faixa de valores, o handle é ponto livre, o glider é ponto restrito
 // e o state é estado. Os nomes de antes (ponto móvel, ponto deslizante) também não voltam.
 // "Ponto móvel" só vale onde o texto fala dos applets (modelos/, apendice/ e as páginas
-// da raiz): no texto didático, em capitulos/ e laboratorio/, é o ponto variável da
-// geometria analítica, e não o elemento do JSXGraph (o autor, em 2026-11-26).
+// da raiz): no texto didático, em capitulos/, em-teste/ e rascunhos/, é o ponto variável
+// da geometria analítica, e não o elemento do JSXGraph (o autor, em 2026-11-26).
 // O código fica de fora: cercas (também as recuadas ou abertas logo depois do `:` de
 // uma lista de definições, como no campo de uma ficha), `código`, atributos {…} (menos
 // o spoken, que se ouve), tags HTML e endereços de link. As quebras de linha ficam, para
 // o número da linha.
 const codeNames = /\b(?:boards?|sliders?|handles?|gliders?|states?)\b|\bpontos? (?:móve(?:l|is)|deslizantes?)\b/gi;
-const didactic = (file) => /^(?:capitulos|laboratorio)\//.test(rel(file));
+const didactic = (file) => /^(?:capitulos|em-teste|rascunhos)\//.test(rel(file));
 const movingPoint = /^pontos? móve(?:l|is)$/i;
 // O que o addStatus escreve é a descrição, a palavra do painel (questão E20, 2026-11-22):
 // "texto de estado" dividia a palavra com o state.
@@ -125,16 +128,19 @@ const oldSyntax = [
   [/^:{3,}\s*\{[^}\n]*?\.(?:quadro|controles|leitura)(?=[\s}])/gm, () => 'uma parte .quadro, .controles ou .leitura, de antes do livro-base: use []{.board name="..."}, []{.controls} ou [nome]{.live}'],
 ];
 
-// Os avisos do Quarto, de antes da decisão E3 do livro-base, saíram daqui na fase 7 do
-// plano de migração (de lá, em 2026-11-27): a folha dos blocos não os desenha, e um aviso
-// sairia com a aparência padrão do Quarto, fora do sistema dos blocos. Erro em toda fonte,
-// menos em modelos/ e apendice/, que o livro não tem.
+// Os avisos do Quarto, de antes da decisão E3 do livro-base, saíram na fase 7 do plano de
+// migração: a folha dos blocos não os desenha, e um aviso sairia com a aparência padrão do
+// Quarto, fora do sistema dos blocos. Erro em toda fonte, menos em modelos/ e apendice/,
+// que os mostram como "antes".
 const callout = /^:{3,}\s*\{[^}\n]*?\.(callout-[a-z]+)\b/gm;
 
 // ---------- Fontes ----------
 
-// Com --lab, nenhuma: as do laboratório estão nesta lista, conferidas sem --lab.
-const sources = lab ? [] : [join(root, 'index.qmd'), join(root, 'acessibilidade.qmd'), ...['capitulos', 'modelos', 'laboratorio', 'apendice'].flatMap((folder) => list(join(root, folder), '.qmd'))];
+// Sem --autoria, as do livro e as do site de autoria que estão no git; com --autoria, só
+// as dos rascunhos, que ficam fora do git e só existem no computador de quem escreve.
+const sources = autoria
+  ? list(join(root, 'rascunhos'), '.qmd')
+  : [join(root, 'index.qmd'), join(root, 'acessibilidade.qmd'), ...['capitulos', 'modelos', 'em-teste', 'apendice'].flatMap((folder) => list(join(root, folder), '.qmd'))];
 
 for (const file of sources.filter(existsSync)) {
   const text = withoutComments(readFileSync(file, 'utf8'));
@@ -178,26 +184,40 @@ for (const file of sources.filter(existsSync)) {
 
 // ---------- Site gerado ----------
 
-const pages = list(lab ? join(site, 'laboratorio') : site, '.html');
+// Com --autoria, todas as páginas do site de autoria: também as do livro, que ali levam o
+// trecho só de autoria da página inicial.
+const pages = list(site, '.html');
 if (pages.length === 0) {
-  if (lab) warn(`${siteName}/`, 'nenhuma página do laboratório: rode `quarto render --profile lab --to html` antes');
+  if (autoria) warn(`${siteName}/`, 'nenhuma página: rode `quarto render --profile autoria --to html` antes');
   else warn(`${siteName}/`, 'nenhuma página: rode `quarto render` antes');
 }
 
-// Cada arquivo de laboratorio/ tem a sua página no site do perfil lab. Sem ela, o
-// arquivo não está na lista de _quarto-lab.yml e nunca é gerado nem conferido. E, sem
-// --lab, nenhuma página do laboratório: elas não vão ao site público.
-if (lab && pages.length) {
-  for (const file of list(join(root, 'laboratorio'), '.qmd')) {
-    const page = join(site, relative(root, file).replace(/\.qmd$/, '.html'));
-    if (!existsSync(page)) fail(rel(file), 'página do laboratório que não foi gerada: ponha o arquivo em _quarto-lab.yml, na parte "Laboratório", e rode `quarto render --profile lab --to html`');
+// Cada arquivo de modelos/, apendice/ e em-teste/ tem a sua página no site de autoria. Sem
+// ela, o arquivo não está na lista de _quarto-autoria.yml e nunca é gerado nem conferido.
+// Um rascunho fora de _quarto-rascunhos.yml só é aviso, e só quando o site foi gerado com
+// os rascunhos. E, sem --autoria, nenhuma página dessas pastas: elas não vão ao site
+// público.
+if (autoria && pages.length) {
+  const withDrafts = existsSync(join(site, 'rascunhos'));
+  for (const folder of authoring) {
+    if (folder === 'rascunhos' && !withDrafts) continue;
+    for (const file of list(join(root, folder), '.qmd')) {
+      const page = join(site, relative(root, file).replace(/\.qmd$/, '.html'));
+      const profile = folder === 'rascunhos' ? '_quarto-rascunhos.yml, na parte "Rascunhos", e rode `quarto render --profile autoria,rascunhos --to html`' : '_quarto-autoria.yml e rode `quarto render --profile autoria --to html`';
+      if (!existsSync(page)) fail(rel(file), `página do site de autoria que não foi gerada: ponha o arquivo em ${profile}`);
+    }
   }
 }
-if (!lab) {
-  for (const page of list(join(site, 'laboratorio'), '.html')) fail(rel(page), 'página do laboratório no site público: ela entra só pelo perfil lab (_quarto-lab.yml)');
+if (!autoria) {
+  for (const folder of authoring) {
+    for (const page of list(join(site, folder), '.html')) errors.push(`${rel(page)}: página do site de autoria no site público: ela entra só pelo perfil autoria (_quarto-autoria.yml)`);
+  }
 }
 
-const appletFiles = new Set(existsSync(join(root, 'applets')) ? readdirSync(join(root, 'applets')).filter((name) => name.endsWith('.js')).map((name) => name.replace(/\.js$/, '')) : []);
+// Os applets: os de applets/ e, só nos rascunhos, os de applets/rascunhos/, com o nome
+// que o capítulo usa (name="rascunhos/vetor").
+const scripts = (folder, prefix = '') => (existsSync(join(root, folder)) ? readdirSync(join(root, folder)).filter((name) => name.endsWith('.js')).map((name) => prefix + name.replace(/\.js$/, '')) : []);
+const appletFiles = new Set([...scripts('applets'), ...scripts('applets/rascunhos', 'rascunhos/')]);
 const usedApplets = new Set();
 const withApplet = [];
 const chapterApplets = new Set();
@@ -232,7 +252,8 @@ for (const file of pages) {
   for (const m of html.matchAll(/<div\b[^>]*\bdata-applet="([^"]*)"[^>]*>/g)) {
     usedApplets.add(m[1]);
     withApplet.push(name);
-    if (rel(file).startsWith(`${siteName}/capitulos/`)) chapterApplets.add(m[1]);
+    if (/^(?:capitulos|em-teste)\//.test(relative(site, file))) chapterApplets.add(m[1]);
+    if (m[1].startsWith('rascunhos/') && !inDrafts(name)) errors.push(`${name}: applet de rascunho fora dos rascunhos: passe applets/${m[1]}.js para applets/, com os import do sistema em ../src/`);
     if (!appletFiles.has(m[1])) fail(name, `applet sem arquivo: applets/${m[1]}.js`);
     else if (!existsSync(join(site, 'applets', `${m[1]}.js`))) fail(name, `applets/${m[1]}.js não chegou ao site: confira resources, em _quarto.yml`);
     if (!/\saria-label="[^"]+"/.test(m[0])) fail(name, `applet sem spoken (o nome lido): ${m[1]}`);
@@ -311,7 +332,6 @@ function checkTex(code, displayMode, name) {
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const name = rel(file);
-  const inLab = rel(file).startsWith(`${siteName}/laboratorio/`);
 
   for (const m of html.matchAll(/(<span class="katex-display">)?<span class="katex">[\s\S]*?<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g)) {
     formulas++;
@@ -326,7 +346,7 @@ for (const file of pages) {
     // Sem os delimitadores \( \) e \[ \], que só o modo MathJax do Pandoc põe.
     const code = decode(m[2]).replace(/^\\\(([\s\S]*)\\\)$|^\\\[([\s\S]*)\\\]$/, '$1$2');
     const problem = checkTex(code, m[1] === 'display', name);
-    if (problem) (inLab ? listed : errors).push(`${name}: fórmula que o KaTeX não desenha, ${problem}`);
+    if (problem) fail(name, `fórmula que o KaTeX não desenha, ${problem}`);
     else fail(name, `fórmula em TeX, sem desenhar, "${code.trim().replace(/\s+/g, ' ').slice(0, 60)}": rode o render inteiro, com o post-render (tools/prerender-math.ts)`);
   }
 
@@ -348,8 +368,8 @@ for (const file of pages) {
     const href = decode(m[1]);
     if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href === '#') continue;
     const [path, fragment] = href.split('#');
-    // Um link para uma página que não está na lista do livro, como as do laboratório no
-    // site público, sai como link para o .qmd, e o Quarto copia o arquivo-fonte para o
+    // Um link para uma página que não está na lista do livro, como as do site de autoria
+    // no site público, sai como link para o .qmd, e o Quarto copia o arquivo-fonte para o
     // site, sem aviso: o link funciona, mas o leitor recebe o arquivo cru.
     if (/\.qmd$/i.test(path.split('?')[0])) {
       fail(rel(file), `link para um arquivo-fonte, que o Quarto copiou em vez de gerar a página: ${href}`);
@@ -364,9 +384,9 @@ for (const file of pages) {
 
 // ---------- Cores ----------
 
-// Com --lab, nada: o tema é o mesmo do site público. O tema é o que index.html carrega:
+// Com --autoria, nada: as cores são as do site público. O tema é o que index.html carrega:
 // a pasta do site guarda versões antigas de bootstrap-*.min.css entre renderizações.
-const themeLink = lab || !existsSync(join(site, 'index.html')) ? null : readFileSync(join(site, 'index.html'), 'utf8').match(/href="(site_libs\/bootstrap\/bootstrap-(?!dark-|icons)[^"]+\.css)"/)?.[1];
+const themeLink = autoria || !existsSync(join(site, 'index.html')) ? null : readFileSync(join(site, 'index.html'), 'utf8').match(/href="(site_libs\/bootstrap\/bootstrap-(?!dark-|icons)[^"]+\.css)"/)?.[1];
 const theme = themeLink && existsSync(join(site, themeLink)) ? join(site, themeLink) : null;
 if (theme) {
   const css = readFileSync(theme, 'utf8');
@@ -394,11 +414,12 @@ if (theme) {
     const ratio = contrast(value, board);
     if (ratio !== null && ratio < 3) warn('styles/tokens.scss', `--color-${role} (${value}) tem contraste ${ratio.toFixed(2)}:1 sobre o quadro; o mínimo é 3:1`);
   }
-} else if (pages.length && !lab) {
+} else if (pages.length && !autoria) {
   warn(`${siteName}/`, 'CSS do tema não encontrado; as cores não foram conferidas');
 }
 
-// Num capítulo, a cor de um applet vem de um role; as cores de teste ficam no laboratório.
+// Num capítulo (e em em-teste/, a caminho de um), a cor de um applet vem de um role; as
+// cores de teste ficam nos modelos e nos rascunhos.
 const testColor = /\bcolor:\s*['"][a-z-]+-(?:ds|oi|tb|tm|td|cb|d2)['"]/;
 for (const name of chapterApplets) {
   const source = join(root, 'applets', `${name}.js`);
@@ -412,9 +433,8 @@ for (const name of chapterApplets) {
 const unique = (items) => [...new Set(items)].map((item) => `  - ${item}`).join('\n');
 if (warnings.length) console.log(`Avisos (${warnings.length}):\n${unique(warnings)}\n`);
 if (errors.length) console.log(`Erros (${errors.length}):\n${unique(errors)}\n`);
-if (listed.length) console.log(`No laboratório, sem reprovar (${new Set(listed).size}):\n${unique(listed)}\n`);
 const failed = errors.length > 0 || (strict && warnings.length > 0);
-const what = lab ? 'Verificação do laboratório' : 'Verificação';
+const what = autoria ? 'Verificação do site de autoria' : 'Verificação';
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const summary = [count(pages.length, 'página', 'páginas'), count(formulas, 'fórmula', 'fórmulas'), count(usedApplets.size, 'applet usado', 'applets usados'), count(warnings.length, 'aviso', 'avisos')];
 console.log(failed ? `${what} falhou.` : `${what} concluída: ${summary.join(', ')}.`);

@@ -1,0 +1,114 @@
+# Combinação linear
+
+<!-- Exemplo da base. Reproduz, na sintaxe nova, o piloto que o livro-quarto teve até
+2026-11-22 (_interno/oficina/testes/piloto-combinacao-linear.qmd, apagado lá no branch
+capitulos-nao-publicados). Não é mais o piloto: o novo será um capítulo novo, escrito já
+no livro (_interno/livro-base/plano-de-migracao.md, seção "O piloto"). Instruções, rótulos e textos
+do applet continuam rascunhos. -->
+
+::: {.objective}
+Compreender o conceito de combinação linear de um conjunto finito  de vetores.
+Decompor um vetor como combinação linear a partir de dois vetores fixos.
+Antes de começar: produto de vetor por escalar e soma de vetores.
+:::
+
+::: {#def-modelo-combinacao-linear}
+## Combinação linear
+Dizemos que um vetor $\vec{w}$ é uma **combinação linear** de vetores $\vec{v}_1, \dots, \vec{v}_n$ se existem números reais $a_1, \dots, a_n$ tais que 
+     $$ \vec{w} = a_1\vec{v}_1 + \dots + a_n\vec{v}_n. $$
+:::
+
+INSERIR FIGURA. 
+
+::: {#prp-modelo-combinacao-linear-2-vetores}
+## Combinação linear de dois vetores
+
+Sejam $\vec{u}$ e $\vec{v}$ dois vetores não nulos  fixados do plano.  
+
+ 1. Se $\vec{u}  \nparallel \vec{v}$, então qualquer vetor $\vec{w}$ do plano deles é obtido de uma única maneira como **combinação linear** de $\vec{u}$ e $\vec{v}$, ou seja,
+existem um único $a\in \R$ e um único $b\in \R$ tais que 
+$$ \vec{w} = a\vec{u} + b\vec{v};$$  
+
+2. Se $\vec{u} \parallel \vec{v}$, então um vetor $\vec{w}$ do plano é **combinação linear** de $\vec{u}$ e $\vec{v}$ se, e somente se, $\vec{w} \parallel \vec{u}$ (o que equivale a $\vec{w} \parallel \vec{v}$).
+:::
+
+::::: {.applet name="linear-combination" spoken="Combinação linear de dois vetores, em três quadros"}
+
+::::  {} 
+[]{.board .float-right name="vectors" spoken="Primeiro quadro: os vetores u e v, com as duas extremidades arrastáveis"}
+
+1. No primeiro quadro, arraste as extremidades de $\vec{u}$ e de $\vec{v}$.
+2. No segundo quadro, mova as faixas de valores de $a$ e de $b$ e observe os vetores $a\vec{u}$, $b\vec{v}$ e $a\vec{u} + b\vec{v}.$
+3. No terceiro quadro, arraste as extremidades de $\vec{w}$: as retas paralelas a $\vec{u}$ e a $\vec{v}$ mostram como escrever $\vec{w} = a\vec{u} + b\vec{v}$.
+4. Ponha $\vec{u}$ e $\vec{v}$ na mesma direção, ou junte as duas extremidades de um deles, e veja o que o terceiro quadro responde. A extremidade arrastada se encaixa quando chega perto da direção do outro vetor ou da outra extremidade do mesmo vetor.
+
+::::
+
+
+:::: {}
+
+::: {}
+[]{.board name="combination" spoken="Segundo quadro: os vetores u, v, a·u, b·v e a·u + b·v, a partir de um mesmo ponto"}
+
+[]{.controls}
+
+$a\vec{u} + b\vec{v}$ é [sum]{.live}.
+:::
+
+::: {}
+[]{.board name="decomposition" spoken="Terceiro quadro: o vetor w, com as duas extremidades arrastáveis, e a decomposição w = a·u + b·v"}
+
+O terceiro quadro responde:
+[answer]{.live}
+
+:::
+
+::::
+
+:::::
+
+
+<!-- 
+
+::::: {.applet .column-page-right name="linear-combination" spoken="Combinação linear de dois vetores, em três quadros"}
+:::: {cols="2"}
+
+[]{.board name="vectors" spoken="Primeiro quadro: os vetores u e v, com as duas extremidades arrastáveis"}
+
+::: {}
+[]{.board name="combination" spoken="Segundo quadro: os vetores u, v, a·u, b·v e a·u + b·v, a partir de um mesmo ponto"}
+
+[]{.controls}
+:::
+
+::::
+
+:::: {cols="7fr 5fr" .middle}
+
+[]{.board name="decomposition" spoken="Terceiro quadro: o vetor w, com as duas extremidades arrastáveis, e a decomposição w = a·u + b·v"}
+
+::: {}
+O terceiro quadro responde:
+
+[answer]{.live}
+
+Enquanto isso, no segundo quadro, $a\vec{u} + b\vec{v}$ é [sum]{.live}.
+:::
+
+::::
+
+:::::
+
+ -->
+
+
+## O que conferir
+
+Os casos do terceiro quadro e como chegar a cada um:
+
+| Caso | Como chegar | O que aparece |
+|---|---|---|
+| $\vec{u}$ e $\vec{v}$ não são múltiplos | o applet como começa | as quatro paralelas, $a\vec{u}$, $b\vec{v}$ e $\vec{w} = 2\vec{u} + \vec{v}$ |
+| $\vec{u}$ e $\vec{v}$ múltiplos, $\vec{w}$ não | arrastar a extremidade de $\vec{v}$ até encaixar na direção de $\vec{u}$ | "Decomposição impossível" e uma reta tracejada pela origem de $\vec{w}$ |
+| $\vec{u}$, $\vec{v}$ e $\vec{w}$ múltiplos | depois, arrastar a extremidade de $\vec{w}$ até encaixar na reta tracejada | "Existem infinitas decomposições" |
+| $\vec{u}$ nulo, $\vec{v}$ não | juntar as extremidades de $\vec{u}$ | impossível, se $\vec{w}$ não é múltiplo de $\vec{v}$; senão, infinitas |

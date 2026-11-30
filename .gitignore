@@ -10,9 +10,18 @@ _quarto_internal_scss_error.scss
 _book/
 _site/
 docs/
-docs-lab/
+docs-autoria/
 /index.tex
 _interno/**/*.html
+
+
+# Os rascunhos: o texto e o applet em andamento, e a lista deles no menu, só no
+# computador de quem escreve (decisão 6 da fusão). O _metadata.yml da pasta vai para o
+# git: é o caminho do KaTeX, igual ao das outras pastas.
+/rascunhos/*
+!/rascunhos/_metadata.yml
+/applets/rascunhos/
+/_quarto-rascunhos.yml
 
 
 # macOS

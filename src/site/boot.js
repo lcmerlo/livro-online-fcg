@@ -1,6 +1,6 @@
 // Roda em toda página (filters/applet.lua o põe), e por isso é pequeno: uma página sem
-// applets e sem fórmulas comentadas não carrega mais nada além do painel de opções. Vem
-// do livro-base (src/site/boot.js). O painel de acessibilidade está em toda página desde
+// applets e sem fórmulas comentadas não carrega mais nada além do painel de opções. Veio
+// do livro-base. O painel de acessibilidade está em toda página desde
 // a fase 6 da migração (initSettings: os atalhos do Tab e o botão do cabeçalho); antes,
 // só se abria pelo botão de cada applet.
 

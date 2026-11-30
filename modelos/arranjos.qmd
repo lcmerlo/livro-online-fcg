@@ -1,21 +1,6 @@
----
-title: "Arranjos dos applets"
-subtitle: "Tamanho do quadro, centro, formato, colunas, texto ao lado e em volta, grupo, largura e expressões no texto"
-format:
-  html:
-    # linhas longas de código quebram em vez de rolar: o código inteiro fica
-    # visível também a 320 px
-    code-overflow: wrap
----
+# Arranjos
 
-<!-- Página de consulta dos arranjos dos applets: cada um funcionando, com o que se
-     escreve no capítulo. Vem de modelos/arranjos.qmd do livro-base (fase 5 da
-     migração), sem os links para os apêndices de lá. Ver com
-     quarto preview --profile lab (_quarto-lab.yml). O applet de todos os exemplos
-     é applets/scalar-multiple.js; a sintaxe, filters/applet.lua; os arranjos,
-     styles/applet.scss e a parte "Colunas" de styles/page.scss. -->
-
-Um applet aparece na página em **partes**: quadros, controles e expressões. O arquivo do applet diz *o que* se desenha; o capítulo diz *onde* cada parte fica, sempre com a mesma sintaxe, do caso mais simples ao mais rico. Cada arranjo está aqui funcionando, com o que se escreve; todos usam o mesmo applet, `scalar-multiple`, e só muda o que está em volta. Cada parte e cada opção, com o padrão, estão no guia editorial, §6, e no Apêndice B do `livro-base`, "Um applet no capítulo".
+Um applet aparece na página em **partes**: quadros, controles e expressões. O arquivo do applet diz *o que* se desenha; o capítulo diz *onde* cada parte fica, sempre com a mesma sintaxe, do caso mais simples ao mais rico. Cada arranjo está aqui funcionando, com o que se escreve; todos usam o mesmo applet, `scalar-multiple`, e só muda o que está em volta. Cada parte e cada opção, com o padrão, estão em [Um applet no capítulo](../apendice/autoria-de-capitulos.qmd#applet-no-capitulo), no Apêndice B.
 
 ## O caso mais simples
 
@@ -65,7 +50,7 @@ Se o capítulo escreve algum quadro, aparecem só os quadros escritos. Se ele n�
 
 A altura segue a região que o applet mostra, com a mesma escala nos dois eixos. `ratio` pede outro formato, com as escalas livres (a de $x$ pode ser diferente da de $y$), como num gráfico de função. Num celular, esse quadro tem uma altura mínima, para não virar uma faixa fina demais para ler.
 
-Quadros de um applet que mostram o mesmo plano, como os três da combinação linear do `livro-base`, têm a mesma escala em qualquer arranjo: um quadro estreito mostra menos plano, e não vetores menores. Quem decide isso é o applet; no capítulo, nada muda.
+Quadros de um applet que mostram o mesmo plano, como os três de [Combinação linear](combinacao-linear.qmd), têm a mesma escala em qualquer arranjo: um quadro estreito mostra menos plano, e não vetores menores. Quem decide isso é o applet; no capítulo, nada muda.
 
 ::: {.applet name="scalar-multiple" spoken="Exemplo: quadro largo e baixo"}
 []{.board name="plane" ratio="3 / 1"}
@@ -217,30 +202,4 @@ No applet acima, [$\vec{u}$]{.mark-given} é dado, [$a\vec{u}$]{.mark-result} é
 [$a\vec{u}$]{.mark-result} é o resultado e,
 ao marcar a caixa, a [reta de $\vec{u}$]{.mark-support}
 aparece como apoio.
-```
-
-## Num capítulo: entre a instrução e a pergunta {#interacao}
-
-No capítulo, a instrução vem num parágrafo logo antes do applet, e a pergunta, logo depois, sem bloco em volta: o applet já se apresenta (guia editorial, §6). Qualquer arranjo desta página vale aí.
-
-Arraste a ponta de $\vec{u}$ e mova a faixa de valores de $a$.
-
-::: {.applet name="scalar-multiple" spoken="Exemplo: entre a instrução e a pergunta"}
-[]{.board .center name="plane" width="18rem"}
-
-[]{.controls .center}
-:::
-
-Para que valor de $a$ o vetor $a\vec{u}$ tem o sentido oposto ao de $\vec{u}$ e o dobro do comprimento dele?
-
-```markdown
-Arraste a ponta de $\vec{u}$ e mova a faixa de valores de $a$.
-
-::: {.applet name="scalar-multiple" spoken="Múltiplo de um vetor"}
-[]{.board .center name="plane" width="18rem"}
-
-[]{.controls .center}
-:::
-
-Para que valor de $a$ o vetor $a\vec{u}$ tem o sentido oposto ao de $\vec{u}$ e o dobro do comprimento dele?
 ```

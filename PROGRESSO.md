@@ -146,7 +146,7 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
 - [x] 1. O `arquitetura.md` no Apêndice A: o que entra, as correções de fato, as receitas como
   links, sem os diagramas Mermaid; o `arquitetura.md` fica com uma linha que aponta para o A.
   Testes: `check-site.mjs --autoria` depois do render do site de autoria.
-- [ ] 2. O `guia-editorial.md` no Apêndice B: as divergências como respondidas, o que só está no
+- [x] 2. O `guia-editorial.md` no Apêndice B: as divergências como respondidas, o que só está no
   guia, a seção "Antes de dar por pronto"; o `guia-editorial.md` fica com uma linha que aponta
   para o B. Testes: os mesmos da etapa 1.
 - [ ] 3. As citações: `AGENTS.md`, `README.md` (com o erro do "§7"), instruções do Copilot,
@@ -180,3 +180,15 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
   prosa viraram "quadro(s)" em três frases (os boards se redesenham, o toque, a depuração). O
   Apêndice B ganhou a âncora `{#capitulo-novo}`, para o link do A. `check-site.mjs --autoria`
   sem avisos novos.
+
+- Etapa 2, para mostrar ao autor no pull request (texto didático decorrente das respostas):
+  (a) na estrutura do tópico, "objetivo, pré-requisitos" saíram do núcleo, que diz agora "o
+  objetivo e os pré-requisitos ficam no objetivo do capítulo" (Divergência 1); (b) o "objetivo
+  breve" que o guia pedia em cada applet saiu, porque o modelo de capítulo não o tem
+  (Divergência 2); (c) os exemplos ganharam o nome em negrito e a pergunta: em "O caso mais
+  simples", "O que acontece com $a\vec{u}$ quando $a$ é negativo?", e no esqueleto o marcador
+  "Uma pergunta sobre o que se vê no applet.".
+- Etapa 2, forma: as macros numa tabela só (a do guia), na seção nova "As macros" (`#macros`),
+  no lugar das três definições e da lista do B; o §7 do guia (acessibilidade e telas) virou uma
+  frase em "Antes de dar por pronto"; as referências aos Princípios entram como "(§N)" no texto.
+  `check-site.mjs --autoria` sem avisos novos.

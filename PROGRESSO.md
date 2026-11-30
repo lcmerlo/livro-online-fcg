@@ -141,7 +141,7 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
 
 ## Etapas
 
-- [ ] 0. O branch, este arquivo e a referência do `docs/` da `main` (com a medida dos testes do
+- [x] 0. O branch, este arquivo e a referência do `docs/` da `main` (com a medida dos testes do
   navegador antes das mudanças).
 - [ ] 1. O `arquitetura.md` no Apêndice A: o que entra, as correções de fato, as receitas como
   links, sem os diagramas Mermaid; o `arquitetura.md` fica com uma linha que aponta para o A.
@@ -162,5 +162,13 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
   (`livro-base-nova-arquitetura` diz que falta o PR 3).
 
 ## Medidas e referências
+
+- Referência do `docs/` da `main` (`1dab294`), gerada em 2026-11-30: na pasta temporária da
+  sessão (`scratchpad/docs-ref/`). Se ela sumir, refazer com um `git worktree` da `1dab294`; a
+  data de `index.html` muda se o render for em outro dia.
+- Na `main`, neste computador (2026-11-30): testes de unidade 90 de 90; `check-site.mjs` sem
+  avisos (2 páginas); `--autoria` com 20 páginas e 1 aviso, num rascunho
+  (`rascunhos/vetores-definicao-geometrica.qmd:41`, título de definição); testes do navegador
+  84 de 84 em 332 s.
 
 ## Decisões e achados

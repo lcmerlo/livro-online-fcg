@@ -211,3 +211,6 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
   vírgula e "seção", ou de parêntese, e o título entre aspas retas ou curvas). Fora: `decisoes.md`, `_interno/livro-base/`,
   `_interno/oficina/`, os rascunhos, o gerado e o próprio arquivo do teste. Todas as citações
   de hoje passam (as de `_interno/livro-base/` também, mas não são conferidas).
+- Etapa 5: `check-site.mjs` sem `--autoria` (que confere as fontes de `apendice/`) avisou
+  `\color{993300}` no exemplo do B, vindo do guia, onde o verificador não olhava: a frase passou
+  a "Sem o `#`, só o KaTeX aplica a cor". Lição: rodar as duas verificações a cada etapa.

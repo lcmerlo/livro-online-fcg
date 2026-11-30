@@ -295,7 +295,7 @@ Números
 :   Com ponto decimal, `1.5`, e as coordenadas separadas por vírgula, `(2.5, 3)`: convenção provisória, a reavaliar (`_interno/diretrizes/pendencias.md`, §2). Nas expressões dos applets, um número da malha dos décimos sai como fração, $\tfrac{3}{2}$ (escolha ainda a confirmar, questão E7).
 
 Cor numa fórmula
-:   A cor não pode ser o único modo de distinguir termos numa fórmula: com `\color`, diga o sentido também no texto. Cores hexadecimais são escritas com `#`: `\color{#993300}`, forma que vale em qualquer motor de fórmulas. O KaTeX também aplica `\color{993300}`, mas o MathJax não; `\color[HTML]{993300}` produz erro nos dois (testado no KaTeX em 05/11/2026 e no MathJax em 04/10/2026).
+:   A cor não pode ser o único modo de distinguir termos numa fórmula: com `\color`, diga o sentido também no texto. Cores hexadecimais são escritas com `#`: `\color{#993300}`, forma que vale em qualquer motor de fórmulas. Sem o `#`, só o KaTeX aplica a cor, e o MathJax não; `\color[HTML]{993300}` produz erro nos dois (testado no KaTeX em 05/11/2026 e no MathJax em 04/10/2026).
 
 ### As macros {#macros}
 

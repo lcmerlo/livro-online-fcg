@@ -17,11 +17,11 @@ Este documento cita um "relatório revisto", uma "versão revista", uma "revisã
 | § | Passagem | Em `relatorio-design-pedagogico-26-05-14.qmd` |
 |---|---|---|
 | 20 | Limitar a stack e atribuir funções distintas às ferramentas | Sim (comparação JSXGraph, GeoGebra, CindyJS e Desmos) |
-| 33 | Contraste, teclado e conteúdo dinâmico como requisitos | Sim |
+| 32 | Contraste, teclado e conteúdo dinâmico como requisitos | Sim |
 | 22 | Proposta de três blocos | Não encontrada |
-| 32 | Problemas de rolagem e toque em applets | Não encontrada |
-| 40 | Testes tecnológicos, pilotagem e avaliação de dados | Não encontrada |
-| 41 | Telemetria | Não encontrada |
+| 31 | Problemas de rolagem e toque em applets | Não encontrada |
+| 39 | Testes tecnológicos, pilotagem e avaliação de dados | Não encontrada |
+| 40 | Telemetria | Não encontrada |
 
 As passagens sem correspondência remetem, provavelmente, a uma versão revista do relatório que não está no repositório. Até que essa versão seja localizada e versionada, elas valem como registro de contexto, não como referência verificável.
 

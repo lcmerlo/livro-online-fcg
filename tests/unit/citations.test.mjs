@@ -5,9 +5,17 @@
 // é o título de uma seção do apêndice, ou o do próprio apêndice: uma seção renomeada faz
 // o teste falhar até as citações acompanharem.
 //
+// O mesmo vale para as seções numeradas das diretrizes técnicas, dos Princípios e das
+// pendências, citadas como "§N" com o nome do documento: "diretrizes, §4.5", "§22 dos
+// Princípios", "`pendencias.md`, §6". O teste confere que cada número citado é o de um título
+// numerado do documento ("## 4. Applets", "### 4.5 Como se escreve…").
+//
 // Ficam de fora os registros, que não se reescrevem (`_interno/diretrizes/decisoes.md` e
 // os do livro-base, congelados), os capítulos antigos (`_interno/oficina/`), os rascunhos,
-// fora do git, e o que é gerado ou vem de fora.
+// fora do git, e o que é gerado ou vem de fora. Ficam sem conferência os "§N" que não dizem
+// o documento: os do Apêndice B e de `modelos/esqueleto.qmd`, como "(§23, §35)", que pela
+// convenção do Apêndice B são dos Princípios; os da tabela do Apêndice A que compara o
+// sistema do livro-base com as diretrizes; e as citações internas de cada texto.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
@@ -44,7 +52,9 @@ function walk(folder) {
 // retas ou curvas.
 const citation = /Apêndice ([A-Z])(?:, (?:seção )?| \()["“]([^"”\n]+)["”]/g;
 
-const citations = walk('').flatMap((file) =>
+const files = walk('');
+
+const citations = files.flatMap((file) =>
   [...read(file).matchAll(citation)].map((m) => ({ file, letter: m[1], title: m[2] })),
 );
 
@@ -58,5 +68,56 @@ test('cada "Apêndice X, "Título"" citado é o título de uma seção do apênd
   const wrong = citations
     .filter(({ letter, title }) => !titles.get(letter)?.has(title))
     .map(({ file, letter, title }) => `${file}: Apêndice ${letter}, "${title}"${letters.has(letter) ? ` não é um título de ${letters.get(letter)}` : ': não há esse apêndice'}`);
+  assert.deepEqual(wrong, []);
+});
+
+// As seções numeradas: "§N" ou "§N.M", sozinhas ou em sequência ("§5, §22", "§1.2 e §1.3").
+const sections = String.raw`§\d+(?:\.\d+)?(?:(?:, | e )§\d+(?:\.\d+)?)*`;
+
+// Cada documento, com o que vem antes do "§" ("diretrizes, ", "Princípios ") ou depois
+// (" das diretrizes"). O caminho, quando vem, fica antes do nome do arquivo e não muda nada.
+const documents = [
+  {
+    name: 'diretrizes técnicas',
+    file: '_interno/diretrizes/diretrizes-tecnicas.md',
+    before: 'diretrizes(?: técnicas|-tecnicas\\.md`?)?, ',
+    after: ' das diretrizes',
+  },
+  {
+    name: 'Princípios',
+    file: '_interno/diretrizes/Princípios e Especificações Operacionais-26-10-03.md',
+    before: 'Princípios,? ',
+    after: ' dos Princípios',
+  },
+  {
+    name: 'pendências',
+    file: '_interno/diretrizes/pendencias.md',
+    before: 'pendencias\\.md`?, ',
+  },
+];
+
+// Os números dos títulos numerados de um documento: "4" de "## 4. Applets", "4.5" de
+// "### 4.5 Como se escreve um applet hoje".
+function sectionsOf(file) {
+  return new Set([...titlesOf(file)].map((title) => title.match(/^\d+(?=\.\s)|^\d+\.\d+(?=\s)/)?.[0]).filter(Boolean));
+}
+
+const sectionCitations = documents.flatMap((doc) => {
+  const pattern = new RegExp(`(?:${doc.before})(${sections})${doc.after ? `|(${sections})${doc.after}` : ''}`, 'g');
+  return files.flatMap((file) =>
+    [...read(file).matchAll(pattern)].flatMap((m) =>
+      [...(m[1] ?? m[2]).matchAll(/§(\d+(?:\.\d+)?)/g)].map((n) => ({ file, doc, number: n[1] })),
+    ),
+  );
+});
+
+test('cada "§N" citado com o nome das diretrizes, dos Princípios ou das pendências é um título numerado do documento', () => {
+  for (const doc of documents) {
+    assert.ok(sectionCitations.some((c) => c.doc === doc), `nenhuma citação de ${doc.name} encontrada: o padrão de busca mudou?`);
+  }
+  const numbers = new Map(documents.map((doc) => [doc, sectionsOf(doc.file)]));
+  const wrong = sectionCitations
+    .filter(({ doc, number }) => !numbers.get(doc).has(number))
+    .map(({ file, doc, number }) => `${file}: ${doc.name}, §${number} não é um título numerado de ${doc.file}`);
   assert.deepEqual(wrong, []);
 });

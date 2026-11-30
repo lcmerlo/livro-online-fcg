@@ -300,7 +300,7 @@ Nomes, origem e pontos de referência usam a cor do texto. Erro ou contraexemplo
 ## Verificação {#verificacao}
 
 `node --test "tests/unit/*.test.mjs"`
-:   Confere as contas, os formatos, os valores exatos, as 82 cores, as macros e as contas das fórmulas comentadas. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado nos [elementos novos](autoria-de-applets.qmd#elementos-novos) do Apêndice C, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](applets.qmd) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria, as funções que pede e as páginas que o põem. Não lê os rascunhos. Só precisa do Node.
+:   Confere as contas, os formatos, os valores exatos, as 82 cores, as macros e as contas das fórmulas comentadas. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado nos [elementos novos](autoria-de-applets.qmd#elementos-novos) do Apêndice C, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](applets.qmd) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria, as funções que pede e as páginas que o põem. Confere ainda as citações (`citations.test.mjs`): cada seção de apêndice citada pelo nome existe, e cada "§N" citado com o nome das diretrizes técnicas, dos Princípios ou das pendências é um título numerado do documento. Não lê os rascunhos. Só precisa do Node.
 
 `quarto render --to html`
 :   Gera o site e, com `tools/prerender-math.ts`, confere cada fórmula.

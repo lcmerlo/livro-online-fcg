@@ -29,7 +29,7 @@ JSXGraph
 :   A biblioteca de geometria dinâmica dos applets.
 
 Elemento
-:   O que `board.create(tipo, pais, atributos)` cria no JSXGraph. Os elementos novos do livro (`handle`, `vector`…) ficam em `src/elements/`.
+:   O que `board.create(type, parents, attributes)` cria no JSXGraph: o tipo, os pais e os atributos. Os elementos novos do livro (`handle`, `vector`…) ficam em `src/elements/`.
 
 KaTeX
 :   A biblioteca que desenha as fórmulas. As do texto são desenhadas quando o site é gerado; o KaTeX só vai ao navegador quando um applet o pede.

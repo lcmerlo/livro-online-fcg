@@ -9,7 +9,7 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 - **Fundamentais:** uma lista curta (diretrizes, §1.3). Ninguém faz diferente sem decisão do autor. Se uma delas atrapalha, proponha mudá-la; não a contorne.
 - **Provisórias:** todo o resto, pela regra "siga ou explique". Vale por padrão; se atrapalhar o que foi pedido, faça diferente e explique o porquê no commit e na resposta. Um desvio que se repete vira proposta de mudar a regra.
 - **Código que funciona:** não mexa sem pedido, a menos que a mudança mostre ganho real (diretrizes, §1.6).
-- As diretrizes dizem o quê e o porquê; o como (medidas, nomes de funções, valores) fica no código, e o `arquitetura.md` diz onde. Não acrescente detalhes de implementação às diretrizes.
+- As diretrizes dizem o quê e o porquê; o como (medidas, nomes de funções, valores) fica no código, e o Apêndice A (`apendice/organizacao.qmd`) diz onde. Não acrescente detalhes de implementação às diretrizes.
 
 ## Os capítulos antigos
 
@@ -53,7 +53,7 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 
 - Os applets são JSXGraph. Os applets GeoGebra são inspiração, não modelo: reescreva-os do zero em JSXGraph nativo, sem rastros do GeoGebra (nomes, ids, textos, cores, pixels, ordem de construção, funções de conversão).
 - Expressões do GeoGebra usadas pelo autor num pedido são lidas pela intenção e escritas em JSXGraph. Imite o GeoGebra só se o autor pedir explicitamente.
-- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (`guia-editorial.md`, §6). Ele nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E, conferido por `tests/unit/catalog.test.mjs`).
+- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (Apêndice B, "Um applet no capítulo"). Ele nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E, conferido por `tests/unit/catalog.test.mjs`).
 - **Nomes novos seguem `_interno/glossario.md`:** função com verbo, `add…` quando põe uma parte na página e `make…` quando constrói sem pôr (`addBoard`, `makeState`); objeto ou valor com substantivo. `create`, `use`, `set`/`get` e `describe` já têm dono no JSXGraph, no React e nos testes. Antes de dar um nome, procure a ideia no glossário; depois, registre o nome lá.
 - Garantias e ficha de aceitação: `diretrizes-tecnicas.md`, §4. Lista dos applets a reescrever: `_interno/diretrizes/pendencias.md`, §5.
 

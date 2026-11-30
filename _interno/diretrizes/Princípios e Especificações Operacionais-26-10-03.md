@@ -27,9 +27,9 @@ As passagens sem correspondência remetem, provavelmente, a uma versão revista 
 
 Documentos relacionados (nesta pasta, salvo indicação):
 
-- `guia-editorial.md`: orientações curtas para quem escreve capítulos (§36);
+- o Apêndice B, "Guia de autoria de capítulos" (`apendice/autoria-de-capitulos.qmd`, no site de autoria): orientações curtas para quem escreve capítulos (§36);
 - `diretrizes-tecnicas.md`: como desenvolver o livro e como tomar e aplicar decisões; traz o mapa de todos os documentos e o que fazer quando eles divergem;
-- `arquitetura.md`, `decisoes.md` e `pendencias.md`: o projeto como é hoje, o que foi decidido e o que está em aberto;
+- o Apêndice A, "Organização do material" (`apendice/organizacao.qmd`), `decisoes.md` e `pendencias.md`: o projeto como é hoje, o que foi decidido e o que está em aberto;
 - `relatorio-design-pedagogico-26-05-14.qmd` e `biblioteca-estruturas-site-diretrizes.qmd`, em `_interno/referencia/`: material de apoio anterior a este documento, mantido como referência.
 
 # Parte 1 — Princípios

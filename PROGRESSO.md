@@ -149,7 +149,7 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
 - [x] 2. O `guia-editorial.md` no Apêndice B: as divergências como respondidas, o que só está no
   guia, a seção "Antes de dar por pronto"; o `guia-editorial.md` fica com uma linha que aponta
   para o B. Testes: os mesmos da etapa 1.
-- [ ] 3. As citações: `AGENTS.md`, `README.md` (com o erro do "§7"), instruções do Copilot,
+- [x] 3. As citações: `AGENTS.md`, `README.md` (com o erro do "§7"), instruções do Copilot,
   `diretrizes-tecnicas.md` (§1.5 e as referências "guia, §N"), `pendencias.md`, os Princípios
   (linhas 30 e 32), os comentários do código e dos modelos, `tests/`; o Apêndice D, "Cores"; uma
   linha em `decisoes.md`. Procurar o termo antigo com `git grep`.
@@ -192,3 +192,16 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
   no lugar das três definições e da lista do B; o §7 do guia (acessibilidade e telas) virou uma
   frase em "Antes de dar por pronto"; as referências aos Princípios entram como "(§N)" no texto.
   `check-site.mjs --autoria` sem avisos novos.
+
+- O commit da etapa 1 deixou um teste de unidade reprovado (`names.test.mjs`, "os applets e os
+  textos não usam os nomes trocados": o termo "Elemento" do A trazia
+  `board.create(tipo, pais, atributos)`, e o teste pede os nomes em inglês); corrigido no commit
+  seguinte (`55e5a4d`). Lição: rodar os testes de unidade a cada etapa, não só o `check-site`.
+- Etapa 3: as instruções do Copilot não citavam os dois arquivos (nada a mudar); `tests/` e os
+  comentários do código também não, fora `modelos/esqueleto.qmd`. O Apêndice D já mandava ao A,
+  "Cores", que agora tem o modelo e as regras. Ficam como estão: `decisoes.md` e os registros
+  congelados de `_interno/livro-base/`, e a frase dos Princípios (§36, linha 529) que pede "um
+  guia editorial curto", que é um princípio, e não uma citação do arquivo. Em
+  `_interno/referencia/biblioteca-estruturas-site-diretrizes.qmd`, o aviso do início mandava ao
+  `guia-editorial.md` e aos modelos de `laboratorio/`, que já não existia: passou ao Apêndice B
+  e a `modelos/`.

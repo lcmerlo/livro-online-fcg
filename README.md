@@ -6,7 +6,7 @@ Livro interativo online de **Fundamentos de Cálculo e Geometria - FCG**,  desen
 Em desenvolvimento. O site publicado leva o aviso "Material em construção". Os capítulos estão sendo escritos do zero. Os de antes saíram do site em 2026-11-22 e ficam em `_interno/oficina/nao-publicados/`, como modelo, sem conferência (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.4).
 
 ## Componentes de um capítulo
-Repertório, não roteiro obrigatório: cada capítulo usa os componentes de que precisa, na ordem que o conteúdo pedir (ver `_interno/diretrizes/guia-editorial.md`).
+Repertório, não roteiro obrigatório: cada capítulo usa os componentes de que precisa, na ordem que o conteúdo pedir (ver o Apêndice B, "O esqueleto de um capítulo", no site de autoria).
 
 Objetivo
 Pré-requisitos
@@ -48,7 +48,7 @@ src/elements/ 	- Os elementos novos do JSXGraph: handle, vector, marcas
 src/math/ 		- Contas e escrita de números, sem desenho
 applets/ 		- Um arquivo por applet; o nome do arquivo é o nome usado no capítulo, e cada um tem uma ficha no Apêndice E; applets/rascunhos/, fora do git, os dos rascunhos
 tests/ 			- As verificações: testes de unidade (tests/unit/, também o catálogo dos applets e as regras dos nomes), as fontes e o site gerado (tests/check-site.mjs) e o site de autoria no Chrome (tests/browser.mjs, com o Playwright e o axe-core de tests/package.json)
-math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: guia editorial, §4)
+math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: Apêndice B, "As macros")
 tools/prerender-math.ts - Desenha as fórmulas depois do render (post-render em '_quarto.yml'): as páginas não levam o KaTeX ao navegador; os applets o carregam quando precisam
 tools/sidebar-sections.ts - Depois do render, põe as seções de cada capítulo no menu lateral (não há coluna "Neste capítulo")
 filters/ 		- Filtros Lua: as macros (macros.lua), os blocos (blocks.lua: objetivo, observação, dicas e soluções em abas), as fórmulas comentadas (annotations.lua) e os applets (applet.lua, que também põe o script de toda página)
@@ -60,7 +60,7 @@ apendice/ 		- As instruções para quem escreve, Apêndices A a F: organização
 vendor/ 		- KaTeX, JSXGraph, fontes e um recorte da fonte de ícones, copiados para que o site não dependa de outro servidor (versões e licenças em vendor/VERSIONS.md)
 docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-autoria/ 	- Site de autoria (não versionado nem publicado)
-_interno/ 		- Material interno fora do livro: diretrizes/ (princípios, guia editorial, diretrizes técnicas, decisões, pendências, mapa arquitetural), glossario.md (os nomes do código), livro-base/ (os registros do livro-base, congelados), referencia/ (material anterior aos princípios, que não orienta o trabalho atual) e oficina/ (nao-publicados/ com capítulos ainda fora do índice do livro, referências)
+_interno/ 		- Material interno fora do livro: diretrizes/ (princípios, diretrizes técnicas, decisões, pendências), glossario.md (os nomes do código), livro-base/ (os registros do livro-base, congelados), referencia/ (material anterior aos princípios, que não orienta o trabalho atual) e oficina/ (nao-publicados/ com capítulos ainda fora do índice do livro, referências)
 .github/workflows/publish.yml - Verifica cada push na main e cada pull request (testes de unidade, render, check-site.mjs, também no site de autoria, e browser.mjs, que não roda de novo num conteúdo já aprovado); depois de um push na main, publica no GitHub Pages só se tudo passar
 AGENTS.md 		- Resumo das diretrizes para assistentes de IA
 
@@ -79,9 +79,9 @@ quarto render --profile autoria --to html e node tests/check-site.mjs --autoria 
 
 Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E). Os applets GeoGebra dos capítulos de antes ficam em `_interno/oficina/nao-publicados/`, como modelo; um capítulo novo que pedir um deles o ganha reescrito (lista em `_interno/diretrizes/pendencias.md`, §5).
 
-- Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): `_interno/diretrizes/guia-editorial.md`, §6, e a página Arranjos dos modelos, no site de autoria.
+- Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Apêndice B, "Um applet no capítulo", e a página Arranjos dos modelos, no site de autoria.
 - O que cada applet garante, como é aceito e por quê: `_interno/diretrizes/diretrizes-tecnicas.md`, §4.
-- Como criar um applet, passo a passo: `_interno/diretrizes/arquitetura.md`, §7.
+- Como criar um applet, passo a passo: Apêndice C, "Um applet novo", no site de autoria.
 
 ## Versionamento e Repositório Remoto - Git e GitHub
 

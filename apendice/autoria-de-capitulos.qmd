@@ -52,7 +52,7 @@ Macro
 | `applets/` | um arquivo por applet, com o nome usado no capítulo; as primeiras linhas dizem as partes dele (os quadros e as expressões), com os nomes que o capítulo usa |
 | `src/`, `filters/`, `styles/`, `tools/`, `vendor/` | código: não é preciso abri-los para escrever |
 
-## Um capítulo novo
+## Um capítulo novo {#capitulo-novo}
 
 1. **Copie o modelo.** `modelos/capitulo.qmd` para `rascunhos/`, com outro nome, e apague o que não precisar; troque os rótulos, que nos modelos começam por `modelo-` (num capítulo, nunca). O [modelo de capítulo](../modelos/capitulo.qmd) mostra todos os blocos funcionando, e cada um tem uma forma só; o [esqueleto](../modelos/esqueleto.qmd) traz as quatro ênfases do §22 dos Princípios, com colchetes para preencher.
 2. **Liste o rascunho** em `_quarto-rascunhos.yml`, fora do git, na parte "Rascunhos". Um rascunho só precisa deixar o site de autoria ser gerado: os outros problemas são avisos. Pronto para o livro, ele passa a `em-teste/` (e a `_quarto-autoria.yml`), onde todas as verificações valem; aprovado, a `capitulos/`, com a linha em `chapters`, no `_quarto.yml`. As três pastas ficam no mesmo nível: os caminhos das imagens não mudam.

@@ -143,7 +143,7 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
 
 - [x] 0. O branch, este arquivo e a referência do `docs/` da `main` (com a medida dos testes do
   navegador antes das mudanças).
-- [ ] 1. O `arquitetura.md` no Apêndice A: o que entra, as correções de fato, as receitas como
+- [x] 1. O `arquitetura.md` no Apêndice A: o que entra, as correções de fato, as receitas como
   links, sem os diagramas Mermaid; o `arquitetura.md` fica com uma linha que aponta para o A.
   Testes: `check-site.mjs --autoria` depois do render do site de autoria.
 - [ ] 2. O `guia-editorial.md` no Apêndice B: as divergências como respondidas, o que só está no
@@ -172,3 +172,11 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
   84 de 84 em 332 s.
 
 ## Decisões e achados
+
+- Etapa 1: a legenda da árvore das pastas (✏️ ⚙️ 🏭 🔒) virou texto e linhas na tabela do
+  Apêndice A, e não emojis, que o leitor de tela lê como "lápis", "fábrica"…; o diagrama das
+  cores virou uma frase ("O caminho de uma cor"); "Mudar uma cor" e "Testar cores num applet"
+  ficaram dentro de "Cores", e as outras receitas numa seção "Receitas". Os nomes do código na
+  prosa viraram "quadro(s)" em três frases (os boards se redesenham, o toque, a depuração). O
+  Apêndice B ganhou a âncora `{#capitulo-novo}`, para o link do A. `check-site.mjs --autoria`
+  sem avisos novos.

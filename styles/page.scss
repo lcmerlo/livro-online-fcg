@@ -136,6 +136,19 @@ dt code:not(.sourceCode),
   overflow-wrap: anywhere;
 }
 
+// Um bloco de código num item de lista: o Quarto dá o fundo ao bloco e, de novo, ao código
+// dentro dele (li code.sourceCode, feito para o código no meio da frase); o fundo dobrado
+// tira contraste das cores do código.
+li div.sourceCode code.sourceCode {
+  background-color: transparent;
+}
+
+// Um endereço escrito por extenso (<https://…>) quebra a linha quando não cabe: a 320 px,
+// com o texto maior, ele alargaria a página.
+main a {
+  overflow-wrap: break-word;
+}
+
 // O ícone de link que o Quarto põe no fim de cada título vem colado à última palavra,
 // sem espaço, e não podia ir para a linha de baixo: a 320 px, ele passava da borda.
 // Como inline-block, ele desce sozinho quando não cabe.

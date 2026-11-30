@@ -66,7 +66,7 @@ as questões D1–D10 do `livro-base`.
 8. **Princípios** (`_interno/diretrizes/Princípios e Especificações Operacionais-26-10-03.md`,
    linhas 30 e 32, a lista dos documentos): `guia-editorial.md` e `arquitetura.md` trocados
    pelos Apêndices B e A.
-9. **Teste de unidade das citações:** confere que cada `Apêndice X, "Título"` dos arquivos
+9. **Teste de unidade das citações:** confere que cada citação de um apêndice pelo título (a letra e o título entre aspas) dos arquivos
    Markdown e dos comentários corresponde a um título que existe.
 
 Decididas no diagnóstico, sem pergunta: a **Divergência 5** (técnica) fica como no guia, §8:
@@ -153,7 +153,7 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
   `diretrizes-tecnicas.md` (§1.5 e as referências "guia, §N"), `pendencias.md`, os Princípios
   (linhas 30 e 32), os comentários do código e dos modelos, `tests/`; o Apêndice D, "Cores"; uma
   linha em `decisoes.md`. Procurar o termo antigo com `git grep`.
-- [ ] 4. O teste de unidade das citações `Apêndice X, "Título"`.
+- [x] 4. O teste de unidade das citações dos apêndices pelo título.
 - [ ] 5. Antes do pull request: as verificações de "Ao terminar" (com os testes do navegador e
   o tempo deles, comparado com o da etapa 0) e a comparação do `docs/` com a referência (deve
   sair idêntico); levar ao `_interno/` o que este arquivo tiver de útil e apagá-lo num commit;
@@ -205,3 +205,9 @@ O `decisoes.md` e os registros congelados (`_interno/livro-base/`) não se reesc
   `_interno/referencia/biblioteca-estruturas-site-diretrizes.qmd`, o aviso do início mandava ao
   `guia-editorial.md` e aos modelos de `laboratorio/`, que já não existia: passou ao Apêndice B
   e a `modelos/`.
+
+- Etapa 4: `tests/unit/citations.test.mjs` (2 testes; 92 no total). Lê as letras dos apêndices
+  na ordem de `_quarto-autoria.yml` e aceita três formas (a letra seguida de vírgula, de
+  vírgula e "seção", ou de parêntese, e o título entre aspas retas ou curvas). Fora: `decisoes.md`, `_interno/livro-base/`,
+  `_interno/oficina/`, os rascunhos, o gerado e o próprio arquivo do teste. Todas as citações
+  de hoje passam (as de `_interno/livro-base/` também, mas não são conferidas).

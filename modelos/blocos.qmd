@@ -217,7 +217,7 @@ Uma observação complementar.
 :::
 ```
 
-A troca de cada bloco de antes pelo de agora está em [Quando não usar](../apendice/autoria-de-capitulos.qmd#quando-nao-usar), no Apêndice B, e na tabela [No capítulo](../apendice/migracao.qmd#no-capitulo), no Apêndice F.
+A troca de cada bloco de antes pelo de agora está em [Quando não usar](../apendice/autoria-de-capitulos.qmd#quando-nao-usar), no Apêndice B.
 
 ## O rótulo acima do texto {#rotulo-acima}
 

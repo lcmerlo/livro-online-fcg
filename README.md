@@ -3,7 +3,7 @@
 Livro interativo online de **Fundamentos de Cálculo e Geometria - FCG**,  desenvolvido em [Quarto](https://quarto.org/) pelo corpo docente do GGM-IME-UFF e publicado em GitHub Pages.
 
 ## Status
-Em desenvolvimento. O site publicado leva o aviso "Material em construção". Os capítulos estão sendo escritos do zero. Os de antes saíram do site em 2026-11-22 e ficam em `_interno/oficina/nao-publicados/`, como modelo, sem conferência (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.4).
+Em desenvolvimento. O site publicado leva o aviso "Material em construção". Os capítulos estão sendo escritos do zero. Os de antes saíram do site em 2026-11-22 e do projeto em 2026-11-30 (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.4).
 
 ## Componentes de um capítulo
 Repertório, não roteiro obrigatório: cada capítulo usa os componentes de que precisa, na ordem que o conteúdo pedir (ver o Apêndice B, "O esqueleto de um capítulo", no site de autoria).
@@ -20,8 +20,8 @@ Exercícios com ajuda
 Exercícios de fixação
 
 ## Bibliografia
-	- Ainda não utilizada: 'references.bib' e 'references.qmd' estão em '_interno/oficina/'
-	- Para ativar: mover os dois para a raiz, listar 'references.qmd' ao fim de 'chapters' e restaurar 'bibliography: references.bib' em '_quarto.yml'
+	- Ainda não utilizada
+	- Para ativar: criar na raiz 'references.bib', com as obras, e 'references.qmd', com o título da página e um bloco '::: {#refs}', listar 'references.qmd' ao fim de 'chapters' e pôr 'bibliography: references.bib' em '_quarto.yml'
 	- Exemplo de citação: ... @autor2024, ...
 
 
@@ -60,7 +60,7 @@ apendice/ 		- As instruções para quem escreve, Apêndices A a F: organização
 vendor/ 		- KaTeX, JSXGraph, fontes e um recorte da fonte de ícones, copiados para que o site não dependa de outro servidor (versões e licenças em vendor/VERSIONS.md)
 docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-autoria/ 	- Site de autoria (não versionado nem publicado)
-_interno/ 		- Material interno fora do livro: diretrizes/ (princípios, diretrizes técnicas, decisões, pendências), glossario.md (os nomes do código), livro-base/ (os registros do livro-base, congelados), referencia/ (material anterior aos princípios, que não orienta o trabalho atual) e oficina/ (nao-publicados/ com capítulos ainda fora do índice do livro, referências)
+_interno/ 		- Material interno fora do livro: diretrizes/ (princípios, diretrizes técnicas, decisões, pendências), glossario.md (os nomes do código), livro-base/ (os registros do livro-base, congelados) e referencia/ (material anterior aos princípios, que não orienta o trabalho atual)
 .github/workflows/publish.yml - Verifica cada push na main e cada pull request (testes de unidade, render, check-site.mjs, também no site de autoria, e browser.mjs, que não roda de novo num conteúdo já aprovado); depois de um push na main, publica no GitHub Pages só se tudo passar
 AGENTS.md 		- Resumo das diretrizes para assistentes de IA
 
@@ -77,7 +77,7 @@ quarto render --profile autoria --to html e node tests/check-site.mjs --autoria 
 
 ## Applets
 
-Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E). Os applets GeoGebra dos capítulos de antes ficam em `_interno/oficina/nao-publicados/`, como modelo; um capítulo novo que pedir um deles o ganha reescrito (lista em `_interno/diretrizes/pendencias.md`, §5).
+Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E).
 
 - Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Apêndice B, "Um applet no capítulo", e a página Arranjos dos modelos, no site de autoria.
 - O que cada applet garante, como é aceito e por quê: `_interno/diretrizes/diretrizes-tecnicas.md`, §4.
@@ -111,7 +111,7 @@ Trabalho em etapas vai num branch (`git switch -c nome-da-mudanca`, `git push -u
 - [ ] Applets carregam localmente.
 - [ ] O conteúdo funciona em tela estreita.
 - [ ] Não há arquivos temporários no commit.
-- [ ] Se houve decisão nova, ela está em `_interno/diretrizes/decisoes.md` e todo o material foi ajustado a ela (os capítulos antigos, em `_interno/oficina/nao-publicados/`, ficam como estão).
+- [ ] Se houve decisão nova, ela está em `_interno/diretrizes/decisoes.md` e todo o material foi ajustado a ela.
 
 ### Arquivos principais Git
 
@@ -119,4 +119,4 @@ Trabalho em etapas vai num branch (`git switch -c nome-da-mudanca`, `git push -u
 Grupos principais: cache e saída do Quarto (`.quarto/`, `docs/`, `docs-autoria/`, `index.tex`, `*_files/`), os rascunhos (`rascunhos/`, menos o `_metadata.yml`, `applets/rascunhos/` e `_quarto-rascunhos.yml`: só existem no computador de quem escreve, e o git não os protege), `node_modules/`, `.DS_Store`, `*.code-workspace`, `_scratch/` (local, não versionado) e HTML gerado em `_interno/`, temporários do LaTeX.
 
 ## Licença
-	Definir antes da divulgação (`_interno/diretrizes/pendencias.md`, §6).
+	Definir antes da divulgação (`_interno/diretrizes/pendencias.md`, §5).

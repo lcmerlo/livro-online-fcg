@@ -328,7 +328,7 @@ Ferramentas externas adicionais, como Desmos, podem ser incorporadas posteriorme
 
 Nesta fase, GeoGebra, CindyJS ou outras plataformas não devem integrar o padrão de publicação sem necessidade demonstrada.
 
-**Applets do GeoGebra (decisão de 2026-11-03).** Os capítulos ainda incorporam applets GeoGebra vindos de projetos anteriores, provisórios como o resto dos capítulos de hoje. O GeoGebra **não** constitui o padrão de publicação: a grande maioria deles será substituída por applets JSXGraph próprios (`diretrizes-tecnicas.md`, §4; lista em `pendencias.md`, §5), onde o material do geogebra servirá apenas como inspiração.
+**Applets do GeoGebra (decisão de 2026-11-03).** Os capítulos de antes incorporavam applets GeoGebra vindos de projetos anteriores, provisórios como o resto deles (os capítulos saíram do projeto em 2026-11-30). O GeoGebra **não** constitui o padrão de publicação: os applets do livro são applets JSXGraph próprios (`diretrizes-tecnicas.md`, §4), e o material do GeoGebra serve apenas como inspiração.
 
 ## 21. Estrutura global do livro
 
@@ -687,9 +687,9 @@ Essa organização é uma referência de funções, **não** uma instrução par
 | `components/` | `filters/` (filtros Lua; desde 2026-11-25, antes `components/`, também com shortcodes) |
 | `assets/images/` | `assets/img/` |
 | `chapters/` | `capitulos/` e `index.qmd`; antes de publicados, `rascunhos/` (fora do git) e `em-teste/`, só no site de autoria (desde 2026-11-29) |
-| `references/` | `_interno/oficina/references.*` (bibliografia ainda não ativada) |
+| `references/` | nenhuma: a bibliografia ainda não está ativada (`README.md`, "Bibliografia") |
 | `tests/` | `tests/` |
-| documentação interna | `_interno/diretrizes/`, `_interno/glossario.md`, `_interno/livro-base/` (os registros do `livro-base`, congelados), `_interno/oficina/` e `_interno/referencia/`; as instruções para quem escreve e os exemplos de uso, como páginas do site de autoria: `apendice/` (Apêndices A a F) e `modelos/` (desde 2026-11-29) |
+| documentação interna | `_interno/diretrizes/`, `_interno/glossario.md`, `_interno/livro-base/` (os registros do `livro-base`, congelados) e `_interno/referencia/`; as instruções para quem escreve e os exemplos de uso, como páginas do site de autoria: `apendice/` (Apêndices A a F) e `modelos/` (desde 2026-11-29) |
 
 Dentro de `applets/`, deve-se adotar convenção clara de nomes (o nome do arquivo é o usado no capítulo) e separar código reutilizável, que vai para `src/`, de implementações específicas.
 
@@ -862,16 +862,16 @@ O repositório ainda não define a licença do conteúdo nem do código (o READM
 
 Materiais de terceiros presentes hoje, a verificar antes da publicação:
 
-- **GeoGebra:** os applets incorporados por iframe, vindos de projetos anteriores, saíram do livro em 2026-11-25 (fase 5 da migração) e ficam só nos capítulos antigos, fora do site (lista em `pendencias.md`, §5). Se algum voltar, valem os termos de uso do GeoGebra e a licença de cada material; registrar, para cada applet, o autor e o endereço de origem. Os applets JSXGraph que os substituem são código novo do projeto.
+- **GeoGebra:** os applets incorporados por iframe, vindos de projetos anteriores, saíram do livro em 2026-11-25 (fase 5 da migração) e, com os capítulos antigos, do projeto em 2026-11-30. Se algum voltar, valem os termos de uso do GeoGebra e a licença de cada material; registrar, para cada applet, o autor e o endereço de origem. Os applets JSXGraph que os substituem são código novo do projeto.
 - **JSXGraph:** distribuído com licença dupla (LGPL e MIT, conforme os arquivos de licença do pacote). Vem com o site, em `vendor/jsxgraph/`, como é distribuído, com os dois arquivos de licença ao lado (`vendor/VERSIONS.md`), desde 2026-11-25; antes, ia num bundle cuja minificação removia o aviso de licença.
-- **Fontes (Atkinson Hyperlegible e Source Serif 4):** vêm com o site, em `vendor/fonts/`, e não do Google Fonts (desde 2026-11-24): só o recorte latino das faces que as páginas usam. Licença SIL OFL 1.1, com o texto em `vendor/fonts/` e, dentro de cada arquivo, o aviso de copyright e o endereço da licença. As dúvidas a resolver antes da publicação aberta estão em `pendencias.md`, §6.
-- **Figuras:** muitas imagens vieram de exportações de ferramentas externas (nomes como `Untitled.png` e `material-xxxx.png`). Registrar a origem de cada uma ao substituí-la ou reescrevê-la.
+- **Fontes (Atkinson Hyperlegible e Source Serif 4):** vêm com o site, em `vendor/fonts/`, e não do Google Fonts (desde 2026-11-24): só o recorte latino das faces que as páginas usam. Licença SIL OFL 1.1, com o texto em `vendor/fonts/` e, dentro de cada arquivo, o aviso de copyright e o endereço da licença. As dúvidas a resolver antes da publicação aberta estão em `pendencias.md`, §5.
+- **Figuras:** as imagens exportadas de ferramentas externas (nomes como `Untitled.png` e `material-xxxx.png`) eram dos capítulos antigos e saíram com eles em 2026-11-30. Registrar a origem de cada figura que vier de uma ferramenta externa.
 
 ## 44. Registro de decisões
 
 Decisões que alteram a arquitetura devem ser registradas em uma linha, com data, decisão, motivo e material ajustado, em `_interno/diretrizes/decisoes.md`. O registro evita rediscutir escolhas já feitas e permite revê-las quando surgir evidência nova (§18).
 
-Como aplicar uma decisão a todo o material, e o que fica de fora (os capítulos antigos, guardados como modelo): `diretrizes-tecnicas.md`, §2.3.
+Como aplicar uma decisão a todo o material: `diretrizes-tecnicas.md`, §2.3.
 
 ## Conclusão
 

@@ -109,7 +109,7 @@ const removedBlocks = [
 // geogebra, o bloco com nome=, as partes .quadro, .controles e .leitura). Uma .solucao
 // sairia com a solução à vista, e um shortcode, como texto na página. É erro também nos
 // exemplos de código; só modelos/ e apendice/ a mostram, de propósito (a coluna "antes"
-// de modelos/blocos.qmd e o Apêndice F). A troca de cada um está no Apêndice F.
+// de modelos/blocos.qmd). A mensagem de cada um diz a troca.
 const showsOldSyntax = (file) => /^(?:modelos|apendice)\//.test(rel(file));
 const oldSyntax = [
   ...[

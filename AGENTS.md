@@ -11,10 +11,6 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 - **Código que funciona:** não mexa sem pedido, a menos que a mudança mostre ganho real (diretrizes, §1.6).
 - As diretrizes dizem o quê e o porquê; o como (medidas, nomes de funções, valores) fica no código, e o Apêndice A (`apendice/organizacao.qmd`) diz onde. Não acrescente detalhes de implementação às diretrizes.
 
-## Os capítulos antigos
-
-Os 20 capítulos de antes da reescrita estão em `_interno/oficina/nao-publicados/`, fora do livro, como modelo: não aponte nem corrija desvios neles, e não os leve a revisões ou a `pendencias.md` (diretrizes, §1.4). A linha `estado: prototipo` do cabeçalho deles é de antes e não tem mais efeito. Os capítulos novos, em `capitulos/`, seguem as diretrizes desde o primeiro rascunho.
-
 ## O site de autoria e os rascunhos
 
 - O site publicado é o `docs/`, gerado sem perfil. O perfil `autoria` (`_quarto-autoria.yml`, em `docs-autoria/`) gera o site de autoria, só no computador do autor: o livro, mais os modelos (`modelos/`: cada recurso funcionando, com o que se escreve, e os capítulos de exemplo), os apêndices A a F (`apendice/`: as instruções para quem escreve) e o que está em teste (`em-teste/`). Nenhuma página pública leva link para ele.
@@ -43,7 +39,7 @@ Os 20 capítulos de antes da reescrita estão em `_interno/oficina/nao-publicado
 |---|---|---|
 | Conteúdo matemático | enunciados, definições, demonstrações, resoluções, valores, fórmulas, contas dos applets, notação nova | propor; alterar só com aprovação do autor |
 | Texto didático | explicações, instruções, perguntas, legendas, textos alternativos | propor; alterar só com aprovação do autor |
-| Forma prevista nas diretrizes | macro no lugar da escrita à mão, erro evidente de digitação, link quebrado, classe ou bloco no formato do guia | num capítulo, alterar e mostrar no diff; nos capítulos antigos, não |
+| Forma prevista nas diretrizes | macro no lugar da escrita à mão, erro evidente de digitação, link quebrado, classe ou bloco no formato do guia | num capítulo, alterar e mostrar no diff |
 | Técnica | código, estilos, configuração, verificações, documentação técnica | alterar dentro do plano combinado |
 | Estrutura do livro | ordem e divisão de capítulos e tópicos, renomeação de capítulos e labels | só por decisão do autor |
 
@@ -55,11 +51,11 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 - Expressões do GeoGebra usadas pelo autor num pedido são lidas pela intenção e escritas em JSXGraph. Imite o GeoGebra só se o autor pedir explicitamente.
 - Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (Apêndice B, "Um applet no capítulo"). Ele nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E, conferido por `tests/unit/catalog.test.mjs`).
 - **Nomes novos seguem `_interno/glossario.md`:** função com verbo, `add…` quando põe uma parte na página e `make…` quando constrói sem pôr (`addBoard`, `makeState`); objeto ou valor com substantivo. `create`, `use`, `set`/`get` e `describe` já têm dono no JSXGraph, no React e nos testes. Antes de dar um nome, procure a ideia no glossário; depois, registre o nome lá.
-- Garantias e ficha de aceitação: `diretrizes-tecnicas.md`, §4. Lista dos applets a reescrever: `_interno/diretrizes/pendencias.md`, §5.
+- Garantias e ficha de aceitação: `diretrizes-tecnicas.md`, §4.
 
 ## Decisões e consistência
 
-- Uma decisão só está concluída quando todo o material está de acordo com ela: diretrizes, `README.md`, este arquivo, modelos, capítulos, componentes, estilos, applets e verificações; os capítulos antigos ficam como estão. Procure o termo antigo com `git grep`. O que não der para ajustar agora vai para `pendencias.md`.
+- Uma decisão só está concluída quando todo o material está de acordo com ela: diretrizes, `README.md`, este arquivo, modelos, capítulos, componentes, estilos, applets e verificações. Procure o termo antigo com `git grep`. O que não der para ajustar agora vai para `pendencias.md`.
 - Registre a decisão em `_interno/diretrizes/decisoes.md` (data, decisão, motivo, material ajustado). Trocar um valor ou uma técnica sem mudar uma regra não precisa de registro: basta o commit.
 - Dependências que chegam ao estudante só entram por decisão; ferramentas de desenvolvimento entram quando automatizam uma verificação útil (`diretrizes-tecnicas.md`, §3).
 

@@ -7,14 +7,14 @@
 //
 // O mesmo vale para as seções numeradas das diretrizes técnicas, dos Princípios e das
 // pendências, citadas como "§N" com o nome do documento: "diretrizes, §4.5", "§22 dos
-// Princípios", "`pendencias.md`, §6". O teste confere que cada número citado é o de um título
+// Princípios", "`pendencias.md`, §5". O teste confere que cada número citado é o de um título
 // numerado do documento ("## 4. Applets", "### 4.5 Como se escreve…").
 //
 // Ficam de fora os registros, que não se reescrevem (`_interno/diretrizes/decisoes.md` e
-// os do livro-base, congelados), os capítulos antigos (`_interno/oficina/`), os rascunhos,
-// fora do git, e o que é gerado ou vem de fora. Ficam sem conferência os "§N" que não dizem
-// o documento: os do Apêndice B e de `modelos/esqueleto.qmd`, como "(§23, §35)", que pela
-// convenção do Apêndice B são dos Princípios; os da tabela do Apêndice A que compara o
+// os do livro-base, congelados), os rascunhos, fora do git, e o que é gerado ou vem de
+// fora. Ficam sem conferência os "§N" que não dizem o documento: os do Apêndice B e de
+// `modelos/esqueleto.qmd`, como "(§23, §35)", que pela convenção do Apêndice B são dos
+// Princípios; os da tabela do Apêndice A que compara o
 // sistema do livro-base com as diretrizes; e as citações internas de cada texto.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -36,7 +36,7 @@ function titlesOf(file) {
 
 const skipFolders = new Set(['.git', '.quarto', 'node_modules', 'docs', 'docs-autoria', 'vendor', 'rascunhos', '_scratch', '_freeze', 'output', 'site_libs']);
 // Este arquivo também fica de fora: os exemplos do padrão, abaixo, não são citações.
-const skipPaths = new Set(['_interno/livro-base', '_interno/oficina', '_interno/diretrizes/decisoes.md', 'tests/unit/citations.test.mjs']);
+const skipPaths = new Set(['_interno/livro-base', '_interno/diretrizes/decisoes.md', 'tests/unit/citations.test.mjs']);
 const readable = /\.(?:md|qmd|yml|js|mjs|ts|lua|scss|html)$/;
 
 function walk(folder) {

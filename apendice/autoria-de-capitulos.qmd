@@ -8,7 +8,7 @@ Para quem escreve e revisa o texto dos capítulos. Não é preciso abrir nenhum 
 
 Os modelos mostram tudo funcionando, com o que se escreve ao lado: o [modelo de capítulo](../modelos/capitulo.qmd), os [blocos](../modelos/blocos.qmd), as [fórmulas](../modelos/formulas.qmd), as [fórmulas comentadas](../modelos/formulas-comentadas.qmd) e os [arranjos](../modelos/arranjos.qmd) de um applet na página.
 
-As orientações deste guia são provisórias, pela regra "siga ou explique", menos as que repetem uma regra fundamental (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.2 e §1.3). Valem para os capítulos novos desde o primeiro rascunho; os capítulos antigos, guardados como modelo em `_interno/oficina/nao-publicados/`, ficam como estão (diretrizes técnicas, §1.4). A justificativa de cada orientação está nos Princípios (`_interno/diretrizes/Princípios e Especificações Operacionais-26-10-03.md`), no § entre parênteses. Quando este guia diverge de outro documento, a divergência é um defeito a corrigir; o que fazer até lá está nas diretrizes técnicas, §1.5.
+As orientações deste guia são provisórias, pela regra "siga ou explique", menos as que repetem uma regra fundamental (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.2 e §1.3). Valem para os capítulos desde o primeiro rascunho. A justificativa de cada orientação está nos Princípios (`_interno/diretrizes/Princípios e Especificações Operacionais-26-10-03.md`), no § entre parênteses. Quando este guia diverge de outro documento, a divergência é um defeito a corrigir; o que fazer até lá está nas diretrizes técnicas, §1.5.
 
 ## Os termos {#termos}
 
@@ -525,7 +525,7 @@ Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile auto
 | `id repetido` | dois blocos ou seções com o mesmo nome na página, como `#def-norma` duas vezes: troque um deles |
 | `salto de título` | um nível pulado, como `####` logo depois de `##` |
 | `que saiu com a questão E15`, `que saiu em 2026-11-25`, `um aviso do Quarto, que saiu` | um bloco que não existe mais: `.resolution` ou `.answer`, que deixariam a solução à vista, `.checkpoint`, `#exrr-…`, `.prerequisites`, `.interaction`, `.pitfall` ou um aviso do Quarto (`.callout-note` e os outros); a mensagem diz a forma nova |
-| `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova, e a tabela completa está no [Apêndice F](migracao.qmd). Só `modelos/` e `apendice/` a mostram, de propósito |
+| `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova. Só `modelos/` e `apendice/` a mostram, de propósito |
 | `depende de outro servidor` | uma imagem ou um vídeo vem de outro site: ponha o arquivo no projeto, em `assets/`. Numa folha de estilo, é uma fonte ou imagem pedida pelo tema: confira `_brand.yml` e `styles/` |
 | `não chegou ao site: confira resources, em _quarto.yml` | um arquivo que os applets carregam (o do applet, o JSXGraph, o KaTeX, as macros) não foi copiado para o site: a lista `resources` de `_quarto.yml` não o inclui |
 | `página do site de autoria no site público` | uma página de `modelos/`, `apendice/`, `em-teste/` ou `rascunhos/` em `docs/`: ela só entra pelo perfil `autoria`. Apague `docs/` e rode `quarto render --to html` de novo |

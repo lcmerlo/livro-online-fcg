@@ -27,7 +27,7 @@ Assim, trocar um valor ou uma técnica (25 px por 30 px, por exemplo) é uma mud
 - **Todo o resto é provisório**, pela regra **"siga ou explique"**: vale por padrão; se atrapalhar o que foi pedido, faz-se diferente e explica-se o porquê no commit e na resposta ao autor. Um desvio que se repete vira proposta de mudar a regra.
 - **Por que uma regra é fundamental:** pelo dano ao estudante com o livro em uso, pelo custo alto de corrigir depois ou pela escolha explícita do autor. A regra fixa o objetivo, não a forma de cumpri-lo.
 - **Código que funciona** não se muda sem pedido, a menos que a mudança mostre ganho real (§1.6).
-- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`. Os capítulos antigos, guardados como modelo fora do livro, ficam como estão (§1.4).
+- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`.
 
 ### 1.3 As regras fundamentais
 
@@ -40,7 +40,7 @@ Em cada item, "flexível" diz o que não fica preso.
 3. **Fórmulas como texto; notação definida num só lugar.** Como texto, a fórmula se ajusta ao celular, o leitor de tela a lê, e corrigir é editar; num só lugar, mudar um símbolo em todo o livro é mudar uma linha. Flexível: quais comandos usar e o formato dos números.
 4. **Acessibilidade mínima (§32):** tudo funciona pelo teclado; quem navega com Tab vê onde está; a página funciona a 320 px de largura, sem rolar para o lado; a cor não é a única informação (forma, nome ou texto também distinguem). São fundamentais porque sairiam caros de acrescentar depois, embutidos nos applets e nas páginas. Flexível: o jeito de cumprir cada item.
    - Contraste e títulos sem saltos são provisórios: as cores estão definidas num só lugar, e o verificador confere os títulos e o contraste das cores dos applets.
-   - O texto alternativo das imagens fica para antes da divulgação (`pendencias.md`, §6); toda imagem nova já nasce com ele.
+   - O texto alternativo das imagens fica para antes da divulgação (`pendencias.md`, §5); toda imagem nova já nasce com ele.
    - Inclui a alternativa ao arraste: toda ação de arraste também se faz sem arrastar, com as opções "Campos para digitar os pontos e os valores" e "Tocar no ponto e depois no destino" do painel de acessibilidade, que valem para todo applet sem código nele (desde a fase 5 da migração, 2026-11-25).
 5. **Animação só a pedido do estudante:** nenhum applet se move sozinho, e o movimento pode ser pausado. Flexível: velocidade, aparência do botão, quais applets animam.
 6. **Conteúdo separado da aparência; cada valor definido num só lugar.** O capítulo diz o que um trecho é, com as classes do guia, e nunca como ele aparece; cada cor ou tamanho é definido uma vez. Flexível: os próprios valores (cores, tamanhos, layout).
@@ -50,7 +50,7 @@ Em cada item, "flexível" diz o que não fica preso.
 
 8. **O autor decide a matemática, o texto didático e a estrutura do livro** (§2.1). Quem propõe espera a aprovação.
 9. **Applets JSXGraph próprios, sem rastros do GeoGebra** (§4.2); imitar o GeoGebra só a pedido explícito. Flexível: como cada applet é construído.
-10. **Uma decisão só termina quando todo o material concorda com ela** (§2.3), menos os capítulos antigos guardados como modelo (§1.4).
+10. **Uma decisão só termina quando todo o material concorda com ela** (§2.3).
 
 **Para evitar um custo que cresce**
 
@@ -62,9 +62,9 @@ Em cada item, "flexível" diz o que não fica preso.
 
 ### 1.4 Os capítulos antigos
 
-Os 20 capítulos de antes da reescrita estão em `_interno/oficina/nao-publicados/`, fora do livro, como modelo (decisão do autor, 2026-11-22). Nenhum projeto os renderiza, e as verificações não os leem: não se apontam nem se corrigem desvios neles, e eles não vão para revisões nem para `pendencias.md`. A linha `estado: prototipo` do cabeçalho deles é de antes e não tem mais efeito.
+Os 28 capítulos de antes da reescrita saíram do site em 2026-11-22 e do projeto em 2026-11-30, com as figuras deles (decisão do autor). Ficam no histórico do git: `git show 6840095:_interno/oficina/nao-publicados/eixos.qmd > eixos.qmd` recupera um deles.
 
-Os capítulos novos nascem em `capitulos/`, escritos do zero, e todas as diretrizes valem para eles desde o primeiro rascunho. Um capítulo novo do mesmo assunto de um antigo pode reaproveitar o nome do arquivo: o endereço continua valendo.
+Os capítulos novos são escritos do zero, e todas as diretrizes valem para eles desde o primeiro rascunho. Um capítulo novo do mesmo assunto de um antigo pode reaproveitar o nome do arquivo: o endereço continua valendo.
 
 ### 1.5 Documentos
 
@@ -76,7 +76,7 @@ Os capítulos novos nascem em `capitulos/`, escritos do zero, e todas as diretri
 | `pendencias.md` | O que está em aberto: regras fundamentais adiadas, decisões a tomar, o que falta antes da divulgação, applets a reescrever | algo é descoberto ou resolvido |
 | `AGENTS.md`, `.github/copilot-instructions.md` | Resumo para assistentes de IA | estas diretrizes mudam |
 | `README.md` | Apresentação do projeto e comandos | comandos ou estrutura mudam |
-| Apêndices A a F (`apendice/`, no site de autoria) | Instruções para quem escreve: a organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas (A); como escrever e revisar um capítulo (B); a autoria de applets, com as fichas das funções e dos elementos novos (C); as cores (D); o catálogo dos applets, uma ficha por applet (E); e as tabelas de conversão dos capítulos antigos e do GeoGebra (F) | muda o que descrevem: o A, quando o código muda (o apêndice acompanha); o B, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
+| Apêndices A a F (`apendice/`, no site de autoria) | Instruções para quem escreve: a organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas (A); como escrever e revisar um capítulo (B); a autoria de applets, com as fichas das funções e dos elementos novos (C); as cores (D); o catálogo dos applets, uma ficha por applet (E); e as tabelas de conversão do GeoGebra (F) | muda o que descrevem: o A, quando o código muda (o apêndice acompanha); o B, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
 | `_interno/glossario.md` | Os nomes do código: o que cada nome quer dizer, e os que não se usam | entra um nome novo |
 
 Os modelos (`modelos/`, no site de autoria) mostram cada recurso funcionando, com o que se escreve; a regra fica nos apêndices e neste conjunto de documentos. Os registros do `livro-base`, congelados desde a fusão dos dois projetos (2026-11-29), estão em `_interno/livro-base/`; os comentários do código citam deles as questões D1–D10 e E1–E20 (como "decisão E5 do livro-base").
@@ -118,7 +118,7 @@ Mudanças que não criam nem alteram uma regra (trocar um valor, testar uma idei
 
 ### 2.3 Aplicar a todo o material
 
-**Uma decisão só está concluída quando todo o material do projeto estiver de acordo com ela** (regra fundamental 10), menos os capítulos antigos (§1.4). Na mesma mudança:
+**Uma decisão só está concluída quando todo o material do projeto estiver de acordo com ela** (regra fundamental 10). Na mesma mudança:
 
 1. Procure o que a decisão afeta, pelo termo antigo: `git grep -n -i "termo"`.
 2. Ajuste cada lugar. Onde procurar:
@@ -150,7 +150,7 @@ Isso vale também para as verificações automáticas. Se o verificador acusa al
 
 ### 4.1 Aonde se quer chegar
 
-Todos os applets do livro são applets JSXGraph próprios, escritos neste projeto. Os applets GeoGebra de projetos anteriores ficaram nos capítulos de antes, em `_interno/oficina/nao-publicados/`, como modelo; a lista está em `pendencias.md`, §5. O livro não tem mais como incorporar um applet GeoGebra: o shortcode saiu na fase 5 da migração (2026-11-25), e trazê-lo de volta seria uma decisão do autor.
+Todos os applets do livro são applets JSXGraph próprios, escritos neste projeto. Os applets GeoGebra de projetos anteriores estavam nos capítulos antigos e saíram com eles (§1.4). O livro não tem mais como incorporar um applet GeoGebra: o shortcode saiu na fase 5 da migração (2026-11-25), e trazê-lo de volta seria uma decisão do autor.
 
 ### 4.2 O GeoGebra é inspiração, não modelo (fundamental)
 
@@ -163,7 +163,7 @@ Todos os applets do livro são applets JSXGraph próprios, escritos neste projet
 
 1. **Função pedagógica.** O que o estudante deve perceber com o applet (§9)? Se uma figura ou uma sequência de exemplos bastar, proponha isso ao autor.
 2. **Especificação curta.** Objetos, o que se move, o que se calcula, os casos especiais e o que o applet mostra em cada um, a descrição e a pergunta associada.
-3. **O que já existe.** Se o JSX-quarto já tem um applet migrado do mesmo material (`pendencias.md`, §5), parta da ideia e da estrutura dele, adaptadas ao livro (§4.7). O original `.ggb` serve para conferir objetos, valores iniciais e casos especiais.
+3. **O que já existe.** Se o JSX-quarto já tem um applet migrado do mesmo material, parta da ideia e da estrutura dele, adaptadas ao livro (§4.7). O original `.ggb` serve para conferir objetos, valores iniciais e casos especiais.
 4. **Escrever e testar** o applet (§4.5) num rascunho: o texto em `rascunhos/` e o applet em `applets/rascunhos/`, vistos com `quarto preview --profile autoria,rascunhos`.
 5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/`, com a ficha dele no catálogo (Apêndice E).
 6. **Pôr no capítulo** o bloco `::: {.applet name="…" spoken="…"}` (Apêndice B, "Um applet no capítulo"), com a instrução e a pergunta escritas para o applet novo. É texto didático: o autor aprova.
@@ -291,6 +291,6 @@ O `AGENTS.md` resume estas diretrizes para os assistentes. O ponto central é o 
 |---|---|---|
 | Conteúdo matemático | enunciados, definições, demonstrações, resoluções, valores, fórmulas, contas dos applets, notação nova | propõe; só altera com aprovação do autor |
 | Texto didático | explicações, instruções, perguntas, legendas, textos alternativos | propõe; só altera com aprovação do autor |
-| Forma prevista nas diretrizes | escrita à mão trocada pela macro equivalente, erro evidente de digitação, link quebrado, classe ou bloco no formato do guia | num capítulo, altera e mostra no diff; nos capítulos antigos (§1.4), não |
+| Forma prevista nas diretrizes | escrita à mão trocada pela macro equivalente, erro evidente de digitação, link quebrado, classe ou bloco no formato do guia | num capítulo, altera e mostra no diff |
 | Técnica | código, estilos, configuração, verificações, documentação técnica | altera dentro do plano combinado e explica as decisões em linguagem simples (§2.1) |
 | Estrutura do livro | ordem e divisão de capítulos e tópicos, renomeação de capítulos e labels | só por decisão do autor |

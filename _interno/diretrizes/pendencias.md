@@ -1,8 +1,8 @@
 # Pendências
 
-O que está em aberto no projeto: regras fundamentais adiadas, decisões a tomar, ajustes previstos, applets a reescrever e o que falta antes da divulgação. Cada item diz o que é, onde está e qual é o próximo passo. Quando um item se resolve, ele sai desta lista; se a solução for uma decisão, ela vai para `decisoes.md` (`diretrizes-tecnicas.md`, §2). Desvios no conteúdo dos protótipos não entram aqui: são refeitos na reescrita de cada capítulo (`diretrizes-tecnicas.md`, §1.4).
+O que está em aberto no projeto: regras fundamentais adiadas, decisões a tomar, ajustes previstos e o que falta antes da divulgação. Cada item diz o que é, onde está e qual é o próximo passo. Quando um item se resolve, ele sai desta lista; se a solução for uma decisão, ela vai para `decisoes.md` (`diretrizes-tecnicas.md`, §2).
 
-Última revisão: 2026-11-30 (PR 2 da fusão adiado, com marco).
+Última revisão: 2026-11-30 (saiu o inventário dos applets GeoGebra, com os capítulos antigos).
 
 ## 1. Regras fundamentais adiadas
 
@@ -14,7 +14,7 @@ Nenhuma desde 2026-11-25. A alternativa ao arraste (§4.4 das diretrizes; WCAG 2
 
 | Assunto | Opções | Como decidir |
 |---|---|---|
-| Formato dos números (reavaliar a convenção provisória de 2026-11-03: ponto decimal e vírgula entre coordenadas, `(2.5, 3)`) | manter, ou adotar a norma brasileira: vírgula decimal e `;` entre coordenadas, `(2,5; 3)` | escolha do autor; vale para applets e texto. Se mudar: `1{,}5` ou macro no KaTeX (sem isso, `$1,5$` aparece como "1, 5"), `;` nos pares numéricos dos capítulos revisados (nos protótipos, na reescrita), a formatação dos números nos applets, que fica num só lugar (`notation.decimal` e `notation.separator`, em `src/math/format.js`; os campos dos applets mostram o número com ela e já aceitam vírgula ou ponto) |
+| Formato dos números (reavaliar a convenção provisória de 2026-11-03: ponto decimal e vírgula entre coordenadas, `(2.5, 3)`) | manter, ou adotar a norma brasileira: vírgula decimal e `;` entre coordenadas, `(2,5; 3)` | escolha do autor; vale para applets e texto. Se mudar: `1{,}5` ou macro no KaTeX (sem isso, `$1,5$` aparece como "1, 5"), `;` nos pares numéricos dos capítulos, a formatação dos números nos applets, que fica num só lugar (`notation.decimal` e `notation.separator`, em `src/math/format.js`; os campos dos applets mostram o número com ela e já aceitam vírgula ou ponto) |
 | Escrita de um valor indefinido que o applet não tratou (hoje "NaN", aprovado em 2026-11-04 como provisório; o sistema do livro-base, desde a fase 5, faz o mesmo) | manter "NaN"; ou outra expressão, como "indefinido" ou "não existe" na descrição e `\nexists` ou `\text{indefinido}` nas fórmulas | escolha do autor. O "NaN" não deveria chegar ao estudante: aparece só quando o applet esquece um caso especial, e é um sinal fácil de achar ao conferir os casos especiais (ficha de aceitação, §4.6 das diretrizes); uma palavra em português seria mais clara se escapar, mas se confundiria com o texto do caso tratado (hoje `text.finite` escreve "não existe"). Se mudar: `src/math/format.js` e §4.5 das diretrizes |
 | Seta de vetor (dois comandos: `\vec{u}` para nome de uma letra e `\vet{AB}` para nome formado por dois pontos; desde 2026-11-25, `\vet` é o `\overrightarrow` com a seta ajustada do livro-base, decisão E6 de lá) | continuar com os dois, como no livro-base, ou um só comando com bom resultado nos dois casos (`\vec{AB}` deixa a seta curta) | escolha do autor; a seta de antes, a do KaTeX e a de agora estão lado a lado em `modelos/formulas.qmd`, no site de autoria. Se um comando só for adotado: mudar `math/macros.json`, o Apêndice B, "Fórmulas", e os usos nos capítulos revisados (redefinir um dos dois nomes evita trocar o outro) |
 | Cor de uma região preenchida nos applets (área, ângulo, paralelogramo). Desde a fase 5, os applets fazem o que o livro-base faz: a cor do papel com transparência (`--region-opacity`, 0.16, em `styles/tokens.scss`; `src/applet/theme.js`) | a cor do papel com transparência, que as diretrizes traziam até 2026-11-05 sem decisão registrada; o cinza do apoio com transparência; ou só o contorno, sem preenchimento | no primeiro applet que precisar, comparando num rascunho e, para guardar a comparação, em `modelos/teste-cores.qmd`, também com daltonismo simulado: o preenchimento não pode esconder os objetos de baixo nem confundir os papéis. Se adotada: registrar em `decisoes.md` e na §4.5 das diretrizes |
@@ -34,30 +34,7 @@ Nenhuma desde 2026-11-25. A alternativa ao arraste (§4.4 das diretrizes; WCAG 2
 |---|---|---|
 | O JSX-quarto usa 360 px como largura mínima; o livro, 320 px | JSX-quarto, `migracao/manual.qmd` | alinhar lá, se o autor quiser (fora deste repositório) |
 
-## 5. Applets GeoGebra a reescrever em JSXGraph
-
-Inventário para a reescrita dos capítulos: todos serão substituídos por applets JSXGraph próprios (`diretrizes-tecnicas.md`, §4), na reescrita do capítulo em que estão. Desde 2026-11-22, os capítulos da primeira coluna estão em `_interno/oficina/nao-publicados/`, como modelo para os novos, e nenhum deles está no site. Na coluna "No JSX-quarto", um nome indica um applet já migrado do mesmo material, ponto de partida para a ideia; "tema próximo" indica um applet migrado de outro material sobre o mesmo assunto. A coluna "Original" diz se o `.ggb` está na pasta `AppletsGGB/` do autor; os demais podem ser baixados em `geogebra.org/m/<material>`.
-
-| Capítulo | Material | Título no capítulo | No JSX-quarto | Original |
-|---|---|---|---|---|
-| `primeiras-nocoes.qmd` | `nep5hngs` | Primeiras Noções | — | não |
-| `eixos.qmd` | `f2zqppmu` | Eixos (1 de 2) | — | não |
-| `eixos.qmd` | `zt4dnqjy` | Eixos (2 de 2) | — | não |
-| `coordenadas-plano.qmd` | `ykdu6wtk` | Coordenadas no plano (1 de 2) | — | não |
-| `coordenadas-plano.qmd` | `pbfm8wna` | Coordenadas no plano (2 de 2) | — | não |
-| `circulos.qmd` | `h6vdnv3c` | Círculos | — | não |
-| `vetores.qmd` | `fjcqnvew` | Vetores | — | não |
-| `produto-numero-vetor.qmd` | `rfvkqkbh` | Produto entre Número e Vetor | tema próximo: `multiplo-escalar` | provável (pasta `mrfvkqkbh-Produto-entre-n-e-vetor-1`) |
-| `soma-subtracao-vetores.qmd` | `acdycnxx` | Soma e Subtração de Vetores | `soma-de-vetores` | sim |
-| `combinacao-linear.qmd` | `kbvp4xpt` | Combinação Linear (1 de 2) | — | não |
-| `combinacao-linear.qmd` | `zmcpatqc` | Combinação Linear (2 de 2) | `combinacao-linear` | sim |
-| `produto-interno-escalar.qmd` | `nqbrkaya` | Produto Interno ou Escalar | `angulo-entre-vetores` | sim |
-| `projecao-ortogonal.qmd` | `kezenkqr` | Projeção Ortogonal | tema próximo: `projecao-ortogonal` | não |
-| `equacao-parametrica-reta.qmd` | `xrejqcsh` | Equação Paramétrica de Reta (1 de 2) | tema próximo: `equacao-vetorial-da-reta` | a confirmar (`EqParamRetaApp1_v1.ggb`) |
-| `equacao-parametrica-reta.qmd` | `g8j8szyk` | Equação Paramétrica de Reta (2 de 2) | tema próximo: `equacao-vetorial-da-reta` | não |
-| `posicao-relativa-circulos.qmd` | `y9vt9eca` | Posição Relativa entre Círculos | — | não |
-
-## 6. Antes da divulgação
+## 5. Antes da divulgação
 
 O que precisa estar pronto antes de divulgar o livro ao público-alvo. Até lá, esses itens podem esperar (`diretrizes-tecnicas.md`, §1.3).
 

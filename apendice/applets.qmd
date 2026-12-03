@@ -246,3 +246,53 @@ Onde aparece
 
 Código
 :   `applets/color-models.js`
+
+## `function-parents`: um número ou uma função nos pais {#applet-function-parents .catalog}
+
+O que mostra
+:   O ponto livre $A$ e dois pontos que nascem no simétrico dele em relação à origem: $P$, escrito com funções, acompanha $A$; $Q$, escrito com números, fica onde nasceu. É o exemplo do Apêndice G, para nenhum capítulo.
+
+Partes
+:   - Quadro: `plane`.
+    - Nenhuma expressão nem controle.
+
+Casos especiais
+:   - $A$ na posição inicial: $P$ e $Q$ ficam no mesmo lugar, com os nomes um de cada lado.
+    - $A$ na origem: $P$ e $A$ ficam no mesmo lugar, e o ponto que se arrasta é $A$.
+
+Elementos
+:   `handle`; nativos: `point`.
+
+Recebe
+:   `addBoard`, `addStatus`.
+
+Onde aparece
+:   Em [Um número ou uma função](javascript-e-jsxgraph.qmd#numero-ou-funcao), no Apêndice G.
+
+Código
+:   `applets/function-parents.js`
+
+## `medians`: as medianas de um triângulo {#applet-medians .catalog}
+
+O que mostra
+:   Um triângulo de vértices livres, as três medianas e o baricentro $G$, o ponto em que elas se encontram. É o applet que o Apêndice G escreve passo a passo.
+
+Partes
+:   - Quadro: `plane`.
+    - Expressão: `ratio`, a relação $d(A, G) = 2\,d(G, D)$, em que $D$ é o ponto médio de $BC$.
+    - Sem controles.
+
+Casos especiais
+:   - Os três vértices na mesma reta: $G$ some, a expressão escreve "não há triângulo", e a descrição diz o mesmo.
+
+Elementos
+:   `handle`; nativos: `polygon`, `midpoint`, `segment`, `intersection`.
+
+Recebe
+:   `addBoard`, `addLive`, `addStatus`.
+
+Onde aparece
+:   Em [Um applet passo a passo](javascript-e-jsxgraph.qmd#passo-a-passo), no Apêndice G.
+
+Código
+:   `applets/medians.js`

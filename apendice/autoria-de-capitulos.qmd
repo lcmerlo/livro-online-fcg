@@ -18,7 +18,7 @@ Bloco
 :   Um trecho entre duas linhas de dois-pontos, `::: {…}` e `:::`, como uma definição ou um exercício. O Quarto o chama de *div*. O que vai entre as chaves diz o que o bloco é. Um bloco pode ter outros dentro; o de fora tem mais dois-pontos que os de dentro, para ficar claro onde cada um termina.
 
 Classe
-:   Uma palavra com ponto entre as chaves, como `.objective` ou `.applet`: diz o tipo do bloco. Não tem relação com a classe do JavaScript, que aparece no [Apêndice C](autoria-de-applets.qmd#termos).
+:   Uma palavra com ponto entre as chaves, como `.objective` ou `.applet`: diz o tipo do bloco. Não tem relação com a classe do JavaScript, que aparece no [Apêndice G](javascript-e-jsxgraph.qmd#termos).
 
 Identificador
 :   Uma palavra com `#` entre as chaves, como `#def-norma`: dá ao bloco um nome único na página, para o livro numerá-lo e para o texto citá-lo (`@def-norma`). O começo do nome (`def-`, `exr-`, `fig-`) diz o tipo; o resto é livre, em português, sem acento nem espaço.

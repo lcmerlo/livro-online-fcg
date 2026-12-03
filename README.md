@@ -56,7 +56,7 @@ capitulos/ 		- Capítulos listados em '_quarto.yml'
 em-teste/ 		- O que sai de um rascunho e se prepara para o livro, com todas as verificações; só no site de autoria
 rascunhos/ 		- Textos em andamento, fora do git (só o _metadata.yml vai para o git); um rascunho só precisa deixar o site de autoria ser gerado
 modelos/ 		- Cada recurso funcionando, com o que se escreve (o modelo de capítulo, o esqueleto, blocos, fórmulas, arranjos, interação, elementos, cores) e os três capítulos de exemplo; só no site de autoria
-apendice/ 		- As instruções para quem escreve, Apêndices A a F: organização do material, autoria de capítulos e de applets, cores, catálogo dos applets e as tabelas de conversão; só no site de autoria
+apendice/ 		- As instruções para quem escreve, Apêndices A a G: organização do material, autoria de capítulos e de applets, cores, catálogo dos applets, as tabelas de conversão e o JavaScript e o JSXGraph para quem começa; só no site de autoria
 vendor/ 		- KaTeX, JSXGraph, fontes e um recorte da fonte de ícones, copiados para que o site não dependa de outro servidor (versões e licenças em vendor/VERSIONS.md)
 docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-autoria/ 	- Site de autoria (não versionado nem publicado)

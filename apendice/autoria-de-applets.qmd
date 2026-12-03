@@ -1,103 +1,14 @@
 ---
-subtitle: "Para quem programa os applets: os termos do JavaScript e do JSXGraph, como projetar um applet, o que ele recebe e os elementos novos, com a figura funcionando"
+subtitle: "Para quem programa os applets: como projetar um applet, o que ele recebe e os elementos novos, com a figura funcionando"
 ---
 
 # Guia de autoria de applets
 
 Para quem programa os applets. Um applet é um arquivo de JavaScript em `applets/`, que desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. O que o capítulo escreve para pôr um applet na página está no [Guia de autoria de capítulos](autoria-de-capitulos.qmd#applet-no-capitulo), no Apêndice B; os applets que já existem, cada um com a sua ficha, no [Catálogo dos applets](applets.qmd), no Apêndice E; e a visão de conjunto do código, com as camadas, no [Apêndice A](organizacao.qmd#camadas).
 
+Os termos do JavaScript e do JSXGraph que este guia usa, e um applet escrito passo a passo, estão em [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd), no Apêndice G: quem nunca escreveu um applet começa por lá.
+
 Os modelos mostram tudo funcionando: o que todo applet tem sem escrever nada, em [Interação](../modelos/interacao.qmd); os elementos novos lado a lado, em [Elementos novos](../modelos/elementos.qmd); e os arranjos na página, em [Arranjos](../modelos/arranjos.qmd).
-
-## Os termos {#termos}
-
-Os applets são escritos em JavaScript e desenham com o JSXGraph. Este guia usa as palavras desses dois com o sentido que elas têm lá. Cada termo, com um exemplo tirado dos applets do livro:
-
-Valor
-:   Um número (`1.5`), um texto (`'ponta de u'`), verdadeiro ou falso (`true` ou `false`) ou um objeto. `null` quer dizer "nenhum"; `NaN` ("não é um número") é o resultado de uma conta que não está definida, como o ângulo de um vetor nulo.
-
-Variável
-:   Um nome dado a um valor: `const s = makeState({ a: 1 })` guarda em `s` o que `makeState` devolve. `const` diz que o nome não passa a outro valor.
-
-Objeto
-:   Um conjunto de pares nome e valor, entre chaves: `{ min: -2, max: 2, step: 0.1 }`. Cada par é uma **propriedade**, lida com um ponto: `s.a`, `u.tip`. No JavaScript, quase tudo é objeto: uma lista (`[2, 1]`), uma função, um elemento do JSXGraph, o próprio JSXGraph (`JXG`). Por isso "objeto" é uma palavra geral, e este guia usa a mais precisa quando há uma: elemento, função, lista.
-
-Função
-:   Um trecho de código com nome, que recebe valores e devolve um valor: `scale(a, u)` devolve o vetor `u` multiplicado por `a`. A forma curta, `() => s.a * 2`, é uma **função de seta**, sem nome: o livro e o JSXGraph a aceitam onde um valor precisa ser refeito a cada redesenho.
-
-Parâmetro e argumento
-:   Os parâmetros são os nomes que uma função espera, na definição dela: `addSlider(key, options)`. Os argumentos são os valores dados numa chamada: `addSlider('a', { min: -2, max: 2 })`. Um parâmetro opcional tem um **padrão**, o valor usado quando ele não é dado; neste guia, o padrão vem entre parênteses.
-
-Método
-:   Uma função que pertence a um objeto, chamada com um ponto: `plane.create(...)`, `A.X()`, `u.Direction()`. O objeto antes do ponto é aquele sobre o qual o método age: `A.X()` é a abscissa do ponto `A`.
-
-Classe e instância
-:   Uma classe é o molde de um tipo de objeto, e cada objeto feito pelo molde é uma instância dela. No JSXGraph, `JXG.Point` é a classe dos pontos: cada ponto de um quadro é uma instância, com os mesmos métodos (`X()`, `Y()`, `Dist()`). Os applets do livro não escrevem classes: criam elementos com `board.create`. No capítulo, "classe" é outra coisa, a marca `.applet` de um bloco ([Apêndice B](autoria-de-capitulos.qmd#termos)).
-
-Módulo
-:   Um arquivo de JavaScript que diz o que oferece (`export`) e o que usa de outros (`import`). `src/math/vec.js` é um módulo que oferece `add`, `scale`, `norm` e outras funções; um applet as usa com `import { scale } from '../src/math/vec.js'`. Cada applet é um módulo que oferece uma função só, `export default function (...)`.
-
-Biblioteca
-:   Um conjunto de módulos feito para outros programas usarem: o JSXGraph e o KaTeX, em `vendor/`.
-
-Quadro
-:   A área de desenho do JSXGraph, o `board`, com coordenadas próprias, as do plano. É o quadro que cria os elementos: `plane.create(...)`. Num applet do livro, um quadro se pede com [`addBoard`](#addboard).
-
-Elemento
-:   O que se cria num quadro com `board.create`: um ponto, um segmento, um polígono, um texto, um vetor. É o que o JSXGraph chama, em inglês, de *element*. Todo elemento é um objeto, mas nem todo objeto é um elemento: o estado, uma lista de coordenadas e uma função não são. Os elementos que o próprio JSXGraph traz são os **nativos** (`point`, `segment`, `circle` e mais de cem); os sete que o livro acrescenta são os [**novos**](#elementos-novos). Num texto sobre a página, "elemento" pode ser também um elemento do HTML, como `<html>` ou `<button>`: o contexto diz qual.
-
-Tipo
-:   O nome de um tipo de elemento, entre aspas, no primeiro argumento de `board.create`: `'point'`, `'vector'`.
-
-Pais
-:   Os `parents` do JSXGraph: a lista do que define um elemento, no segundo argumento de `board.create`. Num segmento, as duas pontas: `[A, B]`. Um elemento acompanha os pais: arrastado `A`, o segmento vem junto.
-
-Atributo
-:   Uma opção de um elemento, no terceiro argumento de `board.create`, que é um objeto: `{ name: 'A', color: 'result' }`. Cada propriedade desse objeto é um atributo. Os atributos mudam a aparência e o comportamento, e não o que o elemento é. No capítulo, `name="..."` dentro das chaves de um bloco também se chama atributo, com o mesmo espírito.
-
-Evento
-:   Algo que acontece e a que o código pode reagir: `'drag'`, quando um ponto é arrastado. `A.on('drag', função)` registra uma função, que o JSXGraph chama a cada vez. Uma função registrada assim é um `listener`, como em [`onChange(listener)`](#onchange).
-
-Redesenho
-:   O `update` do JSXGraph: depois de qualquer mudança, o quadro recalcula cada elemento a partir dos pais e dos atributos, e desenha de novo. Uma função de seta nos pais ou num atributo é chamada outra vez a cada redesenho; é assim que a figura acompanha o estado.
-
-Estado
-:   O `state`, que [`makeState`](#makestate) cria: os valores que o estudante controla pelos controles (o número de uma faixa de valores, uma caixa marcada, uma opção escolhida), **no momento atual**. Ler é `s.a`; escrever é `s.a = 2`, que redesenha os quadros. O estado começa nos valores iniciais, que são também os do reinício. Duas coisas ficam fora dele: a posição dos pontos, que fica nos próprios elementos (`A.X()`), e o conjunto de tudo o que o applet pode mostrar, que é dado pelos limites dos controles (`min`, `max`, `step`, as opções) e pela região do quadro. Quando o applet é remontado, porque o estudante mudou uma preferência no painel, o livro guarda os valores do estado e as posições dos pontos, e os devolve.
-
-Descrição
-:   O que [`addStatus`](#addstatus) escreve: a figura do momento, em palavras, com os pontos, e não só os valores do estado. O leitor de tela a recebe sempre; à vista, só para quem escolheu no painel "Mostrar a descrição em texto do que muda".
-
-## O básico do JSXGraph {#jsxgraph}
-
-O JSXGraph é uma biblioteca de geometria interativa: desenha num quadro, no navegador, pontos, retas, curvas e textos que se ligam uns aos outros. A documentação completa está em [jsxgraph.org/docs](https://jsxgraph.org/docs/); o livro usa a versão 1.14.3, que vem com o site, em `vendor/jsxgraph/`.
-
-O quadro
-:   Tudo acontece num quadro, com as coordenadas do plano. Sozinho, o JSXGraph cria um com `JXG.JSXGraph.initBoard('id', { boundingbox: [-5, 4, 5, -4] })`. Num applet do livro, o quadro se pede com `addBoard('plane', { region: [-5, 4, 5, -4] })`, que faz o mesmo e põe o que todo quadro do livro tem: a moldura com os botões, o toque, o teclado. A `region` é o `boundingbox` do JSXGraph: `[xMin, yMax, xMax, yMin]`.
-
-Os elementos
-:   `board.create(type, parents, attributes)` cria um elemento e o devolve. A forma é a mesma para os nativos e para os novos:
-
-    ```js
-    const A = plane.create('handle', [1, 2], { name: 'A' });
-    const B = plane.create('handle', [4, 3], { name: 'B' });
-    const AB = plane.create('segment', [A, B], { role: 'support' });
-    ```
-
-Um elemento depende dos pais
-:   Um elemento que tem outro nos pais o acompanha: arrastado `A`, o segmento vem junto. Os pais podem ser funções: `plane.create('point', [() => A.X(), 0])` é o pé de $A$ no eixo $x$, recalculado a cada redesenho. É assim que se faz uma construção: cada elemento a partir dos outros, sem refazer a conta à mão a cada mudança.
-
-Ler um elemento
-:   Pelos métodos: `A.X()` e `A.Y()`, as coordenadas; `A.Dist(B)`, a distância; `AB.L()`, o comprimento do segmento. As tabelas de [Elementos nativos](#elementos-nativos) dizem o que se lê de cada um.
-
-Mudar a figura
-:   Quem muda é o estudante (arrastando, pelo teclado, pelos campos) ou o applet. O applet muda o estado (`s.a = 2`) e deixa o redesenho fazer o resto: um atributo que depende do estado é uma função, como `visible: () => s.showLine`. Mover um ponto pelo código é raro: `A.setPositionDirectly(JXG.COORDS_BY_USER, [x, y])`, em coordenadas do plano (`COORDS_BY_USER`), e não da tela.
-
-Reagir a uma mudança
-:   `A.on('drag', () => ...)`, para o arraste de um ponto; [`onChange`](#onchange), do livro, para qualquer mudança da figura ou do estado.
-
-Textos
-:   Num quadro do livro, todo texto e todo nome é TeX, escrito pelo KaTeX, sem cifrões e com a barra dobrada: `'\\vec{u}'`.
-
-Num quadro do livro, três coisas mudam em relação ao JSXGraph sozinho: os elementos nativos nascem parados e sem destaque; só se movem os pontos livres e restritos (`handle`) e as figuras com `translatable`; e a cor vem do papel do elemento (`role`), e não de um nome de cor. O que muda em cada caso está em [Elementos nativos](#elementos-nativos) e em [Atributos que todo elemento entende](#atributos-de-todo-elemento).
 
 ## Como projetar um applet {#projetar}
 
@@ -1131,6 +1042,8 @@ Onde um elemento nativo pede um ponto, ele aceita um ponto do quadro, um par de 
 | `point` | `[x, y]`: números, para um ponto parado, ou funções, para um ponto calculado a cada redesenho | `name` com `withLabel: true`; `color`, `face`, `open`; `visible: false`, para um ponto auxiliar | `P.X()`, `P.Y()`, `P.Dist(Q)` |
 | `segment` | `[A, B]`: as pontas | `role`, `visible` | `s.L()`, o comprimento |
 | `line` | `[A, B]`: dois pontos da reta | `role`, `visible`; `straightFirst: false` ou `straightLast: false`, para uma semirreta | `l.Slope()`, a inclinação |
+| `midpoint` | `[A, B]`: o ponto médio dos dois | os do `point` | `M.X()`, `M.Y()` |
+| `intersection` | `[a, b, i]`: o ponto em que duas retas, segmentos ou círculos se cortam; `i` é 0 ou 1, porque podem ser dois | os do `point` | `P.X()`, `P.Y()` |
 | `circle` | `[C, r]`: o centro e o raio, um número ou uma função; ou `[C, P]`: o centro e um ponto da circunferência | `role`; `dash: 0`, para uma linha de apoio sem tracejado | `c.Radius()` |
 
 ### Regiões e ângulos

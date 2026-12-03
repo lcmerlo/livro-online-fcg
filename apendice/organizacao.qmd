@@ -46,7 +46,7 @@ Perfil `autoria`
 | Em teste | o que saiu de um rascunho e se prepara para o livro, com todas as verificações; a parte aparece com a primeira página | para conferir |
 | Modelos | cada recurso funcionando, com o que se escreve para tê-lo: o [modelo de capítulo](../modelos/capitulo.qmd), o esqueleto, os blocos, as fórmulas, as fórmulas comentadas, os arranjos, a interação, os elementos novos e o teste de cores | para ver e copiar |
 | Capítulos de exemplo | três capítulos curtos, com texto de exemplo e um applet cada | o resultado, como o estudante vai ler |
-| Apêndices | as instruções: esta organização (A), a autoria de capítulos (B) e a de applets (C), as [cores](cores.qmd) (D), o [catálogo dos applets](applets.qmd) (E) e a [migração](migracao.qmd) (F), provisória | para seguir |
+| Apêndices | as instruções: esta organização (A), a autoria de capítulos (B) e a de applets (C), as [cores](cores.qmd) (D), o [catálogo dos applets](applets.qmd) (E), a [migração](migracao.qmd) (F), provisória, e [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd) (G), para quem começa a escrever applets | para seguir |
 
 Os modelos mostram; os apêndices dizem a regra. Um teste num rascunho não vira regra: só o que o autor decide vai para os apêndices, com o exemplo nos modelos.
 

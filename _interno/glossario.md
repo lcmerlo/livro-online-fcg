@@ -2,7 +2,7 @@
 
 Para quem escreve applets ou mexe na base. Diz como escolher um nome novo, o que significam os nomes que já existem e com o que cada um pode ser confundido. Os nomes são em inglês; as explicações, em português (Apêndice A, "Diretrizes"; `diretrizes-tecnicas.md`, §4.5). Veio do `livro-base` com a fusão dos dois projetos (2026-11-29) e continua ativo aqui.
 
-A explicação completa de cada elemento novo e de cada atributo, e a de cada função do applet, estão no Apêndice C, `apendice/autoria-de-applets.qmd` (seções "Elementos novos" e "O que o applet recebe"), que também explica os termos do JavaScript e do JSXGraph ("Os termos"). Aqui ficam o critério de cada nome e os cuidados.
+A explicação completa de cada elemento novo e de cada atributo, e a de cada função do applet, estão no Apêndice C, `apendice/autoria-de-applets.qmd` (seções "Elementos novos" e "O que o applet recebe"); os termos do JavaScript e do JSXGraph, no Apêndice G, "Os termos". Aqui ficam o critério de cada nome e os cuidados.
 
 **Situação em 2026-11-15.** As oito regras estão em vigor no código e nos textos (decisões E10, E11 e E12, em `_interno/livro-base/decisoes-para-o-autor.md`), e `tests/unit/names.test.mjs` confere as que um teste alcança. Não há pendência aberta: a última, P10, levou o `spoken` do código para o capítulo. As pendências resolvidas ficam na tabela de [Pendências](#pendências), com o que mudou: é onde se acha o nome antigo de cada coisa.
 
@@ -174,7 +174,7 @@ No código e nos comentários, o nome do código; no texto que o leitor do site 
 | `slider`, `addSlider` | faixa de valores | Sempre por inteiro: "faixa" sozinha tem outros sentidos no site ("uma faixa fina demais"). |
 | `handle` | ponto livre | O `handle` com uma curva nos pais é um ponto restrito; onde a frase vale para os dois, "pontos livres e restritos (`handle`)". |
 | `glider` | ponto restrito | O leitor de tela diz "ponto livre" ou "ponto restrito" (`aria-roledescription`, em `src/elements/handle.js`). |
-| `state`, `makeState` | estado | Os valores que o estudante controla, no momento atual; não as posições dos pontos, nem tudo o que o applet pode mostrar (Apêndice C, "Os termos"). |
+| `state`, `makeState` | estado | Os valores que o estudante controla, no momento atual; não as posições dos pontos, nem tudo o que o applet pode mostrar (Apêndice G, "Os termos"). |
 | `status`, `addStatus` | descrição | O que a figura mostra, em palavras, com os pontos: não é o estado. É a palavra do painel ("Mostrar a descrição em texto do que muda"); "texto de estado" saiu dos apêndices com a questão E20 (2026-11-22). |
 | `element` (`src/elements/`, `registerElements`) | elemento | O que `board.create` cria, nativo ou novo. "Objeto" fica para o sentido do JavaScript: `{ ... }`, uma lista, uma função, o estado (pedido de 2026-11-21). Num texto sobre a página, "elemento" pode ser também um elemento do HTML. |
 

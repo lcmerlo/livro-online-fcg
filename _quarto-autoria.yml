@@ -62,9 +62,9 @@ book:
         - modelos/seno-cosseno.qmd
   # As instruções para quem escreve: como o material está organizado, a autoria de
   # capítulos e a de applets (com os elementos novos), as cores, o catálogo dos applets,
-  # em fichas, e as tabelas da migração. O Quarto os põe sempre no fim do livro e os
-  # numera com letras (A a F); um apêndice novo entra no fim, para não mudar a letra dos
-  # outros.
+  # em fichas, as tabelas da migração e o JavaScript e o JSXGraph para quem começa. O
+  # Quarto os põe sempre no fim do livro e os numera com letras (A a G); um apêndice novo
+  # entra no fim, para não mudar a letra dos outros.
   appendices:
     - apendice/organizacao.qmd
     - apendice/autoria-de-capitulos.qmd
@@ -72,3 +72,4 @@ book:
     - apendice/cores.qmd
     - apendice/applets.qmd
     - apendice/migracao.qmd
+    - apendice/javascript-e-jsxgraph.qmd

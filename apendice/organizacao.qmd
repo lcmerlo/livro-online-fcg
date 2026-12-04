@@ -71,7 +71,7 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 | `rascunhos/` | os rascunhos, fora do git (só o `_metadata.yml` vai para lá) |
 | `modelos/` | as páginas das partes Modelos e Capítulos de exemplo, só no site de autoria; os rótulos começam por `modelo-` |
 | `apendice/` | estes apêndices, só no site de autoria |
-| `assets/` | as imagens, numa subpasta por capítulo (`assets/img/<capítulo>/`) |
+| `assets/` | as imagens, numa subpasta por capítulo (`assets/img/<capítulo>/`), e a fonte do símbolo de paralelo, com o programa que a gera (`assets/fonts/`) |
 | `applets/` | um arquivo por applet; o nome do arquivo é o nome usado no capítulo; os dos rascunhos, em `applets/rascunhos/`, fora do git |
 | `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu |
 | `src/applet/` | o que roda onde há applet: quadro, estado, controles, alternativas ao arraste |
@@ -240,6 +240,7 @@ Teclado, foco visível, nome em todo controle e descrição para o leitor de tel
 As fórmulas são escritas em TeX no texto. O KaTeX as desenha ao gerar o site, e só roda no navegador onde há applet. O Typst fica só para o PDF.
 
 - **`\vet{AB}`** é $\overrightarrow{AB}$. O desenho da seta é ajustado em `styles/page.scss`, por três números: o tamanho da ponta (`--arrow-scale`), a distância das letras (`--arrow-lift`) e o quanto a seta é mais curta que a expressão (`--arrow-inset`). Vale no texto, nas prévias, nos nomes dentro dos quadros e nas expressões dos applets; o PDF recebe `\overrightarrow`, que o Typst e o LaTeX desenham do modo deles. A comparação com a seta de antes está em [Fórmulas](../modelos/formulas.qmd#vet), nos modelos.
+- **`\parallel` e `\nparallel`** são $\parallel$ e $\nparallel$, com as barras mais curtas que as do KaTeX e inclinadas, para não se confundirem com as da norma. O desenho vem de uma fonte só com os dois símbolos, `assets/fonts/parallel.woff2`, que `styles/page.scss` põe na frente da do KaTeX. O comprimento e a inclinação são números no começo de `assets/fonts/parallel.py`, que gera a fonte. Vale nos mesmos lugares que a seta; o PDF recebe `\parallel`, com as barras verticais.
 - **Fórmulas comentadas:** cada parte marcada ganha uma caixa na cor do comentário, e uma linha da mesma cor liga a caixa ao comentário, que vai para perto da parte; fórmula e comentários ficam juntos no centro. As linhas são sempre curvas, e as de um mesmo comentário chegam juntas. Com `.beside`, a lista fica ao lado da fórmula, e as linhas vão até o número de cada comentário. Com `.legend`, só os números ficam em volta da fórmula, cada um ligado às suas caixas, e os comentários ficam na lista de sempre, embaixo. Onde não couber, a lista fica embaixo, sem linhas. Passar o cursor por uma caixa ou por um comentário não realça nada. Como se escreve, e qual forma escolher, está em [Fórmulas](autoria-de-capitulos.qmd#formulas), no Apêndice B; os exemplos, em [Fórmulas comentadas](../modelos/formulas-comentadas.qmd), nos modelos.
 
 ### Por que o KaTeX, e onde entra o Typst {#katex-typst}

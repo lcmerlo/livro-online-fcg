@@ -73,6 +73,20 @@ $$
 
 As setas escritas à mão, `\overrightarrow`, `\overleftarrow` e `\overleftrightarrow`, recebem o mesmo ajuste: $\overleftrightarrow{AB}$.
 
+## O símbolo de paralelo {#paralelo}
+
+`\parallel` e `\nparallel` têm as barras inclinadas e mais curtas que as da norma:
+
+$$
+\vec{u} \parallel \vec{v}, \qquad \vec{u} \nparallel \vec{w}, \qquad \norm{\vec{u}} = 2
+$$
+
+```markdown
+$$
+\vec{u} \parallel \vec{v}, \qquad \vec{u} \nparallel \vec{w}, \qquad \norm{\vec{u}} = 2
+$$
+```
+
 ## Uma fórmula longa
 
 Uma fórmula longa rola dentro da coluna, sem levar a página junto:

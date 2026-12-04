@@ -117,6 +117,26 @@ h6 {
   }
 }
 
+// O símbolo de paralelo (\parallel e \nparallel), um pouco mais curto que o do KaTeX e
+// inclinado: só o desenho muda, numa fonte com os dois símbolos, gerada por
+// assets/fonts/parallel.py, onde estão as medidas. As barras da norma (\lVert) são o mesmo
+// caractere e continuam verticais: por isso a regra vale só para um sinal de relação, e não
+// para o que estiver escrito sobre ele, como a norma em \overset{\norm{u}}{=}.
+@font-face {
+  font-family: 'parallel';
+  font-display: block;
+  src: url('assets/fonts/parallel.woff2') format('woff2');
+  unicode-range: U+2225, U+2226;
+}
+
+.katex .mrel:not(:has(*)) {
+  font-family: 'parallel', KaTeX_Main, 'Times New Roman', serif;
+
+  &.amsrm {
+    font-family: 'parallel', KaTeX_AMS;
+  }
+}
+
 // Uma tabela mais larga que a coluna também rola, em vez de alargar a página a 320 px.
 main.content section > table,
 main.content > table,

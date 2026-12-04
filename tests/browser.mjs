@@ -1609,6 +1609,23 @@ await check('a seta de \\vet acompanha a expressão, com a ponta menor que a do 
   await gallery.context().close();
 });
 
+await check('o símbolo de paralelo tem o desenho do livro, e as barras da norma, o do KaTeX', async () => {
+  const page = await open('modelos/formulas.html');
+  await page.locator('#paralelo').scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.locator('#paralelo .katex-html').first().evaluate((formula) => {
+    const first = (selector, char) => {
+      const sign = [...formula.querySelectorAll(selector)].find((el) => el.textContent === char);
+      return getComputedStyle(sign).fontFamily.split(',')[0].replace(/["']/g, '');
+    };
+    const loaded = [...document.fonts].some((face) => face.family.replace(/["']/g, '') === 'parallel' && face.status === 'loaded');
+    return { parallel: first('.mrel', '∥'), notParallel: first('.mrel', '∦'), norm: first('.mopen', '∥'), loaded };
+  });
+  assert(fonts.parallel === 'parallel' && fonts.notParallel === 'parallel' && fonts.loaded, `o paralelo está sem o desenho do livro: ${JSON.stringify(fonts)}`);
+  assert(fonts.norm === 'KaTeX_Main', `as barras da norma mudaram: ${fonts.norm}`);
+  await page.context().close();
+});
+
 // ---------- Fórmulas comentadas ----------
 
 console.log('\nFórmulas comentadas');

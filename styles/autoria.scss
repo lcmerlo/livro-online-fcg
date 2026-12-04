@@ -205,8 +205,10 @@ pre.diagram {
 }
 
 // Um comando no código de um exemplo, que leva à ficha dele: sublinhado leve, para
-// não brigar com as cores do realce de sintaxe.
-.catalog-link {
+// não brigar com as cores do realce de sintaxe. O Quarto tira o sublinhado de todo
+// link dentro de código (code a:any-link), e sem ele o link só se distinguiria pela
+// cor (o axe acusa: link-in-text-block).
+code a.catalog-link:any-link {
   color: inherit;
   text-decoration: underline dotted;
   text-underline-offset: 0.2em;

@@ -44,6 +44,174 @@
   }
 }
 
+// A ficha que abre e fecha (src/site/catalog.js): o título é um botão, com a seta à
+// esquerda, e as fichas fechadas ficam uma embaixo da outra, separadas por uma linha,
+// como as dicas em sanfona. O botão ocupa a linha inteira e tem pelo menos 24 px de
+// altura (WCAG 2.5.8).
+section.catalog {
+  border-bottom: 1px solid var(--color-border);
+
+  > :is(h2, h3, h4, h5) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  // O ícone de link que o Quarto põe no fim de um título ficaria numa linha sozinho,
+  // depois do botão. O endereço de uma ficha está no índice da página, à direita.
+  > :is(h2, h3, h4, h5) > .anchorjs-link {
+    display: none;
+  }
+
+  // As fichas do catálogo são títulos de seção (##), um pouco menores aqui.
+  > h2 {
+    font-size: 1.35rem;
+  }
+
+  > .catalog-body {
+    padding: 0.25rem 0 1rem;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Fechada pelo hidden="until-found", a caixa existe com altura 0: sem folga.
+  > .catalog-body[hidden] {
+    padding: 0;
+  }
+}
+
+// Duas fichas seguidas: a de baixo não repete a linha de cima.
+:not(section.catalog) + section.catalog {
+  border-top: 1px solid var(--color-border);
+  margin-top: 1rem;
+}
+
+.catalog-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  // A seta, à esquerda da primeira linha do título.
+  &::before {
+    content: '\f285';
+    position: absolute;
+    left: 0.1rem;
+    top: 0.55rem;
+    font-family: 'bootstrap-icons';
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--color-text-soft);
+    transition: transform 200ms ease;
+  }
+
+  &[aria-expanded='true']::before {
+    transform: rotate(90deg);
+  }
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  // O código num título quebra a linha como o resto do texto.
+  code {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-toggle::before {
+    transition: none;
+  }
+}
+
+// Com a busca do navegador que abre as fichas (hidden="until-found"), o conteúdo
+// fechado precisa existir para ser achado: o Bootstrap esconderia todo [hidden] com
+// display: none.
+.catalog-body[hidden='until-found'] {
+  display: block !important;
+}
+
+.catalog-all {
+  min-height: 28px;
+  margin: 0 0 1rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+// O diagrama de um comando: as linhas │ e └─ ligam cada parte do comando à
+// explicação. Ao contrário do resto do código (apendice/_metadata.yml), ele não quebra
+// a linha, que desalinharia as setas: numa tela estreita, só ele rola para o lado.
+pre.diagram {
+  overflow-x: auto;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 0.85rem;
+  line-height: 1.35;
+
+  > code {
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .diagram-code {
+    font-weight: 700;
+  }
+}
+
+// O balão de um link para uma ficha (src/site/catalog.js), sobre o tema do Quarto.
+.catalog-preview {
+  padding: 0.25rem 0.1rem;
+  font-size: 0.875rem;
+  text-align: left;
+
+  .catalog-preview-title {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 0.4rem;
+  }
+
+  pre.diagram {
+    margin: 0;
+    font-size: 0.78rem;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dd {
+    margin: 0.1rem 0 0 1rem;
+  }
+}
+
+// Um comando no código de um exemplo, que leva à ficha dele: sublinhado leve, para
+// não brigar com as cores do realce de sintaxe.
+.catalog-link {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
 // ---- O apêndice de cores (apendice/cores.qmd) ----
 
 // A tabela de todas as cores (applets/color-samples.js), uma cor por linha. Rola dentro
@@ -275,4 +443,10 @@
     color: var(--color-text);
     cursor: pointer;
   }
+}
+
+// A figura estática de um exemplo de código (tests/figures.mjs): a captura do applet, em
+// dobro, mostrada no tamanho de um quadro pequeno.
+img.example-figure {
+  max-width: min(100%, 26rem);
 }

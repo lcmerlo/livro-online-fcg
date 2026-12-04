@@ -80,10 +80,13 @@ block-labels: run-in
 # dos blocos roda antes do Quarto (`at: pre-ast`): o Quarto tem um ambiente .solution
 # próprio, que deixaria a solução à vista, sem aba (decisão E15 do livro-base); com
 # isso, ele roda também antes dos outros. Por último, os applets (filters/applet.lua),
-# que põe em toda página HTML o que roda em toda página (src/site/boot.js).
+# que põe em toda página HTML o que roda em toda página (src/site/boot.js). O dos
+# diagramas (filters/diagram.lua) só age num bloco ```{.diagram}, que só as fichas dos
+# apêndices usam.
 filters:
   - filters/macros.lua
   - filters/annotations.lua
+  - filters/diagram.lua
   - path: filters/blocks.lua
     at: pre-ast
   - filters/applet.lua

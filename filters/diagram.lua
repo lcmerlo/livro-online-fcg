@@ -13,7 +13,7 @@
 -- sai como
 --
 --   board.create('segment', [A, B], { role })
---                    │        │       └─ os atributos
+--                    │        │        └─ os atributos
 --                    │        └─ os pais: as duas pontas
 --                    └─ o tipo: um segmento
 --   → um segmento do JSXGraph

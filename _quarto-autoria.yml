@@ -53,6 +53,7 @@ book:
         - modelos/arranjos.qmd
         - modelos/interacao.qmd
         - modelos/elementos.qmd
+        - modelos/elementos-nativos.qmd
         - modelos/teste-cores.qmd
     # Capítulos curtos, como o estudante os leria, com os applets do catálogo (Apêndice E).
     - part: "Capítulos de exemplo"

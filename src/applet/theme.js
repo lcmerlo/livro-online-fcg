@@ -165,7 +165,7 @@ export function createTheme(element) {
 }
 
 const pointTypes = new Set(['point', 'glider', 'midpoint', 'intersection', 'orthogonalprojection', 'mirrorpoint', 'parallelpoint']);
-const fillTypes = new Set(['polygon', 'sector', 'angle', 'nonreflexangle', 'reflexangle', 'minorsector', 'majorsector']);
+const fillTypes = new Set(['polygon', 'sector', 'angle', 'nonreflexangle', 'reflexangle', 'minorsector', 'majorsector', 'riemannsum']);
 
 // A aparência de um objeto nativo do JSXGraph, a partir das mesmas palavras usadas em tudo.
 export function styleNative(theme, type, { role, color, weight, face, open, ...attributes }) {

@@ -50,6 +50,8 @@ export function createBoard(JXG, element, customElements, signal, { region, rati
       highlightStrokeColor: theme.color('text'),
     });
   }
+  // O nome de um ângulo traria do JSXGraph uma cor só dele, um azul que não é do livro.
+  board.options.angle.label.strokeColor = theme.color('text');
 
   // O mesmo create() para tudo: os objetos nativos também entendem role, color e
   // translatable (com spoken, o nome lido da figura), e o face de um ponto ganha o

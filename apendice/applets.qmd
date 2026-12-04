@@ -200,6 +200,34 @@ Onde aparece
 Código
 :   `applets/object-gallery.js`
 
+## `native-gallery`: a galeria dos elementos nativos {#applet-native-gallery .catalog}
+
+O que mostra
+:   Um quadro pequeno para cada elemento do próprio JSXGraph que os applets do livro usam, com os eixos e a malha.
+
+Partes
+:   - Quadros: `point`, `line` (também o segmento e a semirreta), `midpoint`, `intersection`, `perpendicular`, `parallel`, `bisector`, `circle`, `circumcircle`, `polygon`, `angle`, `functiongraph`, `tangent`, `riemannsum`, `curve` e `text`. A página escreve os que quer mostrar.
+    - Expressões: `slope`, a derivada no ponto do quadro `tangent`; `sum` e `integral`, a soma e a integral do quadro `riemannsum`.
+    - Sem controles nem descrição.
+
+Casos especiais
+:   - Os dois pontos de uma reta no mesmo lugar: somem a reta e o que depende dela.
+    - O vértice de um ângulo no mesmo lugar que um dos outros pontos: somem o ângulo e a bissetriz.
+    - Três pontos na mesma reta: some o círculo que passaria por eles.
+    - O ponto $b$ à esquerda da origem: a soma de Riemann e a integral ficam negativas.
+
+Elementos
+:   `handle`; nativos: `point`, `line`, `segment`, `midpoint`, `intersection`, `circle`, `perpendicular`, `parallel`, `bisector`, `circumcircle`, `polygon`, `angle`, `functiongraph`, `tangent`, `riemannsum`, `curve`, `text`.
+
+Recebe
+:   `addBoard`, `addLive`, `JXG`.
+
+Onde aparece
+:   Em [Elementos nativos](../modelos/elementos-nativos.qmd), nos modelos, um bloco por assunto.
+
+Código
+:   `applets/native-gallery.js`
+
 ## `color-samples`: todas as cores {#applet-color-samples .catalog}
 
 O que mostra

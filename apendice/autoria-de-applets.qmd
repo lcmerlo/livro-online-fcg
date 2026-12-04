@@ -8,7 +8,7 @@ Para quem programa os applets. Um applet é um arquivo de JavaScript em `applets
 
 Os termos do JavaScript e do JSXGraph que este guia usa, e um applet escrito passo a passo, estão em [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd), no Apêndice G: quem nunca escreveu um applet começa por lá.
 
-Os modelos mostram tudo funcionando: o que todo applet tem sem escrever nada, em [Interação](../modelos/interacao.qmd); os elementos novos lado a lado, em [Elementos novos](../modelos/elementos.qmd); e os arranjos na página, em [Arranjos](../modelos/arranjos.qmd).
+Os modelos mostram tudo funcionando: o que todo applet tem sem escrever nada, em [Interação](../modelos/interacao.qmd); os elementos novos lado a lado, em [Elementos novos](../modelos/elementos.qmd), e os do próprio JSXGraph, em [Elementos nativos](../modelos/elementos-nativos.qmd); e os arranjos na página, em [Arranjos](../modelos/arranjos.qmd).
 
 ## Como projetar um applet {#projetar}
 
@@ -489,7 +489,7 @@ Estes atributos valem nos elementos novos e nos nativos do JSXGraph. O applet di
     - `support` (apoio): linhas de construção, projeções, guias. Traço fino e tracejado, na cor de apoio.
     - `alert` (erro): um erro ou um contraexemplo. Não tem cor própria: traço forte, com tracejado curto, na cor do texto.
 
-    Num polígono, num setor ou num ângulo, o papel pinta também o interior, com a transparência das regiões. Os lados de um polígono recebem o traço do mesmo papel, sem tracejado.
+    Num polígono, num setor, num ângulo ou numa soma de Riemann, o papel pinta também o interior, com a transparência das regiões. Os lados de um polígono recebem o traço do mesmo papel, sem tracejado.
 
 `color`
 :   Troca só a cor: um papel (`given`, `result`, `support`), `text`, ou qualquer nome de `_brand.yml`, como `'blue-oi'`. Os nomes de `_brand.yml` são para testes: num applet usado em capítulo, `tests/check-site.mjs` avisa e pede `role`.
@@ -1025,7 +1025,7 @@ Código
 
 ## Elementos nativos {#elementos-nativos}
 
-Os applets usam também elementos do próprio JSXGraph, sobretudo pontos e segmentos. Eles se criam da mesma forma, `board.create(type, parents, attributes)`, e entendem os [atributos que todo elemento entende](#atributos-de-todo-elemento). As tabelas trazem só os que os applets do livro usam, com os pais e os atributos de que eles precisam; a lista completa está na [documentação do JSXGraph](https://jsxgraph.org/docs/), versão 1.14.3.
+Os applets usam também elementos do próprio JSXGraph, sobretudo pontos e segmentos. Eles se criam da mesma forma, `board.create(type, parents, attributes)`, e entendem os [atributos que todo elemento entende](#atributos-de-todo-elemento). As tabelas trazem só os que os applets do livro usam, com os pais e os atributos de que eles precisam; cada um está funcionando, com o que se escreve, em [Elementos nativos](../modelos/elementos-nativos.qmd), nos modelos. A lista completa está na [documentação do JSXGraph](https://jsxgraph.org/docs/), versão 1.14.3.
 
 Num quadro do livro, três coisas mudam em relação ao JSXGraph sozinho:
 
@@ -1044,7 +1044,11 @@ Onde um elemento nativo pede um ponto, ele aceita um ponto do quadro, um par de 
 | `line` | `[A, B]`: dois pontos da reta | `role`, `visible`; `straightFirst: false` ou `straightLast: false`, para uma semirreta | `l.Slope()`, a inclinação |
 | `midpoint` | `[A, B]`: o ponto médio dos dois | os do `point` | `M.X()`, `M.Y()` |
 | `intersection` | `[a, b, i]`: o ponto em que duas retas, segmentos ou círculos se cortam; `i` é 0 ou 1, porque podem ser dois | os do `point` | `P.X()`, `P.Y()` |
+| `perpendicular` | `[r, P]`: a reta perpendicular a `r`, uma reta ou um segmento, pelo ponto `P` | `role`, `visible` | `p.Slope()` |
+| `parallel` | `[r, P]`: a reta paralela a `r`, uma reta ou um segmento, pelo ponto `P` | `role`, `visible` | `p.Slope()` |
+| `bisector` | `[A, V, C]`: a reta que divide ao meio o ângulo de vértice `V` | `role`; `visible` ([abaixo](#construcao-que-nao-existe)) | `b.Slope()` |
 | `circle` | `[C, r]`: o centro e o raio, um número ou uma função; ou `[C, P]`: o centro e um ponto da circunferência | `role`; `dash: 0`, para uma linha de apoio sem tracejado | `c.Radius()` |
+| `circumcircle` | `[A, B, C]`: o círculo que passa pelos três pontos | `role`; `visible` ([abaixo](#construcao-que-nao-existe)) | `c.Radius()`; `c.center`, o centro |
 
 ### Regiões e ângulos
 
@@ -1060,10 +1064,29 @@ O `nonreflexangle` tem os mesmos pais e é sempre o menor dos dois ângulos, at�
 | Elemento | Pais | Atributos | Para ler |
 |---|---|---|---|
 | `functiongraph` | `[f]`: o gráfico de $y = f(x)$ no quadro inteiro; ou `[f, a, b]`, só de $a$ a $b$ | `role` ou `color`; `visible` | `g.Y(x)` |
+| `tangent` | `[P]`: a reta tangente a um gráfico em `P`, um `handle` preso a ele | `role`, `visible` | `t.Slope()` |
+| `riemannsum` | `[f, n, type, a, b]`: os `n` retângulos de uma soma de Riemann de $f$, de $a$ a $b$; `type` diz a altura deles: `'left'`, `'right'` ou `'middle'`, o valor de $f$ numa ponta ou no meio; `'lower'` ou `'upper'`, o menor ou o maior valor | `role`, que pinta também o interior | `s.Value()`, a soma |
 | `curve` | `[x(t), y(t), a, b]`: a curva paramétrica, com $t$ de $a$ a $b$, números ou funções | `role`, `weight`; `dash: 0` | |
 | `text` | `[x, y, conteúdo]`: a posição e o TeX; cada um pode ser uma função | `anchorX` (`'left'`, `'middle'`, `'right'`) e `anchorY` (`'top'`, `'middle'`, `'bottom'`): que ponto do texto fica em $(x, y)$; `fontSize` | `t.setText(conteúdo)` |
 
 Um nome ou um valor ao lado de um segmento fica melhor num [`measure`](#elemento-measure), que se afasta da linha em qualquer inclinação; o `text` é para o que fica num lugar dado por coordenadas.
+
+### Quando a construção não existe {#construcao-que-nao-existe}
+
+Quando o estudante move os pontos, uma construção pode deixar de existir. O JSXGraph esconde sozinho a perpendicular e a paralela a uma reta cujos dois pontos coincidem, e a interseção de uma reta com um círculo que ela não alcança. Nestes casos, ele deixa na figura o que não existe:
+
+- `angle` e `bisector`, quando `V` coincide com um dos outros pontos;
+- `circumcircle`, com os três pontos na mesma reta: o círculo fica parado no último lugar;
+- `intersection`, quando as duas retas são a mesma: às vezes, um ponto aparece num lugar errado.
+
+Para escondê-los, dê `visible`, com a condição para a construção existir. `between` e `det` são de `src/math/vec.js`:
+
+```js
+const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
+board.create('circumcircle', [A, B, C], { role: 'result', visible: () => !isFlat() });
+```
+
+Se o applet escreve uma expressão ou uma descrição, elas também dizem o que houve, como em `applets/medians.js`.
 
 ## O que não é elemento {#nao-e-elemento}
 
@@ -1120,6 +1143,22 @@ Como se escreve
 
 O limite
 :   O reconhecimento alcança frações, raízes quadradas de frações e múltiplos de $\pi$. Uma expressão como $1 + \sqrt{2}$ não é reconhecida a partir do valor: nesse caso, o applet escreve a soma e usa `tex.sqrt` só na parcela que é raiz.
+
+### Derivada e integral {#derivada-e-integral}
+
+O JSXGraph calcula derivadas e integrais por aproximação numérica. O applet usa as duas contas pelo [`JXG`](#jxg):
+
+| Conta | O que devolve |
+|---|---|
+| `JXG.Math.Numerics.D(f)` | uma função, a derivada de $f$: `D(f)(x)` é $f'(x)$ |
+| `JXG.Math.Numerics.I([a, b], f)` | um número, a integral de $f$, de $a$ a $b$ |
+
+```js
+const slope = JXG.Math.Numerics.D(f);
+addLive('slope', () => `f'(${tex.number(P.X())}) \\approx ${tex.number(slope(P.X()))}`);
+```
+
+O resultado é sempre aproximado, e por isso se escreve com $\approx$. As duas contas estão funcionando nos quadros da tangente e da soma de Riemann, em [Elementos nativos](../modelos/elementos-nativos.qmd#curvas-e-textos), nos modelos.
 
 ## Antes de dar por pronto {#antes-de-dar-por-pronto}
 

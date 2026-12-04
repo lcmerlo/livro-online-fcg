@@ -64,6 +64,7 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 O GitHub só publica depois de todas as verificações (se algo falha, o site anterior fica no ar), e um `git revert` desfaz um commit. Por isso, o caminho curto é o normal.
 
 - **Curto:** a mudança fica pronta num commit, de um assunto só. Commit direto na `main` e push, sem branch, pull request nem registro; o pedido do autor já autoriza os dois. Antes, as verificações de "Ao terminar"; depois, acompanhe a do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
+  - Se o trabalho tem mais de uma etapa, um `PROGRESSO.md` na raiz, fora do commit, com o pedido copiado, as etapas e as decisões; apague-o ao terminar.
 - **Longo:** trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída). Branch e pull request, integrado com a verificação verde. A sessão pode cair no meio, e o que só estava na conversa se perde; por isso, no branch:
   - antes de começar, um `PROGRESSO.md` na raiz, com o pedido copiado e a lista de etapas, cada uma marcável;
   - uma etapa por vez: ao terminá-la, os testes que a cobrem, o commit e a marca no arquivo; decisões e achados vão para ele assim que surgem;

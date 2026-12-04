@@ -70,19 +70,19 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 | `em-teste/` | as páginas da parte Em teste, só no site de autoria |
 | `rascunhos/` | os rascunhos, fora do git (só o `_metadata.yml` vai para lá) |
 | `modelos/` | as páginas das partes Modelos e Capítulos de exemplo, só no site de autoria; os rótulos começam por `modelo-` |
-| `apendice/` | estes apêndices, só no site de autoria |
+| `apendice/` | estes apêndices, só no site de autoria; em `apendice/figuras/`, as figuras dos exemplos de código, que `tests/figures.mjs` tira |
 | `assets/` | as imagens, numa subpasta por capítulo (`assets/img/<capítulo>/`), e a fonte do símbolo de paralelo, com o programa que a gera (`assets/fonts/`) |
 | `applets/` | um arquivo por applet; o nome do arquivo é o nome usado no capítulo; os dos rascunhos, em `applets/rascunhos/`, fora do git |
-| `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu |
+| `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu; e, só nos apêndices, as fichas que abrem e fecham (`catalog.js`) |
 | `src/applet/` | o que roda onde há applet: quadro, estado, controles, alternativas ao arraste |
 | `src/elements/` | os elementos novos do JSXGraph |
 | `src/math/` | contas e escrita de números, sem desenho |
-| `filters/` | os filtros Lua, que trabalham sobre o texto ao gerar o site: macros, blocos, fórmulas comentadas, applets |
+| `filters/` | os filtros Lua, que trabalham sobre o texto ao gerar o site: macros, blocos, fórmulas comentadas, applets e os diagramas das fichas |
 | `styles/` | o estilo, em SCSS; os valores ficam em `tokens.scss` e `_brand.yml` |
 | `math/macros.json` | as macros do livro: uma lista, lida pelo texto, pelos applets e pelos testes |
 | `tools/` | o que roda depois de `quarto render`: desenha as fórmulas e põe as seções no menu |
 | `vendor/` | JSXGraph, KaTeX, fontes e o recorte de ícones, com versão fixa (as versões e as licenças em `vendor/VERSIONS.md`) |
-| `tests/` | os testes: `unit/`, `check-site.mjs` e `browser.mjs` |
+| `tests/` | os testes: `unit/`, `check-site.mjs` e `browser.mjs`; e `figures.mjs`, que não é teste: tira as figuras dos exemplos de código dos apêndices |
 | `_interno/` | o que não vai para o site (o Quarto ignora o que começa com `_`): `diretrizes/` (os Princípios, as diretrizes técnicas, as decisões e as pendências), `glossario.md` (os nomes do código; `tests/unit/names.test.mjs` confere parte das regras), `livro-base/` (os registros do `livro-base`, congelados: as questões D1–D10 e E1–E20 e o plano de migração) e `referencia/` (material anterior aos Princípios, que não orienta o trabalho atual) |
 | `_quarto.yml` | a lista das páginas, na ordem do livro, e as escolhas que valem para o livro inteiro |
 | `_quarto-autoria.yml` | o perfil `autoria`: o que o Quarto acrescenta ao `_quarto.yml` com `--profile autoria`, as partes do site de autoria, os apêndices, a folha `styles/autoria.scss` e a pasta do site, `docs-autoria/` |
@@ -301,7 +301,7 @@ Nomes, origem e pontos de referência usam a cor do texto. Erro ou contraexemplo
 ## Verificação {#verificacao}
 
 `node --test "tests/unit/*.test.mjs"`
-:   Confere as contas, os formatos, os valores exatos, as 82 cores, as macros e as contas das fórmulas comentadas. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado nos [elementos novos](autoria-de-applets.qmd#elementos-novos) do Apêndice C, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](applets.qmd) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria, as funções que pede e as páginas que o põem. Confere ainda as citações (`citations.test.mjs`): cada seção de apêndice citada pelo nome existe, e cada "§N" citado com o nome das diretrizes técnicas, dos Princípios ou das pendências é um título numerado do documento. Não lê os rascunhos. Só precisa do Node.
+:   Confere as contas, os formatos, os valores exatos, as 82 cores, as macros e as contas das fórmulas comentadas. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado nos [elementos novos](autoria-de-applets.qmd#elementos-novos) do Apêndice C, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](applets.qmd) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria, as funções que pede e as páginas que o põem. E as figuras dos exemplos de código dos apêndices (`figures.test.mjs`): cada exemplo com a sua figura, tirada do código que está no texto. Confere ainda as citações (`citations.test.mjs`): cada seção de apêndice citada pelo nome existe, e cada "§N" citado com o nome das diretrizes técnicas, dos Princípios ou das pendências é um título numerado do documento. Não lê os rascunhos. Só precisa do Node.
 
 `quarto render --to html`
 :   Gera o site e, com `tools/prerender-math.ts`, confere cada fórmula.
@@ -333,6 +333,7 @@ Com `quarto preview` aberto, salvar um arquivo refaz páginas de `docs/` (com `-
 | Gerar e verificar o site de autoria | `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria` | raiz |
 | Rodar os testes de unidade | `node --test "tests/unit/*.test.mjs"` | raiz |
 | Rodar os testes do navegador, depois de gerar o site de autoria (sem editar nada nem gerar o site enquanto rodam) | `npm ci` (uma vez) e `node browser.mjs`; uma verificação só: `node browser.mjs "trecho do nome"` | `tests/` |
+| Tirar as figuras dos exemplos de código dos apêndices, depois de gerar o site de autoria | `node figures.mjs` (só as que faltam ou cujo código mudou; `--all`, todas) | `tests/` |
 
 ## Receitas {#receitas}
 
@@ -386,6 +387,38 @@ Antes, veja se uma `.note` com outro título não basta: o título diz o que o t
 2. O estilo em `styles/blocks.scss`, junto ao `.objective` e à `.note`.
 3. A forma no Apêndice B, [Blocos](autoria-de-capitulos.qmd#blocos), e o exemplo no [modelo de capítulo](../modelos/capitulo.qmd).
 4. A decisão em `_interno/diretrizes/decisoes.md` (`_interno/diretrizes/diretrizes-tecnicas.md`, §2).
+
+### Uma ficha ou um exemplo nos apêndices {#ficha-nova}
+
+Uma ficha é uma seção com a classe `.catalog`, no Apêndice C, ou no Catálogo dos applets: `` #### `nome`: o que é {#id .catalog} ``. Ela já sai fechada, com o título como botão, e um link para o `#id` mostra o começo dela num balão (`src/site/catalog.js`).
+
+1. **A primeira frase** diz o que o comando faz.
+2. **O diagrama**, logo abaixo: um bloco de código com a classe `.diagram`. A primeira linha é o comando; cada linha seguinte é uma parte dele e a explicação, separadas por uma barra vertical entre espaços; uma linha sem a barra, como "→ o que devolve", vai no fim. As setas saem alinhadas (`filters/diagram.lua`), e o balão mostra a frase e o diagrama. Escreve-se
+
+    ````markdown
+    ```{.diagram}
+    board.create('segment', [A, B], { role })
+    'segment' | o tipo: um segmento
+    [A, B] | os pais: as duas pontas
+    { role } | os atributos
+    → um segmento do JSXGraph
+    ```
+    ````
+
+    e sai
+
+    ```{.diagram}
+    board.create('segment', [A, B], { role })
+    'segment' | o tipo: um segmento
+    [A, B] | os pais: as duas pontas
+    { role } | os atributos
+    → um segmento do JSXGraph
+    ```
+
+3. **Os campos**, numa lista de definições, como nas outras fichas.
+4. No Apêndice C, **o link no índice** ([Índice](autoria-de-applets.qmd#indice)), na linha do assunto. A parte do Apêndice C em que a ficha está decide como o nome é achado no código dos exemplos: `'nome'` num elemento, `nome(` numa função, `.nome(` num método.
+
+Um exemplo com figura é um applet inteiro num bloco de código com as classes `.js` e `.example` e um `name` (como `name="exemplo-soma"`); `live="..."` lista as expressões e, com elas, os quadros vão nomeados no atributo dos quadros, como no exemplo da soma, no Apêndice G. Logo antes do bloco, a figura, `figuras/exemplo-soma.png`, com a classe `.example-figure` e o texto alternativo em `fig-alt`. Depois de gerar o site de autoria, `(cd tests && node figures.mjs)` tira a figura; o teste de unidade avisa quando o código muda e a figura fica para trás. No código do exemplo, cada comando que tem ficha leva a ela, na primeira vez em que aparece.
 
 ## Pontos de atenção {#pontos-de-atencao}
 

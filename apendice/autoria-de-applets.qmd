@@ -575,6 +575,8 @@ O livro acrescenta sete elementos ao JSXGraph. Cada um reúne, num comando só, 
 
 Cada ficha tem a figura funcionando e os campos que dizem alguma coisa: **por que existe** (e quantas vezes o JSX-quarto precisou disso), **pais**, **atributos** (com o padrão entre parênteses), **o que vem pronto**, **devolve**, **casos especiais**, **exemplo** e **código**. Os applets que usam cada elemento estão no campo "Elementos" do [Catálogo dos applets](applets.qmd).
 
+### O ponto que se move {#novos-pontos}
+
 #### `handle`: o ponto que o estudante move {#elemento-handle .catalog}
 
 Um ponto livre ou, preso a uma curva, um ponto restrito, com tudo o que diz "isto se move".
@@ -641,6 +643,8 @@ Exemplo
 
 Código
 :   `src/elements/handle.js`, sobre o `point` e o `glider` do JSXGraph.
+
+### Vetores {#novos-vetores}
 
 #### `vector`: a seta com nome {#elemento-vector .catalog}
 
@@ -845,6 +849,8 @@ Exemplo
 Código
 :   `src/elements/vector.js`, sobre o [`vector`](#elemento-vector).
 
+### Marcas e textos {#novos-marcas}
+
 #### `rightangle`: a marca de ângulo reto {#elemento-rightangle .catalog}
 
 A marca de 90° num vértice, com o mesmo tamanho em qualquer escala e em qualquer largura de tela. Some quando o ângulo não existe.
@@ -1025,7 +1031,7 @@ Num quadro do livro, três coisas mudam em relação ao JSXGraph sozinho:
 
 Onde um elemento nativo pede um ponto, ele aceita as [formas de dar um ponto](#formas-de-dar-um-ponto). Um elemento de traço sem [`role`](#atributo-role) fica com a cor e a espessura padrão do JSXGraph, que não são as do livro: dê sempre um papel.
 
-### Pontos
+### Pontos {#nativos-pontos}
 
 #### `point`: o ponto que não se move {#elemento-point .catalog}
 
@@ -1113,7 +1119,7 @@ Exemplo
     board.create('intersection', [r, c, 1], { name: 'Q', withLabel: true });
     ```
 
-### Linhas
+### Linhas {#nativos-linhas}
 
 #### `segment`: o segmento {#elemento-segment .catalog}
 
@@ -1261,7 +1267,7 @@ Exemplo
     });
     ```
 
-### Círculos
+### Círculos {#nativos-circulos}
 
 #### `circle`: o círculo {#elemento-circle .catalog}
 
@@ -1321,7 +1327,7 @@ Exemplo
     board.create('circumcircle', [A, B, C], { role: 'result', visible: () => !isFlat() });
     ```
 
-### Regiões e ângulos
+### Regiões e ângulos {#nativos-regioes}
 
 #### `polygon`: o polígono {#elemento-polygon .catalog}
 
@@ -1389,7 +1395,7 @@ Exemplo
     });
     ```
 
-### Curvas
+### Curvas {#nativos-curvas}
 
 #### `functiongraph`: o gráfico de uma função {#elemento-functiongraph .catalog}
 
@@ -1510,7 +1516,7 @@ Exemplo
     ], { role: 'given' });
     ```
 
-### Texto
+### Texto {#nativos-texto}
 
 #### `text`: um texto num lugar dado {#elemento-text .catalog}
 

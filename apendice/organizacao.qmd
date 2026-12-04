@@ -355,6 +355,28 @@ Quadros ligados e expressões em lugares diferentes da página: o mesmo arquivo,
 
 Faixas de valores, caixas de marcar, escolhas exclusivas, campos e botões, ligados ao estado (`makeState`), na ordem em que devem aparecer, que é também a do Tab: as fichas estão no Apêndice C, [Controles](autoria-de-applets.qmd#controles). O nome lido pelo leitor de tela vem do nome do valor ou do `caption`, em texto simples. Um campo de digitar ao lado da faixa de valores não se escreve: quem prefere digitar o escolhe no painel.
 
+### Mudar um estilo {#mudar-um-estilo}
+
+Para uma cor, o caminho está em [Mudar uma cor](#mudar-uma-cor). Para o resto, o arquivo depende do que muda:
+
+| O que muda | Onde |
+|---|---|
+| a fonte, o tamanho e a entrelinha do texto; a fonte dos títulos | `typography`, em `_brand.yml` |
+| a largura do menu e a do texto | `grid`, em `_quarto.yml` |
+| os espaços entre blocos e colunas; nos quadros, os traços, os pontos e o tamanho dos nomes | `styles/tokens.scss` |
+| o cabeçalho, o menu, as tabelas e as figuras com legenda | `styles/page.scss` |
+| os blocos, as dicas e as soluções | `styles/blocks.scss` |
+| as fórmulas comentadas | `styles/annotations.scss` |
+| a moldura do quadro, os botões, os controles e as expressões de um applet | `styles/applet.scss` |
+| o painel de acessibilidade | `styles/settings.scss` |
+| as fichas e a tabela das cores, só no site de autoria | `styles/autoria.scss` |
+
+1. Ache a regra. No navegador, clique no que quer mudar com o botão direito e escolha Inspecionar: aparecem a classe, que se procura no arquivo, e as regras que valem. Uma regra riscada perdeu para outra.
+2. Mude o valor. Se ele é uma variável, como `var(--space-block)`, ela está em `styles/tokens.scss`, e mudá-la muda todos os lugares que a usam.
+3. Veja o resultado com `quarto preview --profile autoria`, recarregando a página depois de salvar. Confira também numa janela estreita, de celular, e com o contraste alto e o texto maior, no painel de acessibilidade.
+
+O estilo vale para o livro inteiro: um capítulo não leva CSS nem `style=` ([Guia de autoria de capítulos](autoria-de-capitulos.qmd#diretrizes), no Apêndice B).
+
 ### Um tipo novo de bloco
 
 Antes, veja se uma `.note` com outro título não basta: o título diz o que o trecho é, e não há uma lista fixa de tipos de aviso.

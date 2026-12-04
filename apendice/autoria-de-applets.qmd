@@ -1,87 +1,95 @@
 ---
-subtitle: "Para quem programa os applets: como projetar um applet, o que ele recebe e os elementos novos, com a figura funcionando"
+subtitle: "Para quem programa os applets: como projetar um applet e, num índice por assunto, cada tipo, função, elemento, atributo, método e conta, numa ficha que se abre"
 ---
 
 # Guia de autoria de applets
 
-Para quem programa os applets. Um applet é um arquivo de JavaScript em `applets/`, que desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. O que o capítulo escreve para pôr um applet na página está no [Guia de autoria de capítulos](autoria-de-capitulos.qmd#applet-no-capitulo), no Apêndice B; os applets que já existem, cada um com a sua ficha, no [Catálogo dos applets](applets.qmd), no Apêndice E; e a visão de conjunto do código, com as camadas, no [Apêndice A](organizacao.qmd#camadas).
+Um applet é um arquivo de JavaScript em `applets/`. Ele desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. Este guia tem duas partes:
 
-Os termos do JavaScript e do JSXGraph que este guia usa, e um applet escrito passo a passo, estão em [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd), no Apêndice G: quem nunca escreveu um applet começa por lá.
+- **o guia**, para ler em ordem: como projetar um applet, as diretrizes, os passos de um applet novo e o que o livro faz sem que o applet peça;
+- **o [índice](#indice)**, para consultar: cada tipo, função, elemento, atributo, método e conta, numa ficha. As fichas começam fechadas; o título abre cada uma. Um link para uma ficha, em qualquer apêndice, mostra o começo dela quando o cursor passa sobre ele.
 
-Os modelos mostram tudo funcionando: o que todo applet tem sem escrever nada, em [Interação](../modelos/interacao.qmd); os elementos novos lado a lado, em [Elementos novos](../modelos/elementos.qmd), e os do próprio JSXGraph, em [Elementos nativos](../modelos/elementos-nativos.qmd); e os arranjos na página, em [Arranjos](../modelos/arranjos.qmd).
+Quem nunca escreveu um applet começa pelo [Apêndice G](javascript-e-jsxgraph.qmd), com os termos do JavaScript e do JSXGraph, exemplos comentados e um applet passo a passo. O que o capítulo escreve para pôr um applet na página está no [Apêndice B](autoria-de-capitulos.qmd#applet-no-capitulo); os applets que já existem, no [Catálogo dos applets](applets.qmd) (Apêndice E); as camadas do código, no [Apêndice A](organizacao.qmd#camadas).
+
+Os modelos mostram tudo funcionando: o que todo applet tem sem escrever nada, em [Interação](../modelos/interacao.qmd); os elementos lado a lado, em [Elementos novos](../modelos/elementos.qmd) e [Elementos nativos](../modelos/elementos-nativos.qmd); e os arranjos na página, em [Arranjos](../modelos/arranjos.qmd).
 
 ## Como projetar um applet {#projetar}
 
-Um applet começa antes do código, por escrito: o que o estudante faz, o que ele vê mudar e o que acontece nos casos especiais. Esse texto é também o que o autor lê e aprova.
+Um applet começa por escrito, antes do código: o que o estudante faz, o que ele vê mudar e o que acontece nos casos especiais. É esse texto que o autor lê e aprova.
 
 ### Antes do código
 
-1. **A ideia, numa frase.** O que o estudante deve ver ou descobrir mexendo: "$a\vec{u}$ fica na reta de $\vec{u}$, e troca de sentido quando $a$ é negativo". Se a frase pede um "e" entre duas ideias, talvez sejam dois applets.
-2. **Procure no catálogo.** No [Catálogo dos applets](applets.qmd), um applet que já existe pode servir, só com outras partes na página.
-3. **O que se move, o que muda e o que é dado.** O que o estudante move (pontos, faixas de valores, caixas), o que muda com isso e o que fica. Daí vêm os papéis: o que é dado é `given`, o foco da ideia é `result`, as linhas de construção são `support`.
-4. **Os casos especiais.** Onde cada conta muda de natureza: o vetor nulo, vetores paralelos, uma divisão por zero, um ângulo raso, um ponto que sai da região. Decida o que o applet mostra em cada um: esconder um elemento, dizer no texto, mostrar mais de uma resposta. Um valor indefinido é `NaN`, e nunca vira 0.
-5. **O texto.** O que as expressões escrevem no capítulo (`[nome]{.live}`) e o que a descrição diz a quem não vê a figura. A figura, a expressão e a descrição leem a mesma função: uma conta só, três escritas.
-6. **As partes.** Os quadros, com os nomes que o capítulo vai usar; as expressões; se algum quadro é opcional. São os nomes de `addBoard` e de `addLive`.
-7. **A ficha.** Com isso, a ficha do [catálogo](applets.qmd) está escrita: o que mostra, as partes e os casos especiais. Ela entra no catálogo junto com o arquivo do applet; antes disso, o teste do catálogo falharia, com uma ficha sem applet.
+1. **A ideia, numa frase.** O que o estudante deve ver ou descobrir: "$a\vec{u}$ fica na reta de $\vec{u}$ e troca de sentido quando $a$ é negativo". Uma frase com duas ideias ligadas por "e" talvez peça dois applets.
+2. **Procure no catálogo.** Um applet do [Catálogo](applets.qmd) pode servir, só com outras partes na página.
+3. **O que se move, o que muda, o que é dado.** Daí vêm os papéis: o que é dado é `given`; o foco da ideia, `result`; as linhas de construção, `support`.
+4. **Os casos especiais.** Onde cada conta muda de natureza: o vetor nulo, vetores paralelos, uma divisão por zero, um ângulo raso. Decida o que mostrar em cada um: esconder um elemento, dizer no texto, mostrar mais de uma resposta. Um valor indefinido é `NaN`, nunca 0.
+5. **O texto.** O que as expressões escrevem no capítulo e o que a descrição diz a quem não vê a figura. A figura, a expressão e a descrição leem a mesma conta.
+6. **As partes.** Os nomes dos quadros e das expressões, que o capítulo vai usar, e quais quadros são opcionais.
+7. **A ficha do catálogo.** Com os itens 1 a 6, ela está escrita. Ela entra no [catálogo](applets.qmd) junto com o arquivo do applet: sem ela, o teste do catálogo falha.
 
 ### Como escolher as ferramentas
 
 | Para | Use | Em vez de |
 |---|---|---|
-| o estudante mover um ponto | [`handle`](#elemento-handle), o ponto livre | um `point` nativo, que nasce parado |
-| um ponto preso a uma reta ou curva | `handle` com a curva nos pais, o ponto restrito | um `glider` nativo |
+| o estudante mover um ponto | [`handle`](#elemento-handle), o ponto livre | um `point`, que nasce parado |
+| um ponto preso a uma reta ou curva | `handle` com a curva nos pais: o ponto restrito | um `glider` |
 | um número que o estudante escolhe | [`addSlider`](#addslider), com o valor no estado | uma faixa de valores do JSXGraph dentro do quadro |
-| o coeficiente de uma expressão | o mesmo: uma faixa de valores com o valor no estado; os campos do painel valem para ele | um número fixo no código |
-| mostrar ou esconder uma parte | [`addCheckbox`](#addcheckbox) e `visible: () => s.key` no elemento | apagar e criar o elemento de novo |
+| o coeficiente de uma expressão | o mesmo: uma faixa de valores, com o valor no estado | um número fixo no código |
+| mostrar ou esconder uma parte | [`addCheckbox`](#addcheckbox) e [`visible`](#atributo-visible) | apagar e criar o elemento de novo |
 | escolher entre poucas opções | [`addRadio`](#addradio) | várias caixas de marcar |
-| um número que digitar é a atividade | [`addNumberField`](#addnumberfield) | um campo ao lado da faixa de valores: o painel já o dá a quem quer |
-| um valor que percorre uma faixa sozinho | [`makeAnimation`](#makeanimation) e [`addPlayButton`](#addplaybutton); só começa a pedido do estudante | uma animação que começa sozinha |
-| um vetor de origem fixa, ou calculado | [`vector`](#elemento-vector), com `[[0, 0], U]` ou uma função | uma `arrow` nativa |
+| pedir um número digitado, quando digitar é a atividade | [`addNumberField`](#addnumberfield) | um campo ao lado da faixa de valores: o painel já o dá a quem quer |
+| um valor que percorre uma faixa sozinho | [`makeAnimation`](#makeanimation) e [`addPlayButton`](#addplaybutton) | uma animação que começa sozinha |
+| um vetor de origem fixa, ou calculado | [`vector`](#elemento-vector) | uma `arrow` |
 | um vetor com as duas pontas móveis | [`freevector`](#elemento-freevector) | dois pontos e uma seta |
 | o mesmo vetor a partir de outro ponto, ou um múltiplo dele | [`vectorcopy`](#elemento-vectorcopy) | refazer a conta da ponta |
-| uma figura que se arrasta inteira | [`translatable: true`](#arrastar-a-figura-inteira) | um `group` do JSXGraph |
+| uma figura que se arrasta inteira | [`translatable`](#arrastar-a-figura-inteira) | um `group` do JSXGraph |
 | marcar um ângulo reto | [`rightangle`](#elemento-rightangle) | um `angle`, cuja marca muda de tamanho com a escala |
-| um valor preso a um ponto, a um segmento ou a um ângulo | [`measure`](#elemento-measure) | um `text`, que só serve a um lugar dado por coordenadas |
+| um valor ao lado de um ponto, de um segmento ou de um ângulo | [`measure`](#elemento-measure) | um `text`, que só serve a um lugar dado por coordenadas |
 | as linhas de um ponto até os eixos | [`leaders`](#elemento-leaders) | seis elementos à mão |
-| um ponto calculado | um `point` com funções nos pais, ou uma função que devolve um par | um ponto movido pelo código a cada mudança |
-| segmentos, retas, círculos, polígonos e gráficos | os [elementos nativos](#elementos-nativos), sempre com `role` | uma cor escrita no applet |
-| uma conta com vetores | as funções de [`src/math/vec.js`](#contas-e-escrita) | a mesma conta escrita de novo no applet |
-| escrever um número | `tex.` e `text.`, de [`src/math/format.js`](#contas-e-escrita) | `toFixed` ou `String` |
-| quadros que mostram o mesmo plano | [`shareScale`](#sharescale) | ajustar a região de cada um à mão |
-| um gráfico com escalas diferentes nos eixos | `ratio` em [`addBoard`](#addboard) | um quadro de escalas iguais, achatado |
-| uma construção que se repete em dois applets | uma função em `src/`; um elemento novo só com as [três condições](#nao-e-elemento) | copiar o trecho |
+| um ponto calculado | um [`point`](#elemento-point) com funções nos pais | mover um ponto pelo código a cada mudança |
+| segmentos, retas, círculos, polígonos, gráficos | os [elementos nativos](#elementos-nativos), sempre com [`role`](#atributo-role) | uma cor escrita no applet |
+| uma conta com vetores | as funções de [`src/math/vec.js`](#vetores) | a mesma conta escrita de novo |
+| escrever um número | [`tex.number`](#tex-number) e as outras de [`src/math/format.js`](#escrita) | `toFixed` ou `String` |
+| quadros que mostram o mesmo plano | [`shareScale`](#sharescale) | acertar a região de cada um à mão |
+| um gráfico com escalas diferentes nos eixos | `ratio`, em [`addBoard`](#addboard) | um quadro de escalas iguais, achatado |
+| um trecho que se repete em dois applets | uma função em `src/`; um elemento novo só com as [três condições](#nao-e-elemento) | copiar o trecho |
 
 ## Diretrizes do applet
 
-- **Antes de criar, procure.** Veja no [Catálogo dos applets](applets.qmd) se um applet que já existe faz o que o capítulo pede: às vezes basta escolher as partes dele.
-- **Nomes em inglês, comentários em português.** Os comentários não traduzem os nomes do código: num comentário, o quadro é o `board`, a faixa de valores é o `slider`, o ponto livre é o `handle`, e o estado é o `state`.
-- **O começo do nome diz o que a função faz.** `add…` põe uma parte na página (um quadro, uma faixa de valores, uma expressão); `make…` constrói um objeto que o applet usa sem pôr nada na página (o estado, uma animação). O `create` é o do JSXGraph: `plane.create(…)` cria um elemento dentro do quadro `plane`. Os motivos de cada nome, e com o que cada um se confunde, estão em `_interno/glossario.md`.
-- **Um valor indefinido nunca vira 0.** Uma conta que não está definida dá `NaN`. Decida o que mostrar em cada caso especial: o vetor nulo, retas paralelas, uma divisão por zero.
-- **Uma conta só para a figura, a expressão e o texto.** Os três leem a mesma função.
-- **O applet diz um papel, e não uma cor** ([`role`](#atributos-de-todo-elemento)).
-- **Uma faixa de valores não leva campo de digitar ao lado:** quem prefere digitar o escolhe no painel de acessibilidade.
+- **Antes de criar, procure** no [Catálogo dos applets](applets.qmd): às vezes basta escolher outras partes de um applet que já existe.
+- **Nomes em inglês, comentários em português.** O comentário usa o nome do código: o `board`, o `slider`, o `handle`, o `state`.
+- **O começo do nome diz o que a função faz.** `add…` põe uma parte na página (um quadro, uma faixa de valores); `make…` constrói algo que o applet usa sem pôr na página (o estado, uma animação); `create` é do JSXGraph: `plane.create(…)` cria um elemento no quadro `plane`. Os motivos estão em `_interno/glossario.md`.
+- **Um valor indefinido nunca vira 0.** A conta dá `NaN`, e o applet decide o que mostrar.
+- **Uma conta só** para a figura, a expressão e a descrição.
+- **O applet diz um papel, não uma cor** ([`role`](#atributo-role)).
+- **A faixa de valores não leva um campo de digitar ao lado:** quem prefere digitar o escolhe no painel de acessibilidade.
 - **Animação só a pedido do estudante.**
 
 ## Um applet novo {#applet-novo}
 
-1. **O arquivo.** Crie `applets/my-applet.js`. Não é preciso registrar o arquivo em lugar nenhum: o nome do arquivo é o `name` do bloco no capítulo. Nas primeiras linhas, um comentário diz as partes (os quadros e as expressões), com os nomes que o capítulo vai usar.
-2. **As funções.** O arquivo é um módulo que exporta uma função, e ela recebe um objeto com as [funções do applet](#o-que-o-applet-recebe); basta pedir as que usar: `({ addBoard, makeState, ... })`.
-3. **O estado.** `makeState`, com os valores que o estudante controla e os valores iniciais, que são também os do reinício.
-4. **Os quadros.** `addBoard`, um por quadro que o capítulo pode pôr.
-5. **A figura.** `board.create(…)`, com os [elementos novos](#elementos-novos) e os [nativos](#elementos-nativos). O que depende do estado é uma função, recalculada a cada redesenho.
-6. **Os controles.** `addSlider`, `addCheckbox` e os outros, ligados ao estado.
-7. **O texto.** `addLive` para cada expressão que o capítulo cita com `[nome]{.live}`, e `addStatus` com o que a figura mostra, em palavras.
-8. **A ficha.** No [Catálogo dos applets](applets.qmd), a ficha do applet, com os casos especiais. O teste de unidade avisa se ela falta ou ficou para trás.
-9. **Antes de dar por pronto**, os comandos de verificação e a conferência à mão, [no fim deste guia](#antes-de-dar-por-pronto).
+1. **O arquivo.** Crie `applets/my-applet.js`. O nome do arquivo é o `name` do bloco no capítulo; não há registro em outro lugar. As primeiras linhas, num comentário, dizem as partes (os quadros e as expressões).
+2. **As funções.** O arquivo exporta uma função, que recebe as [funções do applet](#o-que-o-applet-recebe); peça só as que usar: `({ addBoard, makeState, ... })`.
+3. **O estado.** [`makeState`](#makestate), com os valores que o estudante controla.
+4. **Os quadros.** [`addBoard`](#addboard), um para cada quadro que o capítulo pode pôr.
+5. **A figura.** `board.create(…)`, com os [elementos novos](#elementos-novos) e os [nativos](#elementos-nativos). O que depende do estado é uma função.
+6. **Os controles.** [`addSlider`](#addslider), [`addCheckbox`](#addcheckbox) e os outros, ligados ao estado.
+7. **O texto.** [`addLive`](#addlive) para cada expressão que o capítulo cita com `[nome]{.live}`; [`addStatus`](#addstatus) com o que a figura mostra, em palavras.
+8. **A ficha** no [Catálogo dos applets](applets.qmd), com os casos especiais.
+9. **As verificações** de [Antes de dar por pronto](#antes-de-dar-por-pronto).
 
-```js
+Um applet inteiro, com o vetor $\vec{u}$ e o múltiplo $a\vec{u}$:
+
+![O que o código abaixo desenha.](figuras/exemplo-multiplo.png){.example-figure fig-alt="O quadro com os eixos, o vetor u da origem até (2, 1) e, sobre a mesma reta, o vetor a vezes u, com a = 1.5, até (3, 1.5); embaixo, a faixa de valores de a e a expressão a u = (3, 3/2)."}
+
+```{.js .example name="exemplo-multiplo" spoken="O vetor u e um múltiplo dele" boards="plane" live="product"}
 // O vetor u e um múltiplo dele, com uma faixa de valores para o número a.
+// Partes: o quadro plane; a expressão product.
 
 import { tex, text } from '../src/math/format.js';
 import { scale } from '../src/math/vec.js';
 
 export default function ({ addBoard, makeState, addSlider, addLive, addStatus }) {
-  const s = makeState({ a: 1 });
+  const s = makeState({ a: 1.5 });
   const plane = addBoard('plane', {
     spoken: 'O vetor u e um múltiplo dele',
     region: [-5, 4, 5, -4],
@@ -98,6 +106,7 @@ export default function ({ addBoard, makeState, addSlider, addLive, addStatus })
   plane.create('vector', [[0, 0], au], {
     role: 'result',
     name: 'a\\vec{u}',
+    side: 'right',
   });
   plane.create('vector', [[0, 0], U], { name: '\\vec{u}' });
 
@@ -107,9 +116,7 @@ export default function ({ addBoard, makeState, addSlider, addLive, addStatus })
 }
 ```
 
-É a sintaxe do próprio JSXGraph, `board.create(type, parents, attributes)`, em que `board` é o quadro devolvido por `addBoard` (no exemplo, `plane`). Os atributos que não são do livro vão direto para o JSXGraph. Tudo nasce parado: só os pontos livres e restritos (`handle`) e as figuras com `translatable` se movem. A figura, a expressão e a descrição leem a mesma função, `au`.
-
-Só com isso, o applet já tem:
+A figura, a expressão e a descrição leem a mesma função, `au`. Os atributos que não são do livro vão direto para o JSXGraph. Só com isso, o applet já tem:
 
 - os [botões de reiniciar e de acessibilidade](#moldura) acima do quadro;
 - teclado e toque;
@@ -117,72 +124,200 @@ Só com isso, o applet já tem:
 - [alternativas ao arraste](organizacao.qmd#acessibilidade-por-escolha) para os pontos e para a faixa de valores;
 - descrição para o leitor de tela;
 - nomes em TeX, com as macros do livro;
-- expressões que [não pulam](#nao-pulam) quando um número vira fração, nem [empurram](#nao-empurram) a frase enquanto o estudante mexe;
-- se houver animação, [números que não tremem](#numeros-animacao).
+- expressões que [não pulam](#nao-pulam) nem [empurram](#nao-empurram) a frase;
+- numa animação, [números que não tremem](#numeros-animacao).
 
 ## O que o applet não precisa escrever {#no-applet}
 
+Tudo isto vem pronto, e está funcionando em [Interação](../modelos/interacao.qmd), nos modelos.
+
 [Botões]{#botoes}
-:   Animar, Pausar, Avançar, Reiniciar e Acessibilidade têm só o desenho (`src/applet/icons.js`). O nome vai em `aria-label` e em `title`: o leitor de tela o lê, e ele aparece quando o cursor para sobre o botão. Um botão próprio do applet também pode ter só o desenho, com `icon` em [`addButton`](#addbutton).
+:   Animar, Pausar, Avançar, Reiniciar e Acessibilidade mostram só o desenho (`src/applet/icons.js`). O nome vai em `aria-label` e em `title`: o leitor de tela o lê, e ele aparece com o cursor parado sobre o botão. Um botão do applet pode ser assim também, com `icon` em [`addButton`](#addbutton).
 
 [Reiniciar e acessibilidade]{#moldura}
-:   Os dois botões, nesta ordem, ficam logo acima de cada quadro, numa moldura que `src/applet/applet.js` põe em volta dele. O botão de reiniciar de qualquer quadro reinicia o applet inteiro: os valores do estado e os pontos.
+:   Os dois botões ficam logo acima de cada quadro, numa moldura que `src/applet/applet.js` põe em volta dele. Reiniciar, em qualquer quadro, devolve o applet inteiro ao começo: o estado e os pontos.
 
 [Malha]{#malha}
-:   Todo ponto livre se prende aos décimos: as coordenadas são números como 1.3, e as contas com elas são exatas. O atributo `snapToGrid` escolhe outra malha, ou nenhuma.
+:   Todo ponto livre se prende aos décimos: as coordenadas são números como 1.3, e as contas com elas são exatas. O atributo [`snapToGrid`](#elemento-handle) escolhe outra malha, ou nenhuma.
 
 [Expressões que não pulam]{#nao-pulam}
-:   A altura de uma expressão só cresce, a partir da altura de uma fração com raiz (`drawSteady`, em `src/applet/tex.js`). Assim, o texto em volta não sobe e desce quando um número vira fração.
+:   A altura de uma expressão só cresce, a partir da altura de uma fração com raiz. O texto em volta não sobe e desce quando um número vira fração (`drawSteady`, em `src/applet/tex.js`).
 
 [Expressões que não empurram]{#nao-empurram}
-:   Enquanto o leitor mexe (arraste, faixa de valores, teclado, campos), a caixa de cada expressão e a do valor ao lado da faixa de valores só crescem; a escrita é a de sempre, a cada passo. Elas voltam ao tamanho do conteúdo 600 ms depois da última mudança, com o mouse ou o dedo já solto (`keepWidth`, em `src/applet/applet.js`).
+:   Enquanto o estudante mexe, a largura de cada expressão só cresce: a frase ao lado não é empurrada para lá e para cá. Ela volta ao tamanho do conteúdo 600 ms depois da última mudança (`keepWidth`, em `src/applet/applet.js`).
 
 [Números numa animação]{#numeros-animacao}
-:   Enquanto a animação roda, as casas decimais ficam fixas (`1.50`, e não `1.5`), o lugar do sinal é guardado, as expressões são escritas no máximo 8 vezes por segundo e a caixa de cada expressão só cresce. Parada a animação, tudo volta à escrita de sempre (`src/applet/state.js` e `src/math/format.js`). Quem escolheu reduzir o movimento vê a animação em passos, um por toque.
+:   Enquanto a animação roda, as casas decimais ficam fixas (`1.50`, e não `1.5`), o lugar do sinal é guardado e as expressões são escritas no máximo 8 vezes por segundo. Parada a animação, a escrita volta ao normal (`src/applet/state.js` e `src/math/format.js`). Quem escolheu reduzir o movimento vê a animação em passos, um por toque.
 
 [Valores exatos]{#exatos}
-:   `tex.sqrt(a * a + b * b)` escreve $\sqrt{2}$ quando a conta permite, e o decimal quando não permite. `tex.exact(v)` reconhece fração, raiz ou múltiplo de $\pi$. As versões `equalsSqrt`, `equalsExact` e `equalsAngle` escrevem $=$ ou $\approx$, conforme o valor seja exato ou arredondado (`src/math/format.js` e `exact.js`; o uso, em [Contas e escrita](#contas-e-escrita)).
+:   [`tex.sqrt`](#tex-sqrt) e [`tex.exact`](#tex-exact) escrevem $\sqrt{2}$ quando a conta permite, e o decimal quando não. [`tex.equalsSqrt`](#tex-equalssqrt), [`tex.equalsExact`](#tex-equalsexact) e [`tex.equalsAngle`](#tex-equalsangle) escrevem também $=$ ou $\approx$. O uso está em [Valores exatos](#valores-exatos).
 
 [Frações]{#fracoes}
-:   São sempre `\tfrac`. Em TeX, um número da malha dos décimos sai como fração, $\tfrac{3}{2}$, com `notation.fractions` (padrão `'tenths'`; `'none'` desliga), em `src/math/format.js`. É uma escolha ainda a confirmar (questão E7). O texto lido e os campos ficam em decimal.
+:   Em TeX, um número da malha dos décimos que não é inteiro sai como fração, $\tfrac{3}{2}$, sempre com `\tfrac`. A escolha fica em `notation.fractions` (padrão `'tenths'`; `'none'` desliga), em `src/math/format.js`, ainda a confirmar (questão E7). O texto lido e os campos ficam em decimal.
 
 [Alternativas ao arraste]{#alternativas}
-:   Os campos com ▲ e ▼ e o tocar-e-destino são montados a partir dos pontos livres e restritos e das faixas de valores, para quem os escolheu no painel. O applet só escreve algo quando uma faixa de valores guarda um número diferente do que mostra (`field`, em [`addSlider`](#addslider)).
+:   Quem as escolhe no painel recebe, em cada ponto livre e em cada faixa de valores, campos com ▲ e ▼ e o modo tocar-e-destino. O applet só escreve algo quando uma faixa de valores guarda um número diferente do que mostra (`field`, em [`addSlider`](#addslider)).
 
-Tudo isso está funcionando em [Interação](../modelos/interacao.qmd), nos modelos.
+## Antes de dar por pronto {#antes-de-dar-por-pronto}
 
-## O que o applet recebe {#o-que-o-applet-recebe .catalog}
+Quem mexeu num applet, ou em qualquer código, roda os comandos abaixo. Os testes do navegador, os últimos, leem o site de autoria e levam alguns minutos:
 
-A função do applet recebe um objeto com estas funções; basta pedir as que usar. Cada uma tem uma ficha, só com os campos que dizem alguma coisa:
+```bash
+quarto render --to html
+node tests/check-site.mjs
+quarto render --profile autoria --to html
+node tests/check-site.mjs --autoria
+node --test "tests/unit/*.test.mjs"
+(cd tests && npm ci && node browser.mjs)
+```
 
-- **Sintaxe:** como se escreve; depois da seta, o que ela devolve.
-- **O que faz.**
-- **Parâmetros:** o que ela aceita, com o padrão entre parênteses.
-- **Devolve:** o que ela entrega ao applet.
-- **Exemplo:** um trecho de um applet do livro.
+Um applet de rascunho (`applets/rascunhos/`) não passa por eles: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Eles passam a valer quando o applet vai para `applets/`, com a ficha no [catálogo](applets.qmd), e a página para `em-teste/`. Com `quarto preview` aberto, não salve arquivos enquanto os testes do navegador rodam: a prévia refaz as páginas que eles leem.
 
-Os applets que usam cada função estão no campo "Recebe" das fichas do [Catálogo dos applets](applets.qmd).
+Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
+
+- cada caso especial da ficha do catálogo;
+- a página a 320 px de largura;
+- só com o teclado;
+- num celular;
+- com um leitor de tela.
+
+As mensagens ao gerar as páginas e na verificação do site, com o que fazer, estão em [Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado), no Apêndice B; as do navegador, em [Quando o applet não funciona](javascript-e-jsxgraph.qmd#erros), no Apêndice G.
+
+## Índice {#indice}
+
+Tudo o que um applet usa, por assunto. **Do livro** é o que o livro acrescentou (os elementos e as funções novas); **do JSXGraph** e **do JavaScript** é o que já vem com eles, os nativos. Cada nome leva à ficha.
+
+| Assunto | Do livro | Do JSXGraph e do JavaScript |
+|---|---|---|
+| [Tipos](#tipos) | — | [tipos de elemento](#tipos-de-elemento), [tipos de valor](#tipos-de-valor) |
+| [Funções do applet](#o-que-o-applet-recebe) | quadros: [`addBoard`](#addboard), [`shareScale`](#sharescale); estado: [`makeState`](#makestate), [`makeAnimation`](#makeanimation); controles: [`addSlider`](#addslider), [`addCheckbox`](#addcheckbox), [`addRadio`](#addradio), [`addNumberField`](#addnumberfield), [`addButton`](#addbutton), [`addPlayButton`](#addplaybutton); texto: [`addLive`](#addlive), [`addStatus`](#addstatus); outros: [`onChange`](#onchange), [`JXG`](#jxg) | — |
+| [Elementos](#tipos-de-elemento) | [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`freevector`](#elemento-freevector), [`vectorcopy`](#elemento-vectorcopy), [`rightangle`](#elemento-rightangle), [`measure`](#elemento-measure), [`leaders`](#elemento-leaders) | pontos: [`point`](#elemento-point), [`midpoint`](#elemento-midpoint), [`intersection`](#elemento-intersection); linhas: [`segment`](#elemento-segment), [`line`](#elemento-line), [`perpendicular`](#elemento-perpendicular), [`parallel`](#elemento-parallel), [`bisector`](#elemento-bisector); círculos: [`circle`](#elemento-circle), [`circumcircle`](#elemento-circumcircle); regiões e ângulos: [`polygon`](#elemento-polygon), [`angle`](#elemento-angle); curvas: [`functiongraph`](#elemento-functiongraph), [`tangent`](#elemento-tangent), [`riemannsum`](#elemento-riemannsum), [`curve`](#elemento-curve); texto: [`text`](#elemento-text) |
+| [Atributos](#atributos) | [`role`](#atributo-role), [`color`](#atributo-color), [`weight`](#atributo-weight), [`translatable`](#arrastar-a-figura-inteira), [`spoken`](#atributo-spoken), [`face`](#atributo-face), [`open`](#atributo-open) | [`visible`](#atributo-visible), [`name`](#atributo-name), [`withLabel`](#atributo-withlabel), [`dash`](#atributo-dash), [`straightFirst`](#atributo-straightfirst), [`radius`](#atributo-radius), [`anchorX`](#atributo-anchorx), [`fontSize`](#atributo-fontsize) |
+| [Métodos](#metodos) | — | de um ponto: [`X`](#metodo-x), [`Y`](#metodo-y), [`Dist`](#metodo-dist), [`on`](#metodo-on), [`setPositionDirectly`](#metodo-setpositiondirectly); de uma linha: [`L`](#metodo-l), [`Slope`](#metodo-slope), [`Direction`](#metodo-direction); de uma figura: [`Area`](#metodo-area), [`Perimeter`](#metodo-perimeter), [`Radius`](#metodo-radius), [`Value`](#metodo-value), [`setText`](#metodo-settext) |
+| [Contas e escrita](#contas-e-escrita) | vetores: [`between`](#vec-between), [`add`](#vec-add), [`scale`](#vec-scale), [`dot`](#vec-dot), [`norm`](#vec-norm), [`perp`](#vec-perp), [`det`](#vec-det), [`cross`](#vec-cross), [`unit`](#vec-unit), [`angle`](#vec-angle), [`coordsInBasis`](#vec-coordsinbasis), [`projectionFactor`](#vec-projectionfactor), [`projection`](#vec-projection); escrita: [`tex.number`](#tex-number), [`tex.point`](#tex-point), [`tex.angle`](#tex-angle), [`tex.equalsAngle`](#tex-equalsangle), [`tex.fraction`](#tex-fraction), [`tex.piMultiple`](#tex-pimultiple), [`tex.finite`](#tex-finite), [`tex.sqrt`](#tex-sqrt), [`tex.exact`](#tex-exact), [`tex.equalsSqrt`](#tex-equalssqrt), [`tex.equalsExact`](#tex-equalsexact), [`expr`](#expr), [`cases`](#cases), [`plain`](#plain) | numéricas: [`JXG.Math.Numerics.D`](#numerics-d), [`JXG.Math.Numerics.I`](#numerics-i); do JavaScript: [`Math`](#math) |
+
+## Tipos {#tipos}
+
+### Tipos de elemento {#tipos-de-elemento}
+
+Todo elemento se cria da mesma forma, com o tipo, os pais e os atributos. A forma vale para os elementos do livro e para os do JSXGraph:
+
+```{.diagram}
+board.create(type, parents, attributes)
+board | o quadro, devolvido por addBoard (num applet, plane)
+type | o tipo, entre aspas: 'handle', 'segment', 'polygon'…
+parents | os pais, numa lista: o que o define [pontos, números…]
+attributes | os atributos, num objeto: as opções { name, role… }
+→ o elemento criado, que pode ser pai de outros
+```
+
+```js
+const A = plane.create('handle', [1, 2], { name: 'A' });
+const B = plane.create('handle', [4, 3], { name: 'B' });
+plane.create('segment', [A, B], { role: 'support' });
+```
+
+`type`
+:   O tipo do elemento, entre aspas. Um tipo do livro ou do JSXGraph, na tabela abaixo. Um tipo escrito errado dá o erro `Unknown element type`.
+
+`parents`
+:   Os pais: uma lista com o que define o elemento, mesmo quando há um só, como em `[P]`. A ordem importa, e cada ficha diz a sua. Um elemento acompanha os pais: arrastado `A`, o segmento `[A, B]` vem junto.
+
+`attributes`
+:   Um objeto com as opções, todas opcionais. O que o elemento do livro não usa vai direto para o JSXGraph, e por isso tudo o que o JSXGraph aceita continua valendo.
+
+O valor devolvido é um elemento do JSXGraph (um ponto, uma seta, um texto), que serve de pai para outros e tem os [métodos](#metodos) dele. A exceção é o `leaders`, que devolve um objeto comum.
+
+Três cuidados valem para todos:
+
+- **A barra do TeX é dobrada.** Entre aspas, `'\\vec{u}'` é $\vec{u}$. Os nomes e os textos são escritos pelo KaTeX, sem cifrões, com as macros do livro, como `'\\vet{AB}'`.
+- **Um quadro pode faltar.** `addBoard` devolve `null` quando o capítulo não pôs o quadro: escreva `if (plane) { ... }` ou `plane?.create(...)`.
+- **Nada se move sem pedir.** Os elementos nativos nascem parados e sem destaque. Só se movem os pontos livres e restritos (`handle`), as pontas do `freevector` e as figuras com `translatable`.
+
+Os tipos, por forma:
+
+| Forma | Do livro | Do JSXGraph |
+|---|---|---|
+| pontos | [`handle`](#elemento-handle), o que o estudante move | [`point`](#elemento-point), [`midpoint`](#elemento-midpoint), [`intersection`](#elemento-intersection) |
+| linhas | — | [`segment`](#elemento-segment), [`line`](#elemento-line), [`perpendicular`](#elemento-perpendicular), [`parallel`](#elemento-parallel), [`bisector`](#elemento-bisector), [`tangent`](#elemento-tangent) |
+| vetores | [`vector`](#elemento-vector), [`freevector`](#elemento-freevector), [`vectorcopy`](#elemento-vectorcopy) | — (a `arrow` fica por dentro do `vector`) |
+| círculos | — | [`circle`](#elemento-circle), [`circumcircle`](#elemento-circumcircle) |
+| regiões e ângulos | [`rightangle`](#elemento-rightangle) | [`polygon`](#elemento-polygon), [`angle`](#elemento-angle) (e `nonreflexangle`) |
+| curvas | — | [`functiongraph`](#elemento-functiongraph), [`curve`](#elemento-curve), [`riemannsum`](#elemento-riemannsum) |
+| textos e marcas | [`measure`](#elemento-measure), [`leaders`](#elemento-leaders) | [`text`](#elemento-text) |
+
+### Tipos de valor {#tipos-de-valor}
+
+O que se passa a uma função ou a um elemento, e o nome que a documentação do JSXGraph dá a cada um ([Como ler a documentação](javascript-e-jsxgraph.qmd#documentacao)):
+
+| Valor | Escreve-se | Onde aparece |
+|---|---|---|
+| número | `1.5`, `-2`, `Math.PI` | coordenadas, limites, o raio; no JSXGraph, `Number` |
+| texto | `'ponta de u'` | `spoken`, `caption`; no JSXGraph, `String` |
+| TeX | `'\\vec{u}'`, sem cifrões e com a barra dobrada | `name`, o `tex` do `measure`, o que `addLive` devolve |
+| verdadeiro ou falso | `true`, `false` | `axis`, `visible`, uma caixa de marcar no estado |
+| lista | `[A, B]`, `[2, 1]` | os pais; um par `[x, y]` é um ponto ou um vetor, como nas [contas](#vetores) |
+| objeto | `{ name: 'A', role: 'result' }` | os atributos e as opções |
+| função | `() => s.a`, `(x) => x ** 2` | onde um valor muda: refeita a cada redesenho ([Um número ou uma função](javascript-e-jsxgraph.qmd#numero-ou-funcao)) |
+| número ou função | `2`, `() => s.a` | onde o JSXGraph aceita os dois; no JSXGraph, `NumberLike` |
+| ponto | as quatro formas [abaixo](#formas-de-dar-um-ponto) | os pais de quase todo elemento; no JSXGraph, `PointLike` |
+| elemento | `A`, `plane.create(...)` | os pais, quando um elemento depende de outro |
+| papel | `'given'`, `'result'`, `'support'`, `'alert'` | [`role`](#atributo-role) e [`color`](#atributo-color) |
+| nenhum valor | `null`; `NaN`, a conta que não existe | um quadro que o capítulo não pôs; o ângulo de um vetor nulo |
+
+#### Formas de dar um ponto {#formas-de-dar-um-ponto}
+
+Onde um elemento pede um ponto, ele aceita quatro formas. A forma decide se o ponto acompanha alguma coisa.
+
+Um ponto do quadro
+:   Um ponto já criado, como `A`: um `handle`, um `point`, um `midpoint`. O elemento acompanha o ponto.
+
+Um par de números
+:   `[2, 1]`: um ponto parado nessas coordenadas.
+
+Um par de funções
+:   `[() => U.X(), () => 0]`: as coordenadas são refeitas a cada redesenho. Aqui, o pé de $U$ no eixo $x$.
+
+Uma função que devolve um par
+:   `() => scale(s.a, [U.X(), U.Y()])`: a forma mais cômoda para um ponto calculado, porque as [contas com vetores](#vetores) devolvem pares.
+
+Nas três últimas, o livro cria um ponto invisível e o usa como pai: por isso `[[0, 0], au]` funciona sem criar pontos antes. A exceção são o `handle` e o `freevector`: os pais deles são só as coordenadas iniciais, em números, porque são eles que criam os pontos que se movem.
+
+## O que o applet recebe {#o-que-o-applet-recebe}
+
+A função do applet recebe as funções do livro; peça só as que usar.
+
+```{.diagram}
+export default function ({ addBoard, makeState }) { … }
+({ addBoard, makeState }) | as funções pedidas, pelo nome
+{ … } | o corpo: o applet
+```
+
+Cada ficha traz, depois do diagrama, os **parâmetros** (com o padrão entre parênteses), o que a função **devolve** e um **exemplo**. Os applets que usam cada função estão no campo "Recebe" do [Catálogo dos applets](applets.qmd).
 
 ### Quadros
 
-#### `addBoard`: um quadro {#addboard}
+#### `addBoard`: um quadro {#addboard .catalog}
 
-Sintaxe
-:   `addBoard(name, { region, spoken, axis, grid, ratio, optional })` → o quadro
+Um quadro do JSXGraph, com o que todo quadro do livro tem: o plano fixo (não se desloca nem se amplia), o toque, os pontos que não saem dele e a moldura com os botões de reiniciar e de acessibilidade.
 
-O que faz
-:   Um quadro do JSXGraph, com o que todo quadro do livro tem: o plano fixo (sem deslocar nem ampliar), o toque, os pontos que não saem dele, a moldura com os botões de reiniciar e de acessibilidade.
+```{.diagram}
+addBoard(name, { region, axis, grid, ratio, optional, spoken })
+name | o nome do quadro no capítulo: []{.board name="..."}
+{ region | as opções, abaixo
+→ o quadro, ou null se o capítulo não o pôs
+```
 
 Parâmetros
 :   - `name`: o nome que o capítulo escreve em `[]{.board name="..."}`.
-    - `region`: `[xMin, yMax, xMax, yMin]`, a região mostrada.
-    - `spoken`: o nome que o leitor de tela diz; o `spoken` do quadro no capítulo, se houver, fica no lugar dele.
-    - `axis` (padrão `false`) e `grid` (padrão `false`): `true`, ou um objeto com as opções.
+    - `region`: a região mostrada, `[xMin, yMax, xMax, yMin]`.
+    - `spoken`: o nome que o leitor de tela diz. O `spoken` do quadro no capítulo, se houver, fica no lugar dele.
+    - `axis` (padrão `false`) e `grid` (padrão `false`): `true` mostra os eixos e a malha; um objeto, com as opções do JSXGraph.
     - `ratio` (padrão: nenhum, com as duas escalas iguais): um formato como `'3 / 1'`, que solta as escalas.
-    - `optional` (padrão `false`): com `true`, o quadro aparece só se o capítulo o pedir.
+    - `optional` (padrão `false`): com `true`, o quadro só aparece se o capítulo o pedir.
 
 Devolve
-:   o quadro, ou `null` se o capítulo não o pôs. Escreva `if (plane) { ... }` ou `plane?.create(...)`.
+:   O quadro, ou `null` se o capítulo não o pôs. Escreva `if (plane) { ... }` ou `plane?.create(...)`.
 
 Exemplo
 :   ```js
@@ -195,48 +330,51 @@ Exemplo
     if (line) { ... }
     ```
 
-#### `shareScale`: a mesma escala em vários quadros {#sharescale}
+#### `shareScale`: a mesma escala em vários quadros {#sharescale .catalog}
 
-Sintaxe
-:   `shareScale(board, board, ...)`
+Quadros que mostram o mesmo plano passam a ter a mesma escala: um vetor tem o mesmo tamanho em todos, qualquer que seja o arranjo do capítulo.
 
-O que faz
-:   Quadros que mostram o mesmo plano passam a ter a mesma escala: um vetor tem o mesmo tamanho em todos, qualquer que seja o arranjo do capítulo. A região de cada um passa a ser o mínimo que ele mostra, e um quadro maior mostra mais plano em volta. Um quadro com `ratio` fica de fora, com as próprias escalas.
+```{.diagram}
+shareScale(vectors, combination, decomposition)
+vectors, combination, decomposition | os quadros, dois ou mais
+```
+
+Como funciona
+:   A região de cada quadro passa a ser o mínimo que ele mostra, e um quadro maior mostra mais plano em volta. Um quadro com `ratio` fica de fora, com as próprias escalas.
 
 ### Estado e animação
 
-#### `makeState`: o estado {#makestate}
+#### `makeState`: o estado {#makestate .catalog}
 
-Sintaxe
-:   `makeState({ a: 1 })` → o estado
+O estado: os valores que o estudante controla. Mudar um valor do estado redesenha os quadros.
 
-O que faz
-:   O estado: os valores que o estudante controla. Qualquer mudança redesenha os quadros.
-
-Parâmetros
-:   os valores iniciais, que são também os do reinício.
+```{.diagram}
+const s = makeState({ a: 1, showLine: false })
+{ a: 1, showLine: false } | os valores iniciais, que são também os do reinício
+→ o estado: s.a lê o valor; s.a = 2 o muda e redesenha
+```
 
 Devolve
-:   o estado `s`. Para ler, `s.a`; para escrever, `s.a = 2`.
+:   O estado `s`. Para ler, `s.a`; para escrever, `s.a = 2`.
 
-#### `makeAnimation`: uma animação {#makeanimation}
+#### `makeAnimation`: uma animação {#makeanimation .catalog}
 
-Sintaxe
-:   `makeAnimation(key, { min, max, speed, mode, steps, steady })` → a animação
+Uma animação de um valor do estado. Só começa a pedido do estudante, pelo botão de [`addPlayButton`](#addplaybutton), e para quando outra coisa muda o mesmo valor.
 
-O que faz
-:   Uma animação do valor `key` do estado. Só começa a pedido do estudante, pelo botão de [`addPlayButton`](#addplaybutton), e para quando outra coisa muda o mesmo valor.
+```{.diagram}
+makeAnimation(key, { min, max, speed, mode, steps, steady })
+key | a chave do estado animada, como 'a'
+{ min | as opções, abaixo
+→ a animação, que se passa a addPlayButton
+```
 
 Parâmetros
 :   - `key`: a chave do estado animada.
     - `min`, `max`: os limites.
     - `speed` (padrão `1`): unidades por segundo.
     - `mode` (padrão `'bounce'`): `'bounce'` vai e volta; `'loop'` recomeça do início; `'once'` para no fim.
-    - `steps` (padrão `10`): para quem escolheu reduzir o movimento, cada toque no botão avança `(max - min) / steps`, sem movimento contínuo.
+    - `steps` (padrão `10`): para quem escolheu reduzir o movimento, cada toque no botão avança `(max - min) / steps`.
     - `steady` (padrão `true`): enquanto a animação roda, os [números não tremem](#numeros-animacao). Aceita uma função, para uma caixa ligar e desligar: `steady: () => s.steady`.
-
-Devolve
-:   a animação, que se passa a [`addPlayButton`](#addplaybutton).
 
 Exemplo
 :   ```js
@@ -247,20 +385,22 @@ Exemplo
 
 Os controles ficam abaixo dos quadros, ou onde o capítulo puser `[]{.controls}`, na ordem do código, que é também a ordem da tecla Tab. Todos aceitam `part`, o `name` de um `[]{.controls name="..."}` do capítulo, para ir para lá; sem ele, vão para o primeiro `[]{.controls}`.
 
-#### `addSlider`: uma faixa de valores {#addslider}
+#### `addSlider`: uma faixa de valores {#addslider .catalog}
 
-Sintaxe
-:   `addSlider(key, { min, max, step, name, spoken, tex, text, field })`
+Uma faixa de valores ligada a um valor do estado: mover a faixa muda o valor, e mudar o valor move a faixa.
 
-O que faz
-:   Uma faixa de valores ligada a `state[key]`.
+```{.diagram}
+addSlider(key, { min, max, step, name, spoken, tex, text, field })
+key | a chave do estado, como 'a'
+{ min | as opções, abaixo
+```
 
 Parâmetros
 :   - `min` (padrão `0`), `max` (padrão `1`) e `step` (padrão `0.1`).
-    - `name` (padrão: a `key`): o nome em TeX, como o de um ponto livre; aparece antes do campo ("$x =$").
+    - `name` (padrão: a `key`): o nome em TeX, antes do campo ("$x =$").
     - `spoken` (padrão: o `name` em texto simples): o nome que o leitor de tela diz, como `'ângulo x'`.
     - `tex(v)` (padrão: o `name`, "=" e o número): escreve o valor em TeX, ao lado do trilho; `text(v)` (padrão: o número), em texto simples, para o leitor de tela.
-    - `field`: ajusta o campo da alternativa, ou o dispensa com `false`. Uma faixa de valores que guarda um número diferente do que o leitor vê diz como converter: `read` leva o valor guardado ao mostrado, e `write` faz o caminho de volta; `step` é o passo dos triângulos do campo, no valor guardado (padrão: o da faixa de valores); `unit` vai depois do número; `text(value)`, se houver, escreve sozinho tudo o que o campo mostra, em texto simples ("π/6"). Seja qual for a escrita, o leitor pode digitar 1.5, 1,5, 3/2, pi/6 ou 36°.
+    - `field`: ajusta o campo da alternativa ao arraste, ou o dispensa com `false`. É preciso quando a faixa guarda um número e mostra outro: `read` converte o guardado no mostrado, e `write`, o mostrado no guardado; `step` é o passo de ▲ e ▼, no valor guardado (padrão: o da faixa); `unit` vai depois do número; `text(value)`, se houver, escreve tudo o que o campo mostra ("π/6"). Em qualquer caso, o leitor pode digitar 1.5, 1,5, 3/2, pi/6 ou 36°.
 
 Exemplo
 :   ```js
@@ -276,13 +416,15 @@ Exemplo
     });
     ```
 
-#### `addCheckbox`: uma caixa de marcar {#addcheckbox}
+#### `addCheckbox`: uma caixa de marcar {#addcheckbox .catalog}
 
-Sintaxe
-:   `addCheckbox(key, { caption })`
+Uma caixa de marcar ligada a um valor do estado, que guarda `true` ou `false`.
 
-O que faz
-:   Uma caixa de marcar ligada a `state[key]`, que guarda `true` ou `false`.
+```{.diagram}
+addCheckbox(key, { caption })
+key | a chave do estado, como 'showLine'
+{ caption } | o texto à vista (padrão: a key); aceita $…$
+```
 
 Parâmetros
 :   `caption` (padrão: a `key`): o texto à vista, que aceita fórmulas entre cifrões. O leitor de tela o lê sem os cifrões.
@@ -290,19 +432,19 @@ Parâmetros
 Exemplo
 :   ```js
     addCheckbox('showLine', { caption: 'mostrar a reta de $\\vec{u}$' });
+    plane.create('line', [[0, 0], U], { role: 'support', visible: () => s.showLine });
     ```
 
-#### `addRadio`: uma escolha exclusiva {#addradio}
+#### `addRadio`: uma escolha exclusiva {#addradio .catalog}
 
-Sintaxe
-:   `addRadio(key, { options, spoken })`
+Um grupo de opções em que só uma fica marcada, ligado a um valor do estado, que guarda o valor da opção escolhida.
 
-O que faz
-:   Uma escolha exclusiva ligada a `state[key]`, que guarda o valor da opção escolhida.
-
-Parâmetros
-:   - `options`: cada opção com o valor e o `caption` à vista.
-    - `spoken` (padrão: nenhum): o nome do grupo, que só se ouve.
+```{.diagram}
+addRadio(key, { options, spoken })
+key | a chave do estado
+options | as opções: [[valor, texto à vista], …]
+spoken | o nome do grupo, que só se ouve
+```
 
 Exemplo
 :   ```js
@@ -312,62 +454,79 @@ Exemplo
     });
     ```
 
-#### `addNumberField`: um campo de número {#addnumberfield}
+#### `addNumberField`: um campo de número {#addnumberfield .catalog}
 
-Sintaxe
-:   `addNumberField(key, { caption, min, max, digits })`
+Um campo para digitar um número, ligado a um valor do estado. É para quando digitar é a atividade; o campo que acompanha a faixa de valores vem do painel de acessibilidade.
 
-O que faz
-:   Um campo de número ligado a `state[key]`. Não é a alternativa de uma faixa de valores, que vem do painel de acessibilidade: é um número que o applet pede para ser digitado.
+```{.diagram}
+addNumberField(key, { caption, min, max, digits })
+key | a chave do estado
+{ caption | as opções, abaixo
+```
 
 Parâmetros
 :   `caption` (padrão: a `key`), como na caixa de marcar; `min` e `max` (padrão: sem limite); `digits` (padrão `2`), as casas decimais mostradas.
 
-#### `addButton`: um botão {#addbutton}
+#### `addButton`: um botão {#addbutton .catalog}
 
-Sintaxe
-:   `addButton(caption, action, { icon })`
+Um botão que roda uma função.
 
-O que faz
-:   Um botão que roda `action`.
+```{.diagram}
+addButton(caption, action, { icon })
+caption | o texto do botão
+action | a função que o botão roda
+{ icon } | opcional: play, pause, step ou reset
+```
 
 Parâmetros
-:   - `caption`: o texto do botão.
-    - `icon` (padrão: nenhum): `play`, `pause`, `step` ou `reset`. Com ele, o botão mostra só o desenho, e o `caption` vira o que o leitor de tela lê.
+:   `icon` (padrão: nenhum): com ele, o botão mostra só o desenho, e o `caption` vira o que o leitor de tela lê.
 
-#### `addPlayButton`: o botão da animação {#addplaybutton}
+Exemplo
+:   ```js
+    // Volta a = 0 sem mexer no resto da figura.
+    addButton('zerar a', () => {
+      s.a = 0;
+    });
+    ```
 
-Sintaxe
-:   `addPlayButton(animation, { captions })`
+#### `addPlayButton`: o botão da animação {#addplaybutton .catalog}
 
-O que faz
-:   O botão que liga e pausa uma animação de [`makeAnimation`](#makeanimation). Tem só o desenho; para quem escolheu reduzir o movimento, avança um passo a cada toque.
+O botão que liga e pausa uma animação. Mostra só o desenho; para quem escolheu reduzir o movimento, avança um passo a cada toque.
+
+```{.diagram}
+addPlayButton(animation, { captions })
+animation | a animação, de makeAnimation
+{ captions } | os nomes lidos de cada desenho
+```
 
 Parâmetros
 :   `captions` (padrão `{ play: 'Animar', pause: 'Pausar', step: 'Avançar um passo' }`): o nome de cada desenho, que o leitor de tela lê.
 
 ### Texto
 
-#### `addLive`: uma expressão no texto {#addlive}
+#### `addLive`: uma expressão no texto {#addlive .catalog}
 
-Sintaxe
-:   `addLive(name, () => tex)`
+Uma expressão em TeX no lugar que o capítulo marcou com `[nome]{.live}`, refeita a cada mudança. Sem esse lugar no capítulo, nada aparece.
 
-O que faz
-:   Uma expressão escrita em TeX, no lugar que o capítulo marcou com `[name]{.live}`, refeita a cada mudança. Se o capítulo não marcou nenhum lugar com esse nome, nada aparece.
+```{.diagram}
+addLive(name, () => tex)
+name | o nome no capítulo: [nome]{.live}
+() => tex | a função que escreve a expressão, em TeX
+```
 
 Exemplo
 :   ```js
     addLive('product', () => `a\\vec{u} = ${tex.point(au())}`);
     ```
 
-#### `addStatus`: a descrição {#addstatus}
+#### `addStatus`: a descrição {#addstatus .catalog}
 
-Sintaxe
-:   `addStatus(() => text)`
+A descrição: o que a figura mostra, em palavras. O leitor de tela a recebe sempre; à vista, só para quem a escolheu no painel.
 
-O que faz
-:   Escreve a descrição: o que a figura mostra, em palavras, para o leitor de tela, que a recebe sempre, e para quem escolheu a descrição visível no painel.
+```{.diagram}
+addStatus(() => text)
+() => text | a função que escreve a descrição, em texto simples
+```
 
 Exemplo
 :   ```js
@@ -376,166 +535,58 @@ Exemplo
 
 ### Outros
 
-#### `onChange`: a cada mudança {#onchange}
+#### `onChange`: a cada mudança {#onchange .catalog}
 
-Sintaxe
-:   `onChange(listener)`
+Roda uma função a cada mudança da figura ou do estado, também a cada passo de um arraste.
 
-O que faz
-:   Roda `listener` a cada mudança da figura ou do estado, inclusive a cada passo de um arraste.
+```{.diagram}
+onChange(listener)
+listener | a função que roda a cada mudança
+```
 
-#### `JXG`: o próprio JSXGraph {#jxg}
+Exemplo
+:   ```js
+    // Guarda a maior distância a que o estudante levou A e B.
+    let longest = 0;
+    onChange(() => {
+      longest = Math.max(longest, A.Dist(B));
+    });
+    ```
 
-Sintaxe
-:   `JXG`
+#### `JXG`: o próprio JSXGraph {#jxg .catalog}
 
-O que faz
-:   A biblioteca do JSXGraph, para o que o livro não embrulha, como as constantes dela.
+A biblioteca do JSXGraph, para o que o livro não embrulha: as constantes e as contas numéricas.
+
+```{.diagram}
+JXG.COORDS_BY_USER
+JXG | a biblioteca
+COORDS_BY_USER | uma constante: coordenadas do plano, não da tela
+```
 
 Exemplo
 :   ```js
     end.setPositionDirectly(JXG.COORDS_BY_USER, target);
+    const slope = JXG.Math.Numerics.D(f);
     ```
 
 ## Elementos novos {#elementos-novos}
 
-O livro acrescenta sete elementos ao JSXGraph: `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure` e `leaders`. Cada um reúne, num só comando, coisas que sempre andam juntas, e todos se criam como qualquer elemento do JSXGraph. Primeiro, um resumo, para consulta rápida; depois, o que vale para todos; e, no fim, a ficha de cada um, com a figura funcionando. Os sete lado a lado, numa galeria, estão em [Elementos novos](../modelos/elementos.qmd), nos modelos.
+O livro acrescenta sete elementos ao JSXGraph. Cada um reúne, num comando só, coisas que sempre andam juntas, e todos se criam como qualquer elemento ([Tipos de elemento](#tipos-de-elemento)). Os sete lado a lado estão em [Elementos novos](../modelos/elementos.qmd), nos modelos.
 
-```js
-board.create('handle', [x, y], { name, color, face, arrowTip, step, spoken, caption });
-board.create('handle', [x, y, curve], { name });   // preso a uma reta ou curva
-board.create('vector', [A, B], { name, role, side, at, weight });
-board.create('freevector', [[x0, y0], [x1, y1]], { fixedOrigin, translatable });
-board.create('vectorcopy', [vector, origin, k], { name, role });
-board.create('rightangle', [A, V, C]);
-board.create('measure', [A, B], { tex: () => '...', side });
-board.create('leaders', [P], { x, y, values });
-```
+Cada ficha tem a figura funcionando e os campos que dizem alguma coisa: **por que existe** (e quantas vezes o JSX-quarto precisou disso), **pais**, **atributos** (com o padrão entre parênteses), **o que vem pronto**, **devolve**, **casos especiais**, **exemplo** e **código**. Os applets que usam cada elemento estão no campo "Elementos" do [Catálogo dos applets](applets.qmd).
 
-Todo elemento nativo do JSXGraph continua valendo, e entende os mesmos atributos:
-
-```js
-board.create('segment', [A, B], { role: 'support' });
-board.create('point', [0, 0]);                      // parado, na cor do texto
-board.create('point', [1, 0], { open: true });      // extremo aberto
-board.create('polygon', [A, B, C], { role: 'result' });
-board.create('polygon', [A, B, C], { translatable: true, spoken: 'triângulo' });
-```
-
-### Como se cria um elemento
-
-Um elemento se cria dentro do arquivo de um applet, num quadro pedido com `addBoard()`:
-
-```js
-export default function ({ addBoard }) {
-  const plane = addBoard('plane', {
-    region: [-1, 4, 5, -1],
-    axis: true,
-    grid: true,
-  });
-  const A = plane.create('handle', [1, 1], { name: 'A' });
-  plane.create('vector', [[0, 0], A], { name: '\\vec{a}' });
-}
-```
-
-A forma é sempre `board.create(type, parents, attributes)`, a mesma do JSXGraph, em que `board` é o quadro devolvido por `addBoard` (no exemplo, `plane`):
-
-`type`
-:   O tipo do elemento, entre aspas: `'handle'`, `'vector'`, ou o de qualquer elemento nativo do JSXGraph, como `'segment'`, `'polygon'` e `'circle'`.
-
-`parents`
-:   Os pais, uma lista com o que define o elemento: posições, pontos, outros elementos ou funções. É uma lista mesmo quando há um pai só, como em `[P]`. A ordem importa, e cada ficha diz a sua.
-
-`attributes`
-:   Um objeto com os atributos, todos opcionais. Os que o elemento novo reconhece mudam o comportamento dele; os outros vão direto para o JSXGraph, e por isso tudo o que o JSXGraph aceita continua valendo.
-
-O valor devolvido é um elemento do JSXGraph (um ponto, uma seta, um texto), que serve de pai para outros elementos e tem os métodos dele, como `A.X()`, `A.Y()` e `A.on('drag', ...)`. A única exceção é o `leaders`, que devolve um objeto comum com a lista das partes que criou, `{ parts }`.
-
-Três cuidados valem para todos:
-
-- **A barra do TeX se escreve dobrada.** Entre aspas, no JavaScript, `'\\vec{u}'` é $\vec{u}$. Os nomes (`name`) e o TeX de um `measure` (`tex`) são escritos pelo KaTeX, sem cifrões, e entendem as macros do livro, como `'\\vet{AB}'`.
-- **Um quadro pode não existir.** `addBoard()` devolve `null` quando o capítulo não pôs aquele quadro. Escreva `if (plane) { ... }` ou `plane?.create(...)`.
-- **Nada se move sem pedir.** Num quadro do livro, os elementos nativos nascem parados e sem destaque ao passar o mouse. Só se movem os pontos livres e restritos (`handle`), as pontas do `freevector` e as figuras com `translatable`.
-
-### Formas de dar um ponto {#formas-de-dar-um-ponto}
-
-Onde um elemento pede um ponto (as pontas de um `vector`, a origem de um `vectorcopy`, os pontos de `rightangle`, `measure` e `leaders`), ele aceita quatro formas. A forma decide se o ponto acompanha alguma coisa.
-
-Um ponto do quadro
-:   Um ponto já criado, como `A`: um ponto livre ou restrito (`handle`), ou um ponto nativo (`point`). O elemento acompanha o ponto: arrastado `A`, o que depende dele vem junto.
-
-Um par de números
-:   `[2, 1]`. Um ponto parado nessas coordenadas.
-
-Um par de funções
-:   `[() => U.X(), () => 0]`. Um ponto cujas coordenadas são recalculadas a cada redesenho; neste exemplo, o pé de $U$ no eixo $x$.
-
-Uma função que devolve um par
-:   `() => scale(s.a, [U.X(), U.Y()])`. A forma mais cômoda para um ponto calculado, porque as funções de `src/math/vec.js` trabalham com pares.
-
-Nas três últimas formas, o livro cria um ponto invisível e o usa como pai. É por isso que se pode escrever `[[0, 0], au]` sem criar pontos antes.
-
-O ponto livre (`handle`) e o `freevector` são diferentes: os pais deles são as coordenadas iniciais, em números, porque são eles que criam os pontos que se movem.
-
-### Atributos que todo elemento entende {#atributos-de-todo-elemento}
-
-Estes atributos valem nos elementos novos e nos nativos do JSXGraph. O applet diz um papel, e não escreve cores nem espessuras: a cor, a espessura e o tracejado de cada papel ficam em `styles/tokens.scss` e `_brand.yml`, e mudam sozinhos com o contraste alto.
-
-`role`
-:   O papel do elemento na ideia da figura. Escolhe a cor, a espessura e o tracejado de uma vez:
-
-    - `given` (dado): o que o problema dá. Traço normal, na cor dos dados. É o padrão do `vector`.
-    - `result` (resultado): o foco da ideia, o que se quer ver. Traço forte, na cor dos resultados.
-    - `support` (apoio): linhas de construção, projeções, guias. Traço fino e tracejado, na cor de apoio.
-    - `alert` (erro): um erro ou um contraexemplo. Não tem cor própria: traço forte, com tracejado curto, na cor do texto.
-
-    Num polígono, num setor, num ângulo ou numa soma de Riemann, o papel pinta também o interior, com a transparência das regiões. Os lados de um polígono recebem o traço do mesmo papel, sem tracejado.
-
-`color`
-:   Troca só a cor: um papel (`given`, `result`, `support`), `text`, ou qualquer nome de `_brand.yml`, como `'blue-oi'`. Os nomes de `_brand.yml` são para testes: num applet usado em capítulo, `tests/check-site.mjs` avisa e pede `role`.
-
-`weight`
-:   Troca só a espessura do traço: `strong`, `normal` ou `thin`. Aceita também um número, em pixels, mas então a espessura deixa de mudar com o contraste alto.
-
-`translatable`
-:   Com `true`, a figura se arrasta inteira. Tem a sua [ficha](#arrastar-a-figura-inteira).
-
-`spoken`
-:   O nome que o leitor de tela diz, em texto simples: `'ponta de u'`, `'triângulo ABC'`. Vale nos pontos livres e restritos (`handle`), no `freevector` e nas figuras com `translatable`.
-
-`visible`
-:   É do próprio JSXGraph, e aceita uma função: `visible: () => s.showSum`. Nos elementos novos que escondem a si mesmos num caso especial (`rightangle`) ou que têm várias partes (`leaders`), a condição do applet se soma à do elemento.
-
-Num ponto nativo (`point`, `glider`, `midpoint`, `intersection` e outros), as palavras são estas:
-
-`color`
-:   A cor do ponto. Sem ela, o ponto fica na cor do texto.
-
-`face`
-:   A forma, a do próprio JSXGraph, com os mesmos valores do [ponto livre](#elemento-handle): `'o'`, `'[]'`, `'<>'` e os outros. Como no ponto livre, o tamanho é acertado para cada forma.
-
-`open`
-:   Com `true`, o ponto fica vazado, como o extremo aberto de um intervalo.
-
-Um elemento nativo de traço (segmento, reta, círculo, curva) sem `role`, `color` nem `weight` fica com a cor e a espessura padrão do JSXGraph, que não são as do livro. Dê sempre um papel.
-
-### Os campos das fichas
-
-Cada elemento novo tem uma seção com uma frase do que ele é, a figura funcionando e a ficha, só com os campos que dizem alguma coisa:
-
-- **Sintaxe:** como se escreve.
-- **Por que existe:** o que ele reúne, e quantas vezes o JSX-quarto precisou disso.
-- **Pais** e **Atributos:** o que vai em `parents` e em `attributes`, com o padrão entre parênteses.
-- **O que vem pronto:** o que o elemento faz sem que o applet peça.
-- **Devolve:** o que `board.create` entrega.
-- **Casos especiais:** o que acontece quando a conta muda de natureza, e quem decide.
-- **Exemplo** e **Código:** um trecho para copiar e o arquivo em que o elemento é feito.
-
-Os applets que usam cada elemento estão no campo "Elementos" das fichas do [Catálogo dos applets](applets.qmd).
-
-### `handle`: o ponto que o estudante move {#elemento-handle .catalog}
+#### `handle`: o ponto que o estudante move {#elemento-handle .catalog}
 
 Um ponto livre ou, preso a uma curva, um ponto restrito, com tudo o que diz "isto se move".
+
+```{.diagram}
+board.create('handle', [x, y, curve], { name, color, face, … })
+'handle' | o ponto que o estudante move
+x, y | a posição inicial, em números
+curve | opcional: a reta ou curva que o prende
+{ name | os atributos, abaixo
+→ um point (ou glider) do JSXGraph
+```
 
 ::: {.applet name="object-gallery" spoken="Exemplo: pontos livres e restritos de várias formas"}
 []{.board .center name="handle" width="18rem"}
@@ -543,45 +594,35 @@ Um ponto livre ou, preso a uma curva, um ponto restrito, com tudo o que diz "ist
 
 Na figura, $A$ e $B$ são pontos livres, cada um com uma forma e uma cor; $P$ é um ponto restrito: só anda sobre a reta tracejada.
 
-Sintaxe
-:   ```js
-    // Um ponto livre.
-    board.create('handle', [x, y], attributes);
-
-    // Um ponto restrito a uma reta ou curva.
-    board.create('handle', [x, y, curve], attributes);
-    ```
-
 Por que existe
-:   Toda manipulação passa por ele. Reúne o que sempre anda junto: a aparência que diz "isto se move", uma área de captura generosa, o teclado, um nome para o leitor de tela, a permanência dentro do quadro, o reinício e as alternativas ao arraste. Como as alternativas são montadas a partir desses pontos, todo applet as tem sem uma linha própria.
+:   Toda manipulação passa por ele. Reúne a aparência que diz "isto se move", uma área de captura generosa, o teclado, um nome para o leitor de tela, a permanência dentro do quadro, o reinício e as alternativas ao arraste. Como as alternativas partem desses pontos, todo applet as tem sem uma linha própria.
 
 Pais
-:   - `x`, `y`: a posição inicial, em números. É também a posição a que o botão de reiniciar devolve o ponto.
+:   - `x`, `y`: a posição inicial, em números. É também a posição do reinício.
     - `curve` (opcional): uma reta, um segmento, um círculo ou uma curva do mesmo quadro. Com ela, o ponto só anda sobre a curva (é um ponto restrito, o `glider` do JSXGraph), e a posição inicial é levada até a curva.
 
 Atributos
-:   - `name` (padrão: sem nome à vista): o nome, em TeX, escrito ao lado do ponto, como `'A'` ou `'P_1'`. Serve também de base para `spoken` e `caption`.
+:   - `name` (padrão: sem nome à vista): o nome em TeX, ao lado do ponto, como `'A'` ou `'P_1'`. Serve de base para `spoken` e `caption`.
     - `color` (padrão `given`): um papel ou uma cor de `_brand.yml`.
-    - `face` (padrão `'o'`, o disco): a forma do ponto, com os valores do JSXGraph: `'[]'`, o quadrado, e `'<>'`, o losango; `'^'`, `'v'`, `'<'` e `'>'`, os triângulos; `'|'`, `'-'`, `'x'` e `'+'`, os traços. Os nomes por extenso do JSXGraph também valem: `'square'`, `'diamond'`, `'cross'` e os outros. As formas cheias têm tamanhos acertados para ocupar mais ou menos a área do disco.
-    - `arrowTip` (padrão `false`): com `true`, o ponto é a ponta de um vetor: o disco some, fica só o anel translúcido em volta, e quem se vê é a ponta da seta. O nome também não aparece, porque quem o mostra é a seta.
-    - `step` (padrão: o passo da malha a que o ponto se prende; sem malha, um número redondo perto de 1/40 da largura da região): o passo dos botões ▲ e ▼ nos campos das coordenadas, para quem escolheu os campos no painel de acessibilidade.
-    - `spoken` (padrão: o nome à vista em texto simples, com `'\\vec{u}'` lido "u"; sem nome, "ponto"): o nome que o leitor de tela diz, como `'ponta de u'`.
-    - `caption` (padrão: o `name` em TeX; sem ele, o `spoken`): o nome à vista antes dos campos das coordenadas, em "$P = ($ campo $,$ campo $)$". Aceita TeX entre cifrões: `'$\\vec{u}$'`. Na ponta de um vetor que sai da origem, use o nome do vetor, porque as coordenadas da ponta são as dele.
-    - `snapToGrid`, `snapSizeX` e `snapSizeY` (padrão: os décimos, num ponto livre; nenhuma malha, num ponto restrito): a malha a que o ponto se prende. Nos décimos, as coordenadas são números como 1.3, e as contas com elas são exatas. `snapToGrid: false` solta o ponto; `snapToGrid: true`, sozinho, prende aos inteiros; com `snapSizeX` e `snapSizeY`, à malha escolhida, como `0.5` ou `0.25`. Uma função, como `snapToGrid: () => s.snap`, deixa uma caixa ligar e desligar a malha.
+    - `face` (padrão `'o'`, o disco): a [forma](#atributo-face) do ponto. As formas cheias têm tamanhos acertados para ocupar mais ou menos a área do disco.
+    - `arrowTip` (padrão `false`): com `true`, o ponto é a ponta de um vetor: o disco e o nome somem, e fica só o anel translúcido em volta da ponta da seta.
+    - `step` (padrão: o passo da malha; sem malha, um número redondo perto de 1/40 da largura da região): o passo de ▲ e ▼ nos campos das coordenadas, para quem escolheu os campos no painel.
+    - `spoken` (padrão: o nome em texto simples, com `'\\vec{u}'` lido "u"; sem nome, "ponto"): o nome que o leitor de tela diz, como `'ponta de u'`.
+    - `caption` (padrão: o `name`; sem ele, o `spoken`): o nome à vista antes dos campos, em "$P = ($ campo $,$ campo $)$". Aceita TeX entre cifrões: `'$\\vec{u}$'`. Na ponta de um vetor que sai da origem, use o nome do vetor: as coordenadas da ponta são as dele.
+    - `snapToGrid`, `snapSizeX` e `snapSizeY` (padrão: os décimos, num ponto livre; nenhuma malha, num ponto restrito): a malha a que o ponto se prende. `snapToGrid: false` solta o ponto; `snapToGrid: true`, sozinho, prende aos inteiros; com `snapSizeX` e `snapSizeY`, a outra malha, como `0.5`. Uma função, como `snapToGrid: () => s.snap`, deixa uma caixa ligar e desligar a malha.
     - O resto vai para o ponto do JSXGraph: `visible`, `label`, `size` e os outros.
 
 O que vem pronto
-:   - **A aparência de quem se move:** a forma cheia e, em volta, um anel translúcido, que se firma sob o cursor e com o foco do teclado. O anel aumenta a área de captura: 10 px com o mouse e 25 px com o dedo, e o dobro para quem escolheu pontos maiores.
+:   - **A aparência de quem se move:** a forma cheia e um anel translúcido em volta, que se firma sob o cursor e com o foco. O anel aumenta a área de captura: 10 px com o mouse e 25 px com o dedo, e o dobro para quem escolheu pontos maiores.
     - **Teclado:** a tecla Tab chega ao ponto, e as setas o movem.
-    - **Leitor de tela:** o ponto se anuncia como "ponto livre" (ou "ponto restrito", se preso a uma curva), com o nome (`spoken`) e a instrução "Use as setas para mover".
-    - **Dentro do quadro:** um ponto livre levado para fora da região volta para a borda.
-    - **Toque:** quando dois pontos estão ao alcance do dedo, pega-se o mais próximo; o dedo fora dos pontos rola a página.
-    - **Reinício:** a posição inicial fica guardada, e o botão de reiniciar devolve o ponto a ela.
-    - **Alternativas ao arraste:** para quem as escolheu, o ponto ganha uma fileira de campos, "$P = ($ campo $,$ campo $)$", e pode ser movido com um toque nele e outro no destino.
-    - **Preferências:** quando uma preferência muda e o applet é remontado, o ponto volta para onde o estudante o deixou.
+    - **Leitor de tela:** o ponto se anuncia como "ponto livre" (ou "ponto restrito"), com o nome e a instrução "Use as setas para mover".
+    - **Dentro do quadro:** um ponto livre levado para fora volta para a borda.
+    - **Toque:** com dois pontos ao alcance do dedo, pega-se o mais próximo; o dedo fora dos pontos rola a página.
+    - **Reinício** e **preferências:** o botão de reiniciar devolve o ponto à posição inicial; quando o applet é remontado por uma preferência, o ponto volta para onde o estudante o deixou.
+    - **Alternativas ao arraste:** para quem as escolheu, uma fileira de campos, "$P = ($ campo $,$ campo $)$", e o modo tocar-e-destino.
 
 Devolve
-:   Um ponto do JSXGraph (`point`, no ponto livre, ou `glider`, no ponto restrito), com tudo o que ele tem: `U.X()`, `U.Y()`, `U.Dist(V)`, `U.on('drag', função)`. Mover pelos campos ou pelo toque no destino também dispara o evento `drag`: um applet que reage ao arraste (um encaixe, por exemplo) funciona do mesmo jeito em todas as formas de mover.
+:   Um ponto do JSXGraph (`point` ou, preso a uma curva, `glider`), com os [métodos](#metodos) dele: `U.X()`, `U.Y()`, `U.Dist(V)`, `U.on('drag', função)`. Mover pelos campos ou pelo toque também dispara o `drag`: um applet que reage ao arraste funciona em todas as formas de mover.
 
 Exemplo
 :   ```js
@@ -601,47 +642,51 @@ Exemplo
 Código
 :   `src/elements/handle.js`, sobre o `point` e o `glider` do JSXGraph.
 
-### `vector`: a seta com nome {#elemento-vector .catalog}
+#### `vector`: a seta com nome {#elemento-vector .catalog}
 
-Uma seta de um ponto a outro, com o nome afastado da linha em qualquer inclinação. A seta não se move sozinha: acompanha os pontos que a definem.
+Uma seta de um ponto a outro, com o nome afastado da linha em qualquer inclinação. A seta acompanha os pontos que a definem.
+
+```{.diagram}
+board.create('vector', [A, B], { name, side, at, role })
+'vector' | uma seta com nome
+A | o início: um ponto, um par ou uma função
+B | a ponta, nas mesmas formas
+{ name | os atributos, abaixo
+→ uma arrow do JSXGraph
+```
 
 ::: {.applet name="object-gallery" spoken="Exemplo: vetores com o nome de cada lado"}
 []{.board .center name="vector" width="18rem"}
 :::
 
-Na figura, o nome de $\vet{AB}$ fica à esquerda da seta, que é o padrão; o de $\vec{b}$, à direita, com o papel de resultado.
-
-Sintaxe
-:   ```js
-    board.create('vector', [A, B], attributes);
-    ```
+Na figura, o nome de $\vet{AB}$ fica à esquerda da seta, o padrão; o de $\vec{b}$, à direita, com o papel de resultado.
 
 Por que existe
-:   Reúne a seta, o nome afastado da linha e o papel; tinha 9 usos em 5 applets do JSX-quarto. A distância do próprio JSXGraph não leva em conta a largura do texto, e um nome estreito numa seta íngreme encostaria nela.
+:   Reúne a seta, o nome afastado da linha e o papel; tinha 9 usos em 5 applets do JSX-quarto. O afastamento do JSXGraph não leva em conta a largura do texto, e um nome estreito numa seta íngreme encostaria nela.
 
 Pais
-:   - `A`: o início da seta, em qualquer uma das [formas de dar um ponto](#formas-de-dar-um-ponto).
-    - `B`: a ponta da seta, também em qualquer forma. Se `A` ou `B` é um ponto livre, a seta o acompanha; se é uma função, a seta é recalculada a cada redesenho.
+:   - `A`: o início da seta, numa das [formas de dar um ponto](#formas-de-dar-um-ponto).
+    - `B`: a ponta da seta, também em qualquer forma. Se `A` ou `B` é um ponto livre, a seta o acompanha; se é uma função, a seta é refeita a cada redesenho.
 
 Atributos
-:   - `name` (padrão: sem rótulo): o nome, em TeX, como `'\\vec{u}'` ou `'a\\vec{u} + b\\vec{v}'`. Aceita uma função que devolve o TeX, para um nome que muda: `name: () => (s.a < 0 ? '-\\vec{u}' : '\\vec{u}')`.
-    - `side` (padrão `'left'`): o lado da seta em que o nome fica, olhando do início para a ponta; `'right'` é o outro. Aceita uma função, para o nome trocar de lado conforme a figura, por exemplo para não ficar sobre outro vetor.
+:   - `name` (padrão: sem nome): o nome em TeX, como `'\\vec{u}'`. Aceita uma função, para um nome que muda: `name: () => (s.a < 0 ? '-\\vec{u}' : '\\vec{u}')`.
+    - `side` (padrão `'left'`): o lado da seta em que o nome fica, olhando do início para a ponta; `'right'` é o outro. Aceita uma função.
     - `at` (padrão `0.5`, o meio): o lugar do nome ao longo da seta, como fração do comprimento; `0.7` fica mais perto da ponta. Aceita uma função.
-    - `nameVisible` (padrão `true`): mostra ou esconde só o nome, e a seta continua; aceita uma função. Serve para tirar um nome que ficaria sobre outro quando dois vetores se sobrepõem.
+    - `nameVisible` (padrão `true`): mostra ou esconde só o nome; aceita uma função. Serve para tirar um nome que ficaria sobre outro.
     - `role` (padrão `'given'`), `color` e `weight`: a aparência.
-    - `translatable` e `spoken`: quando `A` e `B` são pontos livres (`handle`), `translatable: true` deixa arrastar a seta inteira, e `spoken` dá o nome dela para o leitor de tela. É o que o `freevector` usa por dentro.
+    - `translatable` e `spoken`: quando `A` e `B` são pontos livres, `translatable: true` deixa arrastar a seta inteira, e `spoken` dá o nome dela para o leitor de tela. É o que o `freevector` usa por dentro.
     - O resto vai para a seta do JSXGraph (`arrow`): `visible`, `dash`, `lastArrow` e os outros.
 
 O que vem pronto
-:   - **O nome não encosta na seta:** o livro mede a caixa do nome e a afasta 4 px da linha, do lado pedido, em qualquer inclinação. Quando o nome muda de tamanho, porque um número mudou ou as fontes do KaTeX chegaram, a posição é refeita.
-    - **O tamanho do nome** acompanha o tamanho do texto escolhido no painel de acessibilidade.
+:   - **O nome não encosta na seta:** o livro mede a caixa do nome e a afasta 4 px da linha, do lado pedido, em qualquer inclinação, e refaz a posição quando o nome muda de tamanho.
+    - **O tamanho do nome** acompanha o tamanho do texto escolhido no painel.
     - **A ponta da seta** tem a mesma forma e o mesmo tamanho em todo o livro.
 
 Devolve
-:   A seta do JSXGraph, com `point1`, `point2` e `Direction()`, que devolve as componentes `[dx, dy]`. Ela guarda também a aparência em `look`, que o `vectorcopy` usa para copiá-la.
+:   A seta do JSXGraph, com `point1` e `point2`, as pontas, e [`Direction()`](#metodo-direction), as componentes `[dx, dy]`. Guarda também a aparência em `look`, que o `vectorcopy` copia.
 
 Casos especiais
-:   O `vector` não decide sozinho o que fazer quando as pontas coincidem: quem decide é o applet. Em [Combinação linear](../modelos/combinacao-linear.qmd), o vetor nulo some, e o nome some com ele:
+:   Com as pontas no mesmo lugar, quem decide o que fazer é o applet. Em [Combinação linear](../modelos/combinacao-linear.qmd), o vetor nulo some, e o nome com ele:
 
     ```js
     const isNull = (v) => norm(v) < 1e-9;
@@ -668,9 +713,18 @@ Exemplo
 Código
 :   `src/elements/vector.js`, sobre o `arrow` do JSXGraph.
 
-### `freevector`: o vetor de pontas móveis {#elemento-freevector .catalog}
+#### `freevector`: o vetor de pontas móveis {#elemento-freevector .catalog}
 
-Um vetor com as duas extremidades móveis, num comando só: dois pontos livres (`handle`) e um `vector`. Na ponta, a própria seta faz o papel do ponto que se arrasta.
+Um vetor com as duas extremidades móveis, num comando só: dois pontos livres e um `vector`. Na ponta, a própria seta é o que se arrasta.
+
+```{.diagram}
+board.create('freevector', [[x0, y0], [x1, y1]], { name, … })
+'freevector' | um vetor de pontas móveis
+[x0, y0] | a posição inicial da origem
+[x1, y1] | a posição inicial da ponta
+{ name | os atributos, abaixo
+→ a seta, com origin e tip, os dois pontos
+```
 
 ::: {.applet name="object-gallery" spoken="Exemplo: um vetor com as duas extremidades móveis"}
 []{.board .center name="freevector" width="18rem"}
@@ -678,36 +732,31 @@ Um vetor com as duas extremidades móveis, num comando só: dois pontos livres (
 
 Arraste a origem e a ponta de $\vec{u}$. Leve a ponta até a origem: sem seta, o nome passa para o ponto.
 
-Sintaxe
-:   ```js
-    board.create('freevector', [[x0, y0], [x1, y1]], attributes);
-    ```
-
 Por que existe
-:   Reúne dois pontos livres (`handle`) e um `vector`, com os nomes dos campos já escritos; tinha 10 usos em 5 applets do JSX-quarto. O nome passa para a origem quando o vetor é nulo, e com `translatable` a seta se arrasta inteira.
+:   Reúne dois pontos livres e um `vector`, com os nomes dos campos já escritos; tinha 10 usos em 5 applets do JSX-quarto.
 
 Pais
 :   - `[x0, y0]`: a posição inicial da origem, em números.
-    - `[x1, y1]`: a posição inicial da ponta, em números. As duas posições são também as do reinício.
+    - `[x1, y1]`: a posição inicial da ponta, em números. As duas são também as do reinício.
 
 Atributos
-:   - `name` (padrão: sem nome): o nome do vetor, em TeX, escrito na seta. Quando o vetor é nulo, o nome passa para o ponto da origem. Aceita uma função, mas então a origem fica sem nome no caso nulo.
-    - `spoken` (padrão: o nome em texto simples): a base dos nomes lidos pelo leitor de tela. Com `spoken: 'u'`, os pontos são "origem de u" e "ponta de u", e a seta, "vetor u". Dê um `name` ou um `spoken`: sem nenhum dos dois, o leitor de tela ouviria só "ponta de".
+:   - `name` (padrão: sem nome): o nome do vetor, em TeX. Quando o vetor é nulo, o nome passa para o ponto da origem. Aceita uma função, mas então a origem fica sem nome no caso nulo.
+    - `spoken` (padrão: o nome em texto simples): a base dos nomes lidos. Com `spoken: 'u'`, os pontos são "origem de u" e "ponta de u", e a seta, "vetor u". Dê um `name` ou um `spoken`: sem eles, o leitor de tela diria só "ponta de".
     - `color` (padrão `given`): a cor das duas pontas e da seta.
-    - `fixedOrigin` (padrão `false`): com `true`, a origem fica parada, como um ponto visível na cor dada em `color`, e só a ponta se move.
-    - `translatable` (padrão `false`): com `true`, a seta também se arrasta inteira: o vetor muda de lugar sem mudar. Só vale quando as duas pontas se movem, e por isso é ignorado com `fixedOrigin`.
+    - `fixedOrigin` (padrão `false`): com `true`, a origem fica parada, e só a ponta se move.
+    - `translatable` (padrão `false`): com `true`, a seta também se arrasta inteira, e o vetor muda de lugar sem mudar. É ignorado com `fixedOrigin`.
     - `step` (padrão: o da malha): o passo de ▲ e ▼ nos campos das duas pontas.
-    - `snapToGrid`, `snapSizeX` e `snapSizeY` (padrão: os décimos): a malha das duas pontas, como no [ponto livre](#elemento-handle).
-    - `side`, `at`, `role`, `weight` e `nameVisible`: vão para o `vector` e funcionam como nele.
+    - `snapToGrid`, `snapSizeX` e `snapSizeY` (padrão: os décimos): a malha das duas pontas, como no [`handle`](#elemento-handle).
+    - `side`, `at`, `role`, `weight` e `nameVisible`: vão para o `vector`.
     - `visible` vale para a seta e para as duas pontas. O resto vai para a seta do JSXGraph.
 
 O que vem pronto
-:   - **Tudo o que o ponto livre tem**, nas duas pontas: teclado, leitor de tela, reinício, permanência no quadro e alternativas ao arraste.
-    - **Os nomes dos campos** já vêm escritos: "ponta de $\vec{u}$" e "origem de $\vec{u}$". Com `fixedOrigin` e a origem em $(0, 0)$, a ponta se chama só $\vec{u}$, porque as coordenadas dela são as do vetor.
-    - **O vetor nulo tem nome:** sem seta para carregar o nome, ele aparece junto do ponto da origem.
+:   - **Tudo o que o ponto livre tem**, nas duas pontas.
+    - **Os nomes dos campos:** "ponta de $\vec{u}$" e "origem de $\vec{u}$". Com `fixedOrigin` e a origem em $(0, 0)$, a ponta se chama só $\vec{u}$, porque as coordenadas dela são as do vetor.
+    - **O vetor nulo tem nome**, junto do ponto da origem.
 
 Devolve
-:   A seta, como a de um `vector`, com duas propriedades a mais: `origin` e `tip`, os dois pontos. Use `u.Direction()` para as componentes, `u.tip.X()` para uma coordenada da ponta e `u.origin.on('drag', ...)` para reagir ao arraste de uma ponta.
+:   A seta, como a de um `vector`, com duas propriedades a mais: `origin` e `tip`, os dois pontos. `u.Direction()` dá as componentes; `u.tip.X()`, uma coordenada da ponta; `u.origin.on('drag', ...)` reage ao arraste da origem.
 
 Exemplo
 :   ```js
@@ -729,9 +778,19 @@ Exemplo
 Código
 :   `src/elements/vector.js`, com dois [`handle`](#elemento-handle) (ou um `point` parado, com `fixedOrigin`) e um [`vector`](#elemento-vector).
 
-### `vectorcopy`: o vetor a partir de outro ponto {#elemento-vectorcopy .catalog}
+#### `vectorcopy`: o vetor a partir de outro ponto {#elemento-vectorcopy .catalog}
 
-Um vetor, ou um múltiplo dele, desenhado a partir de outro ponto. A cópia acompanha o original: mudado o original, ela muda junto.
+Um vetor, ou um múltiplo dele, desenhado a partir de outro ponto. A cópia acompanha o original.
+
+```{.diagram}
+board.create('vectorcopy', [vector, origin, k], { name, role })
+'vectorcopy' | a cópia de um vetor
+vector | o vetor copiado
+origin | o ponto de onde a cópia sai
+k | opcional: o fator (padrão 1)
+{ name, role } | os atributos do vector
+→ uma seta, como a de um vector
+```
 
 ::: {.applet name="object-gallery" spoken="Exemplo: cópias de um vetor a partir de outros pontos"}
 []{.board .center name="vectorcopy" width="18rem"}
@@ -739,31 +798,22 @@ Um vetor, ou um múltiplo dele, desenhado a partir de outro ponto. A cópia acom
 
 Arraste as pontas de $\vec{u}$: a cópia de apoio e $2\vec{u}$ acompanham.
 
-Sintaxe
-:   ```js
-    // O mesmo vetor, a partir do ponto origin.
-    board.create('vectorcopy', [vector, origin], attributes);
-
-    // k vezes o vetor, a partir do ponto origin.
-    board.create('vectorcopy', [vector, origin, k], attributes);
-    ```
-
 Por que existe
 :   A cópia acompanha o original sem que o applet refaça a conta da ponta, e herda a aparência dele; tinha 10 usos em 4 applets do JSX-quarto.
 
 Pais
-:   - `vector`: o vetor copiado, em uma de três formas: uma seta do livro (`vector`, `freevector` ou outro `vectorcopy`); uma função que devolve as componentes, como `() => [dx, dy]`; ou um par de componentes, de números ou de funções.
-    - `origin`: o ponto de onde a cópia sai, em qualquer uma das [formas de dar um ponto](#formas-de-dar-um-ponto).
-    - `k` (opcional; padrão 1): o fator, um número ou uma função, como `() => s.a`. A ponta da cópia fica em `origin` mais $k$ vezes o vetor, recalculada a cada redesenho; com $k$ negativo, a cópia aponta para o lado contrário.
+:   - `vector`: o vetor copiado: uma seta do livro (`vector`, `freevector` ou outro `vectorcopy`); uma função que devolve as componentes, como `() => [dx, dy]`; ou um par de componentes, de números ou de funções.
+    - `origin`: o ponto de onde a cópia sai, numa das [formas de dar um ponto](#formas-de-dar-um-ponto).
+    - `k` (opcional; padrão 1): o fator, um número ou uma função, como `() => s.a`. A ponta fica em `origin` mais $k$ vezes o vetor; com $k$ negativo, a cópia aponta para o lado contrário.
 
 Atributos
-:   - `name`, `side`, `at`, `role`, `color`, `weight` e `nameVisible` (padrão: a aparência do original, quando ele é uma seta do livro): os do [`vector`](#elemento-vector). O que se escrever troca só aquilo.
+:   - `name`, `side`, `at`, `role`, `color`, `weight` e `nameVisible` (padrão: os do original, quando ele é uma seta do livro): os do [`vector`](#elemento-vector). O que se escrever troca só aquilo.
 
 Devolve
 :   Uma seta, como a de um `vector`.
 
 Casos especiais
-:   Com $k = 0$, ou com o original nulo, a cópia não tem comprimento. Como no `vector`, decida no applet o que mostrar, com `visible`.
+:   Com $k = 0$, ou com o original nulo, a cópia não tem comprimento. Decida no applet o que mostrar, com `visible`.
 
 Exemplo
 :   ```js
@@ -795,20 +845,24 @@ Exemplo
 Código
 :   `src/elements/vector.js`, sobre o [`vector`](#elemento-vector).
 
-### `rightangle`: a marca de ângulo reto {#elemento-rightangle .catalog}
+#### `rightangle`: a marca de ângulo reto {#elemento-rightangle .catalog}
 
 A marca de 90° num vértice, com o mesmo tamanho em qualquer escala e em qualquer largura de tela. Some quando o ângulo não existe.
+
+```{.diagram}
+board.create('rightangle', [A, V, C], { size, role })
+'rightangle' | a marca de ângulo reto
+A | um ponto de um lado
+V | o vértice, onde fica a marca
+C | um ponto do outro lado
+{ size, role } | os atributos, abaixo
+```
 
 ::: {.applet name="object-gallery" spoken="Exemplo: a marca de ângulo reto"}
 []{.board .center name="rightangle" width="18rem"}
 :::
 
-A marca está no pé da perpendicular baixada de $A$ até a reta horizontal que passa por $B$. Leve $A$ até a vertical de $B$, ou até essa reta horizontal: um dos lados do ângulo some, e a marca some com ele.
-
-Sintaxe
-:   ```js
-    board.create('rightangle', [A, V, C], attributes);
-    ```
+A marca está no pé da perpendicular baixada de $A$ até a reta horizontal que passa por $B$. Leve $A$ até essa reta: um lado do ângulo some, e a marca some com ele.
 
 Por que existe
 :   O ângulo do JSXGraph tem o raio em unidades do plano, e a marca mudaria de tamanho com a escala; aqui ela é medida na tela, e some sozinha quando o ângulo não existe. Tinha 8 usos no JSX-quarto.
@@ -817,19 +871,18 @@ Pais
 :   - `A`, `V` e `C`: três pontos, em qualquer uma das [formas de dar um ponto](#formas-de-dar-um-ponto). `V` é o vértice; a marca fica entre as semirretas $VA$ e $VC$.
 
 Atributos
-:   - `size` (padrão `14`): o lado do quadradinho, em pixels. Por ser medido na tela, a marca tem o mesmo tamanho em qualquer escala.
+:   - `size` (padrão `14`): o lado do quadradinho, em pixels.
     - `role` (padrão `'support'`) e `color`: a aparência, sempre com traço fino, sem tracejado e sem preenchimento.
     - `visible`: soma-se à condição do próprio elemento: a marca aparece quando o ângulo existe e quando o applet diz que sim.
     - O resto vai para o ângulo do JSXGraph (`nonreflexangle`).
 
 Casos especiais
-:   - **O ângulo não existe** quando `A` ou `C` coincide com `V`. A marca some, sem que o applet precise dizer.
-    - **O ângulo deixa de ser reto.** O elemento não confere se o ângulo é de 90°: ele serve para ângulos retos por construção, como o pé de uma perpendicular. Se o ângulo se afastar mais de 1° de 90°, o JSXGraph desenha um arco no lugar do quadradinho.
+:   - **O ângulo não existe** quando `A` ou `C` coincide com `V`: a marca some, sem que o applet peça.
+    - **O ângulo deixa de ser reto.** O elemento não confere os 90°: serve para ângulos retos por construção, como o pé de uma perpendicular. Se o ângulo se afastar mais de 1° de 90°, o JSXGraph desenha um arco no lugar do quadradinho.
 
 Exemplo
 :   ```js
-    // H é o pé da perpendicular de A até a reta y = 1.
-    // A marca fica em H, o vértice do ângulo.
+    // H é o pé da perpendicular de A até a reta y = 1; a marca fica em H.
     const A = plane.create('handle', [3.5, 2.5], { name: 'A' });
     const B = plane.create('point', [1, 1], { name: 'B', withLabel: true });
     const H = plane.create('point', [() => A.X(), 1], { visible: false });
@@ -841,9 +894,18 @@ Exemplo
 Código
 :   `src/elements/marks.js`, sobre o `nonreflexangle` do JSXGraph.
 
-### `measure`: o texto preso à figura {#elemento-measure .catalog}
+#### `measure`: o texto preso à figura {#elemento-measure .catalog}
 
-Um texto preso a um ponto, ao meio de um segmento ou à bissetriz de um ângulo. As distâncias são medidas na tela, e o texto fica no mesmo lugar em relação à figura em qualquer escala.
+Um texto preso a um ponto, ao meio de um segmento ou à bissetriz de um ângulo. As distâncias são medidas na tela: o texto fica no mesmo lugar em relação à figura, em qualquer escala.
+
+```{.diagram}
+board.create('measure', [A, B], { tex, side, distance })
+'measure' | um texto que acompanha a figura
+[A, B] | um, dois ou três pontos: [P], [A, B] ou [A, V, C]
+tex | o texto, em TeX; aceita uma função
+side, distance } | onde fica: o lado e a folga
+→ um text do JSXGraph
+```
 
 ::: {.applet name="object-gallery" spoken="Exemplo: medidas presas aos elementos da figura"}
 []{.board .center name="measure" width="18rem"}
@@ -851,45 +913,33 @@ Um texto preso a um ponto, ao meio de um segmento ou à bissetriz de um ângulo.
 
 Arraste $A$ e $B$: a distância acompanha o segmento, sempre do mesmo lado e sem encostar nele.
 
-Sintaxe
-:   ```js
-    // Ao lado de um ponto.
-    board.create('measure', [P], attributes);
-
-    // Ao lado do meio do segmento AB.
-    board.create('measure', [A, B], attributes);
-
-    // Na bissetriz do ângulo de vértice V.
-    board.create('measure', [A, V, C], attributes);
-    ```
-
 Por que existe
-:   Uma medida tem de acompanhar o que ela mede: ficar ao lado, sem encostar, a uma distância fixa na tela, e mudar de valor. Tinha 14 usos no JSX-quarto.
+:   Uma medida acompanha o que ela mede: fica ao lado, sem encostar, a uma distância fixa na tela, e muda de valor. Tinha 14 usos no JSX-quarto.
 
 Pais
-:   Um, dois ou três pontos, em qualquer uma das [formas de dar um ponto](#formas-de-dar-um-ponto). O número de pais escolhe onde o texto fica:
+:   Um, dois ou três pontos, numa das [formas de dar um ponto](#formas-de-dar-um-ponto). O número de pais escolhe onde o texto fica:
 
-    - com `[P]`, ao lado do ponto;
-    - com `[A, B]`, ao lado do ponto médio do segmento $AB$;
-    - com `[A, V, C]`, sobre a bissetriz do ângulo de vértice $V$.
+    - `[P]`: ao lado do ponto;
+    - `[A, B]`: ao lado do ponto médio do segmento $AB$;
+    - `[A, V, C]`: sobre a bissetriz do ângulo de vértice $V$.
 
 Atributos
 :   - `tex`: o texto, em TeX e sem cifrões: `'\\cos x'`. Aceita uma função, para um valor que muda: `` () => `\\dist(A,B) \\approx ${tex.number(A.Dist(B))}` ``.
-    - `offset` (padrão `[10, 12]`, à direita e acima do ponto): só com um ponto; o deslocamento do centro do texto, em pixels, como `[dx, dy]`, com $y$ para cima.
-    - `side` (padrão `'left'`): só com um segmento; o lado em que o texto fica, olhando de `A` para `B`, `'left'` ou `'right'`. Aceita uma função.
-    - `distance` (padrão `4` com um segmento; `14` com um ângulo): em pixels. Com um segmento, é a folga entre a caixa do texto e o segmento; com um ângulo, a distância do centro do texto ao vértice. Aceita uma função.
+    - `offset` (padrão `[10, 12]`, à direita e acima): só com um ponto; o deslocamento do centro do texto, em pixels, `[dx, dy]`, com $y$ para cima.
+    - `side` (padrão `'left'`): só com um segmento; o lado do texto, olhando de `A` para `B`. Aceita uma função.
+    - `distance` (padrão `4` com um segmento; `14` com um ângulo): em pixels. Com um segmento, a folga entre o texto e o segmento; com um ângulo, a distância do centro do texto ao vértice. Aceita uma função.
     - `color` (padrão `text`): a cor do texto.
     - O resto vai para o texto do JSXGraph: `visible`, `fontSize`, `anchorX` e os outros.
 
 O que vem pronto
 :   - **O texto não encosta no segmento:** a folga é medida a partir da caixa do texto, em qualquer inclinação.
-    - **O tamanho do texto** acompanha o tamanho escolhido no painel de acessibilidade.
+    - **O tamanho do texto** acompanha o tamanho escolhido no painel.
 
 Devolve
 :   Um texto do JSXGraph.
 
 Casos especiais
-:   Num ângulo raso, em que a bissetriz não se define pela soma das direções, o texto vai para a perpendicular ao lado $VA$.
+:   Num ângulo raso, a bissetriz não sai da soma das direções: o texto vai para a perpendicular ao lado $VA$.
 
 Exemplo
 :   ```js
@@ -910,9 +960,17 @@ Exemplo
 Código
 :   `src/elements/marks.js`, sobre o `text` do JSXGraph.
 
-### `leaders`: as linhas até os eixos {#elemento-leaders .catalog}
+#### `leaders`: as linhas até os eixos {#elemento-leaders .catalog}
 
 As linhas tracejadas de um ponto até os eixos, com uma marca em cada eixo e, se pedido, o valor de cada coordenada.
+
+```{.diagram}
+board.create('leaders', [P], { x, y, values, tex })
+'leaders' | as linhas de um ponto até os eixos
+P | o ponto
+{ x, y, values, tex } | o que mostrar e como escrever os valores
+→ um objeto comum, { parts }: não é um elemento
+```
 
 ::: {.applet name="object-gallery" spoken="Exemplo: as linhas de um ponto até os eixos"}
 []{.board .center name="leaders" width="18rem"}
@@ -920,28 +978,23 @@ As linhas tracejadas de um ponto até os eixos, com uma marca em cada eixo e, se
 
 Arraste $P$: as linhas, as marcas e os valores acompanham.
 
-Sintaxe
-:   ```js
-    board.create('leaders', [P], attributes);
-    ```
-
 Por que existe
-:   As linhas, as marcas e os valores são seis elementos presos ao ponto, e aparecem e somem juntos. Tinha 4 usos no JSX-quarto, e os capítulos de coordenadas e de gráficos de funções pedem.
+:   As linhas, as marcas e os valores são seis elementos presos ao ponto, que aparecem e somem juntos. Tinha 4 usos no JSX-quarto, e os capítulos de coordenadas e de gráficos pedem.
 
 Pais
-:   - `P`: o ponto, em qualquer uma das [formas de dar um ponto](#formas-de-dar-um-ponto).
+:   - `P`: o ponto, numa das [formas de dar um ponto](#formas-de-dar-um-ponto).
 
 Atributos
 :   - `x` (padrão `true`): a linha até o eixo $x$, com a marca e o valor.
     - `y` (padrão `true`): a linha até o eixo $y$, com a marca e o valor.
-    - `values` (padrão `true`): escreve os valores junto dos eixos: o de $x$ logo abaixo do eixo horizontal, e o de $y$ à esquerda do eixo vertical.
-    - `tex` (padrão `tex.number`): a função que escreve cada valor, de número para TeX. Para um valor exato, `tex: (v) => tex.exact(v)`. Para escrever $x$ e $y$ de jeitos diferentes, crie dois `leaders` no mesmo ponto, um com `y: false` e outro com `x: false`.
-    - `color` (padrão `support`): a cor das marcas nos eixos. As linhas são sempre de apoio, finas e tracejadas.
+    - `values` (padrão `true`): escreve os valores junto dos eixos: o de $x$ abaixo do eixo horizontal, e o de $y$ à esquerda do vertical.
+    - `tex` (padrão `tex.number`): a função que escreve cada valor. Para um valor exato, `tex: (v) => tex.exact(v)`. Para escrever $x$ e $y$ de jeitos diferentes, crie dois `leaders` no mesmo ponto, um com `y: false` e outro com `x: false`.
+    - `color` (padrão `support`): a cor das marcas. As linhas são sempre de apoio, finas e tracejadas.
     - `visible`: vale para todas as partes de uma vez, e aceita uma função.
-    - Dos outros atributos, só `visible` é usado: o `leaders` reúne vários elementos, e não há um só elemento do JSXGraph para receber o resto.
+    - Dos outros atributos, só `visible` é usado: não há um só elemento do JSXGraph para receber o resto.
 
 Devolve
-:   Um objeto comum, com a lista das partes criadas em `parts`. Não é um elemento do JSXGraph, e não serve de pai.
+:   Um objeto comum, com a lista das partes em `parts`. Não é um elemento do JSXGraph, e não serve de pai.
 
 Exemplo
 :   ```js
@@ -960,9 +1013,632 @@ Exemplo
 Código
 :   `src/elements/marks.js`, sobre o `point`, o `segment` e o `text` do JSXGraph.
 
+## Elementos nativos {#elementos-nativos}
+
+Os elementos do próprio JSXGraph que os applets usam. Eles se criam da mesma forma ([Tipos de elemento](#tipos-de-elemento)) e entendem os [atributos](#atributos) do livro. As fichas trazem só os pais e os atributos que os applets usam; cada elemento está funcionando em [Elementos nativos](../modelos/elementos-nativos.qmd), nos modelos, e a lista completa está na [documentação do JSXGraph](https://jsxgraph.org/docs/), versão 1.14.3.
+
+Num quadro do livro, três coisas mudam em relação ao JSXGraph sozinho:
+
+- **Parados e sem destaque.** Todo elemento nativo nasce com `fixed: true` e `highlight: false`. Para o estudante mover algo, use um [`handle`](#elemento-handle) (nunca um `point` ou um `glider`), ou dê [`translatable`](#arrastar-a-figura-inteira) à figura.
+- **O ponto nasce sem nome à vista** (`withLabel: false`), na cor do texto. Para mostrar o nome, dê `name` e `withLabel: true`.
+- **Os textos são TeX**, escritos pelo KaTeX, no tamanho dos nomes do livro e na cor do texto, sem cifrões e com a barra dobrada; para palavras, `'\\text{área}'`.
+
+Onde um elemento nativo pede um ponto, ele aceita as [formas de dar um ponto](#formas-de-dar-um-ponto). Um elemento de traço sem [`role`](#atributo-role) fica com a cor e a espessura padrão do JSXGraph, que não são as do livro: dê sempre um papel.
+
+### Pontos
+
+#### `point`: o ponto que não se move {#elemento-point .catalog}
+
+Um ponto parado, vazado ou calculado a partir de outros. Para o estudante mover, é o [`handle`](#elemento-handle).
+
+```{.diagram}
+board.create('point', [x, y], { name, withLabel, color, open })
+'point' | um ponto do JSXGraph
+x, y | números, para um ponto parado; funções, para um ponto calculado
+{ name | os atributos, abaixo
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: um ponto parado, um vazado e um calculado"}
+[]{.board .center name="point" width="18rem"}
+:::
+
+Atributos
+:   [`name`](#atributo-name) com [`withLabel: true`](#atributo-withlabel), para o nome à vista; [`color`](#atributo-color), [`face`](#atributo-face) e [`open`](#atributo-open); [`visible: false`](#atributo-visible), para um ponto auxiliar.
+
+Para ler
+:   [`P.X()`](#metodo-x), [`P.Y()`](#metodo-y), [`P.Dist(Q)`](#metodo-dist).
+
+Exemplo
+:   ```js
+    board.create('point', [1, 1], { name: 'P', withLabel: true });
+    board.create('point', [1, 3], { open: true });
+    // O pé de A no eixo x, refeito a cada redesenho.
+    board.create('point', [() => A.X(), 0], { color: 'result' });
+    ```
+
+#### `midpoint`: o ponto médio {#elemento-midpoint .catalog}
+
+O ponto médio de dois pontos.
+
+```{.diagram}
+board.create('midpoint', [A, B], { name, withLabel })
+'midpoint' | o ponto médio
+[A, B] | os dois pontos
+{ name, withLabel } | os atributos do point
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: o ponto médio"}
+[]{.board .center name="midpoint" width="18rem"}
+:::
+
+Atributos
+:   Os do [`point`](#elemento-point).
+
+Para ler
+:   [`M.X()`](#metodo-x), [`M.Y()`](#metodo-y).
+
+Exemplo
+:   ```js
+    board.create('midpoint', [A, B], { name: 'M', color: 'result', withLabel: true });
+    ```
+
+#### `intersection`: o ponto em que duas linhas se cortam {#elemento-intersection .catalog}
+
+O ponto em que duas retas, segmentos ou círculos se cortam. Uma reta e um círculo podem ter dois: o último pai diz qual.
+
+```{.diagram}
+board.create('intersection', [r, c, i], { name })
+'intersection' | o ponto de encontro
+r | a primeira linha
+c | a segunda linha
+i | 0 ou 1: qual dos dois pontos
+{ name } | os atributos do point
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: os pontos em que uma reta corta um círculo"}
+[]{.board .center name="intersection" width="18rem"}
+:::
+
+Atributos
+:   Os do [`point`](#elemento-point).
+
+Casos especiais
+:   O JSXGraph esconde sozinho a interseção de uma reta com um círculo que ela não alcança. Com duas retas iguais, às vezes um ponto aparece num lugar errado: esconda-o com `visible` ([Quando a construção não existe](#construcao-que-nao-existe)).
+
+Exemplo
+:   ```js
+    const r = board.create('line', [A, B], { role: 'given' });
+    const c = board.create('circle', [[2.2, 1.5], 1.3], { role: 'given' });
+    board.create('intersection', [r, c, 0], { name: 'P', withLabel: true });
+    board.create('intersection', [r, c, 1], { name: 'Q', withLabel: true });
+    ```
+
+### Linhas
+
+#### `segment`: o segmento {#elemento-segment .catalog}
+
+O segmento entre dois pontos.
+
+```{.diagram}
+board.create('segment', [A, B], { role })
+'segment' | um segmento
+[A, B] | as pontas
+{ role } | o papel: given, result, support
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: um segmento, uma reta e uma semirreta"}
+[]{.board .center name="line" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role), [`visible`](#atributo-visible).
+
+Para ler
+:   [`s.L()`](#metodo-l), o comprimento; `s.point1` e `s.point2`, as pontas.
+
+Exemplo
+:   ```js
+    board.create('segment', [A, B], { role: 'given' });
+    ```
+
+#### `line`: a reta e a semirreta {#elemento-line .catalog}
+
+A reta por dois pontos; sem um dos lados, a semirreta.
+
+```{.diagram}
+board.create('line', [A, B], { role, straightFirst, straightLast })
+'line' | uma reta
+[A, B] | dois pontos da reta
+straightFirst, straightLast } | false corta a reta num dos pontos
+```
+
+Atributos
+:   [`role`](#atributo-role), [`visible`](#atributo-visible); [`straightFirst: false`](#atributo-straightfirst) ou `straightLast: false`, para uma semirreta.
+
+Para ler
+:   [`l.Slope()`](#metodo-slope), a inclinação.
+
+Exemplo
+:   ```js
+    board.create('line', [A, B], { role: 'support' });
+    // A semirreta que começa em A e passa por C.
+    board.create('line', [A, C], { role: 'result', straightFirst: false });
+    ```
+
+#### `perpendicular`: a perpendicular por um ponto {#elemento-perpendicular .catalog}
+
+A reta perpendicular a uma reta, por um ponto.
+
+```{.diagram}
+board.create('perpendicular', [r, P], { role })
+'perpendicular' | a perpendicular
+r | uma reta ou um segmento
+P | o ponto por onde ela passa
+{ role } | o papel
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: a perpendicular a uma reta por um ponto"}
+[]{.board .center name="perpendicular" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role), [`visible`](#atributo-visible).
+
+Para ler
+:   [`p.Slope()`](#metodo-slope).
+
+Casos especiais
+:   O JSXGraph a esconde sozinho quando os dois pontos de `r` coincidem.
+
+Exemplo
+:   ```js
+    const r = board.create('line', [A, B], { role: 'given' });
+    board.create('perpendicular', [r, C], { role: 'result' });
+    ```
+
+#### `parallel`: a paralela por um ponto {#elemento-parallel .catalog}
+
+A reta paralela a uma reta, por um ponto.
+
+```{.diagram}
+board.create('parallel', [r, P], { role })
+'parallel' | a paralela
+r | uma reta ou um segmento
+P | o ponto por onde ela passa
+{ role } | o papel
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: a paralela a uma reta por um ponto"}
+[]{.board .center name="parallel" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role), [`visible`](#atributo-visible).
+
+Para ler
+:   [`p.Slope()`](#metodo-slope).
+
+Casos especiais
+:   O JSXGraph a esconde sozinho quando os dois pontos de `r` coincidem.
+
+Exemplo
+:   ```js
+    const r = board.create('line', [A, B], { role: 'given' });
+    board.create('parallel', [r, C], { role: 'result' });
+    ```
+
+#### `bisector`: a bissetriz {#elemento-bisector .catalog}
+
+A reta que divide um ângulo ao meio. O vértice é o segundo pai.
+
+```{.diagram}
+board.create('bisector', [A, V, C], { role, visible })
+'bisector' | a bissetriz
+A | um ponto de um lado
+V | o vértice
+C | um ponto do outro lado
+{ role, visible } | o papel e quando ela existe
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: a bissetriz de um ângulo"}
+[]{.board .center name="bisector" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role); [`visible`](#atributo-visible), com a condição para o ângulo existir.
+
+Para ler
+:   [`b.Slope()`](#metodo-slope).
+
+Casos especiais
+:   Com `V` no lugar de `A` ou de `C`, não há ângulo, mas o JSXGraph deixa a reta à vista: esconda-a com `visible` ([Quando a construção não existe](#construcao-que-nao-existe)).
+
+Exemplo
+:   ```js
+    board.create('bisector', [A, V, C], {
+      role: 'result',
+      visible: () => A.Dist(V) > 0 && C.Dist(V) > 0,
+    });
+    ```
+
+### Círculos
+
+#### `circle`: o círculo {#elemento-circle .catalog}
+
+O círculo, pelo centro e por um ponto dele, ou pelo centro e pelo raio.
+
+```{.diagram}
+board.create('circle', [C, r], { role })
+'circle' | um círculo
+C | o centro
+r | o raio (número ou função), ou um ponto do círculo
+{ role } | o papel
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: um círculo por um ponto e outro pelo raio"}
+[]{.board .center name="circle" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role); [`dash: 0`](#atributo-dash), para uma linha de apoio sem tracejado.
+
+Para ler
+:   [`c.Radius()`](#metodo-radius); `c.center`, o centro.
+
+Exemplo
+:   ```js
+    board.create('circle', [C, P], { role: 'given' });
+    board.create('circle', [C, 1], { role: 'support' });
+    ```
+
+#### `circumcircle`: o círculo por três pontos {#elemento-circumcircle .catalog}
+
+O círculo que passa por três pontos.
+
+```{.diagram}
+board.create('circumcircle', [A, B, C], { role, visible })
+'circumcircle' | o círculo por três pontos
+[A, B, C] | os três pontos
+{ role, visible } | o papel e quando ele existe
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: o círculo que passa por três pontos"}
+[]{.board .center name="circumcircle" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role); [`visible`](#atributo-visible), com a condição para o círculo existir.
+
+Para ler
+:   [`c.Radius()`](#metodo-radius); `c.center`, o centro.
+
+Casos especiais
+:   Com os três pontos na mesma reta, não há círculo, mas o JSXGraph o deixa parado no último lugar: esconda-o com `visible`.
+
+Exemplo
+:   ```js
+    const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
+    board.create('circumcircle', [A, B, C], { role: 'result', visible: () => !isFlat() });
+    ```
+
+### Regiões e ângulos
+
+#### `polygon`: o polígono {#elemento-polygon .catalog}
+
+O polígono, com os vértices em ordem. O papel pinta também o interior.
+
+```{.diagram}
+board.create('polygon', [A, B, C], { role, translatable, spoken })
+'polygon' | um polígono
+[A, B, C] | os vértices, em ordem
+{ role | o papel; translatable deixa arrastar inteiro
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: um polígono"}
+[]{.board .center name="polygon" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role), que pinta o interior com a transparência das regiões e os lados com o traço do papel; [`translatable`](#arrastar-a-figura-inteira) e [`spoken`](#atributo-spoken).
+
+Para ler
+:   [`p.Area()`](#metodo-area), [`p.Perimeter()`](#metodo-perimeter).
+
+Exemplo
+:   ```js
+    const triangle = board.create('polygon', [A, B, C], { role: 'given' });
+    addLive('area', () => `\\text{área} = ${tex.number(triangle.Area())}`);
+    ```
+
+#### `angle`: o ângulo {#elemento-angle .catalog}
+
+O ângulo de vértice $V$, de $VA$ até $VB$, no sentido anti-horário, com o setor pintado.
+
+```{.diagram}
+board.create('angle', [A, V, B], { color, radius, name, visible })
+'angle' | um ângulo
+A | um ponto do lado inicial
+V | o vértice
+B | um ponto do lado final
+{ color | os atributos, abaixo
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: um ângulo"}
+[]{.board .center name="angle" width="18rem"}
+:::
+
+Atributos
+:   - [`color`](#atributo-color): pinta o setor.
+    - [`radius`](#atributo-radius): o raio do arco, em unidades do quadro; aceita uma função.
+    - `orthoType: 'sector'`: o ângulo de 90° continua um arco, sem virar quadradinho. Para marcar um ângulo reto, use o [`rightangle`](#elemento-rightangle).
+    - [`name`](#atributo-name), em TeX, como `'\\alpha'`, ou `withLabel: false`. Sem nenhum dos dois, o JSXGraph dá ao ângulo o nome `&alpha;`, que o KaTeX não entende.
+    - [`visible`](#atributo-visible), com a condição para o ângulo existir.
+
+Para ler
+:   [`a.Value()`](#metodo-value), em radianos; `a.Value('degrees')`, em graus.
+
+Casos especiais
+:   Com `V` no lugar de `A` ou de `B`, não há ângulo, e o JSXGraph o deixa à vista: esconda-o com `visible`. O `nonreflexangle`, com os mesmos pais, é sempre o menor dos dois ângulos, até 180°.
+
+Exemplo
+:   ```js
+    board.create('angle', [A, V, B], {
+      color: 'result',
+      name: '\\alpha',
+      visible: () => A.Dist(V) > 0 && B.Dist(V) > 0,
+    });
+    ```
+
+### Curvas
+
+#### `functiongraph`: o gráfico de uma função {#elemento-functiongraph .catalog}
+
+O gráfico de $y = f(x)$, no quadro inteiro ou só num intervalo.
+
+```{.diagram}
+board.create('functiongraph', [f, a, b], { role })
+'functiongraph' | o gráfico de y = f(x)
+f | a função, como (x) => x ** 2
+a, b | opcionais: o intervalo
+{ role } | o papel
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: o gráfico de uma função, inteiro e num intervalo"}
+[]{.board .center name="functiongraph" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role) ou [`color`](#atributo-color); [`visible`](#atributo-visible).
+
+Para ler
+:   [`g.Y(x)`](#metodo-y), o valor da função em $x$.
+
+Exemplo
+:   ```js
+    const f = (x) => 2 + Math.sin(x);
+    board.create('functiongraph', [f], { role: 'given' });
+    board.create('functiongraph', [f, 1, 3], { role: 'result' });
+    ```
+
+#### `tangent`: a reta tangente {#elemento-tangent .catalog}
+
+A reta tangente a um gráfico, num ponto preso a ele.
+
+```{.diagram}
+board.create('tangent', [P], { role })
+'tangent' | a reta tangente
+P | um handle preso ao gráfico
+{ role } | o papel
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: a reta tangente a um gráfico"}
+[]{.board .center name="tangent" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role), [`visible`](#atributo-visible).
+
+Para ler
+:   [`t.Slope()`](#metodo-slope), a inclinação; a derivada numérica, com [`JXG.Math.Numerics.D`](#numerics-d).
+
+Exemplo
+:   ```js
+    const g = board.create('functiongraph', [f], { role: 'given' });
+    const P = board.create('handle', [2, f(2), g], { name: 'P' });
+    board.create('tangent', [P], { role: 'result' });
+    ```
+
+#### `riemannsum`: a soma de Riemann {#elemento-riemannsum .catalog}
+
+Os retângulos de uma soma de Riemann.
+
+```{.diagram}
+board.create('riemannsum', [f, n, type, a, b], { role })
+'riemannsum' | os retângulos de uma soma de Riemann
+f | a função
+n | o número de retângulos
+type | a altura: 'left', 'right', 'middle', 'lower' ou 'upper'
+a, b | o intervalo
+{ role } | o papel, que pinta o interior
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: uma soma de Riemann"}
+[]{.board .center name="riemannsum" width="18rem"}
+:::
+
+Pais
+:   `type` diz a altura de cada retângulo: `'left'`, `'right'` ou `'middle'`, o valor de $f$ numa ponta ou no meio; `'lower'` ou `'upper'`, o menor ou o maior valor. Cada pai pode ser uma função, como `() => B.X()`.
+
+Atributos
+:   [`role`](#atributo-role), que pinta também o interior.
+
+Para ler
+:   [`s.Value()`](#metodo-value), a soma; a integral, com [`JXG.Math.Numerics.I`](#numerics-i).
+
+Exemplo
+:   ```js
+    const sum = board.create('riemannsum', [f, 6, 'left', 0, () => B.X()], { role: 'result' });
+    addLive('sum', () => `S \\approx ${tex.number(sum.Value())}`);
+    ```
+
+#### `curve`: a curva paramétrica {#elemento-curve .catalog}
+
+A curva de pontos $(x(t), y(t))$, com $t$ num intervalo.
+
+```{.diagram}
+board.create('curve', [x, y, a, b], { role })
+'curve' | uma curva paramétrica
+x | a função x(t)
+y | a função y(t)
+a, b | o intervalo de t (números ou funções)
+{ role } | o papel
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: uma curva paramétrica"}
+[]{.board .center name="curve" width="18rem"}
+:::
+
+Atributos
+:   [`role`](#atributo-role), [`weight`](#atributo-weight); [`dash: 0`](#atributo-dash).
+
+Exemplo
+:   ```js
+    board.create('curve', [
+      (t) => 2 + 1.5 * Math.cos(t),
+      (t) => 1.5 + Math.sin(t),
+      0, 2 * Math.PI,
+    ], { role: 'given' });
+    ```
+
+### Texto
+
+#### `text`: um texto num lugar dado {#elemento-text .catalog}
+
+Um texto em TeX, num lugar dado por coordenadas. Para um texto ao lado de um ponto, de um segmento ou de um ângulo, o [`measure`](#elemento-measure) é melhor: ele se afasta da linha em qualquer inclinação.
+
+```{.diagram}
+board.create('text', [x, y, content], { anchorX, anchorY })
+'text' | um texto
+x, y | a posição (números ou funções)
+content | o TeX; aceita uma função
+{ anchorX, anchorY } | que ponto do texto fica em (x, y)
+```
+
+::: {.applet name="native-gallery" spoken="Exemplo: um texto parado e outro que acompanha um ponto"}
+[]{.board .center name="text" width="18rem"}
+:::
+
+Atributos
+:   [`anchorX`](#atributo-anchorx) (`'left'`, `'middle'`, `'right'`) e `anchorY` (`'top'`, `'middle'`, `'bottom'`); [`fontSize`](#atributo-fontsize).
+
+Para ler
+:   [`t.setText(conteúdo)`](#metodo-settext) troca o texto.
+
+Exemplo
+:   ```js
+    board.create('text', [0.3, 3.5, '\\text{um texto}']);
+    board.create('text', [() => A.X(), () => A.Y() - 0.5, () => tex.point(A)], {
+      anchorX: 'middle',
+    });
+    ```
+
+### Quando a construção não existe {#construcao-que-nao-existe}
+
+Movidos os pontos, uma construção pode deixar de existir. O JSXGraph esconde sozinho a perpendicular e a paralela a uma reta de pontos coincidentes, e a interseção de uma reta com um círculo que ela não alcança. Mas deixa à vista:
+
+- `angle` e `bisector`, com `V` no lugar de um dos outros pontos;
+- `circumcircle`, com os três pontos na mesma reta (o círculo fica parado no último lugar);
+- `intersection`, com as duas retas iguais (às vezes, um ponto num lugar errado).
+
+Para escondê-los, dê `visible` com a condição para a construção existir. [`between`](#vec-between) e [`det`](#vec-det) são contas com vetores:
+
+```js
+const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
+board.create('circumcircle', [A, B, C], { role: 'result', visible: () => !isFlat() });
+```
+
+Se o applet escreve uma expressão ou uma descrição, elas também dizem o que houve, como em `applets/medians.js`.
+
+## Atributos {#atributos}
+
+Os atributos mudam a aparência e o comportamento de um elemento, não o que ele é. O applet diz um papel, e não uma cor: a cor, a espessura e o tracejado de cada papel ficam em `styles/tokens.scss` e `_brand.yml`, e mudam sozinhos com o contraste alto.
+
+### Atributos que todo elemento entende {#atributos-de-todo-elemento}
+
+Do livro, nos elementos novos e nos nativos.
+
+[`role`]{#atributo-role}
+:   O papel do elemento na ideia da figura, que escolhe a cor, a espessura e o tracejado de uma vez:
+
+    - `given` (dado): o que o problema dá. Traço normal, na cor dos dados. É o padrão do `vector`.
+    - `result` (resultado): o foco da ideia. Traço forte, na cor dos resultados.
+    - `support` (apoio): linhas de construção, projeções, guias. Traço fino e tracejado, na cor de apoio.
+    - `alert` (erro): um erro ou um contraexemplo. Traço forte, com tracejado curto, na cor do texto.
+
+    Num polígono, num setor, num ângulo ou numa soma de Riemann, o papel pinta também o interior, com a transparência das regiões; os lados de um polígono recebem o traço do papel, sem tracejado.
+
+[`color`]{#atributo-color}
+:   Troca só a cor: um papel (`given`, `result`, `support`), `text`, ou um nome de `_brand.yml`, como `'blue-oi'`. Os nomes de `_brand.yml` são para testes: num applet de capítulo, `tests/check-site.mjs` avisa e pede `role`.
+
+[`weight`]{#atributo-weight}
+:   Troca só a espessura: `strong`, `normal` ou `thin`. Um número, em pixels, também vale, mas deixa de mudar com o contraste alto.
+
+[`translatable`]{#atributo-translatable}
+:   Com `true`, a figura se arrasta inteira. Tem a [ficha](#arrastar-a-figura-inteira) abaixo.
+
+[`spoken`]{#atributo-spoken}
+:   O nome que o leitor de tela diz, em texto simples: `'ponta de u'`, `'triângulo ABC'`. Vale nos pontos livres e restritos, no `freevector` e nas figuras com `translatable`.
+
+[`visible`]{#atributo-visible}
+:   Do JSXGraph, mas aceita uma função: `visible: () => s.showSum` mostra ou esconde o elemento conforme o estado. Nos elementos novos que se escondem sozinhos num caso especial (`rightangle`) ou que têm várias partes (`leaders`), a condição do applet se soma à do elemento.
+
+### Do ponto nativo {#atributos-do-ponto}
+
+Num ponto nativo (`point`, `midpoint`, `intersection` e outros), além dos de cima:
+
+[`face`]{#atributo-face}
+:   A forma, com os valores do JSXGraph: `'o'`, o disco; `'[]'`, o quadrado; `'<>'`, o losango; `'^'`, `'v'`, `'<'` e `'>'`, os triângulos; `'|'`, `'-'`, `'x'` e `'+'`, os traços. Os nomes por extenso também valem: `'square'`, `'diamond'`. Como no ponto livre, o tamanho é acertado para cada forma.
+
+[`open`]{#atributo-open}
+:   Com `true`, o ponto fica vazado, como o extremo aberto de um intervalo.
+
+Sem [`color`](#atributo-color), o ponto fica na cor do texto.
+
+### Do JSXGraph {#atributos-do-jsxgraph}
+
+Os do próprio JSXGraph que os applets mais usam. A lista completa de cada elemento está na documentação dele, na seção *Attributes*.
+
+[`name`]{#atributo-name}
+:   O nome do elemento, em TeX, sem cifrões: `'A'`, `'\\vec{u}'`, `'\\alpha'`. Num `handle`, num `vector` e nos outros elementos do livro, o nome aparece sozinho; num ponto nativo, só com `withLabel: true`.
+
+[`withLabel`]{#atributo-withlabel}
+:   Com `true`, mostra o nome; com `false`, esconde. O ponto nativo nasce com `false`.
+
+[`dash`]{#atributo-dash}
+:   O tracejado: `0`, linha cheia; `1` a `6`, tracejados do JSXGraph. O papel já escolhe o tracejado: use `dash` só para trocar o do papel, como `dash: 0` numa linha de apoio.
+
+[`straightFirst`]{#atributo-straightfirst}
+:   Numa `line`, `false` corta a reta no primeiro ponto; `straightLast: false`, no segundo. Com um dos dois, a reta vira semirreta; com os dois, segmento.
+
+[`radius`]{#atributo-radius}
+:   Num `angle`, o raio do arco, em unidades do quadro. Aceita uma função.
+
+[`anchorX`]{#atributo-anchorx}
+:   Num `text`, que ponto do texto fica na posição dada: `'left'`, `'middle'` ou `'right'`; `anchorY`, o mesmo na altura: `'top'`, `'middle'` ou `'bottom'`.
+
+[`fontSize`]{#atributo-fontsize}
+:   O tamanho do texto, em pixels. O livro já acerta o tamanho dos nomes, e ele acompanha o painel: use só para um texto que precisa ser maior ou menor que os nomes.
+
 ### `translatable`: arrastar a figura inteira {#arrastar-a-figura-inteira .catalog}
 
-Arrastar uma figura inteira não é um elemento novo: é um atributo. Arrastar pela figura a leva para outro lugar, sem mudá-la; arrastar por um ponto muda a figura.
+Arrastar uma figura inteira é um atributo, e não um elemento: pela figura, ela muda de lugar sem mudar; por um ponto, ela muda de forma.
+
+```{.diagram}
+board.create('polygon', [A, B, C], { translatable: true, spoken })
+[A, B, C] | os pontos da figura: handles
+translatable: true | arrastar pela figura a leva inteira
+spoken } | o nome lido, como 'triângulo ABC'
+```
 
 ::::: {.applet name="drag-figures" spoken="Exemplo: um vetor e um triângulo que se arrastam inteiros"}
 :::: {cols="2"}
@@ -982,11 +1658,11 @@ Arrastar uma figura inteira não é um elemento novo: é um atributo. Arrastar p
 
 Pelo meio da seta, $\vec{u}$ muda de lugar e continua o mesmo vetor, e $2\vec{u}$ não se altera. Pelo meio, o triângulo muda de lugar e a área fica; por um vértice, ele muda de forma.
 
-Sintaxe
-:   `translatable: true`, no `freevector` ou num elemento nativo definido por pontos livres: segmento, reta, polígono e círculo.
+Onde vale
+:   No `freevector` e num elemento nativo definido por pontos livres: segmento, reta, polígono e círculo.
 
 Por que não é um elemento
-:   Os pontos que definem a figura precisam ser pontos livres (`handle`): arrastar a figura move esses pontos juntos. Por isso, o reinício, o retorno depois de mudar uma preferência e as alternativas ao arraste continuam vindo deles, e um atributo basta.
+:   Os pontos que definem a figura são pontos livres, e arrastar a figura move esses pontos juntos. Por isso, o reinício, a volta depois de mudar uma preferência e as alternativas ao arraste continuam vindo deles, e um atributo basta.
 
 Atributos
 :   - `spoken` (padrão "figura"): o nome da figura para o leitor de tela.
@@ -994,12 +1670,12 @@ Atributos
 O que vem pronto
 :   - **O sinal de que se move:** sob o cursor, o traço engrossa e o cursor vira uma mão.
     - **Teclado:** a tecla Tab chega à figura, e as setas a movem inteira.
-    - **Leitor de tela:** a figura se anuncia como "figura móvel", com o nome dado em `spoken` e a instrução "Use as setas para mover a figura inteira".
+    - **Leitor de tela:** a figura se anuncia como "figura móvel", com o nome e a instrução "Use as setas para mover a figura inteira".
     - **Borda do quadro:** empurrada contra a borda, a figura para inteira, sem se deformar.
     - **Reinício:** a figura volta ao lugar, porque os pontos voltam.
 
 Casos especiais
-:   Sem arrastar, os campos e o toque no destino movem os pontos, um de cada vez: chega-se a qualquer posição, mas não há, por enquanto, um modo de mover a figura inteira sem arrastar.
+:   Sem arrastar, os campos e o toque no destino movem os pontos um de cada vez: chega-se a qualquer posição, mas ainda não há um modo de mover a figura inteira sem arrastar.
 
 Exemplo
 :   ```js
@@ -1023,82 +1699,563 @@ Exemplo
 Código
 :   `src/applet/board.js`, com os [`handle`](#elemento-handle) da figura.
 
-## Elementos nativos {#elementos-nativos}
+## Métodos {#metodos}
 
-Os applets usam também elementos do próprio JSXGraph, sobretudo pontos e segmentos. Eles se criam da mesma forma, `board.create(type, parents, attributes)`, e entendem os [atributos que todo elemento entende](#atributos-de-todo-elemento). As tabelas trazem só os que os applets do livro usam, com os pais e os atributos de que eles precisam; cada um está funcionando, com o que se escreve, em [Elementos nativos](../modelos/elementos-nativos.qmd), nos modelos. A lista completa está na [documentação do JSXGraph](https://jsxgraph.org/docs/), versão 1.14.3.
+Um método é uma função de um elemento, chamada com um ponto e com parênteses: `A.X()`. Todos são do JSXGraph. Sem os parênteses, `A.X` não é o número, mas a própria função.
 
-Num quadro do livro, três coisas mudam em relação ao JSXGraph sozinho:
+### De um ponto
 
-- **Parados e sem destaque.** Todo elemento nativo nasce com `fixed: true` e `highlight: false`. Para o estudante mover alguma coisa, use um ponto livre ou restrito (`handle`), nunca um `point` ou um `glider`, ou dê `translatable` à figura.
-- **O ponto nativo nasce sem nome à vista** (`withLabel: false`), na cor do texto. Para mostrar o nome, dê `name` e `withLabel: true`.
-- **Os textos são TeX.** Todo texto e todo nome são escritos pelo KaTeX, no tamanho dos nomes do livro e na cor do texto. O conteúdo é TeX sem cifrões, com a barra dobrada; para palavras, `'\\text{área}'`.
+#### `X`: a abscissa {#metodo-x .catalog}
 
-Onde um elemento nativo pede um ponto, ele aceita um ponto do quadro, um par de números ou um par de funções, como em [formas de dar um ponto](#formas-de-dar-um-ponto).
+A primeira coordenada de um ponto, no momento.
 
-### Pontos e linhas
-
-| Elemento | Pais | Atributos | Para ler |
-|---|---|---|---|
-| `point` | `[x, y]`: números, para um ponto parado, ou funções, para um ponto calculado a cada redesenho | `name` com `withLabel: true`; `color`, `face`, `open`; `visible: false`, para um ponto auxiliar | `P.X()`, `P.Y()`, `P.Dist(Q)` |
-| `segment` | `[A, B]`: as pontas | `role`, `visible` | `s.L()`, o comprimento |
-| `line` | `[A, B]`: dois pontos da reta | `role`, `visible`; `straightFirst: false` ou `straightLast: false`, para uma semirreta | `l.Slope()`, a inclinação |
-| `midpoint` | `[A, B]`: o ponto médio dos dois | os do `point` | `M.X()`, `M.Y()` |
-| `intersection` | `[a, b, i]`: o ponto em que duas retas, segmentos ou círculos se cortam; `i` é 0 ou 1, porque podem ser dois | os do `point` | `P.X()`, `P.Y()` |
-| `perpendicular` | `[r, P]`: a reta perpendicular a `r`, uma reta ou um segmento, pelo ponto `P` | `role`, `visible` | `p.Slope()` |
-| `parallel` | `[r, P]`: a reta paralela a `r`, uma reta ou um segmento, pelo ponto `P` | `role`, `visible` | `p.Slope()` |
-| `bisector` | `[A, V, C]`: a reta que divide ao meio o ângulo de vértice `V` | `role`; `visible` ([abaixo](#construcao-que-nao-existe)) | `b.Slope()` |
-| `circle` | `[C, r]`: o centro e o raio, um número ou uma função; ou `[C, P]`: o centro e um ponto da circunferência | `role`; `dash: 0`, para uma linha de apoio sem tracejado | `c.Radius()` |
-| `circumcircle` | `[A, B, C]`: o círculo que passa pelos três pontos | `role`; `visible` ([abaixo](#construcao-que-nao-existe)) | `c.Radius()`; `c.center`, o centro |
-
-### Regiões e ângulos
-
-| Elemento | Pais | Atributos | Para ler |
-|---|---|---|---|
-| `polygon` | `[A, B, C, …]`: os vértices, em ordem | `role`, que pinta também o interior; `translatable` e `spoken` | `p.Area()`, `p.Perimeter()` |
-| `angle` | `[A, V, B]`: o ângulo com vértice em `V`, de `VA` a `VB`, no sentido anti-horário | `color`, que pinta o setor; `radius`, em unidades do quadro (aceita uma função); `orthoType: 'sector'`, para o ângulo de 90° não virar um quadradinho; `withLabel: false`, ou um `name` em TeX, como `'\\alpha'`: sem nenhum dos dois, o JSXGraph dá ao ângulo o nome `&alpha;`, que o KaTeX não entende | `a.Value()`, em radianos; `a.Value('degrees')`, em graus |
-
-O `nonreflexangle` tem os mesmos pais e é sempre o menor dos dois ângulos, até 180°. Para marcar um ângulo reto, use o [`rightangle`](#elemento-rightangle).
-
-### Curvas e textos
-
-| Elemento | Pais | Atributos | Para ler |
-|---|---|---|---|
-| `functiongraph` | `[f]`: o gráfico de $y = f(x)$ no quadro inteiro; ou `[f, a, b]`, só de $a$ a $b$ | `role` ou `color`; `visible` | `g.Y(x)` |
-| `tangent` | `[P]`: a reta tangente a um gráfico em `P`, um `handle` preso a ele | `role`, `visible` | `t.Slope()` |
-| `riemannsum` | `[f, n, type, a, b]`: os `n` retângulos de uma soma de Riemann de $f$, de $a$ a $b$; `type` diz a altura deles: `'left'`, `'right'` ou `'middle'`, o valor de $f$ numa ponta ou no meio; `'lower'` ou `'upper'`, o menor ou o maior valor | `role`, que pinta também o interior | `s.Value()`, a soma |
-| `curve` | `[x(t), y(t), a, b]`: a curva paramétrica, com $t$ de $a$ a $b$, números ou funções | `role`, `weight`; `dash: 0` | |
-| `text` | `[x, y, conteúdo]`: a posição e o TeX; cada um pode ser uma função | `anchorX` (`'left'`, `'middle'`, `'right'`) e `anchorY` (`'top'`, `'middle'`, `'bottom'`): que ponto do texto fica em $(x, y)$; `fontSize` | `t.setText(conteúdo)` |
-
-Um nome ou um valor ao lado de um segmento fica melhor num [`measure`](#elemento-measure), que se afasta da linha em qualquer inclinação; o `text` é para o que fica num lugar dado por coordenadas.
-
-### Quando a construção não existe {#construcao-que-nao-existe}
-
-Quando o estudante move os pontos, uma construção pode deixar de existir. O JSXGraph esconde sozinho a perpendicular e a paralela a uma reta cujos dois pontos coincidem, e a interseção de uma reta com um círculo que ela não alcança. Nestes casos, ele deixa na figura o que não existe:
-
-- `angle` e `bisector`, quando `V` coincide com um dos outros pontos;
-- `circumcircle`, com os três pontos na mesma reta: o círculo fica parado no último lugar;
-- `intersection`, quando as duas retas são a mesma: às vezes, um ponto aparece num lugar errado.
-
-Para escondê-los, dê `visible`, com a condição para a construção existir. `between` e `det` são de `src/math/vec.js`:
-
-```js
-const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
-board.create('circumcircle', [A, B, C], { role: 'result', visible: () => !isFlat() });
+```{.diagram}
+A.X()
+A | um ponto: handle, point, midpoint…
+X() | a abscissa, em coordenadas do plano
 ```
 
-Se o applet escreve uma expressão ou uma descrição, elas também dizem o que houve, como em `applets/medians.js`.
+Exemplo
+:   ```js
+    const u = () => [U.X(), U.Y()];   // as coordenadas de U, a cada chamada
+    ```
 
-## O que não é elemento {#nao-e-elemento}
+#### `Y`: a ordenada {#metodo-y .catalog}
 
-Construções maiores, como a decomposição de um vetor numa base, a projeção ortogonal, o círculo trigonométrico ou a reta paramétrica, ficam no arquivo do applet, escritas com os elementos acima: ali é fácil ler e mudar cada detalhe, e a maioria delas é usada em um só applet. No JSX-quarto, elas eram elementos: `decomposicao`, `projecaoortogonal`, `circulotrig`, `linhastrig`, `retaparametrica` e outros.
+A segunda coordenada de um ponto. Num gráfico (`functiongraph`), `g.Y(x)` é o valor da função em $x$.
 
-Quando duas construções repetirem um trecho, ele vira primeiro uma função em `src/`. Só vira elemento se cumprir as três condições: dois applets precisam dele, ele significa uma ideia matemática só, e aceita tudo o que o JSXGraph aceita.
+```{.diagram}
+A.Y()
+A | um ponto; ou um gráfico, com g.Y(x)
+Y() | a ordenada
+```
+
+Exemplo
+:   ```js
+    plane.create('point', [() => A.X(), () => -A.Y()]);   // o simétrico de A no eixo x
+    ```
+
+#### `Dist`: a distância {#metodo-dist .catalog}
+
+A distância entre dois pontos.
+
+```{.diagram}
+A.Dist(B)
+A | um ponto
+B | o outro ponto
+→ um número, a distância
+```
+
+Exemplo
+:   ```js
+    const ratio = () => A.Dist(G) / G.Dist(D);
+    const isAngle = () => A.Dist(V) > 0 && C.Dist(V) > 0;
+    ```
+
+#### `on`: reagir a um evento {#metodo-on .catalog}
+
+Registra uma função que roda a cada vez que o evento acontece, como o arraste de um ponto.
+
+```{.diagram}
+A.on('drag', listener)
+A | o elemento
+'drag' | o evento: 'drag', 'down', 'up'…
+listener | a função que roda a cada vez
+```
+
+Exemplo
+:   ```js
+    v.tip.on('drag', () => snap(v));
+    ```
+
+Para qualquer mudança da figura ou do estado, use [`onChange`](#onchange).
+
+#### `setPositionDirectly`: mover um ponto pelo código {#metodo-setpositiondirectly .catalog}
+
+Leva um ponto a uma posição. É raro: quase sempre, um ponto calculado se faz com funções nos pais.
+
+```{.diagram}
+A.setPositionDirectly(JXG.COORDS_BY_USER, [x, y])
+A | o ponto
+JXG.COORDS_BY_USER | coordenadas do plano, não da tela
+[x, y] | o destino
+```
+
+Exemplo
+:   ```js
+    end.setPositionDirectly(JXG.COORDS_BY_USER, target);
+    ```
+
+### De uma linha
+
+#### `L`: o comprimento {#metodo-l .catalog}
+
+O comprimento de um segmento.
+
+```{.diagram}
+s.L()
+s | um segmento
+L() | o comprimento
+```
+
+#### `Slope`: a inclinação {#metodo-slope .catalog}
+
+A inclinação de uma reta, de uma perpendicular, de uma tangente: quanto $y$ sobe para cada unidade de $x$.
+
+```{.diagram}
+t.Slope()
+t | uma reta (line, tangent, perpendicular…)
+Slope() | a inclinação; Infinity numa reta vertical
+```
+
+#### `Direction`: as componentes {#metodo-direction .catalog}
+
+As componentes de uma seta, da origem à ponta.
+
+```{.diagram}
+u.Direction()
+u | uma seta: vector, freevector, vectorcopy
+→ [dx, dy], um par
+```
+
+Exemplo
+:   ```js
+    addLive('components', () => `\\vec{u} = ${tex.point(u.Direction())}`);
+    ```
+
+### De uma figura
+
+#### `Area`: a área {#metodo-area .catalog}
+
+A área de um polígono.
+
+```{.diagram}
+p.Area()
+p | um polygon
+Area() | a área
+```
+
+Exemplo
+:   ```js
+    addLive('area', () => `\\text{área} = ${tex.number(triangle.Area())}`);
+    ```
+
+#### `Perimeter`: o perímetro {#metodo-perimeter .catalog}
+
+O perímetro de um polígono.
+
+```{.diagram}
+p.Perimeter()
+p | um polygon
+Perimeter() | a soma dos lados
+```
+
+#### `Radius`: o raio {#metodo-radius .catalog}
+
+O raio de um círculo.
+
+```{.diagram}
+c.Radius()
+c | um circle ou um circumcircle
+Radius() | o raio
+```
+
+#### `Value`: o valor {#metodo-value .catalog}
+
+O valor de um ângulo ou de uma soma de Riemann.
+
+```{.diagram}
+a.Value('degrees')
+a | um angle ou uma riemannsum
+'degrees' | opcional, só no ângulo: em graus
+→ o ângulo em radianos (ou graus), ou a soma
+```
+
+Exemplo
+:   ```js
+    addLive('alpha', () => `\\alpha ${tex.equalsAngle(alpha.Value())}`);
+    ```
+
+#### `setText`: trocar o texto {#metodo-settext .catalog}
+
+Troca o conteúdo de um texto. Quase sempre basta dar uma função no conteúdo, refeita a cada redesenho.
+
+```{.diagram}
+t.setText(content)
+t | um text ou um measure
+content | o TeX novo
+```
 
 ## Contas e escrita {#contas-e-escrita}
 
-`src/math/vec.js` traz as contas com vetores dados como pares: `add`, `scale`, `dot`, `norm`, `det`, `perp`, `angle`, `coordsInBasis`, `projection` e outras. Um resultado que não está definido (o ângulo de um vetor nulo, a decomposição numa base de vetores paralelos) é `NaN`.
+As contas ficam fora do desenho: a figura, a expressão e a descrição leem a mesma conta. Um resultado que não está definido é `NaN`, e o applet decide o que mostrar.
 
-`src/math/format.js` escreve os números. Ele oferece dois objetos com as mesmas funções: `tex`, que escreve em TeX, para as expressões, e `text`, que escreve em texto simples, para a descrição. As funções são `number`, `point`, `angle`, `equalsAngle`, `fraction`, `piMultiple`, `finite`, `sqrt`, `exact`, `equalsSqrt` e `equalsExact`, chamadas como métodos: `tex.point([3, 1.5])`, `text.number(s.a)`. Há ainda `expr`, para expressões em que os termos nulos somem, e `cases`, para um texto por caso. As frações saem com `\tfrac`. Em `tex`, um número da malha dos décimos sai como fração (`notation.fractions`); em `text`, sempre em decimal.
+### Vetores {#vetores}
+
+As contas de `src/math/vec.js`, do livro. Um vetor é um par, `[x, y]` (ou um trio, `[x, y, z]`, no `cross`); os ângulos são em radianos. Peça as que usar no começo do arquivo:
+
+```js
+import { add, scale, norm } from '../src/math/vec.js';
+```
+
+#### `between`: o vetor de um ponto a outro {#vec-between .catalog}
+
+O vetor $\vet{AB}$, de dois pontos do quadro.
+
+```{.diagram}
+between(A, B)
+A | o ponto de partida
+B | o ponto de chegada
+→ [B.X() - A.X(), B.Y() - A.Y()]
+```
+
+#### `add`: a soma {#vec-add .catalog}
+
+A soma de dois ou mais vetores.
+
+```{.diagram}
+add(u, v, w)
+u, v, w | os vetores, quantos forem
+→ a soma, [ux + vx + wx, uy + vy + wy]
+```
+
+Exemplo
+:   ```js
+    const sum = () => add(scale(s.a, u()), scale(s.b, v()));   // au + bv
+    ```
+
+#### `scale`: o múltiplo {#vec-scale .catalog}
+
+Um número vezes um vetor.
+
+```{.diagram}
+scale(k, u)
+k | o número
+u | o vetor
+→ [k·ux, k·uy]
+```
+
+#### `dot`: o produto escalar {#vec-dot .catalog}
+
+O produto escalar de dois vetores.
+
+```{.diagram}
+dot(u, v)
+u, v | os dois vetores
+→ ux·vx + uy·vy, um número
+```
+
+#### `norm`: a norma {#vec-norm .catalog}
+
+O comprimento de um vetor.
+
+```{.diagram}
+norm(u)
+u | o vetor
+→ √(ux² + uy²)
+```
+
+Exemplo
+:   ```js
+    const isNull = (v) => norm(v) < 1e-9;   // o vetor nulo, com folga para os arredondamentos
+    ```
+
+#### `perp`: o vetor girado de 90° {#vec-perp .catalog}
+
+O vetor girado de 90° no sentido anti-horário.
+
+```{.diagram}
+perp(u)
+u | o vetor [x, y]
+→ [-y, x]
+```
+
+#### `det`: o determinante {#vec-det .catalog}
+
+O determinante de dois vetores: a área com sinal do paralelogramo que eles formam. É 0 quando eles são paralelos.
+
+```{.diagram}
+det(u, v)
+u, v | os dois vetores
+→ ux·vy - uy·vx
+```
+
+Exemplo
+:   ```js
+    // Os três pontos estão na mesma reta?
+    const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
+    ```
+
+#### `cross`: o produto vetorial {#vec-cross .catalog}
+
+O produto vetorial de dois vetores do espaço.
+
+```{.diagram}
+cross(u, v)
+u, v | dois trios, [x, y, z]
+→ o trio perpendicular aos dois
+```
+
+#### `unit`: o vetor unitário {#vec-unit .catalog}
+
+O vetor de mesma direção e sentido, com comprimento 1.
+
+```{.diagram}
+unit(u)
+u | o vetor
+→ u / norm(u); [NaN, NaN] se u é nulo
+```
+
+#### `angle`: o ângulo entre dois vetores {#vec-angle .catalog}
+
+O ângulo entre dois vetores, de 0 a $\pi$. Não confundir com o elemento [`angle`](#elemento-angle), que desenha.
+
+```{.diagram}
+angle(u, v)
+u, v | os dois vetores
+→ o ângulo, em radianos; NaN se um deles é nulo
+```
+
+Exemplo
+:   ```js
+    addLive('theta', () => `\\theta ${tex.equalsAngle(angle(u(), v()))}`);
+    ```
+
+#### `coordsInBasis`: as coordenadas numa base {#vec-coordsinbasis .catalog}
+
+Os números $a$ e $b$ tais que $\vec{w} = a\vec{u} + b\vec{v}$.
+
+```{.diagram}
+coordsInBasis(u, v, w)
+u, v | a base
+w | o vetor decomposto
+→ [a, b]; [NaN, NaN] se u e v são paralelos
+```
+
+#### `projectionFactor`: o fator da projeção {#vec-projectionfactor .catalog}
+
+O número $k$ tal que a projeção de $\vec{v}$ sobre $\vec{u}$ é $k\vec{u}$.
+
+```{.diagram}
+projectionFactor(v, u)
+v | o vetor projetado
+u | a direção
+→ k = dot(u, v) / dot(u, u); NaN se u é nulo
+```
+
+#### `projection`: a projeção {#vec-projection .catalog}
+
+A projeção ortogonal de $\vec{v}$ sobre a direção de $\vec{u}$.
+
+```{.diagram}
+projection(v, u)
+v | o vetor projetado
+u | a direção
+→ k·u, um par; [NaN, NaN] se u é nulo
+```
+
+### Escrita dos números {#escrita}
+
+As funções de `src/math/format.js`, do livro, em dois objetos com as mesmas funções: `tex`, que escreve em TeX, para as expressões e os nomes, e `text`, que escreve em texto simples, para a descrição. Cada ficha abaixo vale para os dois: `tex.number` e `text.number` fazem a mesma conta.
+
+```js
+import { tex, text } from '../src/math/format.js';
+```
+
+Em `tex`, um número da malha dos décimos sai como [fração](#fracoes); em `text`, sempre em decimal. Um valor indefinido (`NaN`, infinito) aparece como está, em vez de virar 0: é o sinal de um caso especial que o applet não decidiu.
+
+#### `tex.number`: um número {#tex-number .catalog}
+
+Um número, arredondado.
+
+```{.diagram}
+tex.number(x, digits)
+tex | ou text, para a descrição
+x | o número
+digits | opcional: as casas decimais (padrão 2)
+→ '\tfrac{3}{2}', '1.41'; em text, '1.5'
+```
+
+Exemplo
+:   ```js
+    addStatus(() => `a = ${text.number(s.a)}`);
+    ```
+
+#### `tex.point`: um ponto ou um vetor {#tex-point .catalog}
+
+As coordenadas de um ponto ou de um par, entre parênteses.
+
+```{.diagram}
+tex.point(p, digits)
+p | um ponto do quadro, ou um par [x, y]
+digits | opcional (padrão 2)
+→ '(3, \tfrac{3}{2})'; em text, '(3, 1.5)'
+```
+
+Exemplo
+:   ```js
+    addLive('product', () => `a\\vec{u} = ${tex.point(au())}`);
+    ```
+
+#### `tex.angle`: um ângulo {#tex-angle .catalog}
+
+Um ângulo dado em radianos, escrito em graus ou como fração de $\pi$.
+
+```{.diagram}
+tex.angle(radians, unit, digits)
+radians | o ângulo, em radianos
+unit | 'deg' (padrão), em graus; 'rad', fração de π
+digits | opcional (padrão 0 em graus, 2 em radianos)
+→ '30^\circ', '\tfrac{\pi}{6}'
+```
+
+#### `tex.equalsAngle`: um ângulo, com = ou ≈ {#tex-equalsangle .catalog}
+
+O mesmo que `tex.angle`, precedido de $=$ quando o ângulo é exatamente o que se escreve, e de $\approx$ quando foi arredondado.
+
+```{.diagram}
+tex.equalsAngle(radians, unit, digits)
+radians | o ângulo, em radianos
+unit, digits | como em tex.angle
+→ '= 30^\circ' ou '\approx 31^\circ'
+```
+
+#### `tex.fraction`: uma fração {#tex-fraction .catalog}
+
+O número como fração, com denominador até um limite.
+
+```{.diagram}
+tex.fraction(x, denominator)
+x | o número
+denominator | opcional: o maior denominador (padrão 100)
+→ '\tfrac{1}{3}'; em text, '1/3'
+```
+
+#### `tex.piMultiple`: um múltiplo de π {#tex-pimultiple .catalog}
+
+O número arredondado ao múltiplo mais próximo de $\pi$ dividido por um denominador, como nas marcas de um eixo.
+
+```{.diagram}
+tex.piMultiple(v, denominator)
+v | o número
+denominator | opcional (padrão 2): múltiplos de π/2
+→ '\tfrac{\pi}{2}', '-\pi'
+```
+
+#### `tex.finite`: um número, ou "não existe" {#tex-finite .catalog}
+
+O número, ou a afirmação de que ele não existe, quando a conta dá `NaN`, infinito ou um valor enorme.
+
+```{.diagram}
+tex.finite(v, digits, missing)
+v | o número
+digits | opcional (padrão 2)
+missing | opcional: o que escrever quando não existe
+→ o número, ou '\nexists'; em text, 'não existe'
+```
+
+#### `tex.sqrt`: uma raiz quadrada {#tex-sqrt .catalog}
+
+A raiz quadrada de um número, exata quando ele é uma fração simples, e decimal quando não. É o [primeiro método](#valores-exatos) de escrever um valor exato: o applet passa a conta de dentro da raiz, e nada é adivinhado.
+
+```{.diagram}
+tex.sqrt(x, digits)
+x | o número de dentro da raiz, como a * a + b * b
+digits | opcional (padrão 2): as casas do decimal
+→ '\sqrt{2}', '2\sqrt{2}', '5', ou '1.73'
+```
+
+#### `tex.exact`: um valor reconhecido {#tex-exact .catalog}
+
+O valor, reconhecido como fração, raiz ou múltiplo de $\pi$; senão, o decimal. É o [segundo método](#valores-exatos), para quando o applet só tem o resultado.
+
+```{.diagram}
+tex.exact(v, digits)
+v | o valor
+digits | opcional (padrão 2)
+→ '\tfrac{\sqrt{2}}{2}', '\tfrac{1}{3}', '\tfrac{\pi}{4}', ou o decimal
+```
+
+#### `tex.equalsSqrt`: uma raiz, com = ou ≈ {#tex-equalssqrt .catalog}
+
+O mesmo que `tex.sqrt`, precedido de $=$ quando o que aparece é exato, e de $\approx$ quando é um decimal arredondado.
+
+```{.diagram}
+tex.equalsSqrt(x, digits)
+x | o número de dentro da raiz
+digits | opcional (padrão 2)
+→ '= \sqrt{2}' ou '\approx 1.41'
+```
+
+Exemplo
+:   ```js
+    addLive('norm', () => `\\norm{\\vec{u}} ${tex.equalsSqrt(a * a + b * b)}`);
+    ```
+
+#### `tex.equalsExact`: um valor reconhecido, com = ou ≈ {#tex-equalsexact .catalog}
+
+O mesmo que `tex.exact`, precedido de $=$ ou de $\approx$.
+
+```{.diagram}
+tex.equalsExact(v, digits)
+v | o valor
+digits | opcional (padrão 2)
+→ '= \tfrac{1}{3}' ou '\approx 0.33'
+```
+
+#### `expr`: uma expressão sem os termos nulos {#expr .catalog}
+
+Monta uma expressão em TeX em que os termos nulos somem e o fator 1 não se escreve: "$x - 2t$", e não "$1x + (-2)t + 0$".
+
+```{.diagram}
+expr.write(expr.times(s.a, '\\vec{u}'))
+expr.write | escreve a expressão montada
+expr.times | o produto: o fator 1 some; o 0 anula o termo
+s.a | um número, escrito com o sinal certo
+'\\vec{u}' | um texto em TeX, sempre escrito
+```
+
+Peças
+:   - `expr.times(a, b, …)`: o produto; `expr.sum(a, b, …)`: a soma, com os sinais certos; `expr.power(base, exponent)`: a potência, com os parênteses que a base pedir; `expr.fraction(top, bottom)`: a fração.
+    - `expr.write(termo)`: o TeX do termo, ou `'0'` se ele sumiu; `expr.equals(a, b)`: "$a = b$".
+    - `expr.relation(v1, v2, …)`: `'='` quando os números escritos são exatos com as casas mostradas; senão, `'\\approx'`.
+    - Um termo é um número (escrito; some quando é cerca de 0), um texto (um símbolo, sempre escrito) ou o resultado de outra peça.
+
+Exemplo
+:   ```js
+    // a = 1.5 dá \tfrac{3}{2}\vec{u}; a = 1, \vec{u}; a = 0, o termo some.
+    const multiple = () => expr.write(expr.times(s.a, '\\vec{u}'));
+    addLive('product', () => `a\\vec{u} = ${multiple()} = ${tex.point(au())}`);
+    ```
+
+#### `cases`: um texto para cada caso {#cases .catalog}
+
+Uma função que escreve um texto conforme o caso: o primeiro caso que vale ganha.
+
+```{.diagram}
+cases([[isNull, 'u é nulo'], [isFlat, 'paralelos']], fallback)
+[[isNull, 'u é nulo'] | um caso: [condição, texto]; cada um pode ser função
+fallback | o texto quando nenhum caso vale
+→ uma função, que se passa a addLive ou a addStatus
+```
+
+Exemplo
+:   ```js
+    addStatus(cases(
+      [[() => isNull(u()), 'u é o vetor nulo.']],
+      () => `u = ${text.point(u())}.`,
+    ));
+    ```
+
+#### `plain`: um nome em TeX, lido em voz alta {#plain .catalog}
+
+Um nome ou um texto com fórmulas, sem os cifrões e sem as macros, para o leitor de tela.
+
+```{.diagram}
+plain('mostrar $\\vec{u}$')
+'mostrar $\\vec{u}$' | um caption, com fórmulas entre cifrões
+→ 'mostrar u'
+```
 
 ### O número no lugar da letra
 
@@ -1109,80 +2266,84 @@ const multiple = () => expr.write(expr.times(s.a, '\\vec{u}'));
 addLive('product', () => `a\\vec{u} = ${multiple()} = ${tex.point(au())}`);
 ```
 
-Com $a = 1.5$ e $\vec{u} = (2, 1)$, isso dá $a\vec{u} = \tfrac{3}{2}\vec{u} = (3, \tfrac{3}{2})$. Com $a = 0$, o termo some, porque `expr` tira os termos nulos: decida o que escrever nesse caso. O applet `scalar-multiple` escreve $0\vec{u}$.
+Com $a = 1.5$ e $\vec{u} = (2, 1)$, isso dá $a\vec{u} = \tfrac{3}{2}\vec{u} = (3, \tfrac{3}{2})$. Com $a = 0$, o termo some, porque [`expr`](#expr) tira os termos nulos: decida o que escrever nesse caso. O applet `scalar-multiple` escreve $0\vec{u}$.
 
-### Valores exatos
+### Valores exatos {#valores-exatos}
 
-Com $a = 1$ e $b = -1$, a fórmula $\sqrt{a^2 + b^2}$ deve mostrar $\sqrt{2}$, e não $1.41$. Há dois métodos:
+Com $a = 1$ e $b = -1$, $\sqrt{a^2 + b^2}$ deve aparecer como $\sqrt{2}$, e não $1.41$. Há dois métodos:
 
 | Método | Escreve-se | Quando usar |
 |---|---|---|
-| **A conta de dentro da raiz** | `tex.sqrt(a * a + b * b)` | o applet sabe que o valor é uma raiz quadrada: nada é adivinhado |
-| **Reconhecer o valor** | `tex.exact(v)` | só o resultado é conhecido; o livro procura a fração, a raiz ou o múltiplo de $\pi$ que ele é |
+| **A conta de dentro da raiz** | [`tex.sqrt(a * a + b * b)`](#tex-sqrt) | o applet sabe que o valor é uma raiz: nada é adivinhado |
+| **Reconhecer o valor** | [`tex.exact(v)`](#tex-exact) | só o resultado é conhecido: o livro procura a fração, a raiz ou o múltiplo de $\pi$ que ele é |
 
-Os dois têm uma versão que escreve também o sinal, `tex.equalsSqrt` e `tex.equalsExact`: `=` quando o que aparece é exato, `\approx` quando é um decimal arredondado.
-
-```js
-// "= \sqrt{2}" quando a conta permite; senão, "\approx 1.41".
-`\\norm{\\vec{u}} ${tex.equalsSqrt(a * a + b * b)}`
-
-// 2\sqrt{2}
-tex.sqrt(8)
-
-// \tfrac{\sqrt{2}}{2}, \tfrac{1}{3}, \tfrac{\pi}{4}, ou o decimal.
-tex.exact(x)
-```
-
-Os dois métodos estão funcionando no applet de [Valores exatos](../modelos/interacao.qmd#exatos), nos modelos.
+Os dois têm uma versão que escreve também o sinal, [`tex.equalsSqrt`](#tex-equalssqrt) e [`tex.equalsExact`](#tex-equalsexact): $=$ quando o que aparece é exato, $\approx$ quando é um decimal arredondado. Os dois métodos estão funcionando em [Valores exatos](../modelos/interacao.qmd#exatos), nos modelos.
 
 Quando um valor é exato
-:   Quando ele é uma fração de denominador até 100, a menos do erro de arredondamento do computador. É o caso das coordenadas dos pontos presos à malha dos décimos e dos números das faixas de valores de passo decimal. Por isso a malha dos décimos é o padrão de todo ponto livre: uma ponta solta em $1.2347$ faria aparecer $\approx$ numa conta que o estudante espera exata.
+:   Quando é uma fração de denominador até 100, a menos do erro de arredondamento do computador. É o caso das coordenadas da malha dos décimos e dos números das faixas de valores de passo decimal. Por isso a malha dos décimos é o padrão de todo ponto livre: uma ponta solta em $1.2347$ faria aparecer $\approx$ numa conta que o estudante espera exata.
 
 Como se escreve
-:   Nas expressões, um número da malha dos décimos que não é inteiro sai como fração: $\tfrac{3}{2}$, e não $1.5$; $\tfrac{3}{10}$, e não $0.3$. Um valor reconhecido também sai como fração ($\tfrac{1}{4}$, $\tfrac{\sqrt{2}}{2}$). As frações têm o tamanho do texto (`\tfrac`), também numa expressão em destaque. Um valor arredondado continua decimal, com $\approx$, e durante uma animação tudo é decimal, com as casas fixas. O texto lido pelo leitor de tela e os campos continuam em decimal. A escolha está num lugar só, `notation.fractions`, em `src/math/format.js`: com `'none'`, $1.5$ volta a ser escrito $1.5$ (questão E7).
+:   Nas expressões, um número da malha dos décimos que não é inteiro sai como fração ($\tfrac{3}{2}$, e não $1.5$), e um valor reconhecido também ($\tfrac{\sqrt{2}}{2}$). As frações têm o tamanho do texto (`\tfrac`). Um valor arredondado continua decimal, com $\approx$, e durante uma animação tudo é decimal, com as casas fixas. O texto lido e os campos ficam em decimal. A escolha está em `notation.fractions`, em `src/math/format.js`: com `'none'`, $1.5$ volta a ser $1.5$ (questão E7).
 
 O limite
-:   O reconhecimento alcança frações, raízes quadradas de frações e múltiplos de $\pi$. Uma expressão como $1 + \sqrt{2}$ não é reconhecida a partir do valor: nesse caso, o applet escreve a soma e usa `tex.sqrt` só na parcela que é raiz.
+:   O reconhecimento alcança frações, raízes quadradas de frações e múltiplos de $\pi$. Uma expressão como $1 + \sqrt{2}$ não é reconhecida a partir do valor: o applet escreve a soma e usa `tex.sqrt` só na parcela que é raiz.
 
 ### Derivada e integral {#derivada-e-integral}
 
-O JSXGraph calcula derivadas e integrais por aproximação numérica. O applet usa as duas contas pelo [`JXG`](#jxg):
+O JSXGraph calcula derivadas e integrais por aproximação numérica, pelo [`JXG`](#jxg). O resultado é sempre aproximado, e por isso se escreve com $\approx$. As duas contas estão funcionando nos quadros da tangente e da soma de Riemann, em [Elementos nativos](../modelos/elementos-nativos.qmd#curvas-e-textos), nos modelos.
 
-| Conta | O que devolve |
+#### `JXG.Math.Numerics.D`: a derivada {#numerics-d .catalog}
+
+A derivada de uma função, como outra função.
+
+```{.diagram}
+JXG.Math.Numerics.D(f)
+JXG.Math.Numerics | as contas numéricas do JSXGraph
+f | a função, como (x) => x ** 2
+→ a derivada: D(f)(x) é f'(x), aproximado
+```
+
+Exemplo
+:   ```js
+    const slope = JXG.Math.Numerics.D(f);
+    addLive('slope', () => `f'(${tex.number(P.X())}) \\approx ${tex.number(slope(P.X()))}`);
+    ```
+
+#### `JXG.Math.Numerics.I`: a integral {#numerics-i .catalog}
+
+A integral de uma função num intervalo.
+
+```{.diagram}
+JXG.Math.Numerics.I([a, b], f)
+[a, b] | o intervalo
+f | a função
+→ um número, a integral de a a b, aproximada
+```
+
+Exemplo
+:   ```js
+    addLive('integral', () => `\\int_0^b f(x)\\,dx \\approx ${tex.number(JXG.Math.Numerics.I([0, B.X()], f))}`);
+    ```
+
+### Do JavaScript: `Math` {#math}
+
+As contas que o próprio JavaScript traz, sem `import`:
+
+| Escreve-se | Quer dizer |
 |---|---|
-| `JXG.Math.Numerics.D(f)` | uma função, a derivada de $f$: `D(f)(x)` é $f'(x)$ |
-| `JXG.Math.Numerics.I([a, b], f)` | um número, a integral de $f$, de $a$ a $b$ |
+| `Math.sqrt(x)`, `Math.abs(x)` | $\sqrt{x}$ e $\lvert x \rvert$ |
+| `Math.PI` | $\pi$ |
+| `Math.sin(x)`, `Math.cos(x)`, `Math.tan(x)` | seno, cosseno e tangente, com $x$ em radianos |
+| `Math.atan2(y, x)` | o ângulo do vetor $(x, y)$ com o eixo $x$, de $-\pi$ a $\pi$ |
+| `Math.hypot(x, y)` | $\sqrt{x^2 + y^2}$ |
+| `Math.min(a, b)`, `Math.max(a, b)` | o menor e o maior |
+| `Math.round(x)`, `Math.floor(x)` | o inteiro mais próximo e o inteiro de baixo |
+| `x ** 2` | $x^2$ |
 
-```js
-const slope = JXG.Math.Numerics.D(f);
-addLive('slope', () => `f'(${tex.number(P.X())}) \\approx ${tex.number(slope(P.X()))}`);
-```
+Para escrever um número na tela, use a [escrita](#escrita) do livro, e não `toFixed`.
 
-O resultado é sempre aproximado, e por isso se escreve com $\approx$. As duas contas estão funcionando nos quadros da tangente e da soma de Riemann, em [Elementos nativos](../modelos/elementos-nativos.qmd#curvas-e-textos), nos modelos.
+## O que não é elemento {#nao-e-elemento}
 
-## Antes de dar por pronto {#antes-de-dar-por-pronto}
+Construções maiores, como a decomposição de um vetor numa base, a projeção ortogonal, o círculo trigonométrico ou a reta paramétrica, ficam no arquivo do applet, escritas com os elementos acima: ali é fácil ler e mudar cada detalhe, e a maioria é usada em um só applet. No JSX-quarto, elas eram elementos (`decomposicao`, `projecaoortogonal`, `circulotrig` e outros).
 
-Quem mexeu num applet, ou em qualquer outro código, roda estes comandos; os testes do navegador leem o site de autoria, onde estão os applets (os modelos e os capítulos de exemplo), e levam alguns minutos:
-
-```bash
-quarto render --to html
-node tests/check-site.mjs
-quarto render --profile autoria --to html
-node tests/check-site.mjs --autoria
-node --test "tests/unit/*.test.mjs"
-(cd tests && npm ci && node browser.mjs)
-```
-
-Um applet num rascunho (`applets/rascunhos/`) não passa por eles: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Eles valem quando o applet passa a `applets/`, com a ficha dele no [Catálogo dos applets](applets.qmd), e a página a `em-teste/`.
-
-Com `quarto preview` aberto, não salve arquivos enquanto os testes do navegador rodam: a prévia refaz as páginas que eles estão lendo.
-
-Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
-
-- cada caso especial, como diz a ficha do applet no [Catálogo dos applets](applets.qmd);
-- a página a 320 px de largura;
-- só com o teclado;
-- num celular;
-- com um leitor de tela.
-
-As mensagens que aparecem ao gerar as páginas e na verificação do site, com o que fazer em cada caso, estão em [Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado), no Apêndice B.
+Um trecho que se repete em dois applets vira primeiro uma função em `src/`. Só vira elemento se cumprir as três condições: dois applets precisam dele, ele significa uma ideia matemática só, e aceita tudo o que o JSXGraph aceita.

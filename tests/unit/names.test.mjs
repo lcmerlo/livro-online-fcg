@@ -173,7 +173,7 @@ test('o glossário e o guia de autoria de applets listam as mesmas funções que
   assert.deepEqual([...fichas].sort(), [...api].sort(), `${guideFile}, "O que o applet recebe"`);
 });
 
-// No Apêndice C, cada elemento novo é uma ficha ("### `nome`: ..."): os pais e os
+// No Apêndice C, cada elemento novo é uma ficha ("#### `nome`: ..."): os pais e os
 // atributos são itens dos campos "Pais" e "Atributos", como "- `name` (padrão …): …".
 // O campo vai do termo até o próximo termo (uma linha sem recuo que não começa com ":");
 // de cada item do primeiro nível, valem os nomes entre crases antes do primeiro ":" ou " (".
@@ -196,7 +196,7 @@ test('cada atributo de um elemento novo está na ficha dele, no Apêndice C, e a
   const native = new Set([...Object.keys(JXG.Options.elements), ...Object.keys(JXG.Options.point), ...Object.keys(JXG.Options.text)]);
 
   for (const { name, options } of elements) {
-    const ficha = section(guide, 3, `\`${name}\``);
+    const ficha = section(guide, 4, `\`${name}\``);
     const attributes = itemNames(field(ficha, 'Atributos'));
     assert.ok(attributes.length > 0, `${name}: a ficha não tem o campo "Atributos"`);
     const explained = [...itemNames(field(ficha, 'Pais')), ...attributes];

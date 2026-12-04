@@ -105,11 +105,17 @@ async function open(path, { width = 1280, height = 900, touch = false, reducedMo
   return page;
 }
 
+// As fichas dos apêndices (src/site/catalog.js) começam fechadas, e um applet dentro de
+// uma ficha fechada não se monta: as verificações as abrem todas.
+const openCatalog = (page) =>
+  page.evaluate(() => document.querySelectorAll('.catalog-toggle[aria-expanded="false"]').forEach((button) => button.click()));
+
 // Os applets são montados ao se aproximarem da tela: andar pela página monta todos.
 // A rolagem é instantânea: com a rolagem suave do site (smooth-scroll: true), cada passo
 // recomeçava uma animação, a página ficava até 30 000 px atrás do passo e depois saltava
 // por cima de applets inteiros, que não chegavam a ser montados.
 async function mountAll(page) {
+  await openCatalog(page);
   await page.evaluate(async () => {
     const step = Math.max(200, innerHeight / 2);
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
@@ -125,6 +131,7 @@ async function mountAll(page) {
 }
 
 async function appletReady(page, selector = '.applet[data-applet]') {
+  await openCatalog(page);
   await page.locator(selector).first().scrollIntoViewIfNeeded();
   await page.waitForFunction((s) => window.bookApplets?.has(document.querySelector(s)), selector, { timeout: 20000 });
   await page.waitForTimeout(150);
@@ -487,6 +494,30 @@ await check('o teclado sempre funciona: Tab até o ponto e setas', async () => {
   await page.waitForTimeout(100);
   const after = await handleInfo(page);
   assert(after.x < before.x, `x ${before.x} -> ${after.x}`);
+  await page.context().close();
+});
+
+await check('apêndices: as fichas começam fechadas e abrem pelo título ou por um link; o link mostra o começo da ficha num balão; o código dos exemplos leva às fichas', async () => {
+  const page = await open('apendice/autoria-de-applets.html');
+  const toggle = page.locator('#addboard .catalog-toggle');
+  const body = page.locator('#addboard-body');
+  assert((await toggle.getAttribute('aria-expanded')) === 'false' && !(await body.isVisible()), 'a ficha de addBoard começou aberta');
+  await toggle.click();
+  assert((await toggle.getAttribute('aria-expanded')) === 'true' && (await body.isVisible()), 'o título não abriu a ficha de addBoard');
+  // Um link para uma ficha fechada a abre.
+  await page.locator('table a[href$="#elemento-handle"]').first().click();
+  await page.waitForTimeout(300);
+  assert(await page.locator('#elemento-handle-body').isVisible(), 'o link não abriu a ficha do handle');
+  // O balão de um link, com o diagrama da ficha.
+  const link = page.locator('main table a[href$="#elemento-vector"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await link.hover();
+  await page.waitForSelector('[data-tippy-root] .catalog-preview pre.diagram', { timeout: 3000 });
+  // No código do exemplo, os comandos com ficha são links, cada um uma vez.
+  const commands = await page.locator('pre.example a.catalog-link').allTextContents();
+  assert(commands.includes('addBoard') && commands.includes("'handle'") && commands.includes('scale'), `links no código: ${commands.join(', ')}`);
+  assert(new Set(commands).size === commands.length, `um comando com dois links: ${commands.join(', ')}`);
+  assert(page.problems.length === 0, page.problems.join('\n'));
   await page.context().close();
 });
 

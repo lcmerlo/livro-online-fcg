@@ -223,7 +223,7 @@ Recebe
 :   `addBoard`, `addLive`, `JXG`.
 
 Onde aparece
-:   Em [Elementos nativos](../modelos/elementos-nativos.qmd), nos modelos, um bloco por assunto.
+:   Em [Elementos nativos](../modelos/elementos-nativos.qmd), nos modelos, um bloco por assunto, e no [Apêndice C](autoria-de-applets.qmd#elementos-nativos), um quadro na ficha de cada elemento.
 
 Código
 :   `applets/native-gallery.js`

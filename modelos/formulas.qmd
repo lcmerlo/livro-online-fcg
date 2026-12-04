@@ -27,6 +27,28 @@ As macros estão em `math/macros.json`. O texto, as prévias de referências, os
 $\vet{AB}$, $\norm{\vec{u}}$, $\N$, $\Z$, $\Q$, $\R$, $\C$, $\sen\theta$ e $\med{AB}$
 ```
 
+As dos vetores e das distâncias:
+
+$$
+\pe{\vec{u}}{\vec{v}}, \quad \ang{\vec{u}, \vec{v}}, \quad \proj{\vec{u}}\vec{v}, \quad \comp{\vec{u}}\vec{v}, \quad \bignorm{\lambda\norm{\vec{u}}\vec{v}}, \quad \dist(P, r)
+$$
+
+```markdown
+$$
+\pe{\vec{u}}{\vec{v}}, \quad \ang{\vec{u}, \vec{v}}, \quad \proj{\vec{u}}\vec{v}, \quad
+\comp{\vec{u}}\vec{v}, \quad \bignorm{\lambda\norm{\vec{u}}\vec{v}}, \quad \dist(P, r)
+$$
+```
+
+As das funções, com as que já são do TeX (`\cos`, `\sec`, `\arccos` e `\cosh`):
+
+| | O que se escreve | Como aparece |
+|---|---|---|
+| Trigonométricas | `\sen x`, `\cos x`, `\tg x`, `\cotg x`, `\sec x`, `\cossec x` | $\sen x$, $\cos x$, $\tg x$, $\cotg x$, $\sec x$, $\cossec x$ |
+| Inversas | `\arcsen x`, `\arccos x`, `\arctg x`, `\arccotg x`, `\arcsec x`, `\arccossec x` | $\arcsen x$, $\arccos x$, $\arctg x$, $\arccotg x$, $\arcsec x$, $\arccossec x$ |
+| Hiperbólicas | `\senh x`, `\cosh x` | $\senh x$, $\cosh x$ |
+| Domínio e imagem | `\dom(f)`, `\img(f)` | $\dom(f)$, $\img(f)$ |
+
 ## A seta de `\vet` {#vet}
 
 A macro `\vet` escreve `\overrightarrow`, o comando comum do TeX para uma seta sobre uma expressão, e o desenho da seta é ajustado num só lugar do estilo do site (os três números estão no [Apêndice A](../apendice/organizacao.qmd#formulas)).
@@ -40,12 +62,12 @@ A macro `\vet` escreve `\overrightarrow`, o comando comum do TeX para uma seta s
 A seta de agora acompanha a largura da expressão, é um pouco mais curta que ela e centrada nela, tem a ponta 20% menor que a do KaTeX e fica perto das letras sem tocá-las; nos índices, diminui junto com as letras:
 
 $$
-\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \operatorname{Proj}_{\vet{A'B'}}\,\vec{v}
+\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \proj{\vet{A'B'}}\vec{v}
 $$
 
 ```markdown
 $$
-\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \operatorname{Proj}_{\vet{A'B'}}\,\vec{v}
+\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \proj{\vet{A'B'}}\vec{v}
 $$
 ```
 

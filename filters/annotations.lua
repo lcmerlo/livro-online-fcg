@@ -1,7 +1,7 @@
 -- Fórmulas comentadas. O autor marca partes de uma fórmula em destaque e escreve os
 -- comentários numa lista numerada, no mesmo bloco:
 --   ::: {.annotated}
---   $$ d(P,r) = \frac{\note{1}{|ax_0+by_0+c|}}{\note{2}{\sqrt{a^2+b^2}}} $$
+--   $$ \dist(P,r) = \frac{\note{1}{|ax_0+by_0+c|}}{\note{2}{\sqrt{a^2+b^2}}} $$
 --
 --   1. ...
 --   2. ...

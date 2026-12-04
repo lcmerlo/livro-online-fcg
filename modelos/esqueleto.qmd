@@ -187,7 +187,7 @@ b) [Solução do segundo item.]
 ## Blocos 
 
 ::: {.note title="Erro comum"}
-Não confunda o **segmento** $AB$, que é um conjunto de pontos, com o seu **comprimento** $d(A,B)$, que é um número, nem com a **reta** que passa por $A$ e $B$, que não tem extremos.
+Não confunda o **segmento** $AB$, que é um conjunto de pontos, com o seu **comprimento** $\dist(A,B)$, que é um número, nem com a **reta** que passa por $A$ e $B$, que não tem extremos.
 :::
 
 

@@ -46,7 +46,7 @@ export default function ({ addBoard }) {
     const A = measure.create('handle', [0.5, 0.5], { name: 'A' });
     const B = measure.create('handle', [4, 2.5], { name: 'B' });
     measure.create('segment', [A, B], { role: 'given' });
-    measure.create('measure', [A, B], { tex: () => `d(A,B) \\approx ${tex.number(A.Dist(B))}`, side: 'left' });
+    measure.create('measure', [A, B], { tex: () => `\\dist(A,B) \\approx ${tex.number(A.Dist(B))}`, side: 'left' });
   }
 
   const leaders = addBoard('leaders', { spoken: 'As linhas de um ponto até os eixos', ...small });

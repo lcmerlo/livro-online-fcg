@@ -17,7 +17,7 @@ As três primeiras se escrevem do mesmo jeito: trocar uma pela outra é acrescen
 
 ::: {#comparacao-linhas .annotated}
 $$
-d(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
 $$
 
 1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$. É zero exatamente quando $P$ está em $r$.
@@ -28,7 +28,7 @@ $$
 
 ::: {#comparacao-ao-lado .annotated .beside}
 $$
-d(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
 $$
 
 1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$. É zero exatamente quando $P$ está em $r$.
@@ -39,7 +39,7 @@ $$
 
 ::: {#comparacao-legenda .annotated .legend}
 $$
-d(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
 $$
 
 1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$. É zero exatamente quando $P$ está em $r$.
@@ -49,7 +49,7 @@ $$
 ### Chave {.unnumbered .unlisted}
 
 $$
-d(P,r) = \frac{\overbrace{|ax_0 + by_0 + c|}^{\text{zero quando } P \in r}}{\underbrace{\sqrt{a^2 + b^2}}_{\text{norma de } (a,\, b)}}
+\dist(P,r) = \frac{\overbrace{|ax_0 + by_0 + c|}^{\text{zero quando } P \in r}}{\underbrace{\sqrt{a^2 + b^2}}_{\text{norma de } (a,\, b)}}
 $$
 
 A chave só comporta poucas palavras: um comentário longo alarga a fórmula, e no celular ela passa a rolar para o lado.
@@ -60,7 +60,7 @@ Uma parte no numerador recebe o comentário por cima; no denominador, por baixo.
 
 ::: {.annotated}
 $$
-\operatorname{Proj}_{\vec{u}}\,\vec{v} = \note{1}{\frac{\langle \vec{v},\vec{u}\rangle}{\norm{\vec{u}}^2}}\;\note{2}{\vec{u}}
+\proj{\vec{u}}\vec{v} = \note{1}{\frac{\pe{\vec{v}}{\vec{u}}}{\norm{\vec{u}}^2}}\;\note{2}{\vec{u}}
 $$
 
 1. Um número real. É negativo quando o ângulo entre $\vec{u}$ e $\vec{v}$ é obtuso.
@@ -82,7 +82,7 @@ Com três comentários numa fórmula baixa, eles se dividem entre cima e baixo q
 
 ::: {#tres-linhas .annotated}
 $$
-\note{1}{\langle \vec{u}, \vec{v} \rangle} = \note{2}{\norm{\vec{u}}\,\norm{\vec{v}}}\, \note{3}{\cos \sphericalangle(\vec{u}, \vec{v})}
+\note{1}{\pe{\vec{u}}{\vec{v}}} = \note{2}{\norm{\vec{u}}\,\norm{\vec{v}}}\, \note{3}{\cos \ang{\vec{u}, \vec{v}}}
 $$
 
 1. Um número, não um vetor.
@@ -96,7 +96,7 @@ Quando não há nada da fórmula à direita de uma parte, a linha dela vai diret
 
 ::: {.annotated .beside}
 $$
-\operatorname{Proj}_{\vec{u}}\,\vec{v} = \note{1}{\frac{\langle \vec{v},\vec{u}\rangle}{\norm{\vec{u}}^2}}\;\note{2}{\vec{u}}
+\proj{\vec{u}}\vec{v} = \note{1}{\frac{\pe{\vec{v}}{\vec{u}}}{\norm{\vec{u}}^2}}\;\note{2}{\vec{u}}
 $$
 
 1. Um número real. É negativo quando o ângulo entre $\vec{u}$ e $\vec{v}$ é obtuso.
@@ -114,7 +114,7 @@ $$
 
 ::: {.annotated .beside}
 $$
-\note{1}{\langle \vec{u}, \vec{v} \rangle} = \note{2}{\norm{\vec{u}}\,\norm{\vec{v}}}\, \note{3}{\cos \sphericalangle(\vec{u}, \vec{v})}
+\note{1}{\pe{\vec{u}}{\vec{v}}} = \note{2}{\norm{\vec{u}}\,\norm{\vec{v}}}\, \note{3}{\cos \ang{\vec{u}, \vec{v}}}
 $$
 
 1. Um número, não um vetor.
@@ -128,7 +128,7 @@ Uma parte do numerador recebe o número por cima; uma do denominador, por baixo;
 
 ::: {.annotated .legend}
 $$
-\operatorname{Proj}_{\vec{u}}\,\vec{v} = \note{1}{\frac{\langle \vec{v},\vec{u}\rangle}{\norm{\vec{u}}^2}}\;\note{2}{\vec{u}}
+\proj{\vec{u}}\vec{v} = \note{1}{\frac{\pe{\vec{v}}{\vec{u}}}{\norm{\vec{u}}^2}}\;\note{2}{\vec{u}}
 $$
 
 1. Um número real. É negativo quando o ângulo entre $\vec{u}$ e $\vec{v}$ é obtuso.
@@ -146,7 +146,7 @@ $$
 
 ::: {.annotated .legend}
 $$
-\note{1}{\langle \vec{u}, \vec{v} \rangle} = \note{2}{\norm{\vec{u}}\,\norm{\vec{v}}}\, \note{3}{\cos \sphericalangle(\vec{u}, \vec{v})}
+\note{1}{\pe{\vec{u}}{\vec{v}}} = \note{2}{\norm{\vec{u}}\,\norm{\vec{v}}}\, \note{3}{\cos \ang{\vec{u}, \vec{v}}}
 $$
 
 1. Um número, não um vetor.
@@ -159,7 +159,7 @@ $$
 ```markdown
 ::: {.annotated}
 $$
-d(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
 $$
 
 1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$.
@@ -171,6 +171,6 @@ Para as outras formas, troque a primeira linha por `::: {.annotated .beside}` ou
 
 ```markdown
 $$
-d(P,r) = \frac{\overbrace{|ax_0 + by_0 + c|}^{\text{zero quando } P \in r}}{\underbrace{\sqrt{a^2 + b^2}}_{\text{norma de } (a,\, b)}}
+\dist(P,r) = \frac{\overbrace{|ax_0 + by_0 + c|}^{\text{zero quando } P \in r}}{\underbrace{\sqrt{a^2 + b^2}}_{\text{norma de } (a,\, b)}}
 $$
 ```

@@ -12,7 +12,9 @@ const macros = JSON.parse(readFileSync(new URL('../../math/macros.json', import.
 
 test('toda macro é desenhada', () => {
   for (const name of Object.keys(macros)) {
-    const call = macros[name].includes('#1') ? `${name}{x}` : name;
+    // Um {x} por argumento: #1, #2… no corpo, como conta filters/macros.lua.
+    const arity = Math.max(0, ...[...macros[name].matchAll(/#(\d)/g)].map((match) => Number(match[1])));
+    const call = name + '{x}'.repeat(arity);
     assert.doesNotThrow(() => katex.renderToString(call, { macros: { ...macros }, throwOnError: true }), name);
   }
 });

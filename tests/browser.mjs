@@ -1503,7 +1503,7 @@ await check('seno e cosseno: passos de 3°, valores exatos nos ângulos notávei
   await setTurns(1 / 12);
   await page.waitForTimeout(150);
   assert((await liveText(page, 'cos')) === '\\cos x = \\tfrac{\\sqrt{3}}{2}', `cosseno de 30°: ${await liveText(page, 'cos')}`);
-  assert((await liveText(page, 'sin')) === '\\operatorname{sen} x = \\tfrac{1}{2}', `seno de 30°: ${await liveText(page, 'sin')}`);
+  assert((await liveText(page, 'sin')) === '\\sen x = \\tfrac{1}{2}', `seno de 30°: ${await liveText(page, 'sin')}`);
   await setTurns(0.1);
   await page.waitForTimeout(150);
   assert((await liveText(page, 'cos')) === '\\cos x \\approx 0.81', `cosseno de 36°: ${await liveText(page, 'cos')}`);

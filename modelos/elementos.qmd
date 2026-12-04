@@ -78,7 +78,7 @@ Um texto preso a um ponto, ao meio de um segmento ou à bissetriz de um ângulo.
 
 ```js
 board.create('measure', [A, B], {
-  tex: () => `d(A,B) \\approx ${tex.number(A.Dist(B))}`,
+  tex: () => `\\dist(A,B) \\approx ${tex.number(A.Dist(B))}`,
 });
 ```
 ::::

@@ -29,7 +29,7 @@ export default function ({ addBoard, makeState, makeAnimation, addSlider, addChe
   addCheckbox('steady', { caption: 'estabilizar os números durante a animação' });
 
   addLive('point', () => `P = ${tex.point(P())}`);
-  addLive('distance', () => `d(O, P) \\approx ${tex.number(norm(P()))}`);
+  addLive('distance', () => `\\dist(O, P) \\approx ${tex.number(norm(P()))}`);
 
   addStatus(() => `P = ${text.point(P())}; a distância de P à origem é cerca de ${text.number(norm(P()))}.`);
 }

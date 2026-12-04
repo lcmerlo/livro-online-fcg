@@ -64,7 +64,7 @@ export default function ({ addBoard, makeState, makeAnimation, addSlider, addRad
     circle.create('segment', [O, footY], { role: 'result', visible: () => s.sin });
     circle.create('segment', [P, footY], { role: 'support', visible: () => s.sin });
     circle.create('measure', [O, footX], { tex: '\\cos x', side: () => (P.Y() > 0 === P.X() > 0 ? 'right' : 'left'), visible: () => s.cos });
-    circle.create('measure', [O, footY], { tex: '\\operatorname{sen} x', side: () => (P.X() > 0 === P.Y() > 0 ? 'left' : 'right'), visible: () => s.sin });
+    circle.create('measure', [O, footY], { tex: '\\sen x', side: () => (P.X() > 0 === P.Y() > 0 ? 'left' : 'right'), visible: () => s.sin });
   }
 
   // Aqui as escalas são livres: x cobre várias voltas, e y só vai de -1 a 1. A malha
@@ -114,7 +114,7 @@ export default function ({ addBoard, makeState, makeAnimation, addSlider, addRad
 
   // Exato nos ângulos notáveis (30°: \tfrac{\sqrt{3}}{2}); aproximado nos outros.
   addLive('cos', () => (s.cos ? `\\cos x ${tex.equalsExact(Math.cos(x()))}` : ''));
-  addLive('sin', () => (s.sin ? `\\operatorname{sen} x ${tex.equalsExact(Math.sin(x()))}` : ''));
+  addLive('sin', () => (s.sin ? `\\sen x ${tex.equalsExact(Math.sin(x()))}` : ''));
 
   addStatus(() => `x ${text.equalsAngle(x(), s.unit)}; cosseno de x ${text.equalsExact(Math.cos(x()))}; seno de x ${text.equalsExact(Math.sin(x()))}.`);
 }

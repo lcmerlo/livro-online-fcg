@@ -301,15 +301,26 @@ Cor numa fórmula
 
 As macros são uma lista só, `math/macros.json`, expandida em toda fórmula, em qualquer formato de saída, e também nos applets:
 
-| Escreva | Resulta em | Uso |
+| Escreva | Aparece | Uso |
 |---|---|---|
-| `\vet{AB}` | `\overrightarrow{AB}`, com a seta ajustada | vetor representado pelo segmento orientado $AB$ |
-| `\norm{\vec{u}}` | `\lVert \vec{u} \rVert` | norma |
-| `\N`, `\Z`, `\Q`, `\R`, `\C` | `\mathbb{N}` … `\mathbb{C}` | conjuntos numéricos |
-| `\sen` | `\operatorname{sen}` | seno, como em `\sen\theta` |
-| `\med` | `\operatorname{Med}` | ponto médio, como em `\med{AB}` |
+| `\vet{AB}` | $\vet{AB}$ | vetor representado pelo segmento orientado $AB$ |
+| `\norm{\vec{u}}` | $\norm{\vec{u}}$ | norma |
+| `\bignorm{…}` | $\bignorm{\lambda\norm{\vec{u}}\vec{v}}$ | norma com barras um pouco maiores, quando há outra norma dentro dela |
+| `\pe{\vec{u}}{\vec{v}}` | $\pe{\vec{u}}{\vec{v}}$ | produto escalar |
+| `\ang{\vec{u}, \vec{v}}` | $\ang{\vec{u}, \vec{v}}$ | ângulo entre dois vetores |
+| `\proj{\vec{u}}\vec{v}` | $\proj{\vec{u}}\vec{v}$ | projeção de $\vec{v}$ na direção de $\vec{u}$ |
+| `\comp{\vec{u}}\vec{v}` | $\comp{\vec{u}}\vec{v}$ | componente de $\vec{v}$ na direção de $\vec{u}$ |
+| `\dist(P, r)` | $\dist(P, r)$ | distância; o d reto não se confunde com um número $d$ |
+| `\med{AB}` | $\med{AB}$ | ponto médio |
+| `\N`, `\Z`, `\Q`, `\R`, `\C` | $\N$, $\Z$, $\Q$, $\R$, $\C$ | conjuntos numéricos |
+| `\dom(f)`, `\img(f)` | $\dom(f)$, $\img(f)$ | domínio e imagem de uma função |
+| `\sen`, `\tg`, `\cotg`, `\cossec` | $\sen$, $\tg$, $\cotg$, $\cossec$ | seno, tangente, cotangente e cossecante, como em `\sen\theta` |
+| `\arcsen`, `\arctg`, `\arccotg`, `\arcsec`, `\arccossec` | $\arcsen$, $\arctg$, $\arccotg$, $\arcsec$, $\arccossec$ | as funções trigonométricas inversas |
+| `\senh` | $\senh$ | seno hiperbólico |
 
-Use as macros: não escreva à mão `\overrightarrow`, `\vec{AB}`, `\lVert`, `\|…\|`, `\mathbb{R}`, `\sin` ou `\operatorname{sen}`. Para mudar a notação em todo o livro, edite `math/macros.json`, em que cada barra invertida aparece dobrada (`"\\R": "\\mathbb{R}"`): o texto, as prévias e os applets mudam juntos. Uma macro nova entra nessa lista, e só nela (por que num só lugar: diretrizes técnicas, §5). Os exemplos estão em [Fórmulas](../modelos/formulas.qmd), nos modelos.
+`\cos`, `\sec`, `\arccos` e `\cosh` já são do TeX e têm o mesmo nome em português: escreva-os como estão.
+
+Use as macros: não escreva à mão `\overrightarrow`, `\vec{AB}`, `\lVert`, `\|…\|`, `\langle`, `\sphericalangle`, `\mathbb{R}`, a distância `d(P, r)`, os nomes em inglês (`\sin`, `\tan`) nem o `\operatorname` de um nome da tabela. Para mudar a notação em todo o livro, edite `math/macros.json`, em que cada barra invertida aparece dobrada (`"\\R": "\\mathbb{R}"`): o texto, as prévias e os applets mudam juntos. Uma macro nova entra nessa lista, e só nela (por que num só lugar: diretrizes técnicas, §5). Os exemplos estão em [Fórmulas](../modelos/formulas.qmd), nos modelos.
 
 ### Fórmulas comentadas {#formulas-comentadas}
 
@@ -318,7 +329,7 @@ Uma fórmula comentada explica as partes dela: cada parte marcada ganha uma caix
 ```markdown
 ::: {.annotated}
 $$
-d(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
 $$
 
 1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$.

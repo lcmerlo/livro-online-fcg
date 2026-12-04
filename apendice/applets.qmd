@@ -87,7 +87,7 @@ Casos especiais
 :   - Nos múltiplos de 15°, o cosseno e o seno aparecem exatos, como $\tfrac{\sqrt{3}}{2}$; nos outros ângulos, aproximados, com "≈". A faixa de valores anda de 3° em 3° e passa por todos os múltiplos de 15°; o campo da alternativa anda de 15° em 15° e aceita pi/6 ou 36°.
     - $x$ negativo ou maior que uma volta: o setor mostra o ângulo a menos de voltas inteiras, e uma espiral mostra o giro inteiro.
     - Caixa desmarcada: some tudo daquela função, no círculo, no gráfico e na expressão.
-    - Os nomes $\cos x$ e $\operatorname{sen} x$ trocam de lado com o quadrante, para ficar fora do triângulo.
+    - Os nomes $\cos x$ e $\sen x$ trocam de lado com o quadrante, para ficar fora do triângulo.
 
 Elementos
 :   `measure`, `leaders`; nativos: `point`, `circle`, `segment`, `angle`, `curve`, `text`, `functiongraph`.
@@ -307,7 +307,7 @@ O que mostra
 
 Partes
 :   - Quadro: `plane`.
-    - Expressão: `ratio`, a relação $d(A, G) = 2\,d(G, D)$, em que $D$ é o ponto médio de $BC$.
+    - Expressão: `ratio`, a relação $\dist(A, G) = 2\dist(G, D)$, em que $D$ é o ponto médio de $BC$.
     - Sem controles.
 
 Casos especiais

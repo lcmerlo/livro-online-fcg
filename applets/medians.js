@@ -39,7 +39,7 @@ export default function ({ addBoard, addLive, addStatus }) {
   addLive('ratio', () =>
     isFlat()
       ? '\\text{não há triângulo}'
-      : `d(A, G) = ${tex.number(ratio())}\\,d(G, D)`,
+      : `\\dist(A, G) = ${tex.number(ratio())}\\dist(G, D)`,
   );
   addStatus(() =>
     isFlat()

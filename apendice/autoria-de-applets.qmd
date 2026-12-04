@@ -874,7 +874,7 @@ Pais
     - com `[A, V, C]`, sobre a bissetriz do ângulo de vértice $V$.
 
 Atributos
-:   - `tex`: o texto, em TeX e sem cifrões: `'\\cos x'`. Aceita uma função, para um valor que muda: `` () => `d(A,B) \\approx ${tex.number(A.Dist(B))}` ``.
+:   - `tex`: o texto, em TeX e sem cifrões: `'\\cos x'`. Aceita uma função, para um valor que muda: `` () => `\\dist(A,B) \\approx ${tex.number(A.Dist(B))}` ``.
     - `offset` (padrão `[10, 12]`, à direita e acima do ponto): só com um ponto; o deslocamento do centro do texto, em pixels, como `[dx, dy]`, com $y$ para cima.
     - `side` (padrão `'left'`): só com um segmento; o lado em que o texto fica, olhando de `A` para `B`, `'left'` ou `'right'`. Aceita uma função.
     - `distance` (padrão `4` com um segmento; `14` com um ângulo): em pixels. Com um segmento, é a folga entre a caixa do texto e o segmento; com um ângulo, a distância do centro do texto ao vértice. Aceita uma função.
@@ -896,7 +896,7 @@ Exemplo
     // A distância entre A e B, ao lado do segmento.
     plane.create('segment', [A, B], { role: 'given' });
     plane.create('measure', [A, B], {
-      tex: () => `d(A,B) \\approx ${tex.number(A.Dist(B))}`,
+      tex: () => `\\dist(A,B) \\approx ${tex.number(A.Dist(B))}`,
     });
 
     // No círculo trigonométrico: o cosseno troca de lado com o quadrante.

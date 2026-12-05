@@ -51,5 +51,5 @@ Este trecho só aparece no site de autoria, que fica no computador de quem escre
 | | [F. JavaScript e JSXGraph](apendice/javascript-e-jsxgraph.qmd) | os termos e um applet passo a passo, para quem começa |
 | | [G. Índice dos applets](apendice/indice-applets.qmd) | cada elemento, atributo, método e função, e os applets que já existem |
 
-Os rascunhos ficam em `rascunhos/`, com os applets em `applets/rascunhos/`, fora do git; a lista deles, no menu, está em `_quarto-rascunhos.yml`.
+Os rascunhos ficam em `rascunhos/`, com os applets em `applets/rascunhos/`, fora do git; a lista deles, no menu, está em `_quarto-rascunhos.yml`. Os applets destas páginas, de demonstração e de ferramenta, estão em `applets/autoria/` e também são só deste site: o site publicado leva só os de `applets/`, os didáticos.
 :::

@@ -46,7 +46,7 @@ src/site/ 		- O que roda em toda página (boot.js, posto por filters/applet.lua)
 src/applet/ 	- O que roda onde há applet: o quadro, o estado, os controles, as alternativas ao arraste (sem compilação)
 src/elements/ 	- Os elementos novos do JSXGraph: handle, vector, marcas
 src/math/ 		- Contas e escrita de números, sem desenho
-applets/ 		- Um arquivo por applet; o nome do arquivo é o nome usado no capítulo, e cada um tem uma ficha no Apêndice G; applets/rascunhos/, fora do git, os dos rascunhos
+applets/ 		- Os applets didáticos, um arquivo por applet, os únicos no site publicado; o nome do arquivo é o nome usado no capítulo; applets/autoria/, as demonstrações e ferramentas, só no site de autoria (name="autoria/nome"); applets/rascunhos/, fora do git, os dos rascunhos; cada um, menos os rascunhos, tem uma ficha no Apêndice G
 tests/ 			- As verificações: testes de unidade (tests/unit/, também o catálogo dos applets e as regras dos nomes), as fontes e o site gerado (tests/check-site.mjs) e o site de autoria no Chrome (tests/browser.mjs, com o Playwright e o axe-core de tests/package.json)
 math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: Apêndice B, "As macros")
 tools/prerender-math.ts - Desenha as fórmulas depois do render (post-render em '_quarto.yml'): as páginas não levam o KaTeX ao navegador; os applets o carregam quando precisam
@@ -77,7 +77,7 @@ quarto render --profile autoria --to html e node tests/check-site.mjs --autoria 
 
 ## Applets
 
-Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice G).
+Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Os didáticos, para o estudante, ficam em `applets/`, e só eles vão ao site publicado; as demonstrações e as ferramentas, em `applets/autoria/`, só no site de autoria. Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a uma das duas pastas com a ficha dele no catálogo (Apêndice G).
 
 - Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Apêndice B, "Um applet no capítulo", e a página Arranjos dos modelos, no site de autoria.
 - O que cada applet garante, como é aceito e por quê: `_interno/diretrizes/diretrizes-tecnicas.md`, §4.

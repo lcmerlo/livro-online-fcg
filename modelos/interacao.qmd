@@ -132,7 +132,7 @@ O vetor unitário de mesma direção e sentido:
 ::::
 :::::
 
-O trecho de `applets/exact-values.js` que escreve as duas expressões:
+O trecho de `applets/autoria/exact-values.js` que escreve as duas expressões:
 
 ```js
 // Primeiro método: o applet sabe que a norma é a raiz de a² + b².

@@ -4,7 +4,7 @@ subtitle: "Para quem programa os applets: como projetar um applet, as diretrizes
 
 # Guia de autoria de applets
 
-Um applet é um arquivo de JavaScript em `applets/`. Ele desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. Este guia se lê em ordem. Para consultar um elemento, um atributo, um método ou uma função, o lugar é o [Índice dos applets](indice-applets.qmd), no Apêndice G, que tem também os applets que já existem. Um link para um nome do índice, em qualquer apêndice, mostra o começo da explicação quando o cursor passa sobre ele.
+Um applet é um arquivo de JavaScript em `applets/` (os didáticos, para o estudante) ou em `applets/autoria/` (demonstrações e ferramentas, só para os modelos e os apêndices). Ele desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. Este guia se lê em ordem. Para consultar um elemento, um atributo, um método ou uma função, o lugar é o [Índice dos applets](indice-applets.qmd), no Apêndice G, que tem também os applets que já existem. Um link para um nome do índice, em qualquer apêndice, mostra o começo da explicação quando o cursor passa sobre ele.
 
 Quem nunca escreveu um applet começa pelo [Apêndice F](javascript-e-jsxgraph.qmd), com os termos do JavaScript e do JSXGraph, exemplos comentados e um applet passo a passo. O que o capítulo escreve para pôr um applet na página está no [Apêndice B](autoria-de-capitulos.qmd#applet-no-capitulo); as camadas do código, no [Apêndice A](organizacao.qmd#camadas).
 
@@ -64,7 +64,7 @@ Um applet começa por escrito, antes do código: o que o estudante faz, o que el
 
 ## Um applet novo {#applet-novo}
 
-1. **O arquivo.** Crie `applets/my-applet.js`. O nome do arquivo é o `name` do bloco no capítulo; não há registro em outro lugar. As primeiras linhas, num comentário, dizem as partes (os quadros e as expressões).
+1. **O arquivo.** Crie `applets/my-applet.js`, se o applet é didático, ou `applets/autoria/my-applet.js`, se é uma demonstração ou uma ferramenta; começando, como sempre, por um rascunho, em `applets/rascunhos/`. O `name` do bloco é o caminho do arquivo dentro de `applets/`, sem o `.js`: `my-applet`, `autoria/my-applet` ou `rascunhos/my-applet`; não há registro em outro lugar. As primeiras linhas, num comentário, dizem as partes (os quadros e as expressões). Os `import` de `src/` sobem um nível em `applets/` (`'../src/…'`) e dois nas subpastas (`'../../src/…'`).
 2. **As funções.** O arquivo exporta uma função, que recebe as [funções do applet](indice-applets.qmd#funcoes); peça só as que usar: `({ addBoard, makeState, ... })`.
 3. **O estado.** [`makeState`](indice-applets.qmd#makestate), com os valores que o estudante controla.
 4. **Os quadros.** [`addBoard`](indice-applets.qmd#addboard), um para cada quadro que o capítulo pode pôr.
@@ -170,7 +170,7 @@ const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
 board.create('circumcircle', [A, B, C], { role: 'result', visible: () => !isFlat() });
 ```
 
-Se o applet escreve uma expressão ou uma descrição, elas também dizem o que houve, como em `applets/medians.js`.
+Se o applet escreve uma expressão ou uma descrição, elas também dizem o que houve, como em `applets/autoria/medians.js`.
 
 ## Escrita dos números {#escrita-dos-numeros}
 
@@ -224,7 +224,7 @@ node --test "tests/unit/*.test.mjs"
 (cd tests && npm ci && node browser.mjs)
 ```
 
-Um applet de rascunho (`applets/rascunhos/`) não passa por eles: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Eles passam a valer quando o applet vai para `applets/`, com a ficha no [catálogo](indice-applets.qmd#catalogo), e a página para `em-teste/`. Com `quarto preview` aberto, não salve arquivos enquanto os testes do navegador rodam: a prévia refaz as páginas que eles leem.
+Um applet de rascunho (`applets/rascunhos/`) não passa por eles: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Eles passam a valer quando o applet vai para `applets/` (com a página em `em-teste/`) ou para `applets/autoria/` (com a página em `modelos/` ou `apendice/`), com a ficha no [catálogo](indice-applets.qmd#catalogo). Com `quarto preview` aberto, não salve arquivos enquanto os testes do navegador rodam: a prévia refaz as páginas que eles leem.
 
 Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
 

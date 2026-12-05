@@ -249,7 +249,7 @@ code a.term-link:any-link {
 
 // ---- O apêndice de cores (apendice/cores.qmd) ----
 
-// A tabela de todas as cores (applets/color-samples.js), uma cor por linha. Rola dentro
+// A tabela de todas as cores (applets/autoria/color-samples.js), uma cor por linha. Rola dentro
 // da coluna quando não cabe, como as do texto (styles/page.scss), e a coluna Cor fica
 // presa à esquerda.
 .samples {
@@ -411,7 +411,7 @@ code a.term-link:any-link {
 }
 
 // O menu de uma coluna: na camada de cima da página (popover), logo abaixo do botão;
-// applets/color-samples.js dá a posição e a largura.
+// applets/autoria/color-samples.js dá a posição e a largura.
 .samples-menu {
   position: absolute;
   inset: auto;

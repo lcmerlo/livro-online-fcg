@@ -36,9 +36,9 @@ Autor: "Siga como recomendado."
 - [x] 2. Mover os 12 arquivos (`git mv`), `import` em `../../src/`, `name="autoria/…"` nas páginas, `resources`.
 - [x] 3. `tests/check-site.mjs`, `tests/unit/catalog.test.mjs`, `tests/unit/names.test.mjs`.
 - [x] 4. Catálogo (Apêndice G): seções por pasta e campo "Pasta".
-- [ ] 5. Documentação: Apêndices A, B, C, F; diretrizes; `AGENTS.md`; `README.md`; `.github/copilot-instructions.md`;
+- [x] 5. Documentação: Apêndices A, B, C, F; diretrizes; `AGENTS.md`; `README.md`; `.github/copilot-instructions.md`;
       glossário; figura das camadas; `index.qmd`; `decisoes.md`.
-- [ ] 6. Verificações de "Ao terminar" (testes de unidade, render dos dois sites, `check-site`, navegador).
+- [x] 6. Verificações de "Ao terminar" (testes de unidade, render dos dois sites, `check-site`, navegador).
 - [ ] 7. Pull request, verificação do GitHub verde, integração; passar os achados em aberto para `pendencias.md`
       e apagar este arquivo.
 

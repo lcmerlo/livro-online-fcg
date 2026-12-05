@@ -72,7 +72,9 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 | `modelos/` | as páginas das partes Modelos e Capítulos de exemplo, só no site de autoria; os rótulos começam por `modelo-` |
 | `apendice/` | estes apêndices, só no site de autoria; em `apendice/figuras/`, as figuras dos exemplos de código, que `tests/figures.mjs` tira |
 | `assets/` | as imagens, numa subpasta por capítulo (`assets/img/<capítulo>/`), e a fonte do símbolo de paralelo, com o programa que a gera (`assets/fonts/`) |
-| `applets/` | um arquivo por applet; o nome do arquivo é o nome usado no capítulo; os dos rascunhos, em `applets/rascunhos/`, fora do git |
+| `applets/` | os applets didáticos, para o estudante, um arquivo por applet, e os únicos no site público; o nome do arquivo é o nome usado no capítulo |
+| `applets/autoria/` | as demonstrações e as ferramentas, só no site de autoria; no capítulo, `name="autoria/<nome>"` |
+| `applets/rascunhos/` | os applets em andamento, fora do git; no capítulo, `name="rascunhos/<nome>"` |
 | `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu; e, só nos apêndices, os termos do Índice dos applets e os links até eles (`terms.js`) |
 | `src/applet/` | o que roda onde há applet: quadro, estado, controles, alternativas ao arraste |
 | `src/elements/` | os elementos novos do JSXGraph |
@@ -141,9 +143,9 @@ Do arquivo `.qmd` ao applet desenhado, uma página passa por quatro etapas.
 - Só se houver fórmula comentada, `src/site/annotations.js` desenha as linhas que vão das caixas coloridas aos comentários (ou aos números deles). Sem ele, a página mostra a lista, que se lê bem no celular e no leitor de tela.
 - Só se houver applet, `src/applet/runtime.js` observa quando cada applet se aproxima da tela.
 
-**4. Quando um applet chega perto da tela**, o navegador baixa `vendor/jsxgraph`, `vendor/katex`, `src/applet` e `src/elements`. O arquivo `applets/nome.js` recebe `{ addBoard, makeState, addSlider, addLive, addStatus, ... }` e desenha. Quando muda uma preferência que afeta o desenho, `runtime.js` remonta o applet com o que o estudante já fez.
+**4. Quando um applet chega perto da tela**, o navegador baixa `vendor/jsxgraph`, `vendor/katex`, `src/applet` e `src/elements`. O arquivo do applet (`applets/nome.js`, ou o de `applets/autoria/`) recebe `{ addBoard, makeState, addSlider, addLive, addStatus, ... }` e desenha. Quando muda uma preferência que afeta o desenho, `runtime.js` remonta o applet com o que o estudante já fez.
 
-O `name` do bloco precisa ser igual ao nome do arquivo do applet (`applets/scalar-multiple.js`, sem `.js`). Se não for, o render avisa, a página mostra "Não foi possível carregar este applet" e a verificação acusa erro.
+O `name` do bloco precisa ser igual ao caminho do arquivo do applet dentro de `applets/`, sem `.js`: `name="autoria/scalar-multiple"` carrega `applets/autoria/scalar-multiple.js`, e `name="rascunhos/nome"`, `applets/rascunhos/nome.js`. Se não for, o render avisa, a página mostra "Não foi possível carregar este applet" e a verificação acusa erro.
 
 ## As camadas do código {#camadas}
 
@@ -160,7 +162,7 @@ O código que roda no navegador se divide em camadas. A tabela diz o que cada um
 | Alternativas | `src/applet/access.js` | os campos com ▲ e ▼ e o tocar-e-destino, montados a partir dos pontos livres e restritos (`handle`) | estado e controles, aparência, contas |
 | Applet | `src/applet/applet.js` | o que o arquivo de um applet recebe; liga as camadas acima | quadro, estado e controles, alternativas, aparência, página |
 | Partida | `src/applet/runtime.js` | encontra os applets da página, carrega cada um quando ele se aproxima da tela e o remonta quando uma preferência muda | aparência; carrega o JSXGraph, os elementos, o applet e o conteúdo |
-| Conteúdo | `applets/*.js` | a matemática de cada applet | applet, elementos, contas |
+| Conteúdo | `applets/**/*.js` | a matemática de cada applet | applet, elementos, contas |
 | Geração | `tools/*.ts` | o que roda depois de `quarto render`, com o Deno que vem com o Quarto | nada |
 
 ::: {.figure-note .w100 .column-page-right #fig-camadas}
@@ -296,7 +298,7 @@ Nomes, origem e pontos de referência usam a cor do texto. Erro ou contraexemplo
 1. No applet, peça as cores pelo nome da paleta de `_brand.yml`: `{ color: 'blue-oi' }`, junto do papel, que dá o traço (`{ role: 'result', color: 'teal-oi' }`).
 2. Use o applet num rascunho e veja-o com `quarto preview --profile autoria,rascunhos`. Um nome errado deixa o elemento sem a cor pedida: confira na página.
 3. Antes de o applet ir para um capítulo, troque as cores pelos papéis (`role`); se a cor testada deve ficar, isso é uma decisão (`_interno/diretrizes/diretrizes-tecnicas.md`, §6). A verificação avisa se um applet de capítulo pedir uma cor de teste.
-4. Para comparar modelos de cor, use a página [Teste de cores](../modelos/teste-cores.qmd), nos modelos (a lista `models` de `applets/color-models.js`).
+4. Para comparar modelos de cor, use a página [Teste de cores](../modelos/teste-cores.qmd), nos modelos (a lista `models` de `applets/autoria/color-models.js`).
 
 ## Verificação {#verificacao}
 
@@ -310,7 +312,7 @@ Nomes, origem e pontos de referência usam a cor do texto. Erro ou contraexemplo
 :   Depois de gerar o site. Nas fontes, confere imagens que não existem, títulos usados como definições, TeX mal escrito, os nomes do código na prosa (questão E16 do `livro-base`) e os blocos e a marcação dos applets de antes da migração. No site gerado, confere `alt`, `title`, atributos `id` repetidos, applets sem arquivo ou sem nome lido e o que eles carregam, títulos, links internos e âncoras, pedidos a outros servidores (também nas folhas de estilo), as fórmulas (cada uma desenhada de novo pelo KaTeX; uma que ficou em TeX é erro) e o contraste dos papéis sobre o quadro. Acusa também um link para um arquivo `.qmd`: é o que o Quarto deixa quando a página de destino não está na lista do livro, como as do site de autoria no site público, e ele copia o arquivo-fonte no lugar dela. Um erro impede a publicação; um aviso, não, e com `--strict` os avisos também reprovam. Cada mensagem, com o que fazer, está em [Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado), no Apêndice B. Só precisa do Node.
 
 `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria`
-:   O mesmo para o site de autoria, que não é publicado: geram o site, em `docs-autoria/`, e conferem as páginas dele. Acusam também um arquivo de `modelos/`, `apendice/` ou `em-teste/` que ficou fora de `_quarto-autoria.yml` e, por isso, nunca é gerado, e uma página dessas pastas no site público. As fontes dessas pastas já são conferidas sem `--autoria`; as dos rascunhos, só com ele, e nelas, como num rascunho gerado com `--profile autoria,rascunhos`, todo erro vira aviso, menos um applet de `applets/rascunhos/` usado fora dos rascunhos: um rascunho só precisa deixar o site de autoria ser gerado.
+:   O mesmo para o site de autoria, que não é publicado: geram o site, em `docs-autoria/`, e conferem as páginas dele. Acusam também um arquivo de `modelos/`, `apendice/` ou `em-teste/` que ficou fora de `_quarto-autoria.yml` e, por isso, nunca é gerado, uma página dessas pastas no site público e um applet de `applets/autoria/` ou de `applets/rascunhos/` no site público. Acusam ainda um applet de `applets/autoria/` numa página que não é de `modelos/`, de `apendice/` nem dos rascunhos: um capítulo, ou uma página de `em-teste/`, usa só applets de `applets/`. As fontes dessas pastas já são conferidas sem `--autoria`; as dos rascunhos, só com ele, e nelas, como num rascunho gerado com `--profile autoria,rascunhos`, todo erro vira aviso, menos um applet de `applets/rascunhos/` usado fora dos rascunhos: um rascunho só precisa deixar o site de autoria ser gerado.
 
 `(cd tests && npm ci && node browser.mjs)`
 :   Depois de gerar o site de autoria. Faz mais de 70 verificações no Chrome: larguras de 320 a 1920 px, grade da página, cabeçalho, menu, painel, abas, arraste, teclado, toque, campos, botões acima do quadro, figuras, animação, reiniciar, menos movimento, contraste alto, frações, expressões que não pulam, casos especiais, fórmulas comentadas, o console e o axe-core (WCAG 2.2 A e AA) em toda página. O `npm ci` instala o que ele usa, na pasta `tests/`. Lê o site de autoria, sem os rascunhos, e confere até quatro páginas ao mesmo tempo nas verificações que passam por todas elas (`PARALLEL=1 node browser.mjs`, uma de cada vez). Leva alguns minutos e grava capturas de tela em `tests/output/`, para olhar.
@@ -346,8 +348,10 @@ O passo a passo, do rascunho ao capítulo publicado, está no Apêndice B, [Um c
 O passo a passo, com o esqueleto de um applet, está no Apêndice C, [Um applet novo](autoria-de-applets.qmd#applet-novo); o que o applet deve garantir, a ficha de aceitação e como reescrever um applet GeoGebra, em `_interno/diretrizes/diretrizes-tecnicas.md`, §4. O caminho do arquivo acompanha o do capítulo:
 
 1. **No rascunho.** O applet nasce em `applets/rascunhos/<nome>.js` (fora do git), com o nome em inglês e minúsculas, separado por hífens, e com os `import` subindo dois níveis (`'../../src/math/format.js'`); o capítulo o chama de `name="rascunhos/<nome>"`. Teste com `quarto preview --profile autoria,rascunhos`; com `show="fields"` (ou `"tapMove"`) no bloco, a página mostra a alternativa ao arraste sem mexer nas preferências do leitor.
-2. **Em teste.** O applet vai para `applets/<nome>.js`, com os `import` em `'../src/…'`, e ganha a sua ficha no [catálogo](indice-applets.qmd#catalogo) (`tests/unit/catalog.test.mjs` confere); depois, `quarto render --profile autoria --to html`, `node tests/check-site.mjs --autoria` e, em `tests/`, `node browser.mjs`, e a ficha de aceitação (`_interno/diretrizes/diretrizes-tecnicas.md`, §4.6).
+2. **Em teste.** O applet vai para `applets/<nome>.js` (a pasta dos didáticos), com os `import` em `'../src/…'`, e ganha a sua ficha no [catálogo](indice-applets.qmd#catalogo) (`tests/unit/catalog.test.mjs` confere); depois, `quarto render --profile autoria --to html`, `node tests/check-site.mjs --autoria` e, em `tests/`, `node browser.mjs`, e a ficha de aceitação (`_interno/diretrizes/diretrizes-tecnicas.md`, §4.6).
 3. **No capítulo**, com a instrução num parágrafo antes, como no Apêndice B, [Um applet no capítulo](autoria-de-capitulos.qmd#applet-no-capitulo).
+
+Um applet que não é para o estudante, uma demonstração de um recurso ou uma ferramenta de teste, segue o passo 1 e, no lugar do passo 2, vai para `applets/autoria/<nome>.js`, com os mesmos `import` do rascunho (`'../../src/…'`) e com a sua ficha no catálogo. A página que o usa fica em `modelos/` ou em `apendice/`, com `name="autoria/<nome>"`; um capítulo não o usa, e o verificador acusa. Se um dia um capítulo precisar dele, o applet passa para `applets/`.
 
 ### Um applet com várias partes
 
@@ -426,8 +430,8 @@ Um exemplo com figura é um applet inteiro num bloco de código com as classes `
 - **O site de autoria é o mesmo livro.** `_quarto-autoria.yml` só acrescenta partes, os apêndices, uma folha de estilo (`styles/autoria.scss`, a do Índice dos applets e da tabela das cores) e a pasta `docs-autoria/`; tema, filtros e macros vêm de `_quarto.yml`, sem cópia, e o que os testes conferem nele é o que o estudante recebe. Por isso, um rótulo (`#def-…`, `#exr-…`) vale para o site inteiro: os dos modelos começam por `modelo-`, e os de um capítulo, nunca.
 - **Os rascunhos ficam fora do git**, e a lista deles também (`_quarto-rascunhos.yml`): um capítulo listado em `_quarto-autoria.yml` que não existisse pararia o render no GitHub. No menu, o Quarto põe a parte Rascunhos antes das outras partes do site de autoria.
 - **Uma pasta nova de páginas** precisa de um `_metadata.yml` com o caminho do KaTeX (`../vendor/katex/`), como `capitulos/` e `modelos/`: o de `_quarto.yml` é relativo à página.
-- **Nome do applet = nome do arquivo.** Código que dois applets usam não fica em `applets/`: vai para `src/` (um elemento novo, em `src/elements/`, só se dois applets precisarem dele e ele significar uma ideia só).
-- **Os arquivos de `resources`.** O Quarto copia para `docs/` o que `resources` lista, sem acusar o que falta; sem `math/macros.json` ou sem o JSXGraph, nenhum applet aparece. A verificação confere que chegaram. Os padrões começam com `/`: sem a barra, `docs/` iria parar dentro de `docs-autoria/`. O `/applets/*.js` não entra em subpastas: os applets dos rascunhos vão ao site de autoria pelo `resources` de `_quarto-autoria.yml`.
+- **Nome do applet = nome do arquivo.** O nome não se repete entre `applets/` e `applets/autoria/`: a ficha do catálogo (`applet-<nome>`) não distinguiria. Código que dois applets usam não fica em `applets/`: vai para `src/` (um elemento novo, em `src/elements/`, só se dois applets precisarem dele e ele significar uma ideia só).
+- **Os arquivos de `resources`.** O Quarto copia para `docs/` o que `resources` lista, sem acusar o que falta; sem `math/macros.json` ou sem o JSXGraph, nenhum applet aparece. A verificação confere que chegaram. Os padrões começam com `/`: sem a barra, `docs/` iria parar dentro de `docs-autoria/`. O `/applets/*.js` não entra em subpastas, e é isso que mantém só os didáticos no site público: os applets de `applets/autoria/` e os dos rascunhos vão ao site de autoria pelo `resources` de `_quarto-autoria.yml`.
 - **Nomes lidos diferentes.** Dois quadros com o mesmo nome na mesma página confundem quem navega pelo leitor de tela (o axe acusa).
 - **Cores e medidas lidas na montagem.** `src/applet/theme.js` lê as variáveis CSS quando o applet é montado; uma preferência do painel que as muda remonta os applets.
 - **Toque.** No quadro, o dedo fora dos pontos rola a página, e sobre um ponto o arrasta (`src/applet/board.js`): um applet que crie o quadro sem `addBoard` perde esse cuidado.

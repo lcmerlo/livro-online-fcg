@@ -44,7 +44,7 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
 :   A área em que o JSXGraph desenha (`board`), criada com [`addBoard`](#addboard). Ex.: `plane`, `circle`, `graph`.
 
 [applet]{#applet}
-:   Um arquivo de `applets/`, que põe quadros, controles e expressões numa página. Os que existem estão no [catálogo](#catalogo). Ex.: `medians`, `sine-cosine`.
+:   Um arquivo de `applets/` (didático) ou de `applets/autoria/` (demonstração ou ferramenta), que põe quadros, controles e expressões numa página. Os que existem estão no [catálogo](#catalogo). Ex.: `medians`, `sine-cosine`.
 
 ## Elementos {#elementos}
 

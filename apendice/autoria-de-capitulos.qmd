@@ -24,7 +24,7 @@ Identificador
 :   Uma palavra com `#` entre as chaves, como `#def-norma`: dá ao bloco um nome único na página, para o livro numerá-lo e para o texto citá-lo (`@def-norma`). O começo do nome (`def-`, `exr-`, `fig-`) diz o tipo; o resto é livre, em português, sem acento nem espaço.
 
 Atributo
-:   Um par `nome="valor"` entre as chaves, como `title="Erro comum"` ou `name="scalar-multiple"`: uma opção do bloco. No JSXGraph, a palavra tem o mesmo espírito: as opções de um elemento.
+:   Um par `nome="valor"` entre as chaves, como `title="Erro comum"` ou `name="autoria/scalar-multiple"`: uma opção do bloco. No JSXGraph, a palavra tem o mesmo espírito: as opções de um elemento.
 
 Trecho em linha
 :   `[texto]{…}`: o mesmo que um bloco, dentro de uma frase. `[$\vec{u}$]{.mark-given}` marca uma palavra; `[answer]{.live}` põe na frase uma expressão escrita pelo applet; `[]{.board name="..."}`, sem texto, marca o lugar de um quadro. O Quarto o chama de *span*.
@@ -52,7 +52,8 @@ Macro
 | `_quarto.yml` | a lista dos capítulos publicados, na ordem do livro, em `chapters`; um capítulo entra no sumário do site público quando é listado aí |
 | `math/macros.json` | as macros, como `\vet` e `\norm`; uma mudança aqui vale para o livro inteiro: o texto, as prévias e os applets |
 | `assets/img/` | as imagens |
-| `applets/` | um arquivo por applet, com o nome usado no capítulo; as primeiras linhas dizem as partes dele (os quadros e as expressões), com os nomes que o capítulo usa |
+| `applets/` | os applets didáticos, um arquivo por applet, com o nome usado no capítulo; as primeiras linhas dizem as partes dele (os quadros e as expressões), com os nomes que o capítulo usa |
+| `applets/autoria/` | as demonstrações e as ferramentas, só para os modelos e os apêndices; um capítulo não os usa |
 | `src/`, `filters/`, `styles/`, `tools/`, `vendor/` | código: não é preciso abri-los para escrever |
 
 ## Um capítulo novo {#capitulo-novo}
@@ -444,7 +445,7 @@ Os dois-pontos: o bloco de fora tem mais `:` que os de dentro, para ficar claro 
 ### As partes e as opções {#partes}
 
 `::: {.applet name="..." spoken="..."}`
-:   O bloco. `name` é o nome do arquivo em `applets/`, sem o `.js`. `spoken` é o nome que o leitor de tela diz, e todo applet precisa de um; no código do applet, a mesma ideia tem o mesmo nome, `spoken`. Aceita também `controls="none"`, sem controles (os botões de reiniciar e de acessibilidade continuam acima de cada quadro), `.column-page-right`, mais largo que o texto, até o fim da coluna da direita, e um identificador, `#nome`, para uma expressão de fora apontar para ele.
+:   O bloco. `name` é o caminho do arquivo dentro de `applets/`, sem o `.js`: `nome` para um applet de `applets/`, os didáticos, os únicos que um capítulo usa, e `autoria/nome` para um de `applets/autoria/`, que só os modelos e os apêndices usam (enquanto não houver applet didático, os exemplos deste apêndice usam os de autoria, e o verificador acusa um applet de autoria num capítulo). `spoken` é o nome que o leitor de tela diz, e todo applet precisa de um; no código do applet, a mesma ideia tem o mesmo nome, `spoken`. Aceita também `controls="none"`, sem controles (os botões de reiniciar e de acessibilidade continuam acima de cada quadro), `.column-page-right`, mais largo que o texto, até o fim da coluna da direita, e um identificador, `#nome`, para uma expressão de fora apontar para ele.
 
 `[]{.board name="..."}`
 :   Um quadro. `name` é um dos nomes de quadro que o applet declara nas primeiras linhas do arquivo; só os quadros escritos são desenhados. Aceita `spoken` (padrão: o que o applet dá ao quadro), `width` (padrão: a largura da coluna; como `20rem`), `ratio` (padrão: o formato do applet; como `3 / 1`, que solta as escalas dos eixos) e as classes `.center`, `.float-right` e `.float-left`. Cada quadro tem um nome lido diferente dos outros quadros da página.
@@ -508,7 +509,7 @@ Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile auto
 | Mensagem | O que quer dizer e o que fazer |
 |----|------|
 | `applet "…" sem spoken` | falta o nome lido: acrescente `spoken="..."` ao bloco do applet |
-| `applet sem arquivo: applets/….js` | o `name` não corresponde a nenhum arquivo de `applets/`: confira a grafia |
+| `applet sem arquivo: applets/….js` | o `name` não corresponde a nenhum arquivo de `applets/`: confira a grafia e a pasta (`autoria/nome`, para um de `applets/autoria/`) |
 | `label= foi trocado por spoken=, e não é lido` | troque `label=` por `spoken=` |
 | `reset= não existe mais` | apague o `reset=`: o botão de reiniciar já fica acima de cada quadro |
 | `\note{2} sem o comentário 2 na lista`, `comentário 2 sem parte marcada` | numa fórmula comentada, as marcas e a lista não batem: cada `\note{n}` precisa do comentário n, e cada comentário, da sua marca |
@@ -532,7 +533,9 @@ Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile auto
 | `link para uma página que não existe`, `link para uma âncora que não existe` | o endereço ou o `#nome` da seção mudou, ou tem um erro de digitação |
 | `link para um arquivo-fonte, que o Quarto copiou em vez de gerar a página` | o link aponta para uma página que não está na lista do livro, como uma do site de autoria num texto do site público: o Quarto não a gera e publica o arquivo `.qmd` no lugar dela. Tire o link (o site de autoria não é publicado) ou ponha a página na lista, em `_quarto.yml` |
 | `página do site de autoria que não foi gerada` | só com `--autoria`: um arquivo de `modelos/`, `apendice/` ou `em-teste/` que não está em `_quarto-autoria.yml` (ou um rascunho fora de `_quarto-rascunhos.yml`, como aviso), ou um site gerado antes do arquivo existir. Ponha o arquivo na lista que a mensagem diz e gere o site de novo |
-| `applet de rascunho fora dos rascunhos` | uma página fora de `rascunhos/` usa um applet de `applets/rascunhos/`: passe o applet para `applets/`, com os `import` em `../src/`, e a ficha dele para o [catálogo](indice-applets.qmd#catalogo) |
+| `applet de rascunho fora dos rascunhos` | uma página fora de `rascunhos/` usa um applet de `applets/rascunhos/`: passe o applet para `applets/` (didático, com os `import` em `../src/`) ou para `applets/autoria/` (demonstração ou ferramenta, com os `import` como estão), e a ficha dele para o [catálogo](indice-applets.qmd#catalogo) |
+| `applet de autoria fora dos modelos e dos apêndices` | uma página de `capitulos/`, de `em-teste/` ou do livro usa um applet de `applets/autoria/`: num capítulo, só valem os de `applets/`. Escolha um applet didático do [catálogo](indice-applets.qmd#catalogo) ou passe o applet para `applets/`, com os `import` em `../src/` e a ficha na seção "Didáticos" |
+| `applet de autoria ou de rascunho no site público` | só sem `--autoria`: `docs/` tem um arquivo de uma subpasta de `applets/`. O site público leva só os de `applets/`: confira o `resources` de `_quarto.yml` e rode `quarto render --to html` de novo |
 | `id repetido` | dois blocos ou seções com o mesmo nome na página, como `#def-norma` duas vezes: troque um deles |
 | `salto de título` | um nível pulado, como `####` logo depois de `##` |
 | `que saiu com a questão E15`, `que saiu em 2026-11-25`, `um aviso do Quarto, que saiu` | um bloco que não existe mais: `.resolution` ou `.answer`, que deixariam a solução à vista, `.checkpoint`, `#exrr-…`, `.prerequisites`, `.interaction`, `.pitfall` ou um aviso do Quarto (`.callout-note` e os outros); a mensagem diz a forma nova |

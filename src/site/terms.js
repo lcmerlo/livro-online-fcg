@@ -10,6 +10,8 @@
 //   - No código de um exemplo (um bloco ```{.js .example}), a primeira vez que aparece
 //     um comando do índice vira um link para ele.
 
+import { keepReachable } from './scrollers.js';
+
 const indexPage = 'indice-applets.html';
 
 // ---- Abrir e fechar ----
@@ -33,6 +35,11 @@ function setOpen(button, open) {
   }
 }
 
+// Um diagrama largo rola para o lado e precisa estar ao alcance do Tab (src/site/scrollers.js).
+// A largura dele muda ao abrir e ao fechar o termo, e com a coluna: a cada mudança, ele é
+// conferido de novo.
+const widthWatcher = new ResizeObserver((entries) => entries.forEach(({ target }) => keepReachable(target)));
+
 function addToggles() {
   for (const list of document.querySelectorAll('.term-index main section > dl')) {
     for (const term of list.querySelectorAll(':scope > dt')) {
@@ -41,7 +48,10 @@ function addToggles() {
       button.className = 'term-toggle';
       button.append(...term.childNodes);
       term.append(button);
-      for (const panel of panelsOf(term)) panel.addEventListener('beforematch', () => setOpen(button, true));
+      for (const panel of panelsOf(term)) {
+        panel.addEventListener('beforematch', () => setOpen(button, true));
+        panel.querySelectorAll('pre').forEach((pre) => widthWatcher.observe(pre));
+      }
       // O termo muda de linha ao abrir e ao fechar; a página rola o mesmo tanto, para
       // ele continuar sob o mouse, e outro clique o desfazer.
       button.addEventListener('click', () => {

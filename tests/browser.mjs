@@ -512,12 +512,17 @@ await check('Índice dos applets: um termo abre e fecha, sozinho na linha; um li
   await panel.locator('a[href$="#elemento-point"]').click();
   await page.waitForTimeout(300);
   assert((await toggle('elemento-point').getAttribute('aria-expanded')) === 'true', 'o link não abriu o termo point');
-  // Nenhum nome quebra de linha nem passa da coluna, também a 320 px.
+  // Nenhum nome quebra de linha nem passa da coluna, também a 320 px; com tudo aberto, um
+  // diagrama que rola para o lado fica ao alcance do Tab.
+  await openTerms(page);
   for (const width of [1280, 800, 320]) {
     await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(150);
     const broken = await page.evaluate(() =>
       [...document.querySelectorAll('.term-toggle')].filter((button) => button.offsetHeight > 32 || button.scrollWidth > button.clientWidth + 1).map((button) => button.textContent));
     assert(broken.length === 0, `a ${width} px, nomes que não cabem: ${broken.join(', ')}`);
+    const unreachable = await page.evaluate(() => [...document.querySelectorAll('main dd pre')].filter((pre) => pre.scrollWidth > pre.clientWidth + 1 && pre.tabIndex !== 0).length);
+    assert(unreachable === 0, `a ${width} px, ${unreachable} diagramas rolam para o lado fora do alcance do Tab`);
   }
   assert(page.problems.length === 0, page.problems.join('\n'));
   await page.context().close();

@@ -20,7 +20,7 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 
 ## Antes de mudar
 
-- **Conteúdo começa em `rascunhos/`.** Uma tarefa que gera ou modifica conteúdo (texto, figura, applet) é feita primeiro ali, inteira ou em parte, para o autor avaliar e ajustar; aprovada por ele, segue para `em-teste/`. Exceção: se o pedido é claro e a mudança é fácil de desfazer, ela pode ir direto ao lugar definitivo. Na dúvida, faça ao autor uma pergunta curta antes de começar.
+- **Primeiro o rascunho, sem commit.** Uma tarefa que gera ou modifica conteúdo ou código é feita primeiro em `rascunhos/` (o applet, em `applets/rascunhos/`), inteira ou em parte, para o autor avaliar e ajustar. O objetivo é não gastar commits e testes longos com algo que ainda pode mudar muito ou ser descartado: o caminho curto ou o longo (abaixo), com os commits e as verificações, só começa depois que o autor aprova o resultado, e a página aprovada segue para `em-teste/`. O código que não cabe num rascunho (`src/`, `styles/`, `filters/`) muda no lugar, também sem commit, para a prévia. Exceção: se o pedido é claro e a mudança é fácil de desfazer, ela pode ir direto pelo caminho curto. Na dúvida, faça ao autor uma pergunta curta antes de começar.
 - Leia o documento do assunto (mapa em `diretrizes-tecnicas.md`, §1.5).
 - Mudanças que tocam muitos arquivos, ou que decidem algo novo, começam por diagnóstico e plano curto.
 - Ao propor uma decisão técnica, diga em linguagem simples o problema, as opções, a recomendação, o que muda para o estudante, o custo de manutenção e como desfazer.

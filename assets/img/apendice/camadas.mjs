@@ -15,7 +15,7 @@ const nodes = [
   ['geracao', 'Geração', 'tools/*.ts', 640, 45, 150],
   ['partida', 'Partida', 'src/applet/runtime.js', 380, 135, 200],
   ['applet', 'Applet', 'src/applet/applet.js', 200, 235, 180],
-  ['conteudo', 'Conteúdo', 'applets/*.js', 595, 235, 150],
+  ['conteudo', 'Conteúdo', 'applets/**/*.js', 595, 235, 150],
   ['alternativas', 'Alternativas', 'access.js', 128, 345, 130],
   ['estado', 'Estado e controles', 'state.js, controls.js', 315, 345, 192],
   ['quadro', 'Quadro', 'board.js', 470, 345, 110],

@@ -8,7 +8,7 @@
 // outros, com o sinal de aproximação (pedido de 2026-11-12: nos gráficos de funções
 // trigonométricas, a malha ganha os múltiplos de π).
 
-import { tex, text } from '../src/math/format.js';
+import { tex, text } from '../../src/math/format.js';
 
 const tau = 2 * Math.PI;
 

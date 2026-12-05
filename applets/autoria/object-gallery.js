@@ -1,7 +1,7 @@
 // Um board pequeno para cada objeto do livro (modelos/elementos.qmd). A página
 // escolhe quais mostrar; cada parte é opcional.
 
-import { tex } from '../src/math/format.js';
+import { tex } from '../../src/math/format.js';
 
 const region = [-1, 4, 5, -1];
 const small = { region, axis: true, grid: true };

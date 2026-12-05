@@ -6,7 +6,7 @@ Nos trechos, os pontos que se movem ($A$, $B$, $C$, $V$ e, na tangente, $P$) sã
 
 ## Pontos e linhas
 
-::::: {.applet .column-page-right name="native-gallery" spoken="Pontos e linhas do JSXGraph" cols="2"}
+::::: {.applet .column-page-right name="autoria/native-gallery" spoken="Pontos e linhas do JSXGraph" cols="2"}
 
 :::: {}
 ### `point` {.unnumbered .unlisted}
@@ -158,7 +158,7 @@ board.create('circumcircle', [A, B, C], {
 
 ## Regiões e ângulos
 
-::::: {.applet .column-page-right name="native-gallery" spoken="Regiões e ângulos do JSXGraph" cols="2"}
+::::: {.applet .column-page-right name="autoria/native-gallery" spoken="Regiões e ângulos do JSXGraph" cols="2"}
 
 :::: {}
 ### `polygon` {.unnumbered .unlisted}
@@ -196,7 +196,7 @@ board.create('angle', [A, V, B], {
 
 Nos três primeiros quadros, `f` é a função `(x) => 2 + Math.sin(x)`.
 
-::::: {.applet .column-page-right name="native-gallery" spoken="Curvas e textos do JSXGraph" cols="2"}
+::::: {.applet .column-page-right name="autoria/native-gallery" spoken="Curvas e textos do JSXGraph" cols="2"}
 
 :::: {}
 ### `functiongraph` {.unnumbered .unlisted}

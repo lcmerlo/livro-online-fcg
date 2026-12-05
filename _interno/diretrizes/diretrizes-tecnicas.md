@@ -165,7 +165,7 @@ Todos os applets do livro são applets JSXGraph próprios, escritos neste projet
 2. **Especificação curta.** Objetos, o que se move, o que se calcula, os casos especiais e o que o applet mostra em cada um, a descrição e a pergunta associada.
 3. **O que já existe.** Se o JSX-quarto já tem um applet migrado do mesmo material, parta da ideia e da estrutura dele, adaptadas ao livro (§4.7). O original `.ggb` serve para conferir objetos, valores iniciais e casos especiais.
 4. **Escrever e testar** o applet (§4.5) num rascunho: o texto em `rascunhos/` e o applet em `applets/rascunhos/`, vistos com `quarto preview --profile autoria,rascunhos`.
-5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/`, com a ficha dele no catálogo (Apêndice G).
+5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/` (um applet de capítulo é didático), com a ficha dele no catálogo (Apêndice G).
 6. **Pôr no capítulo** o bloco `::: {.applet name="…" spoken="…"}` (Apêndice B, "Um applet no capítulo"), com a instrução e a pergunta escritas para o applet novo. É texto didático: o autor aprova.
 7. **Atualizar** `pendencias.md` (o applet sai da lista) e o que mais a troca afetar (§2.3).
 
@@ -195,6 +195,7 @@ As garantias marcadas como fundamentais vêm da lista do §1.3; as outras são p
 Regras provisórias (§1.2). Desde a fase 5 da migração, um applet é escrito com o que o sistema do livro (`src/applet/`, `src/elements/`, vindo do `livro-base`) dá pronto; as funções e os elementos novos, um por um, estão no Apêndice G ("Índice dos applets"), e os passos, no Apêndice C, "Um applet novo", e no Apêndice A, "Receitas".
 
 - **Um arquivo por applet**, registrado pelo nome do arquivo, que é o nome usado no capítulo.
+- **Uma pasta para cada tipo de applet:** `applets/`, os didáticos, para o estudante, e os únicos que vão ao site publicado; `applets/autoria/`, as demonstrações e as ferramentas, só no site de autoria, e um capítulo não as usa; `applets/rascunhos/`, os que estão em andamento, fora do git. O motivo: o estudante baixa só o que as páginas dele usam, e a pasta diz, sem abrir o arquivo, para quem o applet foi escrito. O nome do arquivo não se repete entre as pastas, e todo applet de `applets/` e de `applets/autoria/` tem a sua ficha no catálogo (Apêndice G).
 - **Janela pela matemática.** O quadro mostra uma região do plano dada por números simples, e a mesma região em qualquer largura; nada é posicionado em pixels de tela. Afastamentos pequenos a partir de um objeto, como o nome ao lado do ponto, são aceitos.
 - **Só a figura tem fundo e borda.** Expressões, controles, a descrição e os botões de reiniciar e de acessibilidade ficam no fundo da página e se leem como parte do texto.
 - **O plano fica parado.** Ele não se desloca nem muda de escala (mouse, dedos, teclado), porque a região mostrada faz parte da matemática. No toque, o dedo fora dos pontos rola a página, como no resto do livro, e sobre um ponto o arrasta; quando dois pontos estão ao alcance do mesmo toque, vence o mais próximo; o ponto arrastado não sai da região mostrada. Todo quadro é criado pelo código comum que garante isso.

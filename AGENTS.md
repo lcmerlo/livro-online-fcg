@@ -34,7 +34,7 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 1. Corrigir erros reais.
 2. Manter a legibilidade do livro e do código.
 3. Evitar dependências desnecessárias.
-4. Manter os applets em `applets/` (um arquivo por applet) e o texto nos capítulos.
+4. Manter os applets em `applets/` e nas subpastas dela (um arquivo por applet) e o texto nos capítulos.
 5. Preservar a publicação no GitHub Pages.
 
 ## O que se pode mudar
@@ -53,7 +53,7 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 
 - Os applets são JSXGraph. Os applets GeoGebra são inspiração, não modelo: reescreva-os do zero em JSXGraph nativo, sem rastros do GeoGebra (nomes, ids, textos, cores, pixels, ordem de construção, funções de conversão).
 - Expressões do GeoGebra usadas pelo autor num pedido são lidas pela intenção e escritas em JSXGraph. Imite o GeoGebra só se o autor pedir explicitamente.
-- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (Apêndice B, "Um applet no capítulo"). Ele nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice G, conferido por `tests/unit/catalog.test.mjs`).
+- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (Apêndice B, "Um applet no capítulo"). Três pastas, uma para cada tipo: `applets/`, os didáticos, para o estudante, e os únicos no site publicado; `applets/autoria/`, as demonstrações e as ferramentas, só no site de autoria (o `name` leva a pasta: `autoria/nome`), e um capítulo não as usa (o verificador acusa); `applets/rascunhos/`, os em andamento, fora do git. Um applet nasce num rascunho e passa a `applets/` ou a `applets/autoria/`, com a ficha dele no catálogo (Apêndice G, conferido por `tests/unit/catalog.test.mjs`); o nome do arquivo não se repete entre as pastas.
 - **Nomes novos seguem `_interno/glossario.md`:** função com verbo, `add…` quando põe uma parte na página e `make…` quando constrói sem pôr (`addBoard`, `makeState`); objeto ou valor com substantivo. `create`, `use`, `set`/`get` e `describe` já têm dono no JSXGraph, no React e nos testes. Antes de dar um nome, procure a ideia no glossário; depois, registre o nome lá.
 - Garantias e ficha de aceitação: `diretrizes-tecnicas.md`, §4.
 

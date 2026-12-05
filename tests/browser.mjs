@@ -1257,7 +1257,7 @@ const freeVector = (page) =>
     const box = board.containerObj.getBoundingClientRect();
     const middle = (i) => (origin.coords.scrCoords[i] + tip.coords.scrCoords[i]) / 2;
     return { origin: [origin.X(), origin.Y()], tip: [tip.X(), tip.Y()], direction: [tip.X() - origin.X(), tip.Y() - origin.Y()], left: box.left + middle(1), top: box.top + middle(2), xMin: board.getBoundingBox()[0] };
-  }, applet('drag-figures'));
+  }, applet('autoria/drag-figures'));
 
 const dragBy = async (page, from, dx, dy, steps = 8) => {
   await page.mouse.move(from.left, from.top);
@@ -1274,8 +1274,8 @@ const dragBy = async (page, from, dx, dy, steps = 8) => {
 
 await check('figura inteira: arrastar pela seta muda o vetor de lugar sem mudá-lo; contra a borda, ele para inteiro', async () => {
   const page = await open('modelos/interacao.html');
-  await appletReady(page, applet('drag-figures'));
-  await page.locator(`${applet('drag-figures')} .board`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await appletReady(page, applet('autoria/drag-figures'));
+  await page.locator(`${applet('autoria/drag-figures')} .board`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(200);
   const before = await freeVector(page);
   await dragBy(page, before, 70, -30);
@@ -1294,7 +1294,7 @@ await check('figura inteira: arrastar pela seta muda o vetor de lugar sem mudá-
     const board = window.bookApplets.get(document.querySelector(selector)).boards[0];
     const box = board.containerObj.getBoundingClientRect();
     return { left: box.left + board.handles[1].coords.scrCoords[1], top: box.top + board.handles[1].coords.scrCoords[2] };
-  }, applet('drag-figures'));
+  }, applet('autoria/drag-figures'));
   await dragBy(page, byTip, 30, 30);
   const reshaped = await freeVector(page);
   assert(!near(reshaped.direction[0], before.direction[0], 0.2) || !near(reshaped.direction[1], before.direction[1], 0.2), 'arrastar pela ponta não mudou o vetor');
@@ -1305,15 +1305,15 @@ await check('figura inteira: arrastar pela seta muda o vetor de lugar sem mudá-
 
 await check('figura inteira: o teclado chega à figura e a move; o triângulo se arrasta pelo meio; Reiniciar volta tudo', async () => {
   const page = await open('modelos/interacao.html');
-  await appletReady(page, applet('drag-figures'));
-  await page.locator(`${applet('drag-figures')} .board`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await appletReady(page, applet('autoria/drag-figures'));
+  await page.locator(`${applet('autoria/drag-figures')} .board`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(200);
   const focused = await page.evaluate((selector) => {
     const board = window.bookApplets.get(document.querySelector(selector)).boards[0];
     const arrow = board.objectsList.find((object) => object.elType === 'arrow' && object.evalVisProp('fixed') === false);
     arrow.rendNode.focus();
     return { label: arrow.rendNode.getAttribute('aria-label'), hasFocus: document.activeElement === arrow.rendNode };
-  }, applet('drag-figures'));
+  }, applet('autoria/drag-figures'));
   assert(focused.hasFocus, 'a seta não recebe o foco do teclado');
   assert(focused.label.startsWith('vetor u.'), `nome lido: ${focused.label}`);
   const before = await freeVector(page);
@@ -1334,7 +1334,7 @@ await check('figura inteira: o teclado chega à figura e a move; o triângulo se
         left: box.left + screen.reduce((sum, p) => sum + p[1], 0) / 3,
         top: box.top + screen.reduce((sum, p) => sum + p[2], 0) / 3,
       };
-    }, applet('drag-figures'));
+    }, applet('autoria/drag-figures'));
   const t0 = await triangle();
   await dragBy(page, t0, 50, 15);
   const t1 = await triangle();
@@ -1342,7 +1342,7 @@ await check('figura inteira: o teclado chega à figura e a move; o triângulo se
   assert(shifts[0][0] > 0.5, `o triângulo não se moveu: ${JSON.stringify(shifts[0])}`);
   assert(shifts.every((shift) => near(shift[0], shifts[0][0], 1e-6) && near(shift[1], shifts[0][1], 1e-6)), 'os vértices não se moveram juntos');
 
-  await page.locator(`${applet('drag-figures')} .board-tools .applet-reset`).first().click();
+  await page.locator(`${applet('autoria/drag-figures')} .board-tools .applet-reset`).first().click();
   await page.waitForTimeout(150);
   const reset = await freeVector(page);
   assert(near(reset.origin[0], 0) && near(reset.origin[1], 0.5) && near((await triangle()).points[0][0], 0.5), 'Reiniciar não devolveu as figuras ao início');
@@ -1351,7 +1351,7 @@ await check('figura inteira: o teclado chega à figura e a move; o triângulo se
 
 await check('animação: enquanto ela roda, os números têm largura fixa e mudam poucas vezes; parada, voltam ao normal', async () => {
   const page = await open('modelos/interacao.html');
-  const selector = applet('steady-numbers');
+  const selector = applet('autoria/steady-numbers');
   await appletReady(page, selector);
   const read = () =>
     page.evaluate((s) => {
@@ -1396,7 +1396,7 @@ await check('animação: enquanto ela roda, os números têm largura fixa e muda
 
 await check('arraste: enquanto o leitor mexe, a expressão acompanha sem empurrar a frase; parado, volta ao tamanho', async () => {
   const page = await open('modelos/interacao.html');
-  const selector = applet('steady-numbers');
+  const selector = applet('autoria/steady-numbers');
   await appletReady(page, selector);
   const read = () =>
     page.evaluate((s) => {
@@ -1440,7 +1440,7 @@ await check('arraste: enquanto o leitor mexe, a expressão acompanha sem empurra
 
 await check('valores exatos: raiz, fração ou inteiro quando as coordenadas permitem; decimal com ≈ quando não', async () => {
   const page = await open('modelos/interacao.html');
-  const selector = applet('exact-values');
+  const selector = applet('autoria/exact-values');
   await appletReady(page, selector);
   const at = (x, y) =>
     page.evaluate(async ([s, px, py]) => {
@@ -1483,7 +1483,7 @@ await check('valores exatos: raiz, fração ou inteiro quando as coordenadas per
 
 await check('expressões sem pular: a linha não muda de altura quando um número vira fração ou raiz', async () => {
   const page = await open('modelos/interacao.html');
-  const selector = applet('exact-values');
+  const selector = applet('autoria/exact-values');
   await appletReady(page, selector);
   // O parágrafo depois de [norm] e o depois do applet não podem subir e descer.
   const tops = (x, y) =>
@@ -1529,14 +1529,14 @@ await check('números: a malha dos décimos em fração, \\tfrac, e a·u com o v
 
   // A malha padrão: um ponto livre se prende aos décimos.
   const lab = await open('modelos/interacao.html');
-  await appletReady(lab, applet('drag-figures'));
+  await appletReady(lab, applet('autoria/drag-figures'));
   const c = await lab.evaluate(async (s) => {
     const board = window.bookApplets.get(document.querySelector(s)).boards[0];
     const handle = board.handles.find((h) => h.spokenName === 'C');
     handle.setPositionDirectly(1, [2.4321, 1.1789]);
     board.update();
     return [handle.X(), handle.Y()];
-  }, applet('drag-figures'));
+  }, applet('autoria/drag-figures'));
   assert(c.every((v) => near(v * 10, Math.round(v * 10), 1e-9)) && near(c[0], 2.4, 1e-9), `o ponto C ficou em (${c})`);
   await lab.context().close();
 });

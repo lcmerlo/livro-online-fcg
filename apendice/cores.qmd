@@ -15,7 +15,7 @@ O nome de cada coluna abre um menu para ordenar e filtrar as linhas:
 
 Os filtros de colunas diferentes valem juntos, e a ordem é a última escolhida. Com o alto contraste ligado no painel de acessibilidade, as figuras mostram os traços dessa opção, e os papéis do livro passam para as cores dela.
 
-::: {.applet .column-page-right name="color-samples" spoken="Tabela de todas as cores"}
+::: {.applet .column-page-right name="autoria/color-samples" spoken="Tabela de todas as cores"}
 ::: {#color-samples}
 :::
 :::

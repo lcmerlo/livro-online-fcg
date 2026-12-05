@@ -15,8 +15,8 @@
 // exatamente nulo. Para que se chegue a esses casos sem uma malha, a extremidade
 // arrastada se encaixa na outra extremidade (vetor nulo) e na direção de outro vetor.
 
-import { expr, tex, text } from '../src/math/format.js';
-import { add, coordsInBasis, det, dot, norm, scale } from '../src/math/vec.js';
+import { expr, tex, text } from '../../src/math/format.js';
+import { add, coordsInBasis, det, dot, norm, scale } from '../../src/math/vec.js';
 
 // Em px: é uma questão de pontaria, como a área de captura de um ponto. As setas do
 // teclado andam 10 px, e com 6 px uma delas sempre solta o encaixe.

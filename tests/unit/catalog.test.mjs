@@ -1,7 +1,8 @@
 // O catálogo dos applets (a última parte de apendice/indice-applets.qmd) contra o código e
-// as páginas: cada applet tem uma ficha, e os campos "Elementos" e "Páginas" dizem o que o
-// arquivo do applet cria e as páginas que o põem. Um applet novo, um elemento a mais ou uma
-// página nova com o applet fazem o teste falhar até a ficha ser atualizada.
+// as páginas: cada applet tem uma ficha, e os campos "Pasta", "Elementos" e "Páginas" dizem
+// onde está o arquivo do applet, o que ele cria e as páginas que o põem. Um applet novo, um
+// elemento a mais ou uma página nova com o applet fazem o teste falhar até a ficha ser
+// atualizada.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { posix } from 'node:path';
@@ -13,7 +14,15 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const list = (folder, ending) => (existsSync(new URL(folder, root)) ? readdirSync(new URL(folder, root)).filter((file) => file.endsWith(ending)).map((file) => `${folder}${file}`) : []);
 
 const catalogFile = 'apendice/indice-applets.qmd';
-const appletNames = list('applets/', '.js').map((file) => posix.basename(file, '.js'));
+// Os applets de applets/ (didáticos, os únicos do site publicado) e de applets/autoria/
+// (demonstrações e ferramentas). A ficha usa o nome do arquivo, sem a pasta: ele é único
+// entre as duas. A página escreve a pasta de autoria no name (name="autoria/nome"), e a
+// de applets/ não escreve nada (name="nome").
+const appletFolders = ['applets/', 'applets/autoria/'];
+const appletFiles = appletFolders.flatMap((folder) => list(folder, '.js').map((file) => ({ folder, name: posix.basename(file, '.js') })));
+const appletNames = appletFiles.map(({ name }) => name);
+const folderOf = new Map(appletFiles.map(({ folder, name }) => [name, folder]));
+const pageName = (name) => (folderOf.get(name) === 'applets/' ? name : `${posix.basename(folderOf.get(name))}/${name}`);
 // As páginas do livro e as do site de autoria que estão no git; os rascunhos (e os applets
 // deles, em applets/rascunhos/) ficam de fora: não precisam de ficha.
 const pages = ['index.qmd', 'acessibilidade.qmd', ...['capitulos/', 'em-teste/', 'modelos/', 'apendice/'].flatMap((folder) => list(folder, '.qmd'))];
@@ -45,7 +54,7 @@ const createdTypes = (source) => sorted([...source.matchAll(/\.create\(\s*'([a-z
 // e de blocos de código, também os recuados ou abertos logo depois do ":" de uma
 // lista de definições.
 function placements() {
-  const found = new Map(appletNames.map((name) => [name, new Set()]));
+  const found = new Map(appletNames.map((name) => [pageName(name), new Set()]));
   for (const page of pages) {
     let fence = null;
     for (const line of read(page).replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
@@ -71,8 +80,12 @@ const linkedPages = (text) => sorted([...text.matchAll(/\]\(([^)#\s]+)(#[^)]*)?\
 const catalog = readCatalog();
 const placed = placements();
 
+test('catálogo dos applets: o nome do arquivo é único entre applets/ e applets/autoria/', () => {
+  assert.deepEqual(appletNames.filter((name, i) => appletNames.indexOf(name) !== i), [], 'o mesmo nome nas duas pastas: a ficha e o id dela (applet-nome) não distinguem');
+});
+
 test('catálogo dos applets: cada applet tem uma ficha, e cada ficha, um applet', () => {
-  assert.deepEqual(sorted(catalog.keys()), sorted(appletNames), `as fichas de ${catalogFile} e os arquivos de applets/ não batem`);
+  assert.deepEqual(sorted(catalog.keys()), sorted(appletNames), `as fichas de ${catalogFile} e os arquivos de applets/ e applets/autoria/ não batem`);
 });
 
 // As galerias criam todos os elementos: a ficha diz isso, sem a lista.
@@ -82,17 +95,21 @@ for (const name of appletNames) {
   const fields = catalog.get(name);
   if (!fields) continue;
 
+  test(`catálogo dos applets, ${name}: "Pasta" diz onde está o arquivo`, () => {
+    assert.deepEqual(ticked(fields['Pasta'] ?? ''), [folderOf.get(name)]);
+  });
+
   test(`catálogo dos applets, ${name}: "Partes" diz o que o capítulo pode pôr`, () => {
     assert.ok(fields['Partes'], 'a ficha não tem o campo "Partes"');
   });
 
   if (!galleries.includes(name)) {
     test(`catálogo dos applets, ${name}: "Elementos" diz o que o applet cria`, () => {
-      assert.deepEqual(sorted(ticked(fields['Elementos'] ?? '')), createdTypes(read(`applets/${name}.js`)));
+      assert.deepEqual(sorted(ticked(fields['Elementos'] ?? '')), createdTypes(read(`${folderOf.get(name)}${name}.js`)));
     });
   }
 
   test(`catálogo dos applets, ${name}: "Páginas" diz as páginas que o põem`, () => {
-    assert.deepEqual(linkedPages(fields['Páginas'] ?? ''), sorted(placed.get(name)));
+    assert.deepEqual(linkedPages(fields['Páginas'] ?? ''), sorted(placed.get(pageName(name))));
   });
 }

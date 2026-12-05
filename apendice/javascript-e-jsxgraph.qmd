@@ -132,7 +132,7 @@ Onde o JSXGraph espera um número, ele aceita também uma função que dá o nú
 
 **Os simétricos de $A$.** Arraste o ponto $A$.
 
-::: {.applet name="function-parents" spoken="Um número ou uma função nos pais de um ponto"}
+::: {.applet name="autoria/function-parents" spoken="Um número ou uma função nos pais de um ponto"}
 :::
 
 Por que só um dos outros dois pontos se move? $P$ e $Q$ nascem no mesmo lugar, o simétrico de $A$ em relação à origem; muda só a escrita:
@@ -372,7 +372,7 @@ As três medianas de um triângulo se encontram num ponto, o baricentro $G$. O a
 
 **As medianas.** Arraste os vértices do triângulo.
 
-::: {.applet name="medians" spoken="As medianas de um triângulo"}
+::: {.applet name="autoria/medians" spoken="As medianas de um triângulo"}
 []{.board name="plane"}
 
 [ratio]{.live}
@@ -380,7 +380,7 @@ As três medianas de um triângulo se encontram num ponto, o baricentro $G$. O a
 
 O que muda, e o que continua igual?
 
-São seis passos, e a cada um já se vê o resultado. O applet pronto está em `applets/medians.js`. Para escrevê-lo você mesmo, trabalhe num rascunho, que pode ficar pela metade sem atrapalhar nada.
+São seis passos, e a cada um já se vê o resultado. O applet pronto está em `applets/autoria/medians.js`. Para escrevê-lo você mesmo, trabalhe num rascunho, que pode ficar pela metade sem atrapalhar nada.
 
 ### 1. Os arquivos {.unnumbered .unlisted}
 
@@ -590,7 +590,7 @@ Um erro no código faz a página escrever "Não foi possível carregar este appl
 | `Can't create line with parent types ...` | os pais não servem para o elemento; a mensagem traz os que servem | confira os pais do elemento no [índice](indice-applets.qmd#elementos) |
 | `Unknown element type given: segmento` | não há um elemento com esse nome | confira o nome, em inglês, em [Elementos](indice-applets.qmd#elementos) |
 | `does not provide an export named 'escala'` | o módulo do `import` não tem essa função | confira o nome em [Funções](indice-applets.qmd#funcoes) |
-| `Failed to fetch dynamically imported module` | o arquivo do applet ou um `import` dele não foi encontrado | confira o `name` do bloco e o caminho: `../../src/` num rascunho, `../src/` em `applets/` |
+| `Failed to fetch dynamically imported module` | o arquivo do applet ou um `import` dele não foi encontrado | confira o `name` do bloco e o caminho: `../../src/` num rascunho ou em `applets/autoria/`, `../src/` em `applets/` |
 
 Outros erros não dão mensagem: a figura aparece, mas errada.
 

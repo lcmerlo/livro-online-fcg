@@ -4,8 +4,8 @@
 // desmarcada, mostram o que aconteceria sem esse cuidado.
 // Partes: plane, os controles e as expressões point e distance.
 
-import { tex, text } from '../src/math/format.js';
-import { norm } from '../src/math/vec.js';
+import { tex, text } from '../../src/math/format.js';
+import { norm } from '../../src/math/vec.js';
 
 const tau = 2 * Math.PI;
 

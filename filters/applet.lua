@@ -1,5 +1,5 @@
 -- Applets num capítulo: uma sintaxe só, do caso mais simples ao mais rico.
---   ::: {.applet name="scalar-multiple" spoken="Múltiplo de um vetor"}
+--   ::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
 --   :::
 -- As partes são opcionais e ficam onde o texto quiser:
 --   []{.board name="vectors" spoken="Os vetores"}  a área do desenho

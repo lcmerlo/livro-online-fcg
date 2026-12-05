@@ -12,7 +12,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const list = (folder, ending) => (existsSync(new URL(folder, root)) ? readdirSync(new URL(folder, root)).filter((file) => file.endsWith(ending)).map((file) => `${folder}${file}`) : []);
 
 const elementFiles = list('src/elements/', '.js');
-const appletFiles = list('applets/', '.js');
+const appletFiles = [...list('applets/', '.js'), ...list('applets/autoria/', '.js')];
 const codeFiles = [...list('src/applet/', '.js'), ...list('src/site/', '.js'), ...list('src/math/', '.js'), ...elementFiles, ...appletFiles];
 // Sem os rascunhos, fora do git: as regras valem neles como orientação.
 const textFiles = ['apendice/', 'modelos/', 'em-teste/', 'capitulos/'].flatMap((folder) => list(folder, '.qmd'));

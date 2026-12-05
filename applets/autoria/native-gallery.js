@@ -6,8 +6,8 @@
 // não existem, mas não a bissetriz, o círculo por três pontos nem o ângulo: esses levam
 // visible.
 
-import { tex } from '../src/math/format.js';
-import { between, det } from '../src/math/vec.js';
+import { tex } from '../../src/math/format.js';
+import { between, det } from '../../src/math/vec.js';
 
 const region = [-1, 4, 5, -1];
 const small = { region, axis: true, grid: true };

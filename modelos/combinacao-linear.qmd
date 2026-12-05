@@ -32,7 +32,7 @@ $$ \vec{w} = a\vec{u} + b\vec{v};$$
 2. Se $\vec{u} \parallel \vec{v}$, então um vetor $\vec{w}$ do plano é **combinação linear** de $\vec{u}$ e $\vec{v}$ se, e somente se, $\vec{w} \parallel \vec{u}$ (o que equivale a $\vec{w} \parallel \vec{v}$).
 :::
 
-::::: {.applet name="linear-combination" spoken="Combinação linear de dois vetores, em três quadros"}
+::::: {.applet name="autoria/linear-combination" spoken="Combinação linear de dois vetores, em três quadros"}
 
 ::::  {} 
 []{.board .float-right name="vectors" spoken="Primeiro quadro: os vetores u e v, com as duas extremidades arrastáveis"}
@@ -70,7 +70,7 @@ O terceiro quadro responde:
 
 <!-- 
 
-::::: {.applet .column-page-right name="linear-combination" spoken="Combinação linear de dois vetores, em três quadros"}
+::::: {.applet .column-page-right name="autoria/linear-combination" spoken="Combinação linear de dois vetores, em três quadros"}
 :::: {cols="2"}
 
 []{.board name="vectors" spoken="Primeiro quadro: os vetores u e v, com as duas extremidades arrastáveis"}

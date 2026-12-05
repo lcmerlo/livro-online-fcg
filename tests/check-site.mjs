@@ -9,6 +9,9 @@
 //   Rascunhos: em rascunhos/ (fora do git, com o perfil rascunhos), todo erro vira
 //             aviso: um rascunho só precisa deixar o site de autoria ser gerado. Um
 //             applet de applets/rascunhos/ usado fora deles é erro.
+//   Applets:  os de applets/ são os didáticos e os únicos que vão ao site público; os de
+//             applets/autoria/ só aparecem em modelos/ e apendice/ (e em rascunhos/), e
+//             nenhuma subpasta de applets/ vai para docs/.
 //   Fontes:   imagens que não existem, títulos usados como definições, TeX mal escrito,
 //             cor sem #, nomes do código na prosa (board, slider, handle, glider,
 //             state), blocos que saíram (questão E15; em 2026-11-25, os três de antes
@@ -212,12 +215,17 @@ if (!autoria) {
   for (const folder of authoring) {
     for (const page of list(join(site, folder), '.html')) errors.push(`${rel(page)}: página do site de autoria no site público: ela entra só pelo perfil autoria (_quarto-autoria.yml)`);
   }
+  // O mesmo para os applets: no site público, só os de applets/ (os didáticos).
+  for (const script of list(join(site, 'applets'), '.js')) {
+    if (relative(join(site, 'applets'), script).includes('/')) errors.push(`${rel(script)}: applet de autoria ou de rascunho no site público: ele entra só pelo perfil autoria (_quarto-autoria.yml)`);
+  }
 }
 
-// Os applets: os de applets/ e, só nos rascunhos, os de applets/rascunhos/, com o nome
-// que o capítulo usa (name="rascunhos/vetor").
+// Os applets: os de applets/ (didáticos), os de applets/autoria/ (demonstrações e
+// ferramentas) e, só nos rascunhos, os de applets/rascunhos/, com o nome que a página usa
+// (name="autoria/vetor", name="rascunhos/vetor").
 const scripts = (folder, prefix = '') => (existsSync(join(root, folder)) ? readdirSync(join(root, folder)).filter((name) => name.endsWith('.js')).map((name) => prefix + name.replace(/\.js$/, '')) : []);
-const appletFiles = new Set([...scripts('applets'), ...scripts('applets/rascunhos', 'rascunhos/')]);
+const appletFiles = new Set([...scripts('applets'), ...scripts('applets/autoria', 'autoria/'), ...scripts('applets/rascunhos', 'rascunhos/')]);
 const usedApplets = new Set();
 const withApplet = [];
 const chapterApplets = new Set();
@@ -253,7 +261,8 @@ for (const file of pages) {
     usedApplets.add(m[1]);
     withApplet.push(name);
     if (/^(?:capitulos|em-teste)\//.test(relative(site, file))) chapterApplets.add(m[1]);
-    if (m[1].startsWith('rascunhos/') && !inDrafts(name)) errors.push(`${name}: applet de rascunho fora dos rascunhos: passe applets/${m[1]}.js para applets/, com os import do sistema em ../src/`);
+    if (m[1].startsWith('rascunhos/') && !inDrafts(name)) errors.push(`${name}: applet de rascunho fora dos rascunhos: passe applets/${m[1]}.js para applets/ (didático) ou para applets/autoria/ (demonstração ou ferramenta), com a ficha no catálogo`);
+    if (m[1].startsWith('autoria/') && !/^(?:modelos|apendice|rascunhos)\//.test(relative(site, file))) errors.push(`${name}: applet de autoria fora dos modelos e dos apêndices: num capítulo, use um applet de applets/ (ou passe ${m[1]}.js para applets/, com os import do sistema em ../src/ e a ficha no catálogo)`);
     if (!appletFiles.has(m[1])) fail(name, `applet sem arquivo: applets/${m[1]}.js`);
     else if (!existsSync(join(site, 'applets', `${m[1]}.js`))) fail(name, `applets/${m[1]}.js não chegou ao site: confira resources, em _quarto.yml`);
     if (!/\saria-label="[^"]+"/.test(m[0])) fail(name, `applet sem spoken (o nome lido): ${m[1]}`);

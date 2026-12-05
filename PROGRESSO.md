@@ -33,9 +33,9 @@ Autor: "Siga como recomendado."
 ## Etapas
 
 - [x] 1. Diagnóstico e plano.
-- [ ] 2. Mover os 12 arquivos (`git mv`), `import` em `../../src/`, `name="autoria/…"` nas páginas, `resources`.
-- [ ] 3. `tests/check-site.mjs`, `tests/unit/catalog.test.mjs`, `tests/unit/names.test.mjs`.
-- [ ] 4. Catálogo (Apêndice G): seções por pasta e campo "Pasta".
+- [x] 2. Mover os 12 arquivos (`git mv`), `import` em `../../src/`, `name="autoria/…"` nas páginas, `resources`.
+- [x] 3. `tests/check-site.mjs`, `tests/unit/catalog.test.mjs`, `tests/unit/names.test.mjs`.
+- [x] 4. Catálogo (Apêndice G): seções por pasta e campo "Pasta".
 - [ ] 5. Documentação: Apêndices A, B, C, F; diretrizes; `AGENTS.md`; `README.md`; `.github/copilot-instructions.md`;
       glossário; figura das camadas; `index.qmd`; `decisoes.md`.
 - [ ] 6. Verificações de "Ao terminar" (testes de unidade, render dos dois sites, `check-site`, navegador).

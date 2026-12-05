@@ -2,8 +2,10 @@ project:
   type: book
   output-dir: docs
   # O que as páginas carregam e o Quarto não copia sozinho: os scripts (src/, sem
-  # compilação; apply-prefs.html vai dentro de cada página), os applets, o KaTeX e o
-  # JSXGraph, que vêm com o site (vendor/VERSIONS.md), e as macros, que os applets leem.
+  # compilação; apply-prefs.html vai dentro de cada página), os applets didáticos, o KaTeX
+  # e o JSXGraph, que vêm com o site (vendor/VERSIONS.md), e as macros, que os applets
+  # leem. Dos applets, só os de applets/ vão ao site publicado: os de autoria
+  # (applets/autoria/) e os dos rascunhos (applets/rascunhos/) entram pelo perfil autoria.
   # A barra inicial prende o padrão à raiz: sem ela, o padrão vale em qualquer subpasta,
   # e o render do perfil autoria levaria docs/vendor/ para dentro de docs-autoria/.
   resources:

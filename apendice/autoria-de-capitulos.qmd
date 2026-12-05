@@ -86,7 +86,7 @@ A definição.
 
 **Combinação linear.** Arraste as pontas de $\vec{u}$ e de $\vec{v}$ e veja o que acontece.
 
-::: {.applet name="linear-combination" spoken="Combinação linear"}
+::: {.applet name="autoria/linear-combination" spoken="Combinação linear"}
 :::
 
 Uma pergunta sobre o que se vê no applet.
@@ -411,7 +411,7 @@ O applet põe o quadro e, logo abaixo dele, os controles.
 ```markdown
 **Múltiplo de um vetor.** Arraste a ponta de $\vec{u}$ e veja o que acontece com $a\vec{u}$.
 
-::: {.applet name="scalar-multiple" spoken="Múltiplo de um vetor"}
+::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
 :::
 
 O que acontece com $a\vec{u}$ quando $a$ é negativo?
@@ -424,7 +424,7 @@ A instrução é um parágrafo antes do applet, sem bloco em volta, e começa po
 Para escolher o lugar das partes, escrevem-se as partes, na ordem e no lugar desejados. O bloco é o mesmo; só ganhou linhas:
 
 ```markdown
-::::: {.applet name="linear-combination" spoken="Combinação linear"}
+::::: {.applet name="autoria/linear-combination" spoken="Combinação linear"}
 :::: {.middle cols="7fr 5fr"}
 []{.board name="decomposition" spoken="O vetor w e a decomposição"}
 

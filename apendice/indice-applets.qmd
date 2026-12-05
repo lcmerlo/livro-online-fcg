@@ -892,13 +892,24 @@ Todos aceitam `part`: o nome do `[]{.controls name="..."}` em que o capítulo os
 
 ## Catálogo dos applets {#catalogo}
 
+Cada ficha diz o que o applet mostra, a pasta do arquivo, as partes que o capítulo pode pôr, os casos especiais, os elementos que ele cria e as páginas que o põem. Os arquivos ficam em duas pastas, e a pasta dá o `name` do bloco: um de `applets/` se chama `name="nome"`, e um de `applets/autoria/`, `name="autoria/nome"`. O nome do arquivo não se repete entre as duas.
+
 ### Didáticos
 
-Podem chegar ao estudante.
+Os de `applets/`: para o estudante, e os únicos que vão ao site publicado. Ainda não há nenhum: um applet chega aqui junto com o capítulo que o usa, e a ficha dele fica nesta seção.
+
+### Autoria
+
+Os de `applets/autoria/`: só no site de autoria, nos modelos e nos apêndices. Servem para orientar o autor, e um capítulo não os usa (o verificador acusa).
+
+#### Escritos como os didáticos
+
+Os dos capítulos de exemplo e do passo a passo do Apêndice F: mostram como é um applet para o estudante. Se um capítulo deles for para o livro, o applet passa para `applets/`, com a ficha para a seção "Didáticos".
 
 [`scalar-multiple`]{#applet-scalar-multiple}
 :   O vetor $\vec{u}$, com a ponta arrastável e presa aos inteiros, e o vetor $a\vec{u}$, com uma faixa de valores para $a$, de $-2$ a $2$. Uma caixa mostra a reta de $\vec{u}$, e uma animação faz $a$ percorrer a faixa.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `plane` e `number` (opcional, a reta numérica); expressões `product` e `a`.
     - **Casos especiais:** com $a = 0$, a expressão escreve $0\vec{u}$; com $\vec{u}$ nulo, a reta não aparece.
     - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point), [`line`](#elemento-line).
@@ -907,6 +918,7 @@ Podem chegar ao estudante.
 [`linear-combination`]{#applet-linear-combination}
 :   A combinação linear pela geometria, sem coordenadas, em três quadros com a mesma escala: os vetores livres $\vec{u}$ e $\vec{v}$; a soma $a\vec{u} + b\vec{v}$, com o paralelogramo e uma faixa de valores para cada número; e o vetor livre $\vec{w}$, decomposto como $a\vec{u} + b\vec{v}$.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `vectors`, `combination` e `decomposition`; expressões `answer` e `sum`.
     - **Casos especiais:** com $\vec{u}$ e $\vec{v}$ paralelos, "Decomposição impossível" ou "Existem infinitas decomposições", conforme $\vec{w}$; um vetor nulo some com o nome. Perto desses casos, a ponta arrastada se encaixa neles.
     - **Elementos:** [`freevector`](#elemento-freevector), [`vector`](#elemento-vector), [`point`](#elemento-point), [`segment`](#elemento-segment), [`line`](#elemento-line).
@@ -915,6 +927,7 @@ Podem chegar ao estudante.
 [`sine-cosine`]{#applet-sine-cosine}
 :   O ponto $P$ do círculo trigonométrico no ângulo $x$, com o cosseno e o seno nos eixos, e os gráficos dos dois, com o ponto de cada um em $x$. Uma faixa de valores leva $x$ de $-3$ a $3$ voltas, em graus ou em radianos, e uma animação a percorre.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `circle` e `graph`; expressões `cos` e `sin`.
     - **Casos especiais:** nos múltiplos de 15°, os valores são exatos, como $\tfrac{\sqrt{3}}{2}$; com $x$ negativo ou maior que uma volta, uma espiral mostra o giro inteiro; desmarcada a caixa de uma função, some tudo o que é dela.
     - **Elementos:** [`measure`](#elemento-measure), [`leaders`](#elemento-leaders), [`point`](#elemento-point), [`circle`](#elemento-circle), [`segment`](#elemento-segment), [`angle`](#elemento-angle), [`curve`](#elemento-curve), [`text`](#elemento-text), [`functiongraph`](#elemento-functiongraph).
@@ -923,14 +936,11 @@ Podem chegar ao estudante.
 [`medians`]{#applet-medians}
 :   As medianas de um triângulo e o baricentro. É o applet que o Apêndice F escreve passo a passo.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadro `plane`; expressão `ratio`.
     - **Casos especiais:** com os vértices na mesma reta, o baricentro some, e o texto diz que não há triângulo.
     - **Elementos:** [`handle`](#elemento-handle), [`polygon`](#elemento-polygon), [`midpoint`](#elemento-midpoint), [`segment`](#elemento-segment), [`intersection`](#elemento-intersection).
     - **Páginas:** [Apêndice F](javascript-e-jsxgraph.qmd#passo-a-passo).
-
-### Autoria
-
-Servem só para orientar o autor.
 
 #### Demonstrativos
 
@@ -939,12 +949,14 @@ Mostram um recurso funcionando.
 [`object-gallery`]{#applet-object-gallery}
 :   Os elementos novos, um em cada quadro.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure` e `leaders`.
     - **Páginas:** [Elementos novos](../modelos/elementos.qmd).
 
 [`native-gallery`]{#applet-native-gallery}
 :   Os elementos nativos que os applets do livro usam, um em cada quadro.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `point`, `line`, `midpoint`, `intersection`, `perpendicular`, `parallel`, `bisector`, `circle`, `circumcircle`, `polygon`, `angle`, `functiongraph`, `tangent`, `riemannsum`, `curve` e `text`; expressões `slope`, `sum` e `integral`.
     - **Casos especiais:** uma construção que deixa de existir some; com $b$ à esquerda da origem, a soma de Riemann e a integral ficam negativas.
     - **Páginas:** [Elementos nativos](../modelos/elementos-nativos.qmd).
@@ -952,6 +964,7 @@ Mostram um recurso funcionando.
 [`drag-figures`]{#applet-drag-figures}
 :   Um vetor e um triângulo que se arrastam inteiros: pelo meio, a figura muda de lugar; por um ponto, muda de forma.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `vector` e `triangle`; expressões `components` e `area`.
     - **Casos especiais:** não tratados (vetor nulo, vértices na mesma reta).
     - **Elementos:** [`freevector`](#elemento-freevector), [`handle`](#elemento-handle), [`vectorcopy`](#elemento-vectorcopy), [`polygon`](#elemento-polygon).
@@ -960,6 +973,7 @@ Mostram um recurso funcionando.
 [`steady-numbers`]{#applet-steady-numbers}
 :   Números que mudam numa animação sem fazer a expressão tremer. Uma caixa desliga o cuidado, para comparar.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadro `plane`; expressões `point` e `distance`.
     - **Casos especiais:** não tratado (a curva passa pela origem, e aí o vetor é nulo).
     - **Elementos:** [`vector`](#elemento-vector), [`curve`](#elemento-curve), [`point`](#elemento-point).
@@ -968,6 +982,7 @@ Mostram um recurso funcionando.
 [`exact-values`]{#applet-exact-values}
 :   Valores exatos numa fórmula que muda: a norma de $\vec{u}$ aparece como $\sqrt{2}$, e não 1.41, e o vetor unitário, como fração ou raiz.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadro `plane`; expressões `vector`, `norm` e `unit`.
     - **Casos especiais:** com $\vec{u}$ nulo, a norma é 0, e o vetor unitário "não existe".
     - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point).
@@ -976,6 +991,7 @@ Mostram um recurso funcionando.
 [`function-parents`]{#applet-function-parents}
 :   A diferença entre números e funções nos pais: arrastado $A$, o ponto $P$, escrito com funções, vai junto; $Q$, escrito com números, fica.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadro `plane`.
     - **Casos especiais:** com $A$ na origem, $P$ e $A$ ficam no mesmo lugar.
     - **Elementos:** [`handle`](#elemento-handle), [`point`](#elemento-point).
@@ -988,6 +1004,7 @@ Ajudam a verificar ou a decidir algo.
 [`color-models`]{#applet-color-models}
 :   A soma de vetores em três modelos de cor, lado a lado, para comparar: o do livro, um neutro com um destaque e um com uma cor por elemento.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `book`, `highlight` e `okabe`, todos opcionais.
     - **Casos especiais:** não tratados (vetores nulos ou paralelos).
     - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point), [`segment`](#elemento-segment).
@@ -996,5 +1013,6 @@ Ajudam a verificar ou a decidir algo.
 [`color-samples`]{#applet-color-samples}
 :   A tabela de todas as cores de `_brand.yml`, com o contraste e a aparência em cada tipo de daltonismo. O nome de cada coluna abre um menu para ordenar e filtrar.
 
+    - **Pasta:** `applets/autoria/`
     - **Partes:** nenhum quadro; a tabela vai em `::: {#color-samples}`.
     - **Páginas:** [Apêndice D](cores.qmd#todas-as-cores).

@@ -8,8 +8,8 @@
 // livro são os dessa opção. O cabeçalho de cada coluna abre um menu para ordenar e
 // filtrar as linhas.
 
-import { createTheme } from '../src/applet/theme.js';
-import { keepReachable } from '../src/site/scrollers.js';
+import { createTheme } from '../../src/applet/theme.js';
+import { keepReachable } from '../../src/site/scrollers.js';
 
 // Os nomes e os valores das variáveis --brand-* que o Quarto escreve no :root a partir
 // de _brand.yml, na ordem do arquivo.

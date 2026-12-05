@@ -16,7 +16,7 @@ Os botões que se repetem em todo applet têm um desenho, sem texto. O nome cont
 
 Os dois últimos estão sempre lá, nesta ordem, logo acima do quadro, tenha o applet controles ou não.
 
-::: {.applet name="scalar-multiple" spoken="Exemplo: botões com ícones"}
+::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: botões com ícones"}
 []{.board name="plane" width="24rem"}
 
 []{.controls}
@@ -28,7 +28,7 @@ Um botão próprio de um applet também pode ter só o desenho: `addButton('Rein
 
 Uma faixa de valores já funciona com o teclado: Tab chega a ela, e as setas mudam o valor. Quem marca **Campos para digitar os pontos e os valores** no painel de acessibilidade troca, ao lado de cada faixa de valores, o valor escrito ($a = 1.5$) por um campo, com ▲ e ▼; e cada ponto ganha uma fileira de campos, $P = ($ campo $,$ campo $)$. O leitor pode digitar 1.5, 1,5, 3/2 e, num ângulo, pi/6. Este exemplo mostra a alternativa ligada, sem mexer nas suas preferências:
 
-::: {.applet name="scalar-multiple" spoken="Exemplo: campos para a faixa de valores e para o ponto" show="fields"}
+::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: campos para a faixa de valores e para o ponto" show="fields"}
 []{.board name="plane" width="24rem"}
 
 []{.controls}
@@ -55,7 +55,7 @@ addSlider('turns', {
 
 Cada quadro tem, logo acima dele, os dois botões: reiniciar e as opções de acessibilidade. O de reiniciar de qualquer quadro reinicia **todos** os quadros e os valores.
 
-::: {.applet name="scalar-multiple" spoken="Exemplo: os botões acima de cada quadro" cols="3fr 2fr"}
+::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: os botões acima de cada quadro" cols="3fr 2fr"}
 []{.board name="plane"}
 
 []{.board name="number"}
@@ -67,7 +67,7 @@ Os botões ficam fora do desenho: nenhum ponto se esconde atrás deles. Nem o ap
 
 No vetor $\vec{u}$ abaixo, arrastar pelo meio da seta leva o vetor para outro lugar, sem mudá-lo: é outro representante do mesmo vetor, e $2\vec{u}$ não se altera. Arrastar por uma das pontas muda o vetor. O triângulo faz o mesmo: pelo meio, muda de lugar; por um vértice, muda de forma. Também com o teclado: Tab chega à figura, e as setas a movem inteira.
 
-::::: {.applet name="drag-figures" spoken="Figuras que se arrastam inteiras: um vetor e um triângulo"}
+::::: {.applet name="autoria/drag-figures" spoken="Figuras que se arrastam inteiras: um vetor e um triângulo"}
 :::: {cols="2"}
 ::: {}
 []{.board name="vector"}
@@ -94,7 +94,7 @@ O atributo é o [`translatable`](../apendice/indice-applets.qmd#atributo-transla
 
 Numa animação, um número que muda de largura a cada passo faria a expressão tremer. Enquanto a animação roda, o livro escreve os números com as casas fixas, guarda o lugar do sinal, escreve menos vezes por segundo e não deixa a caixa da expressão encolher ([Números numa animação](../apendice/autoria-de-applets.qmd#numeros-animacao), no Apêndice C). Anime com a caixa marcada e, depois, desmarcada:
 
-::::: {.applet name="steady-numbers" spoken="Números numa animação, com e sem estabilização"}
+::::: {.applet name="autoria/steady-numbers" spoken="Números numa animação, com e sem estabilização"}
 :::: {.middle cols="3fr 2fr"}
 []{.board name="plane"}
 
@@ -116,7 +116,7 @@ Quem marcou **Reduzir movimento** não vê nada disso: a animação avança em p
 
 Com $a = 1$ e $b = -1$, a fórmula $\sqrt{a^2 + b^2}$ deve mostrar $\sqrt{2}$, e não $1.41$. A norma usa o primeiro método, a conta de dentro da raiz; o vetor unitário, o segundo, que reconhece o valor. Arraste a ponta de $\vec{u}$; depois, desmarque a caixa, que solta a ponta da malha dos décimos, e arraste de novo.
 
-::::: {.applet name="exact-values" spoken="A norma de um vetor, exata quando as coordenadas permitem"}
+::::: {.applet name="autoria/exact-values" spoken="A norma de um vetor, exata quando as coordenadas permitem"}
 :::: {.middle cols="2fr 3fr"}
 []{.board name="plane"}
 

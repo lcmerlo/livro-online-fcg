@@ -7,8 +7,8 @@
 //
 // Caso especial: u nulo. A norma é 0, e o vetor unitário não existe.
 
-import { expr, tex, text } from '../src/math/format.js';
-import { norm } from '../src/math/vec.js';
+import { expr, tex, text } from '../../src/math/format.js';
+import { norm } from '../../src/math/vec.js';
 
 export default function ({ addBoard, makeState, addCheckbox, addLive, addStatus }) {
   const s = makeState({ snap: true });

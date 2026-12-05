@@ -17,7 +17,7 @@ O que observar:
 3. Qual quadro fica mais fácil de ler, e qual cansa?
 4. Com daltonismo simulado, algum par de cores se confunde? No Chrome: Ver > Programador > Ferramentas do programador, menu ⋮ > More tools > Rendering > *Emulate vision deficiencies*; confira *Protanopia*, *Deuteranopia*, *Tritanopia* e *Achromatopsia* (tons de cinza).
 
-:::: {.applet name="color-models" spoken="A soma de dois vetores em três modelos de cor" cols="2"}
+:::: {.applet name="autoria/color-models" spoken="A soma de dois vetores em três modelos de cor" cols="2"}
 ::: {}
 **1. O livro: papéis enxutos.** $\vec{u}$ e $\vec{v}$: dado (`blue-8`); $\vec{u} + \vec{v}$: resultado (`orange-2`); apoio (`gray-5`).
 

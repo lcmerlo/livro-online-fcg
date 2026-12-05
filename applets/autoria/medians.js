@@ -5,8 +5,8 @@
 // Caso especial: os três vértices na mesma reta. As medianas ficam uma sobre a outra, e não
 // há um ponto de encontro: G some, e o texto diz que não há triângulo.
 
-import { tex, text } from '../src/math/format.js';
-import { between, det } from '../src/math/vec.js';
+import { tex, text } from '../../src/math/format.js';
+import { between, det } from '../../src/math/vec.js';
 
 export default function ({ addBoard, addLive, addStatus }) {
   const plane = addBoard('plane', {

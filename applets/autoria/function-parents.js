@@ -3,7 +3,7 @@
 // A, só P, que tem funções nos pais, vai junto.
 // Partes: `plane`.
 
-import { text } from '../src/math/format.js';
+import { text } from '../../src/math/format.js';
 
 export default function ({ addBoard, addStatus }) {
   const plane = addBoard('plane', {

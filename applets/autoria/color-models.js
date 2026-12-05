@@ -7,8 +7,8 @@
 // Partes: os boards `book`, `highlight` e `okabe`, todos opcionais: um modelo que o
 // capítulo não pôs fica de fora.
 
-import { text } from '../src/math/format.js';
-import { add } from '../src/math/vec.js';
+import { text } from '../../src/math/format.js';
+import { add } from '../../src/math/vec.js';
 
 // O papel (role) dá o traço de cada elemento; nas alternativas, a cor vem pelo nome da
 // paleta de _brand.yml, o que só vale fora dos capítulos. Num capítulo, a cor é a do papel.

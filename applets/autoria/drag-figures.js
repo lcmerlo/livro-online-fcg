@@ -3,7 +3,7 @@
 // Partes: vector (um vetor livre e um múltiplo dele), triangle, e as expressões
 // components e area.
 
-import { tex, text } from '../src/math/format.js';
+import { tex, text } from '../../src/math/format.js';
 
 export default function ({ addBoard, addLive, addStatus }) {
   const descriptions = [];

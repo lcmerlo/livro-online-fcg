@@ -2,7 +2,7 @@
 
 Os sete elementos que o livro acrescenta ao JSXGraph, lado a lado, cada um com o que se escreve. Todos usam a mesma forma de qualquer elemento do JSXGraph, `board.create(type, parents, attributes)`. Os pais e os atributos de cada um estão em [Elementos](../apendice/indice-applets.qmd#elementos), no Apêndice G.
 
-::::: {.applet .column-page-right name="object-gallery" spoken="Galeria dos elementos novos" cols="auto"}
+::::: {.applet .column-page-right name="autoria/object-gallery" spoken="Galeria dos elementos novos" cols="auto"}
 
 :::: {}
 ## `handle` {.unnumbered .unlisted}

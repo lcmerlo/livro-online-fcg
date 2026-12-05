@@ -3,8 +3,8 @@
 // Partes: `plane`; `number`, um segundo board, opcional, com a na reta numérica; as
 // expressões `product` e `a`; e os controles.
 
-import { expr, tex, text } from '../src/math/format.js';
-import { norm, scale } from '../src/math/vec.js';
+import { expr, tex, text } from '../../src/math/format.js';
+import { norm, scale } from '../../src/math/vec.js';
 
 export default function ({ addBoard, makeState, makeAnimation, addSlider, addCheckbox, addPlayButton, addLive, addStatus }) {
   const s = makeState({ a: 1.5, showLine: false });

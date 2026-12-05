@@ -18,9 +18,11 @@ project:
   # Uma pasta à parte: docs/ continua sendo só o site público, o que o verificador lê
   # sem --autoria e o que o GitHub Pages publica.
   output-dir: docs-autoria
-  # Os applets dos rascunhos (applets/rascunhos/, fora do git): o /applets/*.js do
-  # _quarto.yml não entra em subpastas.
+  # Os applets de autoria (applets/autoria/) e os dos rascunhos (applets/rascunhos/, fora
+  # do git): o /applets/*.js do _quarto.yml, o que vai ao site público, não entra em
+  # subpastas. Assim os de autoria ficam só no site de autoria.
   resources:
+    - /applets/autoria/*.js
     - /applets/rascunhos/*.js
 
 format:

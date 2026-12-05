@@ -20,6 +20,7 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 
 ## Antes de mudar
 
+- **Conteúdo começa em `rascunhos/`.** Uma tarefa que gera ou modifica conteúdo (texto, figura, applet) é feita primeiro ali, inteira ou em parte, para o autor avaliar e ajustar; aprovada por ele, segue para `em-teste/`. Exceção: se o pedido é claro e a mudança é fácil de desfazer, ela pode ir direto ao lugar definitivo. Na dúvida, faça ao autor uma pergunta curta antes de começar.
 - Leia o documento do assunto (mapa em `diretrizes-tecnicas.md`, §1.5).
 - Mudanças que tocam muitos arquivos, ou que decidem algo novo, começam por diagnóstico e plano curto.
 - Ao propor uma decisão técnica, diga em linguagem simples o problema, as opções, a recomendação, o que muda para o estudante, o custo de manutenção e como desfazer.

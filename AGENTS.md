@@ -21,6 +21,9 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 ## Antes de mudar
 
 - **Primeiro o rascunho, sem commit.** Uma tarefa que gera ou modifica conteúdo ou código é feita primeiro em `rascunhos/` (o applet, em `applets/rascunhos/`), inteira ou em parte, para o autor avaliar e ajustar. O objetivo é não gastar commits e testes longos com algo que ainda pode mudar muito ou ser descartado: o caminho curto ou o longo (abaixo), com os commits e as verificações, só começa depois que o autor aprova o resultado, e a página aprovada segue para `em-teste/`. O código que não cabe num rascunho (`src/`, `styles/`, `filters/`) muda no lugar, também sem commit, para a prévia. Exceção: se o pedido é claro e a mudança é fácil de desfazer, ela pode ir direto pelo caminho curto. Na dúvida, faça ao autor uma pergunta curta antes de começar.
+- **Toda tarefa com mais de uma etapa, ou com uma etapa complexa, tem um `PROGRESSO.md` na raiz**, com o pedido copiado, as etapas e as decisões. Uma etapa é complexa quando é demorada ou envolve decisões que se perderiam se a sessão caísse. O arquivo fica fora do commit, exceto no caminho longo.
+  - Se ao longo do processo forem encontradas informações pertinentes ao projeto (erros, conflitos, código obsoleto etc.) que peçam uma decisão posterior ou não façam parte da demanda atual, crie a seção "Achados" no `PROGRESSO.md` e registre-as lá, como informação, e não como etapa da tarefa atual.
+  - Ao terminar, passe para `pendencias.md` o que dos achados continuar em aberto, e só então apague o `PROGRESSO.md`.
 - Leia o documento do assunto (mapa em `diretrizes-tecnicas.md`, §1.5).
 - Mudanças que tocam muitos arquivos, ou que decidem algo novo, começam por diagnóstico e plano curto.
 - Ao propor uma decisão técnica, diga em linguagem simples o problema, as opções, a recomendação, o que muda para o estudante, o custo de manutenção e como desfazer.
@@ -65,7 +68,6 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 O GitHub só publica depois de todas as verificações (se algo falha, o site anterior fica no ar), e um `git revert` desfaz um commit. Por isso, o caminho curto é o normal.
 
 - **Curto:** a mudança fica pronta num commit, de um assunto só. Commit direto na `main` e push, sem branch, pull request nem registro; o pedido do autor já autoriza os dois. Antes, as verificações de "Ao terminar"; depois, acompanhe a do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
-  - Se o trabalho tem mais de uma etapa, um `PROGRESSO.md` na raiz, fora do commit, com o pedido copiado, as etapas e as decisões; apague-o ao terminar.
 - **Longo:** trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída). Branch e pull request, integrado com a verificação verde. A sessão pode cair no meio, e o que só estava na conversa se perde; por isso, no branch:
   - antes de começar, um `PROGRESSO.md` na raiz, com o pedido copiado e a lista de etapas, cada uma marcável;
   - uma etapa por vez: ao terminá-la, os testes que a cobrem, o commit e a marca no arquivo; decisões e achados vão para ele assim que surgem;

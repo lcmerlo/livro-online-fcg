@@ -46,9 +46,10 @@ Este trecho só aparece no site de autoria, que fica no computador de quem escre
 | | [Seno e cosseno](modelos/seno-cosseno.qmd) | quadros de formatos diferentes, com escalas livres |
 | Apêndices | [A. Organização do material](apendice/organizacao.qmd) | as partes, as pastas e as camadas do código |
 | | [B. Guia de autoria de capítulos](apendice/autoria-de-capitulos.qmd) | o esqueleto, os blocos, as fórmulas e os applets no texto |
-| | [C. Guia de autoria de applets](apendice/autoria-de-applets.qmd) | como projetar um applet, as funções e os elementos novos e nativos |
-| | [D. Cores](apendice/cores.qmd), [E. Catálogo dos applets](apendice/applets.qmd), [F. Migração](apendice/migracao.qmd) | as cores, uma ficha por applet e as tabelas de conversão |
-| | [G. JavaScript e JSXGraph](apendice/javascript-e-jsxgraph.qmd) | os termos e um applet passo a passo, para quem começa |
+| | [C. Guia de autoria de applets](apendice/autoria-de-applets.qmd) | como projetar e escrever um applet |
+| | [D. Cores](apendice/cores.qmd), [E. Migração](apendice/migracao.qmd) | as cores e as tabelas de conversão |
+| | [F. JavaScript e JSXGraph](apendice/javascript-e-jsxgraph.qmd) | os termos e um applet passo a passo, para quem começa |
+| | [G. Índice dos applets](apendice/indice-applets.qmd) | cada elemento, atributo, método e função, e os applets que já existem |
 
 Os rascunhos ficam em `rascunhos/`, com os applets em `applets/rascunhos/`, fora do git; a lista deles, no menu, está em `_quarto-rascunhos.yml`.
 :::

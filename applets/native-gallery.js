@@ -1,5 +1,5 @@
 // Um board pequeno para cada elemento nativo do JSXGraph que os applets do livro usam
-// (modelos/elementos-nativos.qmd), na ordem das tabelas do Apêndice C, "Elementos nativos".
+// (modelos/elementos-nativos.qmd), na ordem dessa página.
 // A página escolhe quais mostrar; cada parte é opcional.
 //
 // Casos especiais: o JSXGraph esconde sozinho a perpendicular, a paralela e a interseção que

@@ -16,8 +16,8 @@ const appletFiles = list('applets/', '.js');
 const codeFiles = [...list('src/applet/', '.js'), ...list('src/site/', '.js'), ...list('src/math/', '.js'), ...elementFiles, ...appletFiles];
 // Sem os rascunhos, fora do git: as regras valem neles como orientação.
 const textFiles = ['apendice/', 'modelos/', 'em-teste/', 'capitulos/'].flatMap((folder) => list(folder, '.qmd'));
-// O Apêndice C, Guia de autoria de applets: as fichas das funções e dos elementos novos.
-const guideFile = 'apendice/autoria-de-applets.qmd';
+// O Apêndice G: as funções, os elementos e os atributos, um termo para cada um.
+const indexFile = 'apendice/indice-applets.qmd';
 
 // Os nomes trocados em 2026-11-15 (pendências P1 a P6 do glossário) e o que ficou no
 // lugar de cada um. Nenhum volta como opção de uma função do applet ou de um elemento.
@@ -128,14 +128,14 @@ function section(text, level, heading) {
   return lines.slice(0, end === -1 ? undefined : end).join('\n');
 }
 
-// Os nomes entre crases nos termos de uma lista de definições (a linha antes de ":   ").
-// Num termo como `addBoard(nome, { ... })`, vale o nome da função.
-function terms(text) {
-  const lines = text.split('\n');
-  return lines
-    .filter((line, i) => lines[i + 1]?.startsWith(':   '))
-    .flatMap((line) => [...line.matchAll(/`(\w+)/g)].map(([, name]) => name));
-}
+// Os termos do Índice dos applets: "[`nome`]{#id}" e o texto até o próximo termo ou título.
+const indexTerms = () =>
+  read(indexFile)
+    .split(/^(?=\[|#)/m)
+    .flatMap((text) => {
+      const term = text.match(/^\[`?([^`\]]+)`?\]\{#([^}]+)\}/);
+      return term ? [{ name: term[1], id: term[2], text: text.slice(term[0].length) }] : [];
+    });
 
 // ---- Regra 1: os nomes do JSXGraph têm dono ----
 
@@ -145,7 +145,7 @@ test('nenhum elemento novo tem o nome de um elemento do JSXGraph', () => {
   assert.deepEqual(
     elements.map(({ name }) => name).sort(),
     ['freevector', 'handle', 'leaders', 'measure', 'rightangle', 'vector', 'vectorcopy'],
-    'os sete elementos do livro (Apêndice C: "O livro acrescenta sete elementos")',
+    'os sete elementos do livro (Apêndice F, "Os termos": "os sete que o livro acrescenta")',
   );
   for (const { name } of elements) assert.ok(!native.has(name), `"${name}" já é um elemento do JSXGraph`);
 });
@@ -162,51 +162,31 @@ test('as funções do applet começam por add, make ou on, sem os prefixos que t
 
 // ---- Regra 8: o código e os textos de referência dizem o mesmo ----
 
-test('o glossário e o guia de autoria de applets listam as mesmas funções que o applet recebe', () => {
+test('o glossário e o Índice dos applets listam as mesmas funções que o applet recebe', () => {
   const glossary = section(read('_interno/glossario.md'), 2, 'As funções do applet');
   const inGlossary = [...glossary.matchAll(/^\| `(\w+)/gm)].map(([, name]) => name);
   assert.deepEqual([...inGlossary].sort(), [...api].sort(), '_interno/glossario.md, "As funções do applet"');
 
-  // No Apêndice C, uma ficha por função: o título "#### `nome`: ...".
-  const guide = section(read(guideFile), 2, 'O que o applet recebe');
-  const fichas = [...guide.matchAll(/^#### `(\w+)`/gm)].map(([, name]) => name);
-  assert.deepEqual([...fichas].sort(), [...api].sort(), `${guideFile}, "O que o applet recebe"`);
+  // No índice, as funções do applet são as marcadas "nova, do applet", e o JXG.
+  const listed = indexTerms().filter(({ text }) => /^:   \*(nova, do applet|nativo, o próprio JSXGraph)\*/m.test(text)).map(({ name }) => name);
+  assert.deepEqual(listed.sort(), [...api].sort(), `${indexFile}, "Funções"`);
 });
 
-// No Apêndice C, cada elemento novo é uma ficha ("### `nome`: ..."): os pais e os
-// atributos são itens dos campos "Pais" e "Atributos", como "- `name` (padrão …): …".
-// O campo vai do termo até o próximo termo (uma linha sem recuo que não começa com ":");
-// de cada item do primeiro nível, valem os nomes entre crases antes do primeiro ":" ou " (".
-function field(text, name) {
-  const lines = text.split('\n');
-  const start = lines.findIndex((line, i) => line === name && lines[i + 1]?.startsWith(':   '));
-  if (start === -1) return '';
-  const rest = lines.slice(start + 1);
-  const end = rest.findIndex((line) => /^[^\s:]/.test(line));
-  return rest.slice(0, end === -1 ? undefined : end).join('\n');
-}
-const itemNames = (text) =>
-  [...text.matchAll(/^(?::   |    )- (.*)$/gm)].flatMap(([, item]) => [...item.split(/:|\s\(/)[0].matchAll(/`(\w+)`/g)].map(([, name]) => name));
-
-test('cada atributo de um elemento novo está na ficha dele, no Apêndice C, e a ficha só explica atributos que existem', () => {
-  const guide = read(guideFile);
-  const everyElement = terms(section(guide, 3, 'Atributos que todo elemento entende'));
-  const ours = new Set([...everyElement, ...elements.flatMap(({ options }) => options)]);
-  // O que o elemento não usa vai para o JSXGraph (AGENTS.md): a ficha pode citar esses.
-  const native = new Set([...Object.keys(JXG.Options.elements), ...Object.keys(JXG.Options.point), ...Object.keys(JXG.Options.text)]);
-
+test('cada atributo de um elemento novo está no Índice dos applets, e o índice só tem atributos que existem', () => {
+  const index = indexTerms();
+  const general = index.filter(({ id }) => id.startsWith('atributo-'));
+  assert.ok(general.length > 10, `${indexFile}: não achei os termos de "Atributos"`);
   for (const { name, options } of elements) {
-    const ficha = section(guide, 3, `\`${name}\``);
-    const attributes = itemNames(field(ficha, 'Atributos'));
-    assert.ok(attributes.length > 0, `${name}: a ficha não tem o campo "Atributos"`);
-    const explained = [...itemNames(field(ficha, 'Pais')), ...attributes];
-    for (const option of options) assert.ok(explained.includes(option) || everyElement.includes(option), `${name}: "${option}" não está na ficha`);
-    for (const term of attributes) assert.ok(ours.has(term) || native.has(term.toLowerCase()), `${name}: a ficha explica "${term}", que não existe`);
+    const term = index.find(({ id }) => id === `elemento-${name}`);
+    assert.ok(term, `${indexFile}: falta o elemento "${name}"`);
+    for (const option of options) {
+      assert.ok(new RegExp(`\\b${option}\\b`).test(term.text) || general.some((attribute) => attribute.name === option), `${name}: "${option}" não está no índice`);
+    }
   }
-  for (const term of everyElement) {
-    const handled = [...apiOptions['elemento nativo'], 'translatable', 'spoken'];
-    assert.ok(handled.includes(term) || native.has(term.toLowerCase()), `"Atributos que todo elemento entende": "${term}" não é tratado em theme.js nem em board.js`);
-  }
+  // O que o livro não usa vai para o JSXGraph (AGENTS.md): o índice pode citar esses.
+  const ours = new Set([...elements.flatMap(({ options }) => options), ...apiOptions['elemento nativo'], ...apiOptions['ponto nativo'], 'translatable']);
+  const native = new Set(['elements', 'point', 'text', 'line', 'angle'].flatMap((type) => Object.keys(JXG.Options[type]).map((name) => name.toLowerCase())));
+  for (const { name } of general) assert.ok(ours.has(name) || native.has(name.toLowerCase()), `${indexFile}: o atributo "${name}" não existe`);
 });
 
 // ---- Regra 6: um nome trocado sai de todo lugar ----

@@ -1576,7 +1576,14 @@ const axeRun = async (page) => {
   await page.evaluate(axeSource);
   return page.evaluate(async () => {
     const report = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] });
-    return report.violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes[0]?.target?.join(' ')} ${v.nodes[0]?.any?.[0]?.message ?? ''}`);
+    // Com o estado do elemento: o começo do HTML, a largura do conteúdo e a da caixa, e se
+    // ele está numa parte fechada (hidden).
+    const state = (target) => {
+      const element = target && document.querySelector(target.join(' '));
+      if (!element) return '';
+      return ` [${element.outerHTML.slice(0, 50)}…, largura ${element.scrollWidth}/${element.clientWidth}, tabIndex ${element.tabIndex}${element.closest('[hidden]') ? ', dentro de [hidden]' : ''}]`;
+    };
+    return report.violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes[0]?.target?.join(' ')} ${v.nodes[0]?.any?.[0]?.message ?? ''}${state(v.nodes[0]?.target)}`);
   });
 };
 

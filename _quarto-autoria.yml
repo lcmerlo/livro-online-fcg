@@ -25,7 +25,7 @@ project:
 
 format:
   html:
-    # O que só as páginas daqui usam (as fichas e a tabela das cores), depois das folhas
+    # O que só as páginas daqui usam (o Índice dos applets e a tabela das cores), depois das folhas
     # do _quarto.yml: a lista se soma à de lá.
     theme:
       - styles/autoria.scss
@@ -55,22 +55,21 @@ book:
         - modelos/elementos.qmd
         - modelos/elementos-nativos.qmd
         - modelos/teste-cores.qmd
-    # Capítulos curtos, como o estudante os leria, com os applets do catálogo (Apêndice E).
+    # Capítulos curtos, como o estudante os leria, com os applets do catálogo (Apêndice G).
     - part: "Capítulos de exemplo"
       chapters:
         - modelos/multiplo-escalar.qmd
         - modelos/combinacao-linear.qmd
         - modelos/seno-cosseno.qmd
   # As instruções para quem escreve: como o material está organizado, a autoria de
-  # capítulos e a de applets (com os elementos novos), as cores, o catálogo dos applets,
-  # em fichas, as tabelas da migração e o JavaScript e o JSXGraph para quem começa. O
-  # Quarto os põe sempre no fim do livro e os numera com letras (A a G); um apêndice novo
-  # entra no fim, para não mudar a letra dos outros.
+  # capítulos e a de applets, as cores, as tabelas da migração, o JavaScript e o JSXGraph
+  # para quem começa e o índice dos applets. O Quarto os põe sempre no fim do livro e os
+  # numera com letras (A a G).
   appendices:
     - apendice/organizacao.qmd
     - apendice/autoria-de-capitulos.qmd
     - apendice/autoria-de-applets.qmd
     - apendice/cores.qmd
-    - apendice/applets.qmd
     - apendice/migracao.qmd
     - apendice/javascript-e-jsxgraph.qmd
+    - apendice/indice-applets.qmd

@@ -7,3 +7,7 @@ format:
     html-math-method:
       method: katex
       url: "../vendor/katex/"
+    # Os termos do Índice dos applets, o balão dos links para eles e os links no código
+    # dos exemplos (src/site/terms.js): só nas páginas daqui.
+    include-after-body:
+      - text: '<script type="module" src="../src/site/terms.js"></script>'

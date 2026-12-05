@@ -50,7 +50,7 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 
 - Os applets são JSXGraph. Os applets GeoGebra são inspiração, não modelo: reescreva-os do zero em JSXGraph nativo, sem rastros do GeoGebra (nomes, ids, textos, cores, pixels, ordem de construção, funções de conversão).
 - Expressões do GeoGebra usadas pelo autor num pedido são lidas pela intenção e escritas em JSXGraph. Imite o GeoGebra só se o autor pedir explicitamente.
-- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (Apêndice B, "Um applet no capítulo"). Ele nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E, conferido por `tests/unit/catalog.test.mjs`).
+- Um applet é um arquivo de `applets/`, escrito com o que `src/applet/` e `src/elements/` dão prontos (desde a fase 5 da migração); no capítulo, `::: {.applet name="..." spoken="..."}` (Apêndice B, "Um applet no capítulo"). Ele nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice G, conferido por `tests/unit/catalog.test.mjs`).
 - **Nomes novos seguem `_interno/glossario.md`:** função com verbo, `add…` quando põe uma parte na página e `make…` quando constrói sem pôr (`addBoard`, `makeState`); objeto ou valor com substantivo. `create`, `use`, `set`/`get` e `describe` já têm dono no JSXGraph, no React e nos testes. Antes de dar um nome, procure a ideia no glossário; depois, registre o nome lá.
 - Garantias e ficha de aceitação: `diretrizes-tecnicas.md`, §4.
 

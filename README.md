@@ -41,12 +41,12 @@ _quarto-autoria.yml - Perfil autoria: o site de autoria, com os modelos, os cap�
 _quarto-rascunhos.yml - Perfil rascunhos (fora do git): a lista dos rascunhos de rascunhos/, usada junto com o perfil autoria
 _brand.yml 		- Identidade visual
 _language.yml 	- Traduções dos títulos de definições, proposições etc.
-styles/ 		- Estilos próprios: as cores pelo que significam e as preferências do leitor (tokens.scss), a página (page.scss), os blocos (blocks.scss), as fórmulas comentadas (annotations.scss), os applets (applet.scss), o painel de acessibilidade (settings.scss) e, só no site de autoria, as fichas e a tabela das cores dos apêndices (autoria.scss)
+styles/ 		- Estilos próprios: as cores pelo que significam e as preferências do leitor (tokens.scss), a página (page.scss), os blocos (blocks.scss), as fórmulas comentadas (annotations.scss), os applets (applet.scss), o painel de acessibilidade (settings.scss) e, só no site de autoria, o Índice dos applets e a tabela das cores dos apêndices (autoria.scss)
 src/site/ 		- O que roda em toda página (boot.js, posto por filters/applet.lua): o painel de acessibilidade (settings.js, prefs.js), aberto pelo ícone do cabeçalho, pela segunda parada do Tab e pelo botão acima de cada quadro; a seção atual no menu, o ícone que recolhe o menu e as abas das dicas e soluções; numa página com fórmula comentada, annotations.js; numa página com applet, os applets
 src/applet/ 	- O que roda onde há applet: o quadro, o estado, os controles, as alternativas ao arraste (sem compilação)
 src/elements/ 	- Os elementos novos do JSXGraph: handle, vector, marcas
 src/math/ 		- Contas e escrita de números, sem desenho
-applets/ 		- Um arquivo por applet; o nome do arquivo é o nome usado no capítulo, e cada um tem uma ficha no Apêndice E; applets/rascunhos/, fora do git, os dos rascunhos
+applets/ 		- Um arquivo por applet; o nome do arquivo é o nome usado no capítulo, e cada um tem uma ficha no Apêndice G; applets/rascunhos/, fora do git, os dos rascunhos
 tests/ 			- As verificações: testes de unidade (tests/unit/, também o catálogo dos applets e as regras dos nomes), as fontes e o site gerado (tests/check-site.mjs) e o site de autoria no Chrome (tests/browser.mjs, com o Playwright e o axe-core de tests/package.json)
 math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: Apêndice B, "As macros")
 tools/prerender-math.ts - Desenha as fórmulas depois do render (post-render em '_quarto.yml'): as páginas não levam o KaTeX ao navegador; os applets o carregam quando precisam
@@ -56,7 +56,7 @@ capitulos/ 		- Capítulos listados em '_quarto.yml'
 em-teste/ 		- O que sai de um rascunho e se prepara para o livro, com todas as verificações; só no site de autoria
 rascunhos/ 		- Textos em andamento, fora do git (só o _metadata.yml vai para o git); um rascunho só precisa deixar o site de autoria ser gerado
 modelos/ 		- Cada recurso funcionando, com o que se escreve (o modelo de capítulo, o esqueleto, blocos, fórmulas, arranjos, interação, elementos, cores) e os três capítulos de exemplo; só no site de autoria
-apendice/ 		- As instruções para quem escreve, Apêndices A a G: organização do material, autoria de capítulos e de applets, cores, catálogo dos applets, as tabelas de conversão e o JavaScript e o JSXGraph para quem começa; só no site de autoria
+apendice/ 		- As instruções para quem escreve, Apêndices A a G: organização do material, autoria de capítulos e de applets, cores, as tabelas de conversão, o JavaScript e o JSXGraph para quem começa e o índice dos applets; só no site de autoria
 vendor/ 		- KaTeX, JSXGraph, fontes e um recorte da fonte de ícones, copiados para que o site não dependa de outro servidor (versões e licenças em vendor/VERSIONS.md)
 docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-autoria/ 	- Site de autoria (não versionado nem publicado)
@@ -77,7 +77,7 @@ quarto render --profile autoria --to html e node tests/check-site.mjs --autoria 
 
 ## Applets
 
-Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice E).
+Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a `applets/` com a ficha dele no catálogo (Apêndice G).
 
 - Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Apêndice B, "Um applet no capítulo", e a página Arranjos dos modelos, no site de autoria.
 - O que cada applet garante, como é aceito e por quê: `_interno/diretrizes/diretrizes-tecnicas.md`, §4.

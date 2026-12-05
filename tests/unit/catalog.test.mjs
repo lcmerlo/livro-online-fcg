@@ -1,8 +1,7 @@
-// O catálogo dos applets (apendice/applets.qmd) contra o código e as páginas: cada
-// applet tem uma ficha, e os campos "Elementos", "Recebe" e "Onde aparece" dizem o que
-// o arquivo do applet cria, o que ele pede e as páginas que o põem. Um applet novo,
-// um elemento a mais ou uma página nova com o applet fazem o teste falhar até a ficha
-// ser atualizada.
+// O catálogo dos applets (a última parte de apendice/indice-applets.qmd) contra o código e
+// as páginas: cada applet tem uma ficha, e os campos "Elementos" e "Páginas" dizem o que o
+// arquivo do applet cria e as páginas que o põem. Um applet novo, um elemento a mais ou uma
+// página nova com o applet fazem o teste falhar até a ficha ser atualizada.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { posix } from 'node:path';
@@ -13,7 +12,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 // Uma pasta que ainda não existe (em-teste/, antes da primeira página) não tem nada.
 const list = (folder, ending) => (existsSync(new URL(folder, root)) ? readdirSync(new URL(folder, root)).filter((file) => file.endsWith(ending)).map((file) => `${folder}${file}`) : []);
 
-const catalogFile = 'apendice/applets.qmd';
+const catalogFile = 'apendice/indice-applets.qmd';
 const appletNames = list('applets/', '.js').map((file) => posix.basename(file, '.js'));
 // As páginas do livro e as do site de autoria que estão no git; os rascunhos (e os applets
 // deles, em applets/rascunhos/) ficam de fora: não precisam de ficha.
@@ -24,23 +23,15 @@ const ticked = (text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
 
 // ---- Leitura do catálogo ----
 
-// As fichas: cada título "## `nome`: ..." com .catalog, e os campos da lista de
-// definições logo abaixo. O campo vai do termo até o próximo termo (uma linha sem
-// recuo que não começa com ":").
+// As fichas: cada termo "[`nome`]{#applet-nome}" e, até o próximo termo ou título, os
+// campos, como "- **Partes:** ...".
 function readCatalog() {
   const fichas = new Map();
-  for (const section of read(catalogFile).split(/^(?=## )/m)) {
-    const title = section.match(/^## `([^`]+)`.*\{[^}]*\.catalog[^}]*\}/);
-    if (!title) continue;
-    const fields = {};
-    let term = null;
-    for (const line of section.split('\n').slice(1)) {
-      if (/^[^\s:]/.test(line)) {
-        term = line.trim();
-        fields[term] = '';
-      } else if (term) fields[term] += `${line}\n`;
-    }
-    fichas.set(title[1], fields);
+  for (const entry of read(catalogFile).split(/^(?=\[|#)/m)) {
+    const term = entry.match(/^\[`([^`]+)`\]\{#applet-([^}]+)\}/);
+    if (!term) continue;
+    assert.equal(term[2], term[1], `o id de \`${term[1]}\` deve ser applet-${term[1]}`);
+    fichas.set(term[1], Object.fromEntries([...entry.matchAll(/^ {4}- \*\*([^*]+):\*\* (.*)$/gm)].map(([, field, text]) => [field, text])));
   }
   return fichas;
 }
@@ -50,17 +41,9 @@ function readCatalog() {
 // Os tipos criados com board.create (ou plane.create, circle.create...).
 const createdTypes = (source) => sorted([...source.matchAll(/\.create\(\s*'([a-z]+)'/gi)].map((m) => m[1].toLowerCase()));
 
-// As funções pedidas na primeira linha do applet: export default function ({ a, b }).
-function requested(source) {
-  const head = source.match(/export default function\s*\(([^)]*)\)/);
-  assert.ok(head, 'sem "export default function"');
-  const names = head[1].match(/\{([^}]*)\}/);
-  return names ? sorted(names[1].split(',').map((name) => name.trim()).filter(Boolean)) : [];
-}
-
 // As páginas que põem cada applet: ::: {.applet name="..."}, fora de comentários HTML
 // e de blocos de código, também os recuados ou abertos logo depois do ":" de uma
-// lista de definições (o "Exemplo" de uma ficha).
+// lista de definições.
 function placements() {
   const found = new Map(appletNames.map((name) => [name, new Set()]));
   for (const page of pages) {
@@ -92,27 +75,24 @@ test('catálogo dos applets: cada applet tem uma ficha, e cada ficha, um applet'
   assert.deepEqual(sorted(catalog.keys()), sorted(appletNames), `as fichas de ${catalogFile} e os arquivos de applets/ não batem`);
 });
 
+// As galerias criam todos os elementos: a ficha diz isso, sem a lista.
+const galleries = ['object-gallery', 'native-gallery'];
+
 for (const name of appletNames) {
   const fields = catalog.get(name);
   if (!fields) continue;
-  const source = read(`applets/${name}.js`);
 
-  test(`catálogo dos applets, ${name}: os campos esperados`, () => {
-    for (const field of ['O que mostra', 'Partes', 'Casos especiais', 'Elementos', 'Recebe', 'Onde aparece', 'Código']) {
-      assert.ok(field in fields, `a ficha não tem o campo "${field}"`);
-    }
-    assert.ok(fields['Código'].includes(`\`applets/${name}.js\``), `"Código" deve dizer applets/${name}.js`);
+  test(`catálogo dos applets, ${name}: "Partes" diz o que o capítulo pode pôr`, () => {
+    assert.ok(fields['Partes'], 'a ficha não tem o campo "Partes"');
   });
 
-  test(`catálogo dos applets, ${name}: "Elementos" diz o que o applet cria`, () => {
-    assert.deepEqual(sorted(ticked(fields['Elementos'] ?? '')), createdTypes(source));
-  });
+  if (!galleries.includes(name)) {
+    test(`catálogo dos applets, ${name}: "Elementos" diz o que o applet cria`, () => {
+      assert.deepEqual(sorted(ticked(fields['Elementos'] ?? '')), createdTypes(read(`applets/${name}.js`)));
+    });
+  }
 
-  test(`catálogo dos applets, ${name}: "Recebe" diz as funções que o applet pede`, () => {
-    assert.deepEqual(sorted(ticked(fields['Recebe'] ?? '')), requested(source));
-  });
-
-  test(`catálogo dos applets, ${name}: "Onde aparece" diz as páginas que o põem`, () => {
-    assert.deepEqual(linkedPages(fields['Onde aparece'] ?? ''), sorted(placed.get(name)));
+  test(`catálogo dos applets, ${name}: "Páginas" diz as páginas que o põem`, () => {
+    assert.deepEqual(linkedPages(fields['Páginas'] ?? ''), sorted(placed.get(name)));
   });
 }

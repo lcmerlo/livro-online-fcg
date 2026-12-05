@@ -2,7 +2,7 @@
 
 Tabelas de conversão para reescrever no sistema atual um applet do GeoGebra. O sistema atual foi escrito no `livro-base` e trazido ao livro pelas fases do plano de migração (`_interno/livro-base/plano-de-migracao.md`); nas tabelas, "a base" é o sistema atual. Este apêndice é provisório: sai quando não houver mais applet do GeoGebra para reescrever.
 
-Em cada tabela, a primeira coluna é o que está no GeoGebra, e a segunda, o que se escreve aqui. Como escrever um capítulo está no [Guia de autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B; como escrever um applet, com os elementos novos, no [Guia de autoria de applets](autoria-de-applets.qmd), no Apêndice C; e os applets que já existem, no [Catálogo dos applets](applets.qmd), que convém ver antes de reescrever um.
+Em cada tabela, a primeira coluna é o que está no GeoGebra, e a segunda, o que se escreve aqui. Como escrever um capítulo está no [Guia de autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B; como escrever um applet, no [Guia de autoria de applets](autoria-de-applets.qmd), no Apêndice C; e os applets que já existem, no [Catálogo dos applets](indice-applets.qmd#catalogo), no Apêndice G, que convém ver antes de reescrever um.
 
 ## Do GeoGebra para a base
 
@@ -23,7 +23,7 @@ Reescrever um applet do GeoGebra é refazer a ideia, e não copiar a construçã
 | `Midpoint`, `Intersect` | `midpoint`, `intersection` | nativos do JSXGraph |
 | `PerpendicularLine`, `Line(P, g)` (a paralela) | `perpendicular`, `parallel` | nativos |
 | `AngleBisector` | `bisector` | nativo |
-| `Angle(A, B, C)` | `angle`, com `[A, B, C]`, de 0° a 360°; `nonreflexangle`, até 180° | com `withLabel: false` ou um `name` em TeX ([Elementos nativos](autoria-de-applets.qmd#elementos-nativos)); o ângulo reto marcado é o `rightangle` |
+| `Angle(A, B, C)` | `angle`, com `[A, B, C]`, de 0° a 360°; `nonreflexangle`, até 180° | com `withLabel: false` ou um `name` em TeX ([Elementos](indice-applets.qmd#elementos)); o ângulo reto marcado é o `rightangle` |
 | `Distance(A, B)`, ou um comprimento escrito na figura | `measure`, com `A.Dist(B)` no `tex` | |
 | linhas tracejadas de um ponto até os eixos | `leaders` | |
 | `f(x) = …`, `Function` | `functiongraph` | a fórmula em JavaScript |

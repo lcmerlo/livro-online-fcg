@@ -1,6 +1,6 @@
 # Elementos novos
 
-Os sete elementos que o livro acrescenta ao JSXGraph, lado a lado, cada um com o que se escreve. Todos usam a mesma forma de qualquer elemento do JSXGraph, `board.create(type, parents, attributes)`. A ficha de cada um, com os pais, os atributos, o que vem pronto e os casos especiais, está em [Elementos novos](../apendice/autoria-de-applets.qmd#elementos-novos), no Apêndice C.
+Os sete elementos que o livro acrescenta ao JSXGraph, lado a lado, cada um com o que se escreve. Todos usam a mesma forma de qualquer elemento do JSXGraph, `board.create(type, parents, attributes)`. Os pais e os atributos de cada um estão em [Elementos](../apendice/indice-applets.qmd#elementos), no Apêndice G.
 
 ::::: {.applet .column-page-right name="object-gallery" spoken="Galeria dos elementos novos" cols="auto"}
 

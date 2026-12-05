@@ -1,157 +1,195 @@
 /*-- scss:rules --*/
 
-// O que só as páginas do site de autoria usam: as fichas dos apêndices C e E e a tabela
-// das cores do Apêndice D. O perfil autoria (_quarto-autoria.yml) acrescenta esta folha
-// ao tema; o site público não carrega regras de páginas que não tem. As cores, as
-// medidas e o resto vêm das folhas de _quarto.yml, que valem nos dois sites.
+// O que só as páginas do site de autoria usam: o Índice dos applets (Apêndice G), os
+// exemplos de código dos apêndices e a tabela das cores do Apêndice D. O perfil autoria
+// (_quarto-autoria.yml) acrescenta esta folha ao tema; o site público não carrega regras
+// de páginas que não tem. As cores, as medidas e o resto vêm das folhas de _quarto.yml,
+// que valem nos dois sites.
 
-// ---- As fichas (apendice/autoria-de-applets.qmd e apendice/applets.qmd) ----
+// ---- O Índice dos applets (apendice/indice-applets.qmd) ----
 
-// Fichas (as funções do applet e os elementos novos, no Apêndice C, e o Catálogo dos
-// applets, no E; o estilo é o dos apêndices D e E do JSX-quarto). Numa seção .catalog, o
-// nome de uma função do applet é um título um pouco maior que o texto; os campos da
-// ficha (uma lista de definições) ficam recuados, o rótulo em negrito e o conteúdo um
-// nível mais para dentro. Num celular, o recuo cai pela metade, para sobrar coluna ao
-// código.
-.catalog {
-  h4 {
-    margin: 2rem 0 0.5rem;
-    font-size: 1.15rem;
-    font-weight: 700;
-  }
-
-  dt {
-    margin: 0.5rem 0 0 1.5rem;
-    font-weight: 700;
-  }
-
-  dd {
-    margin: 0.1rem 0 0 3rem;
-
-    > :last-child {
-      margin-bottom: 0;
+// Cada lista de definições é um grupo de termos, com o nome do grupo na linha de cima.
+// Fechada, a página parece um índice remissivo. Aberto, um termo fica sozinho na linha,
+// com a explicação embaixo: os anteriores ficam acima, e os seguintes, abaixo. Quem abre
+// e fecha é src/site/terms.js.
+.term-index {
+  // A página usa também a coluna da direita, quando ela cabe na janela.
+  @media (min-width: 1264px) {
+    &:not([data-reader='on'] *) main.content {
+      grid-column: body-content-start / page-end !important;
     }
   }
 
-  @media (max-width: 575.98px) {
-    dt {
-      margin-left: 0.75rem;
-    }
-
-    dd {
-      margin-left: 1.5rem;
-    }
-  }
-}
-
-// A ficha que abre e fecha (src/site/catalog.js): o título é um botão, com a seta à
-// esquerda, e as fichas fechadas ficam uma embaixo da outra, separadas por uma linha,
-// como as dicas em sanfona. O botão ocupa a linha inteira e tem pelo menos 24 px de
-// altura (WCAG 2.5.8).
-section.catalog {
-  border-bottom: 1px solid var(--color-border);
-
-  > :is(h2, h3, h4, h5) {
-    margin: 0;
-    padding: 0;
-    border: 0;
+  main h2 {
+    margin: 1.1rem 0 0.35rem;
+    padding-bottom: 0.1rem;
+    font-size: 1.25rem;
   }
 
-  // O ícone de link que o Quarto põe no fim de um título ficaria numa linha sozinho,
-  // depois do botão. O endereço de uma ficha está no índice da página, à direita.
-  > :is(h2, h3, h4, h5) > .anchorjs-link {
+  // Um grupo: numa linha, o nome e a frase, se houver; nas seguintes, os termos.
+  main section:is(.level3, .level4) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    margin: 0 0 0.45rem;
+
+    > * {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+
+    > :is(h3, h4, p) {
+      flex: 0 1 auto;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    > :is(h3, h4) {
+      padding: 0;
+      border: 0;
+      font-family: inherit;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    > p {
+      color: var(--color-text-soft);
+    }
+  }
+
+  main section.level3 > section.level4 {
+    flex-basis: calc(100% - 0.9rem);
+    margin-left: 0.9rem;
+  }
+
+  // O ícone de link que o Quarto põe no fim de um título ficaria no meio da linha.
+  main section > :is(h3, h4) > .anchorjs-link {
     display: none;
   }
 
-  // As fichas do catálogo são títulos de seção (##), um pouco menores aqui.
-  > h2 {
-    font-size: 1.35rem;
-  }
+  // Os termos, em colunas, e as explicações, na largura de todas elas. Uma coluna
+  // comporta o nome mais comprido (setPositionDirectly), que não quebra de linha.
+  main section > dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(10.4rem, 100%), 1fr));
+    column-gap: 0.5rem;
+    margin: 0;
 
-  > .catalog-body {
-    padding: 0.25rem 0 1rem;
+    > dt {
+      margin: 0;
+      font-weight: 400;
 
-    > :last-child {
-      margin-bottom: 0;
+      &:has([aria-expanded='true']) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    > dd {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.95rem;
+
+      // Uma explicação fechada existe com altura 0, para a busca do navegador (Ctrl+F)
+      // achar o texto dela e abri-la; fora das colunas, não separa os termos.
+      &[hidden='until-found'] {
+        display: block !important;
+        position: absolute;
+      }
+
+      &:not([hidden]) {
+        max-width: 46rem;
+        margin: 0.15rem 0 0.6rem;
+        padding: 0.1rem 0 0.1rem 0.9rem;
+        border-left: 3px solid var(--color-border);
+      }
+
+      > :is(p, ul, pre) {
+        margin: 0.4rem 0;
+      }
+
+      > :first-child {
+        margin-top: 0;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+
+      li {
+        margin-bottom: 0.1rem;
+      }
+
+      code:not(pre > code) {
+        padding: 0 !important;
+        background: none !important;
+      }
+
+      pre.diagram {
+        font-size: 0.8rem;
+      }
     }
   }
 
-  // Fechada pelo hidden="until-found", a caixa existe com altura 0: sem folga.
-  > .catalog-body[hidden] {
-    padding: 0;
+  // Antes de os botões existirem, as explicações não aparecem, para a página não encolher
+  // à vista do leitor. Sem JavaScript, ficam todas abertas.
+  @media (scripting: enabled) {
+    main section > dl:not(.is-ready) > dd {
+      display: none;
+    }
   }
 }
 
-// Duas fichas seguidas: a de baixo não repete a linha de cima.
-:not(section.catalog) + section.catalog {
-  border-top: 1px solid var(--color-border);
-  margin-top: 1rem;
-}
-
-.catalog-toggle {
+// O nome do termo, um botão com a seta à esquerda e pelo menos 24 px de altura (WCAG 2.5.8).
+.term-toggle {
   position: relative;
   display: block;
   width: 100%;
   min-height: 24px;
-  padding: 0.4rem 0 0.4rem 1.4rem;
+  padding: 0.1rem 0 0.1rem 0.9rem;
   border: 0;
   background: none;
   color: inherit;
-  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
   text-align: left;
+  white-space: nowrap;
   cursor: pointer;
 
-  // A seta, à esquerda da primeira linha do título.
   &::before {
     content: '\f285';
     position: absolute;
-    left: 0.1rem;
-    top: 0.55rem;
+    left: 0;
+    top: 0.4rem;
     font-family: 'bootstrap-icons';
-    font-size: 0.75rem;
+    font-size: 0.6rem;
     line-height: 1.6;
     color: var(--color-text-soft);
-    transition: transform 200ms ease;
   }
 
-  &[aria-expanded='true']::before {
-    transform: rotate(90deg);
+  &[aria-expanded='true'] {
+    color: var(--color-accent);
+    font-weight: 700;
+
+    &::before {
+      transform: rotate(90deg);
+    }
   }
 
   &:hover {
     color: var(--color-accent);
   }
 
-  // O código num título quebra a linha como o resto do texto.
-  code {
-    white-space: normal;
+  code:not(.sourceCode) {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.9em;
+    font-weight: inherit;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .catalog-toggle::before {
-    transition: none;
-  }
-}
-
-// Com a busca do navegador que abre as fichas (hidden="until-found"), o conteúdo
-// fechado precisa existir para ser achado: o Bootstrap esconderia todo [hidden] com
-// display: none.
-.catalog-body[hidden='until-found'] {
-  display: block !important;
-}
-
-.catalog-all {
-  min-height: 28px;
-  margin: 0 0 1rem;
-  padding: 0 0.7rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.4rem;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 0.9rem;
-  cursor: pointer;
-}
+// ---- Os exemplos de código dos apêndices ----
 
 // O diagrama de um comando: as linhas │ e └─ ligam cada parte do comando à
 // explicação. Ao contrário do resto do código (apendice/_metadata.yml), ele não quebra
@@ -175,16 +213,11 @@ pre.diagram {
   }
 }
 
-// O balão de um link para uma ficha (src/site/catalog.js), sobre o tema do Quarto.
-.catalog-preview {
+// O balão de um link para um termo (src/site/terms.js), sobre o tema do Quarto.
+.term-preview {
   padding: 0.25rem 0.1rem;
   font-size: 0.875rem;
   text-align: left;
-
-  .catalog-preview-title {
-    margin: 0 0 0.4rem;
-    font-weight: 700;
-  }
 
   p {
     margin-bottom: 0.4rem;
@@ -204,11 +237,11 @@ pre.diagram {
   }
 }
 
-// Um comando no código de um exemplo, que leva à ficha dele: sublinhado leve, para
+// Um comando no código de um exemplo, que leva ao termo dele no índice: sublinhado leve, para
 // não brigar com as cores do realce de sintaxe. O Quarto tira o sublinhado de todo
 // link dentro de código (code a:any-link), e sem ele o link só se distinguiria pela
 // cor (o axe acusa: link-in-text-block).
-code a.catalog-link:any-link {
+code a.term-link:any-link {
   color: inherit;
   text-decoration: underline dotted;
   text-underline-offset: 0.2em;

@@ -7,7 +7,7 @@ format:
     html-math-method:
       method: katex
       url: "../vendor/katex/"
-    # As fichas que abrem e fecham, o balão dos links para elas e os links no código
-    # dos exemplos (src/site/catalog.js): só nas páginas daqui.
+    # Os termos do Índice dos applets, o balão dos links para eles e os links no código
+    # dos exemplos (src/site/terms.js): só nas páginas daqui.
     include-after-body:
-      - text: '<script type="module" src="../src/site/catalog.js"></script>'
+      - text: '<script type="module" src="../src/site/terms.js"></script>'

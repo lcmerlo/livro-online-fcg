@@ -4,14 +4,14 @@ subtitle: "Para aprender a ler e a escrever um applet: os termos, a escrita do J
 
 # JavaScript e JSXGraph
 
-Para quem quer entender o código de um applet, ou escrever o primeiro, sem saber programar. Leia em ordem. Para consultar uma função, um elemento ou uma opção, o lugar é o [índice do Apêndice C](autoria-de-applets.qmd#indice): nos exemplos daqui, cada comando leva à ficha dele, e o cursor parado sobre o comando mostra o resumo.
+Para quem quer entender o código de um applet, ou escrever o primeiro, sem saber programar. Leia em ordem. Para consultar uma função, um elemento ou uma opção, o lugar é o [Índice dos applets](indice-applets.qmd), no Apêndice G: nos exemplos daqui, cada comando leva à explicação dele, e o cursor parado sobre o comando mostra o começo dela.
 
 ## Os termos {#termos}
 
 Os applets são escritos em JavaScript e desenham com o JSXGraph. Os apêndices usam as palavras desses dois com o sentido que elas têm lá. Cada termo, com um exemplo dos applets do livro:
 
 Valor
-:   Um dado: um número (`1.5`), um texto (`'ponta de u'`), verdadeiro ou falso (`true`, `false`), uma lista, um objeto. `null` quer dizer "nenhum"; `NaN` ("não é um número") é o resultado de uma conta sem sentido, como o ângulo de um vetor nulo. Os valores que um applet usa estão em [Tipos de valor](autoria-de-applets.qmd#tipos-de-valor).
+:   Um dado: um número (`1.5`), um texto (`'ponta de u'`), verdadeiro ou falso (`true`, `false`), uma lista, um objeto. `null` quer dizer "nenhum"; `NaN` ("não é um número") é o resultado de uma conta sem sentido, como o ângulo de um vetor nulo. Os valores que um applet usa estão em [Valores](indice-applets.qmd#valores).
 
 Variável
 :   Um nome para um valor. Em `const a = 2;`, `a` passa a valer 2. O `const` diz que o nome não muda de valor depois.
@@ -29,7 +29,7 @@ Parâmetro e argumento
 :   O parâmetro é o nome que a função espera; o argumento, o valor dado na chamada. Em `addSlider(key, options)`, `key` é um parâmetro; em `addSlider('a', { min: -2 })`, `'a'` é o argumento. Um parâmetro opcional tem um **padrão**, usado quando ele falta; nos apêndices, o padrão vem entre parênteses.
 
 Método
-:   Uma função de um objeto, chamada com um ponto: `A.X()` é a abscissa do ponto `A`. O objeto antes do ponto é aquele sobre o qual o método age. Os do JSXGraph estão em [Métodos](autoria-de-applets.qmd#metodos).
+:   Uma função de um objeto, chamada com um ponto: `A.X()` é a abscissa do ponto `A`. O objeto antes do ponto é aquele sobre o qual o método age. Os do JSXGraph estão em [Métodos](indice-applets.qmd#metodos).
 
 Classe e instância
 :   A classe é o molde de um tipo de objeto; a instância, cada objeto feito por ele. Cada ponto de um quadro é uma instância de `JXG.Point`, e todos têm os mesmos métodos. Os applets não escrevem classes: criam elementos com `board.create`. No capítulo, "classe" é outra coisa: a marca `.applet` de um bloco ([Apêndice B](autoria-de-capitulos.qmd#termos)).
@@ -41,31 +41,31 @@ Biblioteca
 :   Módulos feitos para outros programas usarem: o JSXGraph e o KaTeX, em `vendor/`.
 
 Quadro
-:   A área de desenho do JSXGraph, o `board`, com as coordenadas do plano. É ele que cria os elementos: `plane.create(...)`. Num applet, um quadro se pede com [`addBoard`](autoria-de-applets.qmd#addboard).
+:   A área de desenho do JSXGraph, o `board`, com as coordenadas do plano. É ele que cria os elementos: `plane.create(...)`. Num applet, um quadro se pede com [`addBoard`](indice-applets.qmd#addboard).
 
 Elemento
-:   O que se cria num quadro com `board.create`: um ponto, um segmento, um texto, um vetor. Os que o JSXGraph traz são os **nativos** (`point`, `segment`, `circle` e mais de cem); os sete que o livro acrescenta são os [**novos**](autoria-de-applets.qmd#elementos-novos). Todo elemento é um objeto, mas o estado, uma lista e uma função não são elementos. Num texto sobre a página, "elemento" pode ser também um elemento do HTML, como `<button>`.
+:   O que se cria num quadro com `board.create`: um ponto, um segmento, um texto, um vetor. Os que o JSXGraph traz são os **nativos** (`point`, `segment`, `circle` e mais de cem); os sete que o livro acrescenta são os [**novos**](indice-applets.qmd#elementos). Todo elemento é um objeto, mas o estado, uma lista e uma função não são elementos. Num texto sobre a página, "elemento" pode ser também um elemento do HTML, como `<button>`.
 
 Tipo
-:   O nome do tipo de elemento, entre aspas, no primeiro argumento de `board.create`: `'point'`, `'vector'`. Todos estão em [Tipos de elemento](autoria-de-applets.qmd#tipos-de-elemento).
+:   O nome do tipo de elemento, entre aspas, no primeiro argumento de `board.create`: `'point'`, `'vector'`. Todos estão em [Elementos](indice-applets.qmd#elementos).
 
 Pais
 :   Os `parents` do JSXGraph: a lista do que define o elemento, no segundo argumento de `board.create`. Num segmento, as duas pontas: `[A, B]`. O elemento acompanha os pais: arrastado `A`, o segmento vem junto.
 
 Atributo
-:   Uma opção do elemento, no terceiro argumento de `board.create`, um objeto: `{ name: 'A', role: 'result' }`. Muda a aparência ou o comportamento, e não o que o elemento é. Estão em [Atributos](autoria-de-applets.qmd#atributos). No capítulo, `name="..."` num bloco também é um atributo, com o mesmo espírito.
+:   Uma opção do elemento, no terceiro argumento de `board.create`, um objeto: `{ name: 'A', role: 'result' }`. Muda a aparência ou o comportamento, e não o que o elemento é. Estão em [Atributos](indice-applets.qmd#atributos). No capítulo, `name="..."` num bloco também é um atributo, com o mesmo espírito.
 
 Evento
-:   Algo que acontece e a que o código pode reagir: `'drag'`, o arraste de um ponto. `A.on('drag', f)` faz o JSXGraph chamar `f` a cada arraste de `A`. Uma função registrada assim é um `listener`, como em [`onChange(listener)`](autoria-de-applets.qmd#onchange).
+:   Algo que acontece e a que o código pode reagir: `'drag'`, o arraste de um ponto. `A.on('drag', f)` faz o JSXGraph chamar `f` a cada arraste de `A`. Uma função registrada assim é um `listener`, como em [`onChange(listener)`](indice-applets.qmd#onchange).
 
 Redesenho
 :   O `update` do JSXGraph: depois de cada mudança, o quadro recalcula os elementos a partir dos pais e dos atributos, e desenha de novo. Uma função de seta nos pais ou num atributo é chamada de novo a cada redesenho: é assim que a figura acompanha o estado.
 
 Estado
-:   O `state`, criado por [`makeState`](autoria-de-applets.qmd#makestate): os valores que o estudante controla pelos controles, **no momento**. `s.a` lê; `s.a = 2` muda e redesenha. O estado começa nos valores iniciais, que são também os do reinício. A posição dos pontos não fica no estado, mas nos próprios pontos (`A.X()`). Quando o estudante muda uma preferência e o applet é remontado, o livro guarda o estado e as posições dos pontos, e os devolve.
+:   O `state`, criado por [`makeState`](indice-applets.qmd#makestate): os valores que o estudante controla pelos controles, **no momento**. `s.a` lê; `s.a = 2` muda e redesenha. O estado começa nos valores iniciais, que são também os do reinício. A posição dos pontos não fica no estado, mas nos próprios pontos (`A.X()`). Quando o estudante muda uma preferência e o applet é remontado, o livro guarda o estado e as posições dos pontos, e os devolve.
 
 Descrição
-:   O que [`addStatus`](autoria-de-applets.qmd#addstatus) escreve: a figura do momento, em palavras. O leitor de tela a recebe sempre; à vista, só para quem a escolhe no painel ("Mostrar a descrição em texto do que muda").
+:   O que [`addStatus`](indice-applets.qmd#addstatus) escreve: a figura do momento, em palavras. O leitor de tela a recebe sempre; à vista, só para quem a escolhe no painel ("Mostrar a descrição em texto do que muda").
 
 ## Como se lê o JavaScript {#javascript}
 
@@ -85,7 +85,7 @@ Os sinais que mais aparecem nos applets:
 | `line?.create(...)` | só faz alguma coisa se `line` existe, isto é, se não é `null` |
 | `u().map((c) => 2 * c)` | uma lista nova, com cada item transformado |
 | `for (const P of [A, B, C]) { ... }` | repete o que está entre as chaves, uma vez para cada item |
-| `Math.sqrt(x)`, `Math.abs(x)`, `Math.PI` | $\sqrt{x}$, $\lvert x \rvert$ e $\pi$ ([outras](autoria-de-applets.qmd#math)) |
+| `Math.sqrt(x)`, `Math.abs(x)`, `Math.PI` | $\sqrt{x}$, $\lvert x \rvert$ e $\pi$ ([outras](indice-applets.qmd#math)) |
 | `// ...` | um comentário: o computador pula o resto da linha |
 
 O "ou" se escreve `||`: `isNull() || isFlat()` vale quando uma das duas vale. Maiúsculas e minúsculas são diferentes: `A.X()` funciona, e `A.x()` não. Cada instrução termina com `;`, e os itens de uma lista ou de um objeto se separam por vírgula.
@@ -119,7 +119,7 @@ Mudar a figura
 :   Quem muda é o estudante (arrastando, pelo teclado, pelos campos) ou o applet, que muda o estado (`s.a = 2`) e deixa o redesenho fazer o resto. Um atributo que depende do estado é uma função: `visible: () => s.showLine`.
 
 Reagir a uma mudança
-:   `A.on('drag', () => ...)`, para o arraste de um ponto; [`onChange`](autoria-de-applets.qmd#onchange), do livro, para qualquer mudança.
+:   `A.on('drag', () => ...)`, para o arraste de um ponto; [`onChange`](indice-applets.qmd#onchange), do livro, para qualquer mudança.
 
 Textos
 :   No quadro, todo texto e todo nome é TeX, escrito pelo KaTeX, sem cifrões e com a barra dobrada: `'\\vec{u}'`.
@@ -149,7 +149,7 @@ O `() =>` entrega a conta ao JSXGraph, e não o resultado, e o JSXGraph a refaz 
 
 ## Exemplos comentados {#exemplos}
 
-Quatro applets inteiros, do mais simples ao mais completo. Cada um tem a figura do que ele desenha, o código, com comentários, e o que observar nele. Nos códigos, a primeira vez que um comando aparece, ele leva à ficha dele no Apêndice C; com o cursor parado sobre ele, aparece o resumo. Para experimentar, copie um exemplo num rascunho, como em [Um applet passo a passo](#passo-a-passo).
+Quatro applets inteiros, do mais simples ao mais completo. Cada um tem a figura do que ele desenha, o código, com comentários, e o que observar nele. Nos códigos, a primeira vez que um comando aparece, ele leva à explicação dele no Apêndice G; com o cursor parado sobre ele, aparece o começo dela. Para experimentar, copie um exemplo num rascunho, como em [Um applet passo a passo](#passo-a-passo).
 
 ### Um ponto e as coordenadas dele {#exemplo-coordenadas}
 
@@ -559,7 +559,7 @@ Na página, dentro do bloco do applet, `[area]{.live}`.
 Desenhe a circunferência que passa pelos três vértices. O que ela deve fazer no caso especial?
 
 ::: {.hint}
-Procure *Circumcircle* na [documentação do JSXGraph](#documentacao), ou a ficha do [`circumcircle`](autoria-de-applets.qmd#elemento-circumcircle).
+Procure *Circumcircle* na [documentação do JSXGraph](#documentacao), ou o [`circumcircle`](indice-applets.qmd#elemento-circumcircle) no índice.
 :::
 
 ::: {.solution}
@@ -587,9 +587,9 @@ Um erro no código faz a página escrever "Não foi possível carregar este appl
 | `A.x is not a function` | o método não existe com esse nome | confira as maiúsculas: `A.X()` |
 | `Cannot read properties of null (reading 'create')` | a página não pôs esse quadro, e `addBoard` devolveu `null` | escreva `plane?.create(...)` |
 | `Unexpected identifier 'region'` | falta uma vírgula, uma aspa ou um parêntese logo antes desse nome | confira a linha de cima |
-| `Can't create line with parent types ...` | os pais não servem para o elemento; a mensagem traz os que servem | confira os pais na ficha do elemento |
-| `Unknown element type given: segmento` | não há um elemento com esse nome | confira o nome, em inglês, em [Tipos de elemento](autoria-de-applets.qmd#tipos-de-elemento) |
-| `does not provide an export named 'escala'` | o módulo do `import` não tem essa função | confira o nome em [Contas e escrita](autoria-de-applets.qmd#contas-e-escrita) |
+| `Can't create line with parent types ...` | os pais não servem para o elemento; a mensagem traz os que servem | confira os pais do elemento no [índice](indice-applets.qmd#elementos) |
+| `Unknown element type given: segmento` | não há um elemento com esse nome | confira o nome, em inglês, em [Elementos](indice-applets.qmd#elementos) |
+| `does not provide an export named 'escala'` | o módulo do `import` não tem essa função | confira o nome em [Funções](indice-applets.qmd#funcoes) |
 | `Failed to fetch dynamically imported module` | o arquivo do applet ou um `import` dele não foi encontrado | confira o `name` do bloco e o caminho: `../../src/` num rascunho, `../src/` em `applets/` |
 
 Outros erros não dão mensagem: a figura aparece, mas errada.
@@ -613,7 +613,7 @@ A [documentação oficial](https://jsxgraph.org/docs/), em inglês, tem uma pág
 | Seção | O que diz |
 |----|-------|
 | *Usage (signatures)* | como se escrevem os pais; se há mais de uma forma, cada uma cria o elemento de um jeito. O que termina em *opt* é opcional |
-| *Parameters* | o que é cada pai. `PointLike` é um ponto, um par de coordenadas ou uma função que dá um deles; `NumberLike`, um número ou uma função que dá um número ([Tipos de valor](autoria-de-applets.qmd#tipos-de-valor)) |
+| *Parameters* | o que é cada pai. `PointLike` é um ponto, um par de coordenadas ou uma função que dá um deles; `NumberLike`, um número ou uma função que dá um número ([Valores](indice-applets.qmd#valores)) |
 | *Examples* | construções funcionando, com o código |
 | *Attributes* | as opções; as de *Own* são só desse elemento, e as de *Inherited* valem também para outros |
 | *Methods* | o que se lê ou se faz, sempre com parênteses: `s.L()`, o comprimento de um segmento |

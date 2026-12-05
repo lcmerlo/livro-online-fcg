@@ -1,5 +1,5 @@
 // As três medianas de um triângulo e o baricentro G, o ponto em que elas se encontram: o
-// applet do passo a passo do Apêndice G, "Um applet passo a passo".
+// applet do passo a passo do Apêndice F, "Um applet passo a passo".
 // Partes: `plane` e a expressão `ratio`.
 //
 // Caso especial: os três vértices na mesma reta. As medianas ficam uma sobre a outra, e não

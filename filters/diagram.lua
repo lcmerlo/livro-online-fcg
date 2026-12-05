@@ -1,4 +1,4 @@
--- O diagrama de um comando, nas fichas dos apêndices: o comando numa linha e, embaixo,
+-- O diagrama de um comando, nos apêndices: o comando numa linha e, embaixo,
 -- uma linha que liga cada parte dele à explicação. O autor escreve as partes, e este
 -- filtro desenha as linhas, sempre alinhadas:
 --
@@ -23,7 +23,7 @@
 -- última parte fica em cima, a da primeira, embaixo. Uma linha que não tem "|" (o
 -- "→ o que devolve", por exemplo) vai como está, no fim. As linhas do desenho ficam
 -- escondidas do leitor de tela, que lê só o comando e as explicações. O estilo está em
--- styles/autoria.scss; src/site/catalog.js põe o diagrama no balão dos links.
+-- styles/autoria.scss; src/site/terms.js põe o diagrama no balão dos links.
 
 local function escape(text)
   return (text:gsub('&', '&amp;'):gsub('<', '&lt;'):gsub('>', '&gt;'))

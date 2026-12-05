@@ -1,0 +1,1000 @@
+---
+# O estilo da página está em styles/autoria.scss (.term-index); os termos que abrem e
+# fecham, em src/site/terms.js.
+body-classes: term-index
+number-sections: false
+---
+
+# Índice dos applets
+
+Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nativo**, o que já vem com o JSXGraph ou com o JavaScript.
+
+## Assuntos
+
+[tipo]{#tipo}
+:   *tipo de elemento*\
+    A primeira entrada de [`board.create(type, parents, attributes)`](#metodo-create), entre aspas, seguida dos pais e dos atributos. Cada tipo cria o elemento de mesmo nome. Ex.: `'handle'`, `'segment'`, `'polygon'`.
+
+:   *tipo de valor*\
+    O que um valor é, e que decide onde ele serve: uma coordenada pede um número; um nome, um texto. Ex.: `number`, `string`, `boolean`.
+
+[elemento]{#elemento}
+:   O que se desenha num quadro com [`create`](#metodo-create). Um elemento nativo vem com o JSXGraph; um novo é montado pelo livro com elementos nativos. Ex.: `handle`, `segment`, `text`.
+
+[pais]{#pais}
+:   A segunda entrada de [`create`](#metodo-create) (`parents`): a lista do que define o elemento, numa ordem que depende do tipo. O elemento acompanha os pais: arrastado `A`, o segmento de pais `[A, B]` vem junto. Ex.: `[A, B]`, `[2, 1]`, `[f, 0, 3]`.
+
+[atributo]{#atributo}
+:   Uma opção de aparência ou de comportamento de um elemento. Os atributos são a terceira entrada de [`create`](#metodo-create) (`attributes`), entre chaves, e todos são opcionais. Ex.: `name`, `role`, `visible`.
+
+[valor]{#valor}
+:   O que se escreve num pai, num atributo ou entre os parênteses de uma função. Ex.: `1.5`, `'\\vec{u}'`, `true`.
+
+[método]{#metodo}
+:   Uma função que pertence a um elemento ou a um quadro, chamada depois de um ponto: `A.X()`. Sem os parênteses, `A.X` é a própria função, e não o número. Ex.: `X`, `Dist`, `Area`.
+
+[função]{#funcao}
+:   O que se chama pelo nome, com os valores entre parênteses. Ex.: `addBoard`, `norm`, `Math.sqrt`. O que escrever antes de usá-la depende de onde ela vem:
+
+    - **do applet:** peça na primeira linha, `export default function ({ addBoard, addLive }) {`;
+    - **de `vec.js` ou de `format.js`:** peça no começo do arquivo, `import { add, norm } from '../src/math/vec.js';` ou `import { tex, text } from '../src/math/format.js';`
+    - **do JavaScript:** nada.
+
+[quadro]{#quadro}
+:   A área em que o JSXGraph desenha (`board`), criada com [`addBoard`](#addboard). Ex.: `plane`, `circle`, `graph`.
+
+[applet]{#applet}
+:   Um arquivo de `applets/`, que põe quadros, controles e expressões numa página. Os que existem estão no [catálogo](#catalogo). Ex.: `medians`, `sine-cosine`.
+
+## Elementos {#elementos}
+
+### Pontos
+
+[`handle`]{#elemento-handle}
+:   *novo, ponto*\
+    Um ponto livre ou, preso a uma curva, um ponto restrito, com tudo o que diz "isto se move".
+
+    ```{.diagram}
+    board.create('handle', [x, y, curve], { name, color, face, … })
+    'handle' | o ponto que o estudante move
+    x, y | a posição inicial, em números
+    curve | opcional: a reta ou curva que o prende
+    { name | os atributos, abaixo
+    ```
+
+    - [`name`](#atributo-name), [`color`](#atributo-color), [`face`](#atributo-face) e [`spoken`](#atributo-spoken);
+    - `arrowTip`: com `true`, é a ponta de um vetor, e só aparece um anel em volta dela;
+    - `snapToGrid`, `snapSizeX`, `snapSizeY`: a malha a que o ponto se prende; sem eles, um ponto livre se prende aos décimos, e um restrito, a malha nenhuma;
+    - `step` e `caption`: o passo e o nome dos campos, para quem escolheu digitar no painel de acessibilidade.
+
+    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`medians`](#applet-medians).
+
+[`point`]{#elemento-point}
+:   *nativo, ponto*\
+    Um ponto que o estudante não move: parado, com números nos pais, ou calculado, com funções. Num quadro do livro, ele nasce parado e sem o nome à vista; para mover, é o [`handle`](#elemento-handle).
+
+    ```{.diagram}
+    board.create('point', [x, y], { name, withLabel, color, face, open })
+    x, y | números ou funções
+    name, withLabel | o nome, e se ele aparece
+    open | true: vazado
+    ```
+
+    Ex.: [`function-parents`](#applet-function-parents), [`sine-cosine`](#applet-sine-cosine).
+
+[`midpoint`]{#elemento-midpoint}
+:   *nativo, ponto*\
+    O ponto médio de dois pontos. Os atributos são os do [`point`](#elemento-point).
+
+    ```{.diagram}
+    board.create('midpoint', [A, B], { name, withLabel })
+    [A, B] | os dois pontos
+    ```
+
+    Ex.: [`medians`](#applet-medians).
+
+[`intersection`]{#elemento-intersection}
+:   *nativo, ponto*\
+    O ponto em que duas retas, segmentos ou círculos se cortam. Os atributos são os do [`point`](#elemento-point). Com duas retas iguais, pode aparecer num lugar errado: esconda-o com [`visible`](#atributo-visible).
+
+    ```{.diagram}
+    board.create('intersection', [r, c, i], { name, withLabel })
+    r, c | as duas linhas
+    i | 0 ou 1: qual dos pontos, quando há dois
+    ```
+
+    Ex.: [`medians`](#applet-medians).
+
+### Vetores {#elementos-vetores}
+
+[`vector`]{#elemento-vector}
+:   *novo, seta*\
+    Uma seta com o nome ao lado, sem encostar nela em nenhuma inclinação.
+
+    ```{.diagram}
+    board.create('vector', [A, B], { name, side, at, role })
+    A | o início
+    B | a ponta
+    name | o nome, em TeX
+    side, at | o lugar do nome
+    ```
+
+    - `side`: `'left'` (o padrão) ou `'right'`, olhando do início para a ponta;
+    - `at`: o lugar do nome ao longo da seta, de 0 a 1 (padrão 0.5);
+    - `nameVisible`: mostra ou esconde só o nome;
+    - [`role`](#atributo-role), [`color`](#atributo-color) e [`weight`](#atributo-weight).
+
+    Com as duas pontas no mesmo lugar, o applet decide o que mostrar, com [`visible`](#atributo-visible). Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`linear-combination`](#applet-linear-combination).
+
+[`freevector`]{#elemento-freevector}
+:   *novo, seta*\
+    Um vetor com as duas pontas móveis: dois [`handle`](#elemento-handle) e um [`vector`](#elemento-vector) num comando só. `u.origin` e `u.tip` são os dois pontos.
+
+    ```{.diagram}
+    board.create('freevector', [[x0, y0], [x1, y1]], { name, … })
+    [x0, y0] | a posição inicial da origem
+    [x1, y1] | a posição inicial da ponta
+    { name | os do vector e os abaixo
+    ```
+
+    - `fixedOrigin`: com `true`, só a ponta se move;
+    - [`translatable`](#atributo-translatable): com `true`, a seta também se arrasta inteira;
+    - `snapToGrid`, `snapSizeX`, `snapSizeY` e `step`, como no [`handle`](#elemento-handle).
+
+    Ex.: [`linear-combination`](#applet-linear-combination), [`drag-figures`](#applet-drag-figures).
+
+[`vectorcopy`]{#elemento-vectorcopy}
+:   *novo, seta*\
+    Um vetor, ou um múltiplo dele, a partir de outro ponto. A cópia acompanha o original e tem a aparência dele.
+
+    ```{.diagram}
+    board.create('vectorcopy', [u, P, k], { name, role })
+    u | o vetor copiado
+    P | o ponto de onde a cópia sai
+    k | opcional: o fator (padrão 1)
+    ```
+
+    Ex.: [`drag-figures`](#applet-drag-figures).
+
+### Linhas
+
+[`segment`]{#elemento-segment}
+:   *nativo, linha*\
+    O segmento entre dois pontos.
+
+    ```{.diagram}
+    board.create('segment', [A, B], { role })
+    [A, B] | as pontas
+    ```
+
+    Ex.: [`medians`](#applet-medians).
+
+[`line`]{#elemento-line}
+:   *nativo, linha*\
+    A reta por dois pontos ou, cortada num deles, a semirreta.
+
+    ```{.diagram}
+    board.create('line', [A, B], { role, straightFirst, straightLast })
+    [A, B] | dois pontos da reta
+    straightFirst | false corta a reta em A
+    straightLast | false corta a reta em B
+    ```
+
+    Ex.: [`scalar-multiple`](#applet-scalar-multiple).
+
+[`perpendicular`]{#elemento-perpendicular}
+:   *nativo, linha*\
+    A perpendicular a uma reta, por um ponto.
+
+    ```{.diagram}
+    board.create('perpendicular', [r, P], { role })
+    r | a reta ou o segmento
+    P | o ponto por onde ela passa
+    ```
+
+[`parallel`]{#elemento-parallel}
+:   *nativo, linha*\
+    A paralela a uma reta, por um ponto.
+
+    ```{.diagram}
+    board.create('parallel', [r, P], { role })
+    r | a reta ou o segmento
+    P | o ponto por onde ela passa
+    ```
+
+[`bisector`]{#elemento-bisector}
+:   *nativo, linha*\
+    A bissetriz de um ângulo. Com o vértice no lugar de outro ponto, não há ângulo, e ela continua à vista: esconda-a com [`visible`](#atributo-visible).
+
+    ```{.diagram}
+    board.create('bisector', [A, V, B], { role, visible })
+    A | um ponto de um lado
+    V | o vértice
+    B | um ponto do outro lado
+    ```
+
+[`tangent`]{#elemento-tangent}
+:   *nativo, linha*\
+    A reta tangente a uma curva, num ponto preso a ela.
+
+    ```{.diagram}
+    board.create('tangent', [P], { role })
+    P | um handle preso à curva
+    ```
+
+### Círculos
+
+[`circle`]{#elemento-circle}
+:   *nativo, círculo*\
+    O círculo, pelo centro e pelo raio ou pelo centro e por um ponto dele.
+
+    ```{.diagram}
+    board.create('circle', [C, r], { role })
+    C | o centro
+    r | o raio (número ou função), ou um ponto do círculo
+    ```
+
+    Ex.: [`sine-cosine`](#applet-sine-cosine).
+
+[`circumcircle`]{#elemento-circumcircle}
+:   *nativo, círculo*\
+    O círculo por três pontos. Com os três na mesma reta, ele não existe, mas continua à vista: esconda-o com [`visible`](#atributo-visible).
+
+    ```{.diagram}
+    board.create('circumcircle', [A, B, C], { role, visible })
+    [A, B, C] | os três pontos
+    ```
+
+### Regiões e ângulos
+
+[`polygon`]{#elemento-polygon}
+:   *nativo, região*\
+    O polígono. O papel pinta o interior e os lados.
+
+    ```{.diagram}
+    board.create('polygon', [A, B, C], { role, translatable })
+    [A, B, C] | os vértices, em ordem
+    translatable | true deixa arrastar a figura inteira
+    ```
+
+    Ex.: [`medians`](#applet-medians), [`drag-figures`](#applet-drag-figures).
+
+[`angle`]{#elemento-angle}
+:   *nativo, região*\
+    O ângulo, com o setor pintado, do primeiro lado ao segundo no sentido anti-horário. O `nonreflexangle`, com os mesmos pais, é sempre o menor dos dois, até 180°. Dê `name` ou `withLabel: false`: sem eles, o JSXGraph põe um nome que não se lê.
+
+    ```{.diagram}
+    board.create('angle', [A, V, B], { name, color, radius, visible })
+    A | um ponto do primeiro lado
+    V | o vértice
+    B | um ponto do segundo lado
+    radius | o raio do arco
+    ```
+
+    Com o vértice no lugar de outro ponto, não há ângulo, e ele continua à vista: esconda-o com [`visible`](#atributo-visible). Para calcular um ângulo, é a função [`angle`](#vec-angle). Ex.: [`sine-cosine`](#applet-sine-cosine).
+
+[`rightangle`]{#elemento-rightangle}
+:   *novo, marca*\
+    A marca do ângulo reto, com o mesmo tamanho em qualquer escala. Some quando o ângulo não existe, mas não confere se ele é reto.
+
+    ```{.diagram}
+    board.create('rightangle', [A, V, B], { size, role })
+    A | um ponto de um lado
+    V | o vértice, onde fica a marca
+    B | um ponto do outro lado
+    size | o lado da marca, em pixels (padrão 14)
+    ```
+
+### Curvas
+
+[`functiongraph`]{#elemento-functiongraph}
+:   *nativo, curva*\
+    O gráfico de uma função, inteiro ou num intervalo.
+
+    ```{.diagram}
+    board.create('functiongraph', [f, a, b], { role })
+    f | a função, como (x) => x ** 2
+    a, b | opcionais: o intervalo
+    ```
+
+    Ex.: [`sine-cosine`](#applet-sine-cosine).
+
+[`curve`]{#elemento-curve}
+:   *nativo, curva*\
+    A curva paramétrica, dos pontos $(x(t), y(t))$.
+
+    ```{.diagram}
+    board.create('curve', [x, y, a, b], { role })
+    x, y | as funções x(t) e y(t)
+    a, b | o intervalo de t
+    ```
+
+    Ex.: [`steady-numbers`](#applet-steady-numbers).
+
+[`riemannsum`]{#elemento-riemannsum}
+:   *nativo, região*\
+    Os retângulos de uma soma de Riemann.
+
+    ```{.diagram}
+    board.create('riemannsum', [f, n, type, a, b], { role })
+    f | a função
+    n | o número de retângulos
+    type | a altura de cada um, como 'left'
+    a, b | o intervalo
+    ```
+
+    `type`: o valor da função numa ponta, `'left'` ou `'right'`; no meio, `'middle'`; o menor valor, `'lower'`; ou o maior, `'upper'`.
+
+### Textos e marcas
+
+[`text`]{#elemento-text}
+:   *nativo, texto*\
+    Um texto em TeX, num lugar dado por coordenadas. Para palavras, `'\\text{área}'`.
+
+    ```{.diagram}
+    board.create('text', [x, y, content], { anchorX, anchorY })
+    x, y | a posição: números ou funções
+    content | o TeX, ou uma função que o escreve
+    anchorX, anchorY | que ponto do texto fica em (x, y)
+    ```
+
+    Ex.: [`sine-cosine`](#applet-sine-cosine).
+
+[`measure`]{#elemento-measure}
+:   *novo, texto*\
+    Um texto preso a uma parte da figura, sem encostar nela: um ponto, `[P]`; o meio de um segmento, `[A, B]`; a bissetriz de um ângulo, `[A, V, B]`.
+
+    ```{.diagram}
+    board.create('measure', [A, B], { tex, side, distance })
+    [A, B] | um, dois ou três pontos
+    tex | o texto, em TeX, ou uma função que o escreve
+    side | com um segmento: 'left' ou 'right'
+    distance | a distância até a figura, em pixels
+    ```
+
+    Com um ponto só, quem diz o lugar é `offset: [dx, dy]`, em pixels. Ex.: [`sine-cosine`](#applet-sine-cosine).
+
+[`leaders`]{#elemento-leaders}
+:   *novo, marca*\
+    As linhas tracejadas de um ponto até os eixos, com uma marca e o valor em cada um. É um conjunto de elementos, e não um elemento: não serve de pai.
+
+    ```{.diagram}
+    board.create('leaders', [P], { x, y, values, tex })
+    P | o ponto
+    x, y | false tira a linha até aquele eixo
+    values | false tira os valores
+    tex | a função que escreve cada valor
+    ```
+
+    Ex.: [`sine-cosine`](#applet-sine-cosine).
+
+## Valores {#valores}
+
+### Simples
+
+[`number`]{#valor-number}
+:   Um número, com ponto decimal. Ex.: `1.5`, `-2`, `Math.PI`.
+
+:   *número ou função*\
+    Na documentação do JSXGraph, `NumberLike`: um número, ou uma função que dá um número. Ex.: `2`, `() => s.a`.
+
+[`string`]{#valor-string}
+:   Um texto, entre aspas. Ex.: `'ponta de u'`, `'left'`, `'drag'`.
+
+[`boolean`]{#valor-boolean}
+:   Verdadeiro ou falso. Ex.: `true`, `false`.
+
+[TeX]{#valor-tex}
+:   Uma fórmula, escrita como texto: entre aspas, sem cifrões e com a barra dobrada. Só um `caption` mistura palavras e fórmulas, e nele as fórmulas levam cifrões. Ex.: `'A'`, `'\\vec{u}'`, `'\\alpha'`.
+
+[papel]{#valor-papel}
+:   O que o elemento é na ideia da figura; decide a cor e o traço. Vale em [`role`](#atributo-role) e em [`color`](#atributo-color). Ex.: `'given'`, `'result'`, `'support'`, `'alert'`.
+
+### Compostos
+
+[lista]{#valor-lista}
+:   Valores em ordem, entre colchetes; na documentação, `Array`. Um par de números é um ponto ou um vetor. Ex.: `[A, B]`, `[2, 1]`.
+
+[objeto]{#valor-objeto}
+:   Valores com nome, entre chaves; na documentação, `Object`. Ex.: `{ name: 'A', role: 'result' }`.
+
+[`function`]{#valor-function}
+:   Uma conta, para ser feita depois: a cada redesenho, num valor que muda; em cada $x$, num gráfico. Ex.: `() => s.a`, `(x) => x ** 2`.
+
+[ponto]{#valor-ponto}
+:   Onde um elemento pede um ponto, vale qualquer uma destas formas; na documentação, `PointLike`. O [`handle`](#elemento-handle) e o [`freevector`](#elemento-freevector) são a exceção: pedem números.
+
+    - um ponto do quadro: `A`;
+    - um par de números, para um ponto parado: `[2, 1]`;
+    - um par de funções, para um ponto calculado: `[() => A.X(), () => 0]`;
+    - uma função que dá um par, também calculado: `() => scale(s.a, u())`.
+
+### Sem valor
+
+[`null`]{#valor-null}
+:   Nada: o que `addBoard` devolve quando o capítulo não pôs o quadro.
+
+[`NaN`]{#valor-nan}
+:   O resultado de uma conta que não existe, como o ângulo com um vetor nulo. O applet decide o que mostrar.
+
+## Atributos {#atributos}
+
+### Cor e traço
+
+[`role`]{#atributo-role}
+:   *novo, de todo elemento com traço*\
+    O papel do elemento na ideia da figura; escolhe de uma vez a cor, a espessura e o tracejado. Numa região, pinta também o interior.
+
+    - `'given'`: o que o problema dá; traço normal;
+    - `'result'`: o foco da ideia; traço forte;
+    - `'support'`: linhas de construção; traço fino e tracejado;
+    - `'alert'`: um erro ou um contraexemplo; traço forte, em traços curtos.
+
+[`color`]{#atributo-color}
+:   *novo, de todo elemento*\
+    Troca só a cor. Ex.: `'given'`, `'result'`, `'support'`, `'text'`.
+
+[`weight`]{#atributo-weight}
+:   *novo, de todo elemento com traço*\
+    Troca só a espessura. Ex.: `'strong'`, `'normal'`, `'thin'`.
+
+[`dash`]{#atributo-dash}
+:   *nativo, de todo elemento com traço*\
+    O tracejado: `0`, linha cheia; `1` a `6`, tracejados. Só para trocar o que o papel escolheu.
+
+### Ponto
+
+[`face`]{#atributo-face}
+:   *nativo, de um ponto*\
+    A forma. Ex.: `'o'` (disco), `'[]'` (quadrado), `'<>'` (losango), `'^'` (triângulo), `'x'`.
+
+[`open`]{#atributo-open}
+:   *novo, de um ponto*\
+    Com `true`, o ponto fica vazado, como o extremo aberto de um intervalo.
+
+### Reta e ângulo
+
+[`straightFirst`]{#atributo-straightfirst}
+:   *nativo, de uma reta*\
+    Com `false`, a reta é cortada no primeiro ponto: vira uma semirreta.
+
+[`straightLast`]{#atributo-straightlast}
+:   *nativo, de uma reta*\
+    Com `false`, a reta é cortada no segundo ponto: vira uma semirreta.
+
+[`radius`]{#atributo-radius}
+:   *nativo, de um ângulo*\
+    O raio do arco, em unidades do quadro; aceita uma função.
+
+### Nome e texto
+
+[`name`]{#atributo-name}
+:   *nativo, de todo elemento*\
+    O nome, em TeX. Num [`handle`](#elemento-handle) e num vetor, aparece sozinho; num ponto nativo, só com `withLabel: true`. Ex.: `'A'`, `'\\vec{u}'`.
+
+[`withLabel`]{#atributo-withlabel}
+:   *nativo, de todo elemento*\
+    Mostra (`true`) ou esconde (`false`) o nome.
+
+[`spoken`]{#atributo-spoken}
+:   *novo, do que se move*\
+    O nome que o leitor de tela diz, em texto simples. Ex.: `'ponta de u'`, `'triângulo ABC'`.
+
+[`fontSize`]{#atributo-fontsize}
+:   *nativo, de um texto*\
+    O tamanho, em pixels. Só para um texto que precisa ser maior ou menor que os nomes.
+
+[`anchorX`]{#atributo-anchorx}
+:   *nativo, de um texto*\
+    Que ponto do texto fica na posição dada, na horizontal. Ex.: `'left'`, `'middle'`, `'right'`.
+
+[`anchorY`]{#atributo-anchory}
+:   *nativo, de um texto*\
+    O mesmo, na vertical. Ex.: `'top'`, `'middle'`, `'bottom'`.
+
+### Mostrar e mover
+
+[`visible`]{#atributo-visible}
+:   *nativo, de todo elemento*\
+    Mostra ou esconde. Com uma função, conforme o estado ou a figura. Ex.: `false`, `() => s.showLine`.
+
+[`translatable`]{#atributo-translatable}
+:   *novo, de uma figura definida por pontos livres*\
+    Com `true`, a figura se arrasta inteira: muda de lugar sem mudar de forma. Dê também [`spoken`](#atributo-spoken). Ex.: [`drag-figures`](#applet-drag-figures).
+
+## Métodos {#metodos}
+
+### De um quadro
+
+[`create`]{#metodo-create}
+:   *nativo*\
+    Cria um elemento no quadro.
+
+    ```{.diagram}
+    board.create(type, parents, attributes)
+    board | o quadro, como plane
+    type | o tipo, entre aspas: 'segment'
+    parents | os pais, numa lista: [A, B]
+    attributes | os atributos, entre chaves: { role: 'result' }
+    → o elemento, que pode ser pai de outros
+    ```
+
+### De um ponto
+
+[`X`]{#metodo-x}
+:   *nativo*\
+    A abscissa: `A.X()`.
+
+[`Y`]{#metodo-y}
+:   *nativo, de um ponto*\
+    A ordenada: `A.Y()`.
+
+:   *nativo, de um `functiongraph`*\
+    O valor da função em $x$: `g.Y(x)`.
+
+[`Dist`]{#metodo-dist}
+:   *nativo*\
+    A distância a outro ponto: `A.Dist(B)`.
+
+[`setPositionDirectly`]{#metodo-setpositiondirectly}
+:   *nativo*\
+    Leva o ponto a um lugar. Quase sempre, basta um ponto calculado, com funções nos pais.
+
+    ```{.diagram}
+    A.setPositionDirectly(JXG.COORDS_BY_USER, [x, y])
+    JXG.COORDS_BY_USER | em coordenadas do plano, não da tela
+    [x, y] | o destino
+    ```
+
+### De uma linha
+
+[`L`]{#metodo-l}
+:   *nativo*\
+    O comprimento de um segmento: `s.L()`.
+
+[`Slope`]{#metodo-slope}
+:   *nativo*\
+    A inclinação de uma reta: `r.Slope()`. Numa reta vertical, é `Infinity`.
+
+[`Direction`]{#metodo-direction}
+:   *nativo*\
+    As componentes de uma seta ou de um segmento, `[dx, dy]`: `u.Direction()`.
+
+### De uma figura
+
+[`Area`]{#metodo-area}
+:   *nativo*\
+    A área de um polígono ou de um círculo: `p.Area()`.
+
+[`Perimeter`]{#metodo-perimeter}
+:   *nativo*\
+    O perímetro de um polígono ou de um círculo: `p.Perimeter()`.
+
+[`Radius`]{#metodo-radius}
+:   *nativo*\
+    O raio de um círculo: `c.Radius()`.
+
+[`Value`]{#metodo-value}
+:   *nativo, de um `angle`*\
+    A medida do ângulo: `a.Value()`, em radianos; `a.Value('degrees')`, em graus.
+
+:   *nativo, de uma `riemannsum`*\
+    O valor da soma: `s.Value()`.
+
+### Outros
+
+[`on`]{#metodo-on}
+:   *nativo, de todo elemento*\
+    Roda uma função a cada vez que algo acontece com o elemento. Para qualquer mudança da figura, é [`onChange`](#onchange).
+
+    ```{.diagram}
+    A.on('drag', listener)
+    'drag' | o que acontece: 'drag', 'down', 'up'
+    listener | a função
+    ```
+
+[`setText`]{#metodo-settext}
+:   *nativo, de um texto*\
+    Troca o conteúdo de um texto: `t.setText('B')`. Quase sempre, basta uma função no conteúdo.
+
+## Funções {#funcoes}
+
+### Quadros
+
+[`addBoard`]{#addboard}
+:   *nova, do applet*\
+    Um quadro, no lugar que o capítulo marcou. Se o capítulo marcou outras partes e não esta, devolve `null`.
+
+    ```{.diagram}
+    const plane = addBoard(name, { region, axis, grid, spoken })
+    name | o nome no capítulo: []{.board name="..."}
+    region | o que aparece: [xMin, yMax, xMax, yMin]
+    axis, grid | true mostra os eixos e a malha
+    spoken | o nome que o leitor de tela diz
+    ```
+
+    - `ratio`: um formato, como `'3 / 1'`, que deixa as escalas dos eixos diferentes;
+    - `optional`: com `true`, o quadro só aparece se o capítulo o pedir.
+
+[`shareScale`]{#sharescale}
+:   *nova, do applet*\
+    Dá a mesma escala a quadros que mostram o mesmo plano: `shareScale(a, b, c)`. Ex.: [`linear-combination`](#applet-linear-combination).
+
+### Estado e animação
+
+[`makeState`]{#makestate}
+:   *nova, do applet*\
+    Cria o estado: os valores que o estudante controla. Mudar um deles redesenha a figura.
+
+    ```{.diagram}
+    const s = makeState({ a: 1, showLine: false })
+    { a: 1, showLine: false } | os valores iniciais, que são também os do reinício
+    → o estado: s.a lê o valor; s.a = 2 muda o valor
+    ```
+
+[`makeAnimation`]{#makeanimation}
+:   *nova, do applet*\
+    Cria a animação de um valor do estado, que começa pelo botão de [`addPlayButton`](#addplaybutton).
+
+    ```{.diagram}
+    makeAnimation(key, { min, max, speed, mode })
+    key | o nome do valor no estado, como 'a'
+    min, max | os limites
+    speed | unidades por segundo (padrão 1)
+    mode | o que fazer ao chegar ao fim
+    ```
+
+    - `mode`: `'bounce'` (o padrão) vai e volta; `'loop'` recomeça; `'once'` para no fim;
+    - `steps`: em quantos passos a animação avança para quem reduziu o movimento (padrão 10);
+    - `steady`: com `false`, os números tremem enquanto mudam (padrão `true`).
+
+    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`steady-numbers`](#applet-steady-numbers).
+
+### Controles {#controles}
+
+Todos aceitam `part`: o nome do `[]{.controls name="..."}` em que o capítulo os põe.
+
+[`addSlider`]{#addslider}
+:   *nova, do applet*\
+    Uma faixa de valores.
+
+    ```{.diagram}
+    addSlider(key, { min, max, step, name, spoken })
+    key | o nome do valor no estado, como 'a'
+    min, max, step | os limites e o passo (padrão 0, 1 e 0.1)
+    name | o nome à vista, em TeX (padrão: key)
+    spoken | o nome que o leitor de tela diz
+    ```
+
+    - `tex` e `text`: as funções que escrevem o valor, à vista e para o leitor de tela;
+    - `field`: ajusta o campo de quem escolheu digitar, quando a faixa guarda um número e mostra outro.
+
+    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`sine-cosine`](#applet-sine-cosine).
+
+[`addCheckbox`]{#addcheckbox}
+:   *nova, do applet*\
+    Uma caixa de marcar, que guarda `true` ou `false` no estado.
+
+    ```{.diagram}
+    addCheckbox(key, { caption })
+    key | o nome do valor no estado, como 'showLine'
+    caption | o texto à vista, com fórmulas entre cifrões
+    ```
+
+    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`exact-values`](#applet-exact-values).
+
+[`addRadio`]{#addradio}
+:   *nova, do applet*\
+    Uma escolha entre opções, em que só uma fica marcada.
+
+    ```{.diagram}
+    addRadio(key, { options, spoken })
+    key | o nome do valor no estado, como 'unit'
+    options | [['deg', 'graus'], ['rad', 'radianos']]
+    spoken | o nome do grupo, que só se ouve
+    ```
+
+    Ex.: [`sine-cosine`](#applet-sine-cosine).
+
+[`addNumberField`]{#addnumberfield}
+:   *nova, do applet*\
+    Um campo para digitar um número, quando digitar é a atividade.
+
+    ```{.diagram}
+    addNumberField(key, { caption, min, max, digits })
+    key | o nome do valor no estado
+    caption | o texto à vista
+    min, max | opcionais: os limites
+    digits | as casas decimais (padrão 2)
+    ```
+
+[`addButton`]{#addbutton}
+:   *nova, do applet*\
+    Um botão.
+
+    ```{.diagram}
+    addButton(caption, action, { icon })
+    caption | o texto do botão
+    action | a função que ele roda
+    icon | opcional: um desenho no lugar do texto
+    ```
+
+[`addPlayButton`]{#addplaybutton}
+:   *nova, do applet*\
+    O botão que liga e pausa uma animação: `addPlayButton(makeAnimation(…))`. Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`steady-numbers`](#applet-steady-numbers).
+
+### Texto na página
+
+[`addLive`]{#addlive}
+:   *nova, do applet*\
+    Uma expressão que acompanha a figura, no lugar que o capítulo marcou.
+
+    ```{.diagram}
+    addLive(name, () => tex)
+    name | o nome no capítulo: [nome]{.live}
+    () => tex | a função que escreve a expressão, em TeX
+    ```
+
+    Ex.: [`medians`](#applet-medians), [`scalar-multiple`](#applet-scalar-multiple).
+
+[`addStatus`]{#addstatus}
+:   *nova, do applet*\
+    A descrição da figura em palavras, para o leitor de tela e para quem a pediu no painel: `addStatus(() => texto)`. Ex.: [`medians`](#applet-medians).
+
+[`onChange`]{#onchange}
+:   *nova, do applet*\
+    Roda uma função a cada mudança da figura ou do estado: `onChange(() => { … })`.
+
+### Vetores {#vetores}
+
+[`between`]{#vec-between}
+:   *nova, de `vec.js`*\
+    O vetor de um ponto a outro, $\vet{AB}$: `between(A, B)`.
+
+[`add`]{#vec-add}
+:   *nova, de `vec.js`*\
+    A soma de dois ou mais vetores: `add(u, v, w)`.
+
+[`scale`]{#vec-scale}
+:   *nova, de `vec.js`*\
+    Um número vezes um vetor, $k\vec{u}$: `scale(k, u)`.
+
+[`dot`]{#vec-dot}
+:   *nova, de `vec.js`*\
+    O produto escalar: `dot(u, v)`.
+
+[`cross`]{#vec-cross}
+:   *nova, de `vec.js`*\
+    O produto vetorial de dois vetores do espaço: `cross(u, v)`.
+
+[`det`]{#vec-det}
+:   *nova, de `vec.js`*\
+    O determinante de dois vetores, que é 0 quando eles são paralelos: `det(u, v)`.
+
+[`norm`]{#vec-norm}
+:   *nova, de `vec.js`*\
+    A norma: `norm(u)`.
+
+[`unit`]{#vec-unit}
+:   *nova, de `vec.js`*\
+    O vetor unitário de mesma direção e sentido: `unit(u)`. Com $\vec{u}$ nulo, `[NaN, NaN]`.
+
+[`perp`]{#vec-perp}
+:   *nova, de `vec.js`*\
+    O vetor girado de 90° no sentido anti-horário: `perp(u)`.
+
+[`angle`]{#vec-angle}
+:   *nova, de `vec.js`*\
+    O ângulo entre dois vetores, de 0 a $\pi$, em radianos: `angle(u, v)`. Com um vetor nulo, `NaN`. Para desenhar um ângulo, é o elemento [`angle`](#elemento-angle).
+
+[`projection`]{#vec-projection}
+:   *nova, de `vec.js`*\
+    A projeção de $\vec{v}$ sobre $\vec{u}$: `projection(v, u)`. Com $\vec{u}$ nulo, `[NaN, NaN]`.
+
+[`projectionFactor`]{#vec-projectionfactor}
+:   *nova, de `vec.js`*\
+    O número $k$ em que a projeção de $\vec{v}$ sobre $\vec{u}$ é $k\vec{u}$: `projectionFactor(v, u)`. Com $\vec{u}$ nulo, `NaN`.
+
+[`coordsInBasis`]{#vec-coordsinbasis}
+:   *nova, de `vec.js`*\
+    Os números `[a, b]` em que $\vec{w} = a\vec{u} + b\vec{v}$: `coordsInBasis(u, v, w)`. Com $\vec{u}$ e $\vec{v}$ paralelos, `[NaN, NaN]`.
+
+### Escrita {#escrita}
+
+[`tex.number`]{#tex-number}
+:   *nova, de `format.js`*\
+    Um número, arredondado: `tex.number(x)`. Um decimal de uma casa sai como fração, $\tfrac{3}{2}$. Esta função e as outras de `tex` existem também em `text`, para a descrição: `text.number(x)` escreve 1.5.
+
+[`tex.point`]{#tex-point}
+:   *nova, de `format.js`*\
+    As coordenadas de um ponto ou de um vetor, $(3, 2)$: `tex.point(A)`.
+
+[`tex.angle`]{#tex-angle}
+:   *nova, de `format.js`*\
+    Um ângulo dado em radianos, escrito em graus, `tex.angle(x)`, ou como fração de $\pi$, `tex.angle(x, 'rad')`.
+
+[`tex.fraction`]{#tex-fraction}
+:   *nova, de `format.js`*\
+    Um número como fração, $\tfrac{1}{3}$: `tex.fraction(x)`.
+
+[`tex.piMultiple`]{#tex-pimultiple}
+:   *nova, de `format.js`*\
+    Um número arredondado a um múltiplo de $\tfrac{\pi}{2}$: `tex.piMultiple(x)`; de $\tfrac{\pi}{4}$: `tex.piMultiple(x, 4)`.
+
+[`tex.finite`]{#tex-finite}
+:   *nova, de `format.js`*\
+    Um número ou, se a conta não existe, $\nexists$: `tex.finite(x)`.
+
+[`tex.sqrt`]{#tex-sqrt}
+:   *nova, de `format.js`*\
+    A raiz quadrada de um número, exata quando dá, $\sqrt{2}$: `tex.sqrt(a * a + b * b)`. É a que se usa quando o applet conhece a conta de dentro da raiz.
+
+[`tex.exact`]{#tex-exact}
+:   *nova, de `format.js`*\
+    Um valor reconhecido como fração, raiz ou múltiplo de $\pi$; senão, o decimal: `tex.exact(x)`. É a que se usa quando o applet só tem o resultado.
+
+[`tex.equalsAngle`]{#tex-equalsangle}
+:   *nova, de `format.js`*\
+    O mesmo que `tex.angle`, com $=$ ou $\approx$ antes.
+
+[`tex.equalsSqrt`]{#tex-equalssqrt}
+:   *nova, de `format.js`*\
+    O mesmo que `tex.sqrt`, com $=$ ou $\approx$ antes.
+
+[`tex.equalsExact`]{#tex-equalsexact}
+:   *nova, de `format.js`*\
+    O mesmo que `tex.exact`, com $=$ ou $\approx$ antes.
+
+[`expr`]{#expr}
+:   *novo, de `format.js`; um objeto com funções*\
+    Monta uma expressão em que os termos nulos somem e o fator 1 não se escreve: $x - 2t$, e não $1x + (-2)t + 0$. Ex.: `expr.times`, `expr.sum`, `expr.power`, `expr.fraction`, `expr.write`.
+
+    ```{.diagram}
+    expr.write(expr.times(s.a, '\\vec{u}'))
+    expr.write | escreve o que as outras montaram
+    expr.times | o produto
+    s.a | um número
+    '\\vec{u}' | um símbolo, em TeX
+    ```
+
+[`cases`]{#cases}
+:   *nova, de `format.js`*\
+    Um texto para cada caso; vale o primeiro caso verdadeiro.
+
+    ```{.diagram}
+    cases([[isNull, 'u é nulo'], [isFlat, 'paralelos']], fallback)
+    [isNull, 'u é nulo'] | um caso: a condição e o texto
+    fallback | o texto, senão
+    → uma função, para addLive ou addStatus
+    ```
+
+[`plain`]{#plain}
+:   *nova, de `format.js`*\
+    Um texto com fórmulas, sem os cifrões e as macros, para o leitor de tela: `plain('reta de $\\vec{u}$')` dá "reta de u".
+
+### Cálculo
+
+[`Math`]{#math}
+:   *nativo, do JavaScript; um objeto com funções*\
+    As contas comuns, com os ângulos em radianos. Ex.: `Math.sqrt`, `Math.abs`, `Math.sin`, `Math.cos`, `Math.atan2`, `Math.hypot`, `Math.min`, `Math.max`, `Math.round`, `Math.PI`.
+
+[`Numerics.D`]{#numerics-d}
+:   *nativa, do JSXGraph*\
+    A derivada de uma função, aproximada: `JXG.Math.Numerics.D(f)` é outra função. Ex.: [`native-gallery`](#applet-native-gallery).
+
+[`Numerics.I`]{#numerics-i}
+:   *nativa, do JSXGraph*\
+    A integral de uma função num intervalo, aproximada: `JXG.Math.Numerics.I([a, b], f)`. Ex.: [`native-gallery`](#applet-native-gallery).
+
+[`JXG`]{#jxg}
+:   *nativo, o próprio JSXGraph*\
+    Para o que o livro não traz pronto. Peça na primeira linha, como as funções do applet. Ex.: `JXG.Math.Numerics`, `JXG.COORDS_BY_USER`.
+
+## Catálogo dos applets {#catalogo}
+
+### Didáticos
+
+Podem chegar ao estudante.
+
+[`scalar-multiple`]{#applet-scalar-multiple}
+:   O vetor $\vec{u}$, com a ponta arrastável e presa aos inteiros, e o vetor $a\vec{u}$, com uma faixa de valores para $a$, de $-2$ a $2$. Uma caixa mostra a reta de $\vec{u}$, e uma animação faz $a$ percorrer a faixa.
+
+    - **Partes:** quadros `plane` e `number` (opcional, a reta numérica); expressões `product` e `a`.
+    - **Casos especiais:** com $a = 0$, a expressão escreve $0\vec{u}$; com $\vec{u}$ nulo, a reta não aparece.
+    - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point), [`line`](#elemento-line).
+    - **Páginas:** [Múltiplo de um vetor](../modelos/multiplo-escalar.qmd), [Modelo de capítulo](../modelos/capitulo.qmd), [Esqueleto de capítulo](../modelos/esqueleto.qmd), [Arranjos](../modelos/arranjos.qmd), [Interação](../modelos/interacao.qmd).
+
+[`linear-combination`]{#applet-linear-combination}
+:   A combinação linear pela geometria, sem coordenadas, em três quadros com a mesma escala: os vetores livres $\vec{u}$ e $\vec{v}$; a soma $a\vec{u} + b\vec{v}$, com o paralelogramo e uma faixa de valores para cada número; e o vetor livre $\vec{w}$, decomposto como $a\vec{u} + b\vec{v}$.
+
+    - **Partes:** quadros `vectors`, `combination` e `decomposition`; expressões `answer` e `sum`.
+    - **Casos especiais:** com $\vec{u}$ e $\vec{v}$ paralelos, "Decomposição impossível" ou "Existem infinitas decomposições", conforme $\vec{w}$; um vetor nulo some com o nome. Perto desses casos, a ponta arrastada se encaixa neles.
+    - **Elementos:** [`freevector`](#elemento-freevector), [`vector`](#elemento-vector), [`point`](#elemento-point), [`segment`](#elemento-segment), [`line`](#elemento-line).
+    - **Páginas:** [Combinação linear](../modelos/combinacao-linear.qmd).
+
+[`sine-cosine`]{#applet-sine-cosine}
+:   O ponto $P$ do círculo trigonométrico no ângulo $x$, com o cosseno e o seno nos eixos, e os gráficos dos dois, com o ponto de cada um em $x$. Uma faixa de valores leva $x$ de $-3$ a $3$ voltas, em graus ou em radianos, e uma animação a percorre.
+
+    - **Partes:** quadros `circle` e `graph`; expressões `cos` e `sin`.
+    - **Casos especiais:** nos múltiplos de 15°, os valores são exatos, como $\tfrac{\sqrt{3}}{2}$; com $x$ negativo ou maior que uma volta, uma espiral mostra o giro inteiro; desmarcada a caixa de uma função, some tudo o que é dela.
+    - **Elementos:** [`measure`](#elemento-measure), [`leaders`](#elemento-leaders), [`point`](#elemento-point), [`circle`](#elemento-circle), [`segment`](#elemento-segment), [`angle`](#elemento-angle), [`curve`](#elemento-curve), [`text`](#elemento-text), [`functiongraph`](#elemento-functiongraph).
+    - **Páginas:** [Seno e cosseno](../modelos/seno-cosseno.qmd).
+
+[`medians`]{#applet-medians}
+:   As medianas de um triângulo e o baricentro. É o applet que o Apêndice F escreve passo a passo.
+
+    - **Partes:** quadro `plane`; expressão `ratio`.
+    - **Casos especiais:** com os vértices na mesma reta, o baricentro some, e o texto diz que não há triângulo.
+    - **Elementos:** [`handle`](#elemento-handle), [`polygon`](#elemento-polygon), [`midpoint`](#elemento-midpoint), [`segment`](#elemento-segment), [`intersection`](#elemento-intersection).
+    - **Páginas:** [Apêndice F](javascript-e-jsxgraph.qmd#passo-a-passo).
+
+### Autoria
+
+Servem só para orientar o autor.
+
+#### Demonstrativos
+
+Mostram um recurso funcionando.
+
+[`object-gallery`]{#applet-object-gallery}
+:   Os elementos novos, um em cada quadro.
+
+    - **Partes:** quadros `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure` e `leaders`.
+    - **Páginas:** [Elementos novos](../modelos/elementos.qmd).
+
+[`native-gallery`]{#applet-native-gallery}
+:   Os elementos nativos que os applets do livro usam, um em cada quadro.
+
+    - **Partes:** quadros `point`, `line`, `midpoint`, `intersection`, `perpendicular`, `parallel`, `bisector`, `circle`, `circumcircle`, `polygon`, `angle`, `functiongraph`, `tangent`, `riemannsum`, `curve` e `text`; expressões `slope`, `sum` e `integral`.
+    - **Casos especiais:** uma construção que deixa de existir some; com $b$ à esquerda da origem, a soma de Riemann e a integral ficam negativas.
+    - **Páginas:** [Elementos nativos](../modelos/elementos-nativos.qmd).
+
+[`drag-figures`]{#applet-drag-figures}
+:   Um vetor e um triângulo que se arrastam inteiros: pelo meio, a figura muda de lugar; por um ponto, muda de forma.
+
+    - **Partes:** quadros `vector` e `triangle`; expressões `components` e `area`.
+    - **Casos especiais:** não tratados (vetor nulo, vértices na mesma reta).
+    - **Elementos:** [`freevector`](#elemento-freevector), [`handle`](#elemento-handle), [`vectorcopy`](#elemento-vectorcopy), [`polygon`](#elemento-polygon).
+    - **Páginas:** [Interação](../modelos/interacao.qmd#figuras).
+
+[`steady-numbers`]{#applet-steady-numbers}
+:   Números que mudam numa animação sem fazer a expressão tremer. Uma caixa desliga o cuidado, para comparar.
+
+    - **Partes:** quadro `plane`; expressões `point` e `distance`.
+    - **Casos especiais:** não tratado (a curva passa pela origem, e aí o vetor é nulo).
+    - **Elementos:** [`vector`](#elemento-vector), [`curve`](#elemento-curve), [`point`](#elemento-point).
+    - **Páginas:** [Interação](../modelos/interacao.qmd#animacao).
+
+[`exact-values`]{#applet-exact-values}
+:   Valores exatos numa fórmula que muda: a norma de $\vec{u}$ aparece como $\sqrt{2}$, e não 1.41, e o vetor unitário, como fração ou raiz.
+
+    - **Partes:** quadro `plane`; expressões `vector`, `norm` e `unit`.
+    - **Casos especiais:** com $\vec{u}$ nulo, a norma é 0, e o vetor unitário "não existe".
+    - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point).
+    - **Páginas:** [Interação](../modelos/interacao.qmd#exatos).
+
+[`function-parents`]{#applet-function-parents}
+:   A diferença entre números e funções nos pais: arrastado $A$, o ponto $P$, escrito com funções, vai junto; $Q$, escrito com números, fica.
+
+    - **Partes:** quadro `plane`.
+    - **Casos especiais:** com $A$ na origem, $P$ e $A$ ficam no mesmo lugar.
+    - **Elementos:** [`handle`](#elemento-handle), [`point`](#elemento-point).
+    - **Páginas:** [Apêndice F](javascript-e-jsxgraph.qmd#numero-ou-funcao).
+
+#### Ferramentas e testes
+
+Ajudam a verificar ou a decidir algo.
+
+[`color-models`]{#applet-color-models}
+:   A soma de vetores em três modelos de cor, lado a lado, para comparar: o do livro, um neutro com um destaque e um com uma cor por elemento.
+
+    - **Partes:** quadros `book`, `highlight` e `okabe`, todos opcionais.
+    - **Casos especiais:** não tratados (vetores nulos ou paralelos).
+    - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point), [`segment`](#elemento-segment).
+    - **Páginas:** [Teste de cores](../modelos/teste-cores.qmd).
+
+[`color-samples`]{#applet-color-samples}
+:   A tabela de todas as cores de `_brand.yml`, com o contraste e a aparência em cada tipo de daltonismo. O nome de cada coluna abre um menu para ordenar e filtrar.
+
+    - **Partes:** nenhum quadro; a tabela vai em `::: {#color-samples}`.
+    - **Páginas:** [Apêndice D](cores.qmd#todas-as-cores).

@@ -105,17 +105,17 @@ async function open(path, { width = 1280, height = 900, touch = false, reducedMo
   return page;
 }
 
-// As fichas dos apêndices (src/site/catalog.js) começam fechadas, e um applet dentro de
-// uma ficha fechada não se monta: as verificações as abrem todas.
-const openCatalog = (page) =>
-  page.evaluate(() => document.querySelectorAll('.catalog-toggle[aria-expanded="false"]').forEach((button) => button.click()));
+// As explicações do Índice dos applets (src/site/terms.js) começam fechadas: as verificações
+// as abrem todas.
+const openTerms = (page) =>
+  page.evaluate(() => document.querySelectorAll('.term-toggle[aria-expanded="false"]').forEach((button) => button.click()));
 
 // Os applets são montados ao se aproximarem da tela: andar pela página monta todos.
 // A rolagem é instantânea: com a rolagem suave do site (smooth-scroll: true), cada passo
 // recomeçava uma animação, a página ficava até 30 000 px atrás do passo e depois saltava
 // por cima de applets inteiros, que não chegavam a ser montados.
 async function mountAll(page) {
-  await openCatalog(page);
+  await openTerms(page);
   await page.evaluate(async () => {
     const step = Math.max(200, innerHeight / 2);
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
@@ -131,7 +131,7 @@ async function mountAll(page) {
 }
 
 async function appletReady(page, selector = '.applet[data-applet]') {
-  await openCatalog(page);
+  await openTerms(page);
   await page.locator(selector).first().scrollIntoViewIfNeeded();
   await page.waitForFunction((s) => window.bookApplets?.has(document.querySelector(s)), selector, { timeout: 20000 });
   await page.waitForTimeout(150);
@@ -497,33 +497,49 @@ await check('o teclado sempre funciona: Tab até o ponto e setas', async () => {
   await page.context().close();
 });
 
-await check('apêndices: as fichas começam fechadas e abrem pelo título ou por um link; o link mostra o começo da ficha num balão; o código dos exemplos leva às fichas', async () => {
-  const page = await open('apendice/autoria-de-applets.html');
-  const toggle = page.locator('#addboard .catalog-toggle');
-  const body = page.locator('#addboard-body');
-  assert((await toggle.getAttribute('aria-expanded')) === 'false' && !(await body.isVisible()), 'a ficha de addBoard começou aberta');
-  await toggle.click();
-  assert((await toggle.getAttribute('aria-expanded')) === 'true' && (await body.isVisible()), 'o título não abriu a ficha de addBoard');
-  // Um link para uma ficha fechada a abre.
-  await page.locator('table a[href$="#elemento-handle"]').first().click();
+await check('Índice dos applets: um termo abre e fecha, sozinho na linha; um link o abre e mostra o começo dele num balão; o código dos exemplos leva aos termos', async () => {
+  const page = await open('apendice/indice-applets.html');
+  const toggle = (id) => page.locator(`dt:has(#${id}) .term-toggle`);
+  const panel = page.locator('dt:has(#elemento-midpoint) + dd');
+  const top = (id) => page.locator(`#${id}`).evaluate((node) => Math.round(node.getBoundingClientRect().top));
+  assert((await toggle('elemento-midpoint').getAttribute('aria-expanded')) === 'false' && !(await panel.isVisible()), 'o termo midpoint começou aberto');
+  assert((await top('elemento-point')) === (await top('elemento-intersection')), 'fechados, point e intersection não estão na mesma linha');
+  await toggle('elemento-midpoint').click();
+  assert((await toggle('elemento-midpoint').getAttribute('aria-expanded')) === 'true' && (await panel.isVisible()), 'o botão não abriu o termo midpoint');
+  const rows = [await top('elemento-point'), await top('elemento-midpoint'), await top('elemento-intersection')];
+  assert(rows[0] < rows[1] && rows[1] < rows[2], `aberto, midpoint não está sozinho na linha: ${rows.join(', ')}`);
+  // Um link para um termo fechado o abre.
+  await panel.locator('a[href$="#elemento-point"]').click();
   await page.waitForTimeout(300);
-  assert(await page.locator('#elemento-handle-body').isVisible(), 'o link não abriu a ficha do handle');
-  // O balão de um link, com o diagrama da ficha.
-  const link = page.locator('main table a[href$="#elemento-vector"]').first();
-  await link.scrollIntoViewIfNeeded();
-  await link.hover();
-  await page.waitForSelector('[data-tippy-root] .catalog-preview pre.diagram', { timeout: 3000 });
-  // No código do exemplo, os comandos com ficha são links, cada um uma vez.
-  const commands = await page.locator('pre.example a.catalog-link').allTextContents();
-  assert(commands.includes('addBoard') && commands.includes("'handle'") && commands.includes('scale'), `links no código: ${commands.join(', ')}`);
-  assert(new Set(commands).size === commands.length, `um comando com dois links: ${commands.join(', ')}`);
+  assert((await toggle('elemento-point').getAttribute('aria-expanded')) === 'true', 'o link não abriu o termo point');
+  // Nenhum nome quebra de linha nem passa da coluna, também a 320 px.
+  for (const width of [1280, 800, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const broken = await page.evaluate(() =>
+      [...document.querySelectorAll('.term-toggle')].filter((button) => button.offsetHeight > 32 || button.scrollWidth > button.clientWidth + 1).map((button) => button.textContent));
+    assert(broken.length === 0, `a ${width} px, nomes que não cabem: ${broken.join(', ')}`);
+  }
   assert(page.problems.length === 0, page.problems.join('\n'));
   await page.context().close();
+
+  // Noutro apêndice: o balão de um link, com o diagrama, e os comandos do código do exemplo,
+  // cada um com um link só.
+  const guide = await open('apendice/autoria-de-applets.html');
+  const link = guide.locator('main table a[href$="#elemento-vector"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await link.hover();
+  await guide.waitForSelector('[data-tippy-root] .term-preview pre.diagram', { timeout: 3000 });
+  await guide.waitForSelector('pre.example a.term-link', { timeout: 3000 });
+  const commands = await guide.locator('pre.example a.term-link').allTextContents();
+  assert(commands.includes('addBoard') && commands.includes("'handle'") && commands.includes('scale'), `links no código: ${commands.join(', ')}`);
+  assert(new Set(commands).size === commands.length, `um comando com dois links: ${commands.join(', ')}`);
+  assert(guide.problems.length === 0, guide.problems.join('\n'));
+  await guide.context().close();
 });
 
 await check('o leitor de tela diz "ponto livre" e, preso a uma curva, "ponto restrito"', async () => {
-  const page = await open('apendice/autoria-de-applets.html');
-  const gallery = '.applet[aria-label="Exemplo: pontos livres e restritos de várias formas"]';
+  const page = await open('modelos/elementos.html');
+  const gallery = '.applet[aria-label="Galeria dos elementos novos"]';
   await appletReady(page, gallery);
   const kinds = await page.evaluate((selector) => {
     const board = window.bookApplets.get(document.querySelector(selector)).boards[0];

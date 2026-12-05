@@ -88,7 +88,7 @@ board.create('freevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', translata
 board.create('polygon', [A, B, C], { role: 'given', translatable: true, spoken: 'triângulo ABC' });
 ```
 
-O que a figura que se arrasta inteira tem, e os casos especiais, estão na ficha de [`translatable`](../apendice/autoria-de-applets.qmd#arrastar-a-figura-inteira), no Apêndice C.
+O atributo é o [`translatable`](../apendice/indice-applets.qmd#atributo-translatable), no Apêndice G.
 
 ## Números que não tremem na animação {#animacao}
 
@@ -150,4 +150,4 @@ addLive('unit', () => {
 });
 ```
 
-Os dois métodos, quando um valor é tratado como exato e como os números são escritos, estão em [Contas e escrita](../apendice/autoria-de-applets.qmd#contas-e-escrita), no Apêndice C.
+Os dois métodos, quando um valor é tratado como exato e como os números são escritos, estão em [Valores exatos](../apendice/autoria-de-applets.qmd#valores-exatos), no Apêndice C.

@@ -76,7 +76,7 @@ Os capítulos novos são escritos do zero, e todas as diretrizes valem para eles
 | `pendencias.md` | O que está em aberto: regras fundamentais adiadas, decisões a tomar, o que falta antes da divulgação, applets a reescrever | algo é descoberto ou resolvido |
 | `AGENTS.md`, `.github/copilot-instructions.md` | Resumo para assistentes de IA | estas diretrizes mudam |
 | `README.md` | Apresentação do projeto e comandos | comandos ou estrutura mudam |
-| Apêndices A a G (`apendice/`, no site de autoria) | Instruções para quem escreve: a organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas (A); como escrever e revisar um capítulo (B); a autoria de applets, com um índice de fichas que abrem e fecham: as funções do applet, os elementos novos e nativos, os atributos, os métodos e as contas (C); as cores (D); o catálogo dos applets, uma ficha por applet (E); as tabelas de conversão do GeoGebra (F); e o JavaScript e o JSXGraph para quem começa a escrever applets, com os termos, exemplos comentados com a figura do resultado e um applet passo a passo (G) | muda o que descrevem: o A, quando o código muda (o apêndice acompanha); o B, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
+| Apêndices A a G (`apendice/`, no site de autoria) | Instruções para quem escreve: a organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas (A); como escrever e revisar um capítulo (B); como projetar e escrever um applet (C); as cores (D); as tabelas de conversão do GeoGebra (E); o JavaScript e o JSXGraph para quem começa a escrever applets, com os termos, exemplos comentados com a figura do resultado e um applet passo a passo (F); e o índice dos applets, para consultar: os elementos, os valores, os atributos, os métodos e as funções, e o catálogo, com uma ficha por applet (G) | muda o que descrevem: o A, quando o código muda (o apêndice acompanha); o B, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
 | `_interno/glossario.md` | Os nomes do código: o que cada nome quer dizer, e os que não se usam | entra um nome novo |
 
 Os modelos (`modelos/`, no site de autoria) mostram cada recurso funcionando, com o que se escreve; a regra fica nos apêndices e neste conjunto de documentos. Os registros do `livro-base`, congelados desde a fusão dos dois projetos (2026-11-29), estão em `_interno/livro-base/`; os comentários do código citam deles as questões D1–D10 e E1–E20 (como "decisão E5 do livro-base").
@@ -165,7 +165,7 @@ Todos os applets do livro são applets JSXGraph próprios, escritos neste projet
 2. **Especificação curta.** Objetos, o que se move, o que se calcula, os casos especiais e o que o applet mostra em cada um, a descrição e a pergunta associada.
 3. **O que já existe.** Se o JSX-quarto já tem um applet migrado do mesmo material, parta da ideia e da estrutura dele, adaptadas ao livro (§4.7). O original `.ggb` serve para conferir objetos, valores iniciais e casos especiais.
 4. **Escrever e testar** o applet (§4.5) num rascunho: o texto em `rascunhos/` e o applet em `applets/rascunhos/`, vistos com `quarto preview --profile autoria,rascunhos`.
-5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/`, com a ficha dele no catálogo (Apêndice E).
+5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/`, com a ficha dele no catálogo (Apêndice G).
 6. **Pôr no capítulo** o bloco `::: {.applet name="…" spoken="…"}` (Apêndice B, "Um applet no capítulo"), com a instrução e a pergunta escritas para o applet novo. É texto didático: o autor aprova.
 7. **Atualizar** `pendencias.md` (o applet sai da lista) e o que mais a troca afetar (§2.3).
 
@@ -192,7 +192,7 @@ As garantias marcadas como fundamentais vêm da lista do §1.3; as outras são p
 
 ### 4.5 Como se escreve um applet hoje
 
-Regras provisórias (§1.2). Desde a fase 5 da migração, um applet é escrito com o que o sistema do livro (`src/applet/`, `src/elements/`, vindo do `livro-base`) dá pronto; as funções e os elementos novos, com uma ficha para cada um, estão no Apêndice C ("Guia de autoria de applets"), e os passos, no Apêndice C, "Um applet novo", e no Apêndice A, "Receitas".
+Regras provisórias (§1.2). Desde a fase 5 da migração, um applet é escrito com o que o sistema do livro (`src/applet/`, `src/elements/`, vindo do `livro-base`) dá pronto; as funções e os elementos novos, um por um, estão no Apêndice G ("Índice dos applets"), e os passos, no Apêndice C, "Um applet novo", e no Apêndice A, "Receitas".
 
 - **Um arquivo por applet**, registrado pelo nome do arquivo, que é o nome usado no capítulo.
 - **Janela pela matemática.** O quadro mostra uma região do plano dada por números simples, e a mesma região em qualquer largura; nada é posicionado em pixels de tela. Afastamentos pequenos a partir de um objeto, como o nome ao lado do ponto, são aceitos.
@@ -231,7 +231,7 @@ Antes de um applet entrar num capítulo, com a página em `em-teste/`. Os itens 
   - [ ] **toque:** num celular, rolar a página passando o dedo sobre o quadro, fora dos pontos, e arrastar cada ponto tocando um pouco ao lado dele.
   - [ ] **várias partes:** a 320 px, cada quadro e cada expressão cabem na coluna; mexer num quadro atualiza os outros, as expressões e a descrição; cada quadro tem nome lido próprio, diferente dos outros da página.
 - [ ] Sem rastros do GeoGebra: `git grep -n -i -E "geogebra|ggb|material-" applets/` não acusa nada no applet novo.
-- [ ] As verificações do §8 sem erros, também as do site de autoria e os testes do navegador; o applet tem a sua ficha no catálogo (Apêndice E).
+- [ ] As verificações do §8 sem erros, também as do site de autoria e os testes do navegador; o applet tem a sua ficha no catálogo (Apêndice G).
 - [ ] Desvios das regras provisórias explicados em comentário e no commit; `pendencias.md` e `decisoes.md` atualizados, se for o caso.
 
 ### 4.7 Relação com o JSX-quarto

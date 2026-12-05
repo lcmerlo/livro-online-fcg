@@ -4,7 +4,7 @@ subtitle: "As partes do livro, as pastas do projeto, as regras gerais, o caminho
 
 # Organização do material
 
-Este apêndice diz como o material está organizado: as partes do livro, as pastas do projeto e como as peças do código se ligam. É para quem vai mexer no livro, inclusive quem tem pouca experiência com desenvolvimento web: escrever um capítulo, criar um applet, mudar um estilo. O que escrever em cada caso está nos dois guias: o de [autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B, e o de [autoria de applets](autoria-de-applets.qmd), no Apêndice C, com cada elemento novo do JSXGraph.
+Este apêndice diz como o material está organizado: as partes do livro, as pastas do projeto e como as peças do código se ligam. É para quem vai mexer no livro, inclusive quem tem pouca experiência com desenvolvimento web: escrever um capítulo, criar um applet, mudar um estilo. O que escrever em cada caso está nos dois guias: o de [autoria de capítulos](autoria-de-capitulos.qmd), no Apêndice B, e o de [autoria de applets](autoria-de-applets.qmd), no Apêndice C. O que um applet pode usar, nome por nome, está no [Índice dos applets](indice-applets.qmd), no Apêndice G.
 
 O que cada arquivo faz está num comentário no início dele. Aqui fica só a visão de conjunto, para não repetir o código; se este apêndice e o código divergirem, vale o código, e o apêndice é corrigido na mesma mudança. As decisões que deram origem a estas regras estão registradas no repositório, em `_interno/diretrizes/decisoes.md` e, as do `livro-base`, de onde o sistema veio, em `_interno/livro-base/decisoes-para-o-autor.md`. As regras do desenvolvimento estão em `_interno/diretrizes/diretrizes-tecnicas.md`, e o que está em aberto, em `_interno/diretrizes/pendencias.md`.
 
@@ -46,7 +46,7 @@ Perfil `autoria`
 | Em teste | o que saiu de um rascunho e se prepara para o livro, com todas as verificações; a parte aparece com a primeira página | para conferir |
 | Modelos | cada recurso funcionando, com o que se escreve para tê-lo: o [modelo de capítulo](../modelos/capitulo.qmd), o esqueleto, os blocos, as fórmulas, as fórmulas comentadas, os arranjos, a interação, os elementos novos, os elementos nativos do JSXGraph e o teste de cores | para ver e copiar |
 | Capítulos de exemplo | três capítulos curtos, com texto de exemplo e um applet cada | o resultado, como o estudante vai ler |
-| Apêndices | as instruções: esta organização (A), a autoria de capítulos (B) e a de applets (C), as [cores](cores.qmd) (D), o [catálogo dos applets](applets.qmd) (E), a [migração](migracao.qmd) (F), provisória, e [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd) (G), para quem começa a escrever applets | para seguir |
+| Apêndices | as instruções: esta organização (A), a autoria de capítulos (B) e a de applets (C), as [cores](cores.qmd) (D), a [migração](migracao.qmd) (E), provisória, [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd) (F), para quem começa a escrever applets, e o [Índice dos applets](indice-applets.qmd) (G), para consultar | para seguir |
 
 Os modelos mostram; os apêndices dizem a regra. Um teste num rascunho não vira regra: só o que o autor decide vai para os apêndices, com o exemplo nos modelos.
 
@@ -59,7 +59,7 @@ quarto preview --profile autoria,rascunhos    # também os rascunhos
 
 Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o site público. Por isso nenhuma página do site público leva link para o site de autoria: o Quarto publicaria, no lugar da página, o arquivo `.qmd` dela.
 
-**O caminho de um capítulo.** Ele nasce em `rascunhos/`, com o applet em `applets/rascunhos/`: um rascunho só precisa deixar o site de autoria ser gerado, e os outros problemas são avisos. Passa a `em-teste/`, e o applet a `applets/`, com a ficha dele no [catálogo](applets.qmd): daí em diante, todas as verificações valem. Publicado, vai para `capitulos/`, com a linha no `_quarto.yml`. As três pastas ficam no mesmo nível, e os caminhos das imagens não mudam.
+**O caminho de um capítulo.** Ele nasce em `rascunhos/`, com o applet em `applets/rascunhos/`: um rascunho só precisa deixar o site de autoria ser gerado, e os outros problemas são avisos. Passa a `em-teste/`, e o applet a `applets/`, com a ficha dele no [catálogo](indice-applets.qmd#catalogo): daí em diante, todas as verificações valem. Publicado, vai para `capitulos/`, com a linha no `_quarto.yml`. As três pastas ficam no mesmo nível, e os caminhos das imagens não mudam.
 
 ## As pastas
 
@@ -73,11 +73,11 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 | `apendice/` | estes apêndices, só no site de autoria; em `apendice/figuras/`, as figuras dos exemplos de código, que `tests/figures.mjs` tira |
 | `assets/` | as imagens, numa subpasta por capítulo (`assets/img/<capítulo>/`), e a fonte do símbolo de paralelo, com o programa que a gera (`assets/fonts/`) |
 | `applets/` | um arquivo por applet; o nome do arquivo é o nome usado no capítulo; os dos rascunhos, em `applets/rascunhos/`, fora do git |
-| `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu; e, só nos apêndices, as fichas que abrem e fecham (`catalog.js`) |
+| `src/site/` | o que roda em toda página: preferências, painel de acessibilidade, abas, menu; e, só nos apêndices, os termos do Índice dos applets e os links até eles (`terms.js`) |
 | `src/applet/` | o que roda onde há applet: quadro, estado, controles, alternativas ao arraste |
 | `src/elements/` | os elementos novos do JSXGraph |
 | `src/math/` | contas e escrita de números, sem desenho |
-| `filters/` | os filtros Lua, que trabalham sobre o texto ao gerar o site: macros, blocos, fórmulas comentadas, applets e os diagramas das fichas |
+| `filters/` | os filtros Lua, que trabalham sobre o texto ao gerar o site: macros, blocos, fórmulas comentadas, applets e os diagramas dos comandos |
 | `styles/` | o estilo, em SCSS; os valores ficam em `tokens.scss` e `_brand.yml` |
 | `math/macros.json` | as macros do livro: uma lista, lida pelo texto, pelos applets e pelos testes |
 | `tools/` | o que roda depois de `quarto render`: desenha as fórmulas e põe as seções no menu |
@@ -301,7 +301,7 @@ Nomes, origem e pontos de referência usam a cor do texto. Erro ou contraexemplo
 ## Verificação {#verificacao}
 
 `node --test "tests/unit/*.test.mjs"`
-:   Confere as contas, os formatos, os valores exatos, as 82 cores, as macros e as contas das fórmulas comentadas. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado nos [elementos novos](autoria-de-applets.qmd#elementos-novos) do Apêndice C, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](applets.qmd) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria, as funções que pede e as páginas que o põem. E as figuras dos exemplos de código dos apêndices (`figures.test.mjs`): cada exemplo com a sua figura, tirada do código que está no texto. Confere ainda as citações (`citations.test.mjs`): cada seção de apêndice citada pelo nome existe, e cada "§N" citado com o nome das diretrizes técnicas, dos Princípios ou das pendências é um título numerado do documento. Não lê os rascunhos. Só precisa do Node.
+:   Confere as contas, os formatos, os valores exatos, as 82 cores, as macros e as contas das fórmulas comentadas. Confere também as regras dos nomes (`names.test.mjs`): nenhum elemento novo com o nome de um elemento do JSXGraph, funções do applet com nome de verbo, cada atributo explicado no [Índice dos applets](indice-applets.qmd), no Apêndice G, e nenhum nome antigo de volta. E confere o [Catálogo dos applets](indice-applets.qmd#catalogo) contra o código e as páginas (`catalog.test.mjs`): cada applet com a sua ficha, e nela os elementos que ele cria e as páginas que o põem. E as figuras dos exemplos de código dos apêndices (`figures.test.mjs`): cada exemplo com a sua figura, tirada do código que está no texto. Confere ainda as citações (`citations.test.mjs`): cada seção de apêndice citada pelo nome existe, e cada "§N" citado com o nome das diretrizes técnicas, dos Princípios ou das pendências é um título numerado do documento. Não lê os rascunhos. Só precisa do Node.
 
 `quarto render --to html`
 :   Gera o site e, com `tools/prerender-math.ts`, confere cada fórmula.
@@ -346,16 +346,16 @@ O passo a passo, do rascunho ao capítulo publicado, está no Apêndice B, [Um c
 O passo a passo, com o esqueleto de um applet, está no Apêndice C, [Um applet novo](autoria-de-applets.qmd#applet-novo); o que o applet deve garantir, a ficha de aceitação e como reescrever um applet GeoGebra, em `_interno/diretrizes/diretrizes-tecnicas.md`, §4. O caminho do arquivo acompanha o do capítulo:
 
 1. **No rascunho.** O applet nasce em `applets/rascunhos/<nome>.js` (fora do git), com o nome em inglês e minúsculas, separado por hífens, e com os `import` subindo dois níveis (`'../../src/math/format.js'`); o capítulo o chama de `name="rascunhos/<nome>"`. Teste com `quarto preview --profile autoria,rascunhos`; com `show="fields"` (ou `"tapMove"`) no bloco, a página mostra a alternativa ao arraste sem mexer nas preferências do leitor.
-2. **Em teste.** O applet vai para `applets/<nome>.js`, com os `import` em `'../src/…'`, e ganha a sua ficha no [catálogo](applets.qmd) (`tests/unit/catalog.test.mjs` confere); depois, `quarto render --profile autoria --to html`, `node tests/check-site.mjs --autoria` e, em `tests/`, `node browser.mjs`, e a ficha de aceitação (`_interno/diretrizes/diretrizes-tecnicas.md`, §4.6).
+2. **Em teste.** O applet vai para `applets/<nome>.js`, com os `import` em `'../src/…'`, e ganha a sua ficha no [catálogo](indice-applets.qmd#catalogo) (`tests/unit/catalog.test.mjs` confere); depois, `quarto render --profile autoria --to html`, `node tests/check-site.mjs --autoria` e, em `tests/`, `node browser.mjs`, e a ficha de aceitação (`_interno/diretrizes/diretrizes-tecnicas.md`, §4.6).
 3. **No capítulo**, com a instrução num parágrafo antes, como no Apêndice B, [Um applet no capítulo](autoria-de-capitulos.qmd#applet-no-capitulo).
 
 ### Um applet com várias partes
 
-Quadros ligados e expressões em lugares diferentes da página: o mesmo arquivo, com um `addBoard` por quadro e um `addLive` por expressão, cada um com o nome da parte. Um quadro que o capítulo pode deixar de fora leva `optional: true`, e `addBoard` devolve `null` quando ele não está na página. Os quadros de um applet se redesenham juntos; os que mostram o mesmo plano levam `shareScale(a, b)`. As fichas estão no Apêndice C, em [`addBoard`](autoria-de-applets.qmd#addboard) e [`shareScale`](autoria-de-applets.qmd#sharescale); no capítulo, as partes e os arranjos estão no Apêndice B, [Um applet no capítulo](autoria-de-capitulos.qmd#applet-no-capitulo), e funcionando em [Arranjos](../modelos/arranjos.qmd), nos modelos.
+Quadros ligados e expressões em lugares diferentes da página: o mesmo arquivo, com um `addBoard` por quadro e um `addLive` por expressão, cada um com o nome da parte. Um quadro que o capítulo pode deixar de fora leva `optional: true`, e `addBoard` devolve `null` quando ele não está na página. Os quadros de um applet se redesenham juntos; os que mostram o mesmo plano levam `shareScale(a, b)`. A explicação das duas está no Apêndice G, em [`addBoard`](indice-applets.qmd#addboard) e [`shareScale`](indice-applets.qmd#sharescale); no capítulo, as partes e os arranjos estão no Apêndice B, [Um applet no capítulo](autoria-de-capitulos.qmd#applet-no-capitulo), e funcionando em [Arranjos](../modelos/arranjos.qmd), nos modelos.
 
 ### Controles
 
-Faixas de valores, caixas de marcar, escolhas exclusivas, campos e botões, ligados ao estado (`makeState`), na ordem em que devem aparecer, que é também a do Tab: as fichas estão no Apêndice C, [Controles](autoria-de-applets.qmd#controles). O nome lido pelo leitor de tela vem do nome do valor ou do `caption`, em texto simples. Um campo de digitar ao lado da faixa de valores não se escreve: quem prefere digitar o escolhe no painel.
+Faixas de valores, caixas de marcar, escolhas exclusivas, campos e botões, ligados ao estado (`makeState`), na ordem em que devem aparecer, que é também a do Tab: cada um está no Apêndice G, [Controles](indice-applets.qmd#controles). O nome lido pelo leitor de tela vem do nome do valor ou do `caption`, em texto simples. Um campo de digitar ao lado da faixa de valores não se escreve: quem prefere digitar o escolhe no painel.
 
 ### Mudar um estilo {#mudar-um-estilo}
 
@@ -371,7 +371,7 @@ Para uma cor, o caminho está em [Mudar uma cor](#mudar-uma-cor). Para o resto, 
 | as fórmulas comentadas | `styles/annotations.scss` |
 | a moldura do quadro, os botões, os controles e as expressões de um applet | `styles/applet.scss` |
 | o painel de acessibilidade | `styles/settings.scss` |
-| as fichas e a tabela das cores, só no site de autoria | `styles/autoria.scss` |
+| o Índice dos applets e a tabela das cores, só no site de autoria | `styles/autoria.scss` |
 
 1. Ache a regra. No navegador, clique no que quer mudar com o botão direito e escolha Inspecionar: aparecem a classe, que se procura no arquivo, e as regras que valem. Uma regra riscada perdeu para outra.
 2. Mude o valor. Se ele é uma variável, como `var(--space-block)`, ela está em `styles/tokens.scss`, e mudá-la muda todos os lugares que a usam.
@@ -388,12 +388,12 @@ Antes, veja se uma `.note` com outro título não basta: o título diz o que o t
 3. A forma no Apêndice B, [Blocos](autoria-de-capitulos.qmd#blocos), e o exemplo no [modelo de capítulo](../modelos/capitulo.qmd).
 4. A decisão em `_interno/diretrizes/decisoes.md` (`_interno/diretrizes/diretrizes-tecnicas.md`, §2).
 
-### Uma ficha ou um exemplo nos apêndices {#ficha-nova}
+### Um termo do índice ou um exemplo nos apêndices {#termo-novo}
 
-Uma ficha é uma seção com a classe `.catalog`, no Apêndice C, ou no Catálogo dos applets: `` #### `nome`: o que é {#id .catalog} ``. Ela já sai fechada, com o título como botão, e um link para o `#id` mostra o começo dela num balão (`src/site/catalog.js`).
+Um termo do [Índice dos applets](indice-applets.qmd) é um item de uma lista de definições, no grupo do assunto: o nome, com o `#id`, numa linha, como `` [`segment`]{#elemento-segment} ``, e a explicação na seguinte, depois de dois-pontos; cada dois-pontos é um sentido do nome. Ele já sai fechado, e um link para o `#id` mostra num balão o começo da explicação (`src/site/terms.js`).
 
-1. **A primeira frase** diz o que o comando faz.
-2. **O diagrama**, logo abaixo: um bloco de código com a classe `.diagram`. A primeira linha é o comando; cada linha seguinte é uma parte dele e a explicação, separadas por uma barra vertical entre espaços; uma linha sem a barra, como "→ o que devolve", vai no fim. As setas saem alinhadas (`filters/diagram.lua`), e o balão mostra a frase e o diagrama. Escreve-se
+1. **A primeira frase** diz o que o comando faz. Antes dela, em itálico, o que ele é: novo ou nativo, e de que tipo.
+2. **O diagrama**, quando o comando tem várias partes: um bloco de código com a classe `.diagram`. A primeira linha é o comando; cada linha seguinte é uma parte dele e a explicação, separadas por uma barra vertical entre espaços; uma linha sem a barra, como "→ o que devolve", vai no fim. As setas saem alinhadas (`filters/diagram.lua`), e o balão mostra a frase e o diagrama. Escreve-se
 
     ````markdown
     ```{.diagram}
@@ -415,14 +415,15 @@ Uma ficha é uma seção com a classe `.catalog`, no Apêndice C, ou no Catálog
     → um segmento do JSXGraph
     ```
 
-3. **Os campos**, numa lista de definições, como nas outras fichas.
-4. No Apêndice C, **o link no índice** ([Índice](autoria-de-applets.qmd#indice)), na linha do assunto. A parte do Apêndice C em que a ficha está decide como o nome é achado no código dos exemplos: `'nome'` num elemento, `nome(` numa função, `.nome(` num método.
+3. **Os exemplos**, no fim: só os nomes dos applets que o usam, com o link.
 
-Um exemplo com figura é um applet inteiro num bloco de código com as classes `.js` e `.example` e um `name` (como `name="exemplo-soma"`); `live="..."` lista as expressões e, com elas, os quadros vão nomeados no atributo dos quadros, como no exemplo da soma, no Apêndice G. Logo antes do bloco, a figura, `figuras/exemplo-soma.png`, com a classe `.example-figure` e o texto alternativo em `fig-alt`. Depois de gerar o site de autoria, `(cd tests && node figures.mjs)` tira a figura; o teste de unidade avisa quando o código muda e a figura fica para trás. No código do exemplo, cada comando que tem ficha leva a ela, na primeira vez em que aparece.
+A parte do índice em que o termo está decide como o nome é achado no código dos exemplos: `'nome'` num elemento, `nome:` num atributo, `.nome(` num método, `nome(` numa função.
+
+Um exemplo com figura é um applet inteiro num bloco de código com as classes `.js` e `.example` e um `name` (como `name="exemplo-soma"`); `live="..."` lista as expressões e, com elas, os quadros vão nomeados no atributo dos quadros, como no exemplo da soma, no Apêndice F. Logo antes do bloco, a figura, `figuras/exemplo-soma.png`, com a classe `.example-figure` e o texto alternativo em `fig-alt`. Depois de gerar o site de autoria, `(cd tests && node figures.mjs)` tira a figura; o teste de unidade avisa quando o código muda e a figura fica para trás. No código do exemplo, cada comando que está no índice leva à explicação dele, na primeira vez em que aparece.
 
 ## Pontos de atenção {#pontos-de-atencao}
 
-- **O site de autoria é o mesmo livro.** `_quarto-autoria.yml` só acrescenta partes, os apêndices, uma folha de estilo (`styles/autoria.scss`, a das fichas e da tabela das cores) e a pasta `docs-autoria/`; tema, filtros e macros vêm de `_quarto.yml`, sem cópia, e o que os testes conferem nele é o que o estudante recebe. Por isso, um rótulo (`#def-…`, `#exr-…`) vale para o site inteiro: os dos modelos começam por `modelo-`, e os de um capítulo, nunca.
+- **O site de autoria é o mesmo livro.** `_quarto-autoria.yml` só acrescenta partes, os apêndices, uma folha de estilo (`styles/autoria.scss`, a do Índice dos applets e da tabela das cores) e a pasta `docs-autoria/`; tema, filtros e macros vêm de `_quarto.yml`, sem cópia, e o que os testes conferem nele é o que o estudante recebe. Por isso, um rótulo (`#def-…`, `#exr-…`) vale para o site inteiro: os dos modelos começam por `modelo-`, e os de um capítulo, nunca.
 - **Os rascunhos ficam fora do git**, e a lista deles também (`_quarto-rascunhos.yml`): um capítulo listado em `_quarto-autoria.yml` que não existisse pararia o render no GitHub. No menu, o Quarto põe a parte Rascunhos antes das outras partes do site de autoria.
 - **Uma pasta nova de páginas** precisa de um `_metadata.yml` com o caminho do KaTeX (`../vendor/katex/`), como `capitulos/` e `modelos/`: o de `_quarto.yml` é relativo à página.
 - **Nome do applet = nome do arquivo.** Código que dois applets usam não fica em `applets/`: vai para `src/` (um elemento novo, em `src/elements/`, só se dois applets precisarem dele e ele significar uma ideia só).

@@ -65,6 +65,15 @@ function addToggles() {
   }
 }
 
+// A largura do conteúdo de um diagrama também muda quando as fontes terminam de carregar, e
+// aí a caixa não muda de tamanho: sem este aviso, o diagrama ficaria fora do Tab.
+function recheckDiagrams() {
+  document.querySelectorAll('.term-index main dd pre').forEach(keepReachable);
+}
+document.fonts?.addEventListener('loadingdone', recheckDiagrams);
+document.fonts?.ready.then(recheckDiagrams);
+addEventListener('load', () => requestAnimationFrame(recheckDiagrams));
+
 // Abre o termo de um endereço, se for um.
 function reveal(hash) {
   const button = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)))?.closest('.term-toggle');

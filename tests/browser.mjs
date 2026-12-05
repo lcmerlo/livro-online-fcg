@@ -521,7 +521,7 @@ await check('Índice dos applets: um termo abre e fecha, sozinho na linha; um li
     const broken = await page.evaluate(() =>
       [...document.querySelectorAll('.term-toggle')].filter((button) => button.offsetHeight > 32 || button.scrollWidth > button.clientWidth + 1).map((button) => button.textContent));
     assert(broken.length === 0, `a ${width} px, nomes que não cabem: ${broken.join(', ')}`);
-    const unreachable = await page.evaluate(() => [...document.querySelectorAll('main dd pre')].filter((pre) => pre.scrollWidth > pre.clientWidth + 1 && pre.tabIndex !== 0).length);
+    const unreachable = await page.evaluate(() => [...document.querySelectorAll('main dd pre')].filter((pre) => pre.scrollWidth > pre.clientWidth && pre.tabIndex !== 0).length);
     assert(unreachable === 0, `a ${width} px, ${unreachable} diagramas rolam para o lado fora do alcance do Tab`);
   }
   assert(page.problems.length === 0, page.problems.join('\n'));

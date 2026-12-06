@@ -33,6 +33,9 @@ Nenhuma desde 2026-11-25. A alternativa ao arraste (§4.4 das diretrizes; WCAG 2
 | O quê | Onde | Próximo passo |
 |---|---|---|
 | O JSX-quarto usa 360 px como largura mínima; o livro, 320 px | JSX-quarto, `migracao/manual.qmd` | alinhar lá, se o autor quiser (fora deste repositório) |
+| Observações com o título em negrito dentro do texto (`::: {.note}` seguido de `**Adiante.**`): com o rótulo acima do texto (desde 2026-12-06), o site mostra "Observação" numa linha e "Adiante." na seguinte | rascunho `primeiras-nocoes.qmd` | trocar por `::: {.note title="Adiante"}`, a forma do Apêndice B, quando o capítulo for para `em-teste/` (o texto é do autor) |
+| A seção "Definição de Vetor", que o verificador toma por título de definição | rascunho `vetores-definicao-geometrica.qmd` | o autor decide o nome da seção; nos rascunhos é aviso, e em `em-teste/` vira erro |
+| O objetivo da coluna "Agora" fica em duas colunas dentro de meia página, apertado: as partes descem uma para baixo da outra pela largura da tela (abaixo de 768 px), e não pela do bloco | `modelos/blocos.qmd`, `styles/blocks.scss` | num capítulo, o bloco tem a largura do texto e não aperta; se um capítulo puser o objetivo numa coluna, trocar a consulta de tela por uma de contêiner (`@container`) |
 
 ## 5. Antes da divulgação
 

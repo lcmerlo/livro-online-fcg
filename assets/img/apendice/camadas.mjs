@@ -81,7 +81,7 @@ function path(from, to, kind) {
 const ink = '#212529';
 const line = '#495057';
 const out = [];
-out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif">`);
+out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Atkinson Hyperlegible Next', 'Helvetica Neue', Arial, sans-serif">`);
 out.push('<title>As camadas do código e o que cada uma usa</title>');
 out.push(`<defs><marker id="tip" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${line}"/></marker></defs>`);
 for (const [from, to, dashed, kind] of edges) {

@@ -2,9 +2,14 @@
 -- e junta dicas e soluções num grupo que fica fechado até o leitor pedir.
 -- Dois blocos têm rótulo (decisões E3, de 2026-11-12, e E15, de 2026-11-19, do
 -- livro-base):
---   ::: {.objective} ... :::     o objetivo; o que é preciso saber antes é uma frase dele
+--   ::: {.objective} ... :::     o objetivo; o que é preciso saber antes é uma frase dele,
+--                                "Antes de começar: ...", que este filtro põe à parte,
+--                                com o título "Pré-Requisitos" (com o rótulo acima do
+--                                texto; desde 2026-12-06)
 --   ::: {.note title="Erro comum"} ... :::     uma observação, com o título que o
 --                                trecho pedir; sem título, "Observação"
+-- O título de um enunciado do Quarto ("Definição 1.1") é o Quarto que põe; aqui, só a
+-- marca .run-in no enunciado, quando o rótulo vai na linha do texto.
 -- Uma pergunta para conferir é um exercício do Quarto, ::: {#exr-nome}, como o exercício
 -- com dica e o resolvido (E15).
 -- E as partes que se abrem, dentro de um exercício ou de um exemplo:
@@ -26,12 +31,21 @@
 --   reveal: tabs | inline | steps | accordion      como dicas e soluções aparecem
 --   block-labels: run-in | above                   rótulo na frase ou em linha própria
 
-local options = { reveal = 'tabs', labels = 'run-in' }
+local options = { reveal = 'tabs', labels = 'above' }
 
 local labels = {
   objective = 'Objetivo',
   note = 'Observação',
 }
+
+-- A segunda parte do objetivo: o título dela e a frase que a abre no texto do autor.
+local prerequisites_label = 'Pré-Requisitos'
+local prerequisites_lead = { 'Antes', 'de', 'começar:' }
+
+-- Os tipos de enunciado do Quarto (o prefixo do rótulo: #def-nome) e os enunciados que
+-- um trecho com escolha própria já marcou.
+local theorem_types = { thm = true, lem = true, cor = true, prp = true, cnj = true, def = true, exm = true, exr = true, alg = true }
+local marked_theorems = {}
 
 local reveal_classes = { 'hint', 'solution' }
 local letters = 'abcdefghijklmnopqrstuvwxyz'
@@ -53,24 +67,116 @@ local function label_of(div)
   end
 end
 
-local function has_label(block)
-  local first = block and (block.t == 'Para' or block.t == 'Plain') and block.content[1]
-  return first and first.t == 'Span' and first.classes:includes('block-label')
+local function label_para(label)
+  return pandoc.Para({ pandoc.Span({ pandoc.Str(label) }, pandoc.Attr('', { 'block-label' })) })
+end
+
+-- Um trecho com escolha própria já passou por aqui: o bloco começa pelo rótulo ou, no
+-- objetivo, pelas partes.
+local function is_labeled(div)
+  local first = div.content[1]
+  if first and first.t == 'Div' and first.classes:includes('objective-part') then return true end
+  local inline = first and (first.t == 'Para' or first.t == 'Plain') and first.content[1]
+  return inline and inline.t == 'Span' and inline.classes:includes('block-label')
+end
+
+local function is_space(inline)
+  return inline ~= nil and (inline.t == 'Space' or inline.t == 'SoftBreak')
+end
+
+-- Onde começa a frase "Antes de começar:" no parágrafo, ou nil.
+local function lead_at(inlines)
+  for i = 1, #inlines - 2 * (#prerequisites_lead - 1) do
+    local found = true
+    for k, word in ipairs(prerequisites_lead) do
+      local at = i + 2 * (k - 1)
+      if inlines[at].t ~= 'Str' or inlines[at].text ~= word or (k > 1 and not is_space(inlines[at - 1])) then
+        found = false
+        break
+      end
+    end
+    if found then return i end
+  end
+end
+
+local function trimmed(inlines)
+  while is_space(inlines[1]) do inlines:remove(1) end
+  while is_space(inlines[#inlines]) do inlines:remove(#inlines) end
+  return inlines
+end
+
+-- "retas paralelas e..." -> "Retas paralelas e...": o texto deixa de continuar uma
+-- frase e passa a começar uma parte. Uma fórmula no começo fica como está.
+local wrappers = { Link = true, Emph = true, Strong = true, Span = true, Underline = true, Quoted = true }
+
+local function capitalize(inlines)
+  local first = inlines[1]
+  if not first then return end
+  if first.t == 'Str' then
+    first.text = pandoc.text.upper(pandoc.text.sub(first.text, 1, 1)) .. pandoc.text.sub(first.text, 2)
+  elseif wrappers[first.t] then
+    capitalize(first.content)
+  end
+end
+
+local function objective_part(label, blocks)
+  local content = pandoc.Blocks({ label_para(label) })
+  content:extend(blocks)
+  return pandoc.Div(content, pandoc.Attr('', { 'objective-part' }))
+end
+
+-- O objetivo em duas partes, cada uma com o seu título: o que vem antes da frase
+-- "Antes de começar:" e o que vem depois dela (o resto do parágrafo e o que o autor
+-- escreveu embaixo, como uma lista). Sem a frase, só a primeira parte.
+local function split_objective(div, label)
+  local goal, needs = pandoc.Blocks({}), nil
+  for _, block in ipairs(div.content) do
+    local at = not needs and (block.t == 'Para' or block.t == 'Plain') and lead_at(block.content)
+    if needs then
+      needs:insert(block)
+    elseif at then
+      local head = trimmed(pandoc.Inlines({ table.unpack(block.content, 1, at - 1) }))
+      local tail = trimmed(pandoc.Inlines({ table.unpack(block.content, at + 2 * #prerequisites_lead - 1) }))
+      if #head > 0 then goal:insert(pandoc[block.t](head)) end
+      needs = pandoc.Blocks({})
+      if #tail > 0 then
+        capitalize(tail)
+        needs:insert(pandoc[block.t](tail))
+      end
+    else
+      goal:insert(block)
+    end
+  end
+  div.content = pandoc.Blocks({ objective_part(label, goal) })
+  if needs and #needs > 0 then div.content:insert(objective_part(prerequisites_label, needs)) end
+end
+
+-- Um enunciado do Quarto (::: {#def-nome}) com o rótulo na linha do texto ganha a
+-- marca .run-in; acima do texto, a forma da folha, fica como está.
+local function mark_theorem(div, style)
+  local kind = div.identifier:match('^(%a+)%-')
+  if not (kind and theorem_types[kind]) or marked_theorems[div.identifier] then return nil end
+  marked_theorems[div.identifier] = true
+  if style ~= 'run-in' then return nil end
+  div.classes:insert('run-in')
+  return div
 end
 
 local function add_label(div, style)
   local label = label_of(div)
-  local first = div.content[1]
-  -- Um trecho com escolha própria já passou por aqui.
-  if not label or has_label(first) then return nil end
+  if not label then return mark_theorem(div, style) end
+  if is_labeled(div) then return nil end
   div.attributes.title = nil
 
+  local first = div.content[1]
   if style == 'run-in' and first and (first.t == 'Para' or first.t == 'Plain') then
     -- Na mesma linha do texto, como o título de uma definição.
     first.content:insert(1, pandoc.Space())
     first.content:insert(1, pandoc.Span({ pandoc.Str(label .. '.') }, pandoc.Attr('', { 'block-label', 'run-in' })))
+  elseif div.classes:includes('objective') then
+    split_objective(div, label)
   else
-    div.content:insert(1, pandoc.Para({ pandoc.Span({ pandoc.Str(label) }, pandoc.Attr('', { 'block-label' })) }))
+    div.content:insert(1, label_para(label))
   end
   return div
 end

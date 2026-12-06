@@ -1,0 +1,65 @@
+/* Modelo B, Filete: uma linha vertical à esquerda de cada bloco mostra onde ele começa
+   e onde termina, com a dica e a solução dentro. Azul nos enunciados, cinza na prática.
+   O rótulo fica na linha do texto (block-labels: run-in, como no livro hoje). */
+
+:root {
+  --space-blocks: 1.6rem;
+  --rule-width: 3px;
+  --rule-gap: 1.1rem; /* entre a linha e o texto */
+  --rule-practice: color-mix(in srgb, var(--color-text) 28%, transparent);
+}
+
+/* Enunciados: linha azul. */
+.theorem {
+  padding: 0.1rem 0 0.15rem var(--rule-gap);
+  border-left: var(--rule-width) solid var(--color-accent);
+}
+
+.theorem-title strong {
+  color: var(--color-accent-strong);
+}
+
+/* Exemplo e exercício: linha cinza, com a dica e a solução dentro. */
+.theorem.example,
+.theorem.exercise {
+  border-left-color: var(--rule-practice);
+}
+
+.theorem.example .theorem-title strong,
+.theorem.exercise .theorem-title strong {
+  color: var(--color-text-strong);
+}
+
+/* A demonstração não tem linha: fica alinhada com o texto do enunciado acima. */
+.proof {
+  padding-left: calc(var(--rule-width) + var(--rule-gap));
+}
+
+/* O objetivo entre duas linhas horizontais, com o texto um pouco maior. */
+.objective {
+  margin-top: 0.5rem;
+  padding: 0.9rem 0;
+  border-block: 1px solid var(--rule-practice);
+  font-size: 1.1rem;
+}
+
+.objective:has(> p > .run-in) {
+  padding: 0.9rem 0;
+}
+
+.objective .block-label.run-in {
+  color: var(--color-accent-strong);
+}
+
+/* A observação: uma linha mais fina. */
+.note {
+  padding: 0.05rem 0 0.1rem var(--rule-gap);
+  border-left: 1px solid var(--rule-practice);
+  margin-left: 1px;
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --rule-gap: 0.8rem;
+  }
+}

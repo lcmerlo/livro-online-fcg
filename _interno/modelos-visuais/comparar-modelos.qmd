@@ -1,0 +1,25 @@
+---
+format:
+  html:
+    css:
+      - estilos/comparar.css
+    include-after-body: estilos/comparar.html
+---
+
+# Comparar os modelos {.unnumbered}
+
+<!-- Rascunho (PROGRESSO.md, 2026-12-05). Cada versão é a própria página do rascunho, num
+     quadro (iframe); o navegador põe nela a folha do modelo (rascunhos/estilos/), como se
+     o cabeçalho do rascunho a pedisse. O rascunho em si não muda. Para comparar outro
+     rascunho, troque o nome do arquivo em data-page, abaixo, e gere esta página de novo.
+     O script está em rascunhos/estilos/comparar.html. -->
+
+O mesmo rascunho em quatro versões: como o livro está hoje e nos modelos [A, Espaço](capitulo-espaco.qmd), [B, Filete](capitulo-filete.qmd) e [C, Cartão](capitulo-cartao.qmd). Role uma das versões, e as outras acompanham, bloco a bloco. Os botões do alto escolhem quais versões aparecem e o tamanho delas; com duas versões, elas cabem quase no tamanho real.
+
+Nas versões A e C, o rótulo do objetivo e da observação vai para uma linha própria, como no cabeçalho `block-labels: above` das páginas desses modelos.
+
+```{=html}
+<div class="comparison" data-page="primeiras-nocoes.html">
+  <p>Esta página precisa de JavaScript.</p>
+</div>
+```

@@ -6,7 +6,7 @@ Copiados para cá para que o site não dependa de outro servidor: se um deles sa
 |---|---|---|---|---|
 | KaTeX | 0.19.1 | MIT (`katex/LICENSE`) | `katex.min.js`, `katex.min.css`, `fonts/*.woff2` | pacote npm `katex` |
 | JSXGraph | 1.14.3 | MIT ou LGPL (`jsxgraph/LICENSE.*`) | `jsxgraphcore.mjs` (sem a última linha, a do mapa de código, que não vem junto), `jsxgraph.css` | pacote npm `jsxgraph` |
-| Atkinson Hyperlegible | fontsource 5.3.0 | SIL OFL 1.1 (`fonts/LICENSE-atkinson-hyperlegible.txt`) | latin 400 e 700, normal e itálico | pacote npm `@fontsource/atkinson-hyperlegible` |
+| Atkinson Hyperlegible Next | fontsource 5.3.0 | SIL OFL 1.1 (`fonts/LICENSE-atkinson-hyperlegible-next.txt`) | latin 400 e 600, normal e itálico | pacote npm `@fontsource/atkinson-hyperlegible-next` |
 | Source Serif 4 | fontsource 5.3.1 | SIL OFL 1.1 (`fonts/LICENSE-source-serif-4.txt`) | latin 600 e 700 | pacote npm `@fontsource/source-serif-4` |
 | Bootstrap Icons, um recorte | 1.13.1 (a do Quarto 1.11.9) | MIT | `icons/bootstrap-icons-subset.woff2` | `bootstrap-icons.woff` da instalação do Quarto |
 

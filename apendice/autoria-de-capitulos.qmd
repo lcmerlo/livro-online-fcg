@@ -156,8 +156,8 @@ Um bloco dá a um trecho uma forma que o leitor reconhece de longe: um rótulo, 
 
 | Bloco | Escreve-se | Para quê | Aparece como |
 |---|---|---|---|
-| Objetivo | `::: {.objective}` | o que o estudante vai saber fazer, e o que precisa saber antes | **Objetivo.**, na linha do texto |
-| Observação | `::: {.note}` ou `::: {.note title="Erro comum"}` | um comentário à parte do raciocínio: um erro comum, um cuidado, um destaque | **Observação.**, ou o título dado, na linha do texto |
+| Objetivo | `::: {.objective}` | o que o estudante vai saber fazer, e o que precisa saber antes | duas partes lado a lado, **Objetivo** e **Pré-Requisitos** |
+| Observação | `::: {.note}` ou `::: {.note title="Erro comum"}` | um comentário à parte do raciocínio: um erro comum, um cuidado, um destaque | **Observação**, ou o título dado, acima do texto |
 | Definição e proposição | `::: {#def-nome}`, `::: {#prp-nome}` | o que se define; o que se afirma e se prova | **Definição 1.2**, numerada, citável |
 | Teorema, lema e corolário | `::: {#thm-nome}`, `::: {#lem-nome}`, `::: {#cor-nome}` | os resultados de mais peso, os auxiliares e os que decorrem de outro | numerados, citáveis |
 | Demonstração | `::: {.proof}` | a prova de um resultado, quando ela não fica em texto corrido | **Demonstração.**, à vista |
@@ -171,7 +171,7 @@ Um bloco dá a um trecho uma forma que o leitor reconhece de longe: um rótulo, 
 ### Os tipos e os usos
 
 Objetivo, com o que é preciso saber antes
-:   `::: {.objective}`, um por capítulo, logo depois do título, de uma ou duas frases. No fim dele, uma frase: "Antes de começar: ...", com links de revisão.
+:   `::: {.objective}`, um por capítulo, logo depois do título, de uma ou duas frases. No fim dele, uma frase: "Antes de começar: ...", com links de revisão. O site mostra o bloco em duas partes, lado a lado: Objetivo, com o texto, e Pré-Requisitos, com o que vem depois de "Antes de começar:" (a primeira letra fica maiúscula); numa tela estreita, uma embaixo da outra. Com mais de um item, "Antes de começar:" pode ficar sozinho num parágrafo, com os itens numa lista embaixo. Sem a frase, só a parte Objetivo, na largura toda.
 
 Uma observação, com o título que o trecho pedir
 :   `::: {.note}` (sem título, o rótulo é "Observação"), `::: {.note title="Erro comum"}`, `::: {.note title="Importante"}` ou outro título. O título diz o que o trecho é: não há uma lista fixa de tipos de aviso. Um erro comum apresenta o equívoco e a correção.
@@ -194,7 +194,7 @@ Exercício
 Dica e solução
 :   `::: {.hint}` e `::: {.solution}`, dentro de um exercício ou de um exemplo, depois do enunciado e separadas por linhas em branco, como em [Dicas e soluções](#dicas-e-solucoes). Ficam fechadas: só se abrem por ação do estudante.
 
-Os dois blocos com rótulo, objetivo e observação, têm o rótulo na linha do texto, como "Definição 1.1": **Objetivo.** e **Erro comum.**
+Os rótulos ficam numa linha só deles, acima do texto, em letras pequenas e maiúsculas, com a primeira um pouco maior: os que o Quarto põe nos enunciados ("Definição 1.1", "Exercício 1.2") e o da observação ("Erro comum", em cinza). Os títulos das duas partes do objetivo ficam na fonte dos títulos. A outra forma, com o rótulo na linha do texto, está em [As escolhas do livro](#escolhas-do-livro).
 
 ### Dicas e soluções {#dicas-e-solucoes}
 
@@ -243,8 +243,8 @@ Duas escolhas valem para o livro inteiro e ficam em `_quarto.yml`. Um bloco em v
 `reveal` (padrão `tabs`)
 :   Como aparecem dicas e soluções: `tabs`, as abas; `inline`, palavras sublinhadas logo abaixo do enunciado, sem a linha das abas; `steps`, como as abas, mas as dicas de uma solução aparecem uma de cada vez, a seguinte só quando o estudante pede (serve quando a ordem das dicas importa); `accordion`, um item embaixo do outro. As quatro estão funcionando em [Blocos](../modelos/blocos.qmd#dicas), nos modelos.
 
-`block-labels` (padrão `run-in`)
-:   Onde fica o rótulo do objetivo e da observação: `run-in`, na linha do texto; `above`, numa linha só dele, acima, como em [O rótulo acima do texto](../modelos/blocos.qmd#rotulo-acima), nos modelos.
+`block-labels` (padrão `above`)
+:   Onde fica o rótulo dos enunciados, do objetivo e da observação: `above`, numa linha só dele, acima do texto, e o objetivo em duas partes, Objetivo e Pré-Requisitos; `run-in`, na linha do texto, como "Definição 1.1" e "Objetivo.", e o objetivo num bloco só, com a frase "Antes de começar: ..." à vista (a forma do livro até 2026-12-06). As duas estão em [O rótulo na linha do texto](../modelos/blocos.qmd#rotulo-na-linha), nos modelos; os modelos de aparência que não foram escolhidos, em `_interno/modelos-visuais/`.
 
 O que pesar na escolha de `reveal`:
 

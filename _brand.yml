@@ -151,17 +151,18 @@ color:
 typography:
   # As fontes vêm com o site (vendor/fonts/, com as licenças; vendor/VERSIONS.md), e
   # não do Google, que recebia o endereço de cada visita. Só o recorte latino e só as
-  # faces que as páginas usam: no texto, Atkinson Hyperlegible 400 e 700, normal e
-  # itálico; nos títulos, Source Serif 4 600, e 700 para um negrito num título.
-  # Os mesmos arquivos do livro-base.
+  # faces que as páginas usam: no texto, Atkinson Hyperlegible Next 400 e 600 (o
+  # negrito, $font-weight-bold em styles/tokens.scss), normal e itálico; nos títulos,
+  # Source Serif 4 600, e 700 para um negrito num título. Até 2026-12-06, o texto era a
+  # Atkinson Hyperlegible, que só tem o 400 e o 700, e o negrito pesava demais.
   fonts:
-    - family: Atkinson Hyperlegible
+    - family: Atkinson Hyperlegible Next
       source: file
       files:
-        - { path: vendor/fonts/atkinson-hyperlegible-latin-400-normal.woff2, weight: 400, style: normal }
-        - { path: vendor/fonts/atkinson-hyperlegible-latin-400-italic.woff2, weight: 400, style: italic }
-        - { path: vendor/fonts/atkinson-hyperlegible-latin-700-normal.woff2, weight: 700, style: normal }
-        - { path: vendor/fonts/atkinson-hyperlegible-latin-700-italic.woff2, weight: 700, style: italic }
+        - { path: vendor/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2, weight: 400, style: normal }
+        - { path: vendor/fonts/atkinson-hyperlegible-next-latin-400-italic.woff2, weight: 400, style: italic }
+        - { path: vendor/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2, weight: 600, style: normal }
+        - { path: vendor/fonts/atkinson-hyperlegible-next-latin-600-italic.woff2, weight: 600, style: italic }
     - family: Source Serif 4
       source: file
       files:
@@ -171,7 +172,7 @@ typography:
   # O tamanho e a entrelinha do texto, só aqui: até 2026-11-25, este arquivo dizia
   # 1.0625rem e 1.6, e assets/css/custom.scss, que prevalecia, 1.05rem e 1.65.
   base:
-    family: Atkinson Hyperlegible
+    family: Atkinson Hyperlegible Next
     size: 1.05rem
     weight: 400
     line-height: 1.65

@@ -450,7 +450,7 @@ $header-gap: 0.6rem;
 .sidebar-navigation .sidebar-item-container .active .menu-text,
 .sidebar-navigation .active .menu-text {
   color: var(--color-accent-strong);
-  font-weight: 700;
+  font-weight: $font-weight-bold;
 }
 
 // ---- A grade da página (decisão E4 do livro-base, de 2026-11-12) ----

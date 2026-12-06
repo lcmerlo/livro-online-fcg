@@ -26,7 +26,7 @@ p:has(> .block-label:not(.run-in)) {
 .block-label {
   display: block;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: $font-weight-bold;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-accent-strong);
@@ -85,7 +85,7 @@ p:has(> .block-label:not(.run-in)) {
   background: none;
   font: inherit;
   font-size: 0.925rem;
-  font-weight: 700;
+  font-weight: $font-weight-bold;
   color: var(--color-text-soft);
   cursor: pointer;
 
@@ -134,7 +134,7 @@ p:has(> .block-label:not(.run-in)) {
     text-underline-offset: 0.2em;
 
     &[aria-expanded='true'] {
-      font-weight: 700;
+      font-weight: $font-weight-bold;
     }
   }
 
@@ -180,7 +180,7 @@ p:has(> .block-label:not(.run-in)) {
     min-height: 24px;
     padding: 0.2rem 0;
     font-size: 0.925rem;
-    font-weight: 700;
+    font-weight: $font-weight-bold;
     color: var(--color-text-soft);
     cursor: pointer;
   }

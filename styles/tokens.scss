@@ -7,6 +7,11 @@
 // fontes do livro vêm de _brand.yml.
 $web-font-path: false;
 
+// O negrito do texto: a face 600 da fonte do texto (_brand.yml). O `strong` do
+// Bootstrap é `bolder`, que sobre o 400 pede 700 e cai no 600, a face mais perto; as
+// regras das folhas usam esta variável.
+$font-weight-bold: 600;
+
 /*-- scss:rules --*/
 
 // As cores pelo que significam. O site e os applets leem estes nomes, e uma mudança

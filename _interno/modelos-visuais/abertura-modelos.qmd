@@ -1,0 +1,158 @@
+---
+format:
+  html:
+    css:
+      - estilos/abertura.css
+---
+
+# Abertura: três modelos {.unnumbered}
+
+<!-- Rascunho (PROGRESSO.md, pedido 3, 2026-12-05). Três aparências para um bloco de
+     abertura com duas partes, Objetivo e Pré-Requisitos, no lugar do .objective de hoje.
+     O bloco está escrito como o filtro o produziria (.opening, com duas .opening-part,
+     cada uma com o título em .opening-label): como o autor o escreveria fica para depois
+     da escolha. O markdown é o mesmo nos três; só muda a classe do quadro em volta
+     (.model-columns, .model-sheet, .model-card), que escolhe a folha
+     (rascunhos/estilos/abertura.css). A lista de pré-requisitos é um exemplo, para ver a
+     forma. -->
+
+Hoje o capítulo abre com um bloco só, o objetivo, e o que é preciso saber antes é uma frase no fim dele ("Antes de começar: ..."). Abaixo, a abertura de hoje e três modelos de um bloco com duas partes, **Objetivo** e **Pré-Requisitos**. Cada quadro imita o começo de um capítulo: o título, a abertura e o primeiro parágrafo.
+
+O texto é o do rascunho [Operações Geométricas com Pontos e Vetores](operacoes-geometricas.qmd). Os pré-requisitos são um exemplo, tirado dos dois capítulos anteriores, só para ver a forma. Os três modelos usam o mesmo texto, escrito do mesmo jeito; só a folha de estilo muda.
+
+## Hoje
+
+::::: {.demo}
+[Operações Geométricas com Pontos e Vetores]{.demo-title}
+
+::: {.objective}
+Definir, apenas a partir das figuras, as cinco operações geométricas entre pontos, vetores e números (diferença de pontos, soma de ponto com vetor, produto de número por vetor, soma e subtração de vetores) e estabelecer suas propriedades básicas. Antes de começar: [retas paralelas](primeiras-nocoes.qmd#posições-relativas-entre-retas), [segmento orientado e vetor](vetores-definicao-geometrica.qmd#definição-de-vetor) e [módulo, direção e sentido de um vetor](vetores-definicao-geometrica.qmd#módulo-paralelismo-e-sentido-de-vetores).
+:::
+
+As operações deste capítulo são definidas **apenas a partir das figuras**: pontos, segmentos orientados e seus comprimentos, direções e sentidos. Nenhuma delas usa coordenadas, eixos ou qualquer outro referencial.
+:::::
+
+## Modelo 1: Colunas
+
+O objetivo à esquerda, com o texto um pouco maior; os pré-requisitos à direita, separados por uma linha fina. Nenhum fundo, nenhuma caixa: o bloco se separa do texto pelo espaço. Numa tela estreita, os pré-requisitos descem para baixo do objetivo. Combina com o modelo A, [Espaço](capitulo-espaco.qmd).
+
+::::: {.demo .model-columns}
+[Operações Geométricas com Pontos e Vetores]{.demo-title}
+
+:::: {.opening}
+::: {.opening-part}
+[Objetivo]{.opening-label}
+
+Definir, apenas a partir das figuras, as cinco operações geométricas entre pontos, vetores e números (diferença de pontos, soma de ponto com vetor, produto de número por vetor, soma e subtração de vetores) e estabelecer suas propriedades básicas.
+:::
+
+::: {.opening-part}
+[Pré-Requisitos]{.opening-label}
+
+- [Retas paralelas](primeiras-nocoes.qmd#posições-relativas-entre-retas)
+- [Segmento orientado e vetor](vetores-definicao-geometrica.qmd#definição-de-vetor)
+- [Módulo, direção e sentido de um vetor](vetores-definicao-geometrica.qmd#módulo-paralelismo-e-sentido-de-vetores)
+:::
+::::
+
+As operações deste capítulo são definidas **apenas a partir das figuras**: pontos, segmentos orientados e seus comprimentos, direções e sentidos. Nenhuma delas usa coordenadas, eixos ou qualquer outro referencial.
+:::::
+
+## Modelo 2: Ficha
+
+Uma linha em cima e outra embaixo, como uma ficha; cada parte numa faixa, com o título na margem esquerda, em letras pequenas, e uma linha mais clara entre as duas. O texto começa sempre na mesma coluna. Numa tela estreita, o título sobe para cima do texto. Combina com o modelo B, [Filete](capitulo-filete.qmd).
+
+::::: {.demo .model-sheet}
+[Operações Geométricas com Pontos e Vetores]{.demo-title}
+
+:::: {.opening}
+::: {.opening-part}
+[Objetivo]{.opening-label}
+
+Definir, apenas a partir das figuras, as cinco operações geométricas entre pontos, vetores e números (diferença de pontos, soma de ponto com vetor, produto de número por vetor, soma e subtração de vetores) e estabelecer suas propriedades básicas.
+:::
+
+::: {.opening-part}
+[Pré-Requisitos]{.opening-label}
+
+- [Retas paralelas](primeiras-nocoes.qmd#posições-relativas-entre-retas)
+- [Segmento orientado e vetor](vetores-definicao-geometrica.qmd#definição-de-vetor)
+- [Módulo, direção e sentido de um vetor](vetores-definicao-geometrica.qmd#módulo-paralelismo-e-sentido-de-vetores)
+:::
+::::
+
+As operações deste capítulo são definidas **apenas a partir das figuras**: pontos, segmentos orientados e seus comprimentos, direções e sentidos. Nenhuma delas usa coordenadas, eixos ou qualquer outro referencial.
+:::::
+
+## Modelo 3: Cartão
+
+As duas partes num cartão de fundo areia, uma embaixo da outra, separadas por uma linha fina, sem caixa dentro da caixa. É o modelo que mais destaca a abertura do resto da página. Combina com o modelo C, [Cartão](capitulo-cartao.qmd), em que o mesmo fundo marca as definições e os teoremas.
+
+::::: {.demo .model-card}
+[Operações Geométricas com Pontos e Vetores]{.demo-title}
+
+:::: {.opening}
+
+::: {.opening-part}
+[Objetivo]{.opening-label}
+
+Definir, apenas a partir das figuras, as cinco operações geométricas entre pontos, vetores e números (diferença de pontos, soma de ponto com vetor, produto de número por vetor, soma e subtração de vetores) e estabelecer suas propriedades básicas.
+:::
+
+::: {.opening-part}
+[Pré-Requisitos]{.opening-label}
+
+- [Retas paralelas](primeiras-nocoes.qmd#posições-relativas-entre-retas)
+- [Segmento orientado e vetor](vetores-definicao-geometrica.qmd#definição-de-vetor)
+- [Módulo, direção e sentido de um vetor](vetores-definicao-geometrica.qmd#módulo-paralelismo-e-sentido-de-vetores)
+:::
+::::
+
+As operações deste capítulo são definidas **apenas a partir das figuras**: pontos, segmentos orientados e seus comprimentos, direções e sentidos. Nenhuma delas usa coordenadas, eixos ou qualquer outro referencial.
+:::::
+
+## Sem pré-requisitos
+
+Um capítulo sem pré-requisitos, como [Primeiras Noções](primeiras-nocoes.qmd), fica só com a parte do objetivo, nos três modelos.
+
+::::: {.demo .model-columns}
+[Modelo 1: Colunas]{.demo-caption}
+
+[Primeiras Noções]{.demo-title}
+
+:::: {.opening}
+::: {.opening-part}
+[Objetivo]{.opening-label}
+
+Fixar o vocabulário básico da geometria analítica plana: as noções primitivas de ponto, reta e plano, as posições relativas entre retas, as propriedades da distância entre pontos e as noções de ponto variável e de lugar geométrico, que permitirão traduzir condições geométricas em equações.
+:::
+::::
+:::::
+
+::::: {.demo .model-sheet}
+[Modelo 2: Ficha]{.demo-caption}
+
+[Primeiras Noções]{.demo-title}
+
+:::: {.opening}
+::: {.opening-part}
+[Objetivo]{.opening-label}
+
+Fixar o vocabulário básico da geometria analítica plana: as noções primitivas de ponto, reta e plano, as posições relativas entre retas, as propriedades da distância entre pontos e as noções de ponto variável e de lugar geométrico, que permitirão traduzir condições geométricas em equações.
+:::
+::::
+:::::
+
+::::: {.demo .model-card}
+[Modelo 3: Cartão]{.demo-caption}
+
+[Primeiras Noções]{.demo-title}
+
+:::: {.opening}
+::: {.opening-part}
+[Objetivo]{.opening-label}
+
+Fixar o vocabulário básico da geometria analítica plana: as noções primitivas de ponto, reta e plano, as posições relativas entre retas, as propriedades da distância entre pontos e as noções de ponto variável e de lugar geométrico, que permitirão traduzir condições geométricas em equações.
+:::
+::::
+:::::

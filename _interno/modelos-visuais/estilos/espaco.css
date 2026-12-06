@@ -1,0 +1,71 @@
+/* Modelo A, Espaço: só espaço e tipografia; nenhuma linha, fundo ou caixa nos blocos.
+   Com block-labels: above, no cabeçalho da página: o rótulo do objetivo e da
+   observação numa linha própria. Os títulos dos enunciados vão para uma linha própria
+   aqui, pela folha. */
+
+:root {
+  --space-blocks: 2rem;
+}
+
+/* O rótulo de todo bloco: numa linha própria, na fonte dos títulos, em azul. */
+.theorem-title,
+.block-label,
+.block-label.run-in {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+  color: var(--color-accent-strong);
+}
+
+.theorem-title strong {
+  font-weight: inherit;
+}
+
+p:has(> .block-label:not(.run-in)) {
+  margin-bottom: 0.2rem;
+}
+
+/* Exemplo e exercício: o mesmo rótulo, em cinza; os enunciados ficam com o azul. */
+.theorem.example .theorem-title,
+.theorem.exercise .theorem-title {
+  color: var(--color-text-strong);
+}
+
+/* O objetivo abre o capítulo: texto um pouco maior e mais espaço depois. */
+.objective {
+  margin-top: 0.5rem;
+  margin-bottom: calc(var(--space-blocks) + 0.5rem);
+  padding: 0;
+  font-size: 1.12rem;
+}
+
+.objective .block-label {
+  font-size: 1rem;
+}
+
+/* A observação fica recuada: um comentário à margem do texto principal. */
+.note {
+  padding-left: 1.5rem;
+}
+
+.note .block-label {
+  font-size: 1rem;
+  color: var(--color-text-soft);
+}
+
+/* A demonstração: o mesmo recuo da observação, por ser parte de outro bloco. */
+.proof {
+  padding-left: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+  .note,
+  .proof {
+    padding-left: 0.9rem;
+  }
+}

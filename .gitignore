@@ -13,6 +13,8 @@ docs/
 docs-autoria/
 /index.tex
 _interno/**/*.html
+# O script da página que compara os modelos visuais (_interno/modelos-visuais/README.md).
+!/_interno/modelos-visuais/estilos/comparar.html
 
 
 # Os rascunhos: o texto e o applet em andamento, e a lista deles no menu, só no

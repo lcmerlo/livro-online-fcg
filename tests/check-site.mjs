@@ -8,7 +8,9 @@
 //              apendice/ ou em-teste/ que o perfil não gerou é erro.
 //   Rascunhos: em rascunhos/ (fora do git, com o perfil rascunhos), todo erro vira
 //             aviso: um rascunho só precisa deixar o site de autoria ser gerado. Um
-//             applet de applets/rascunhos/ usado fora deles é erro.
+//             applet de applets/rascunhos/ usado fora deles é erro. Uma página de
+//             applets/rascunhos/ (a pasta editor-jsx, com a página ao lado do applet)
+//             também é rascunho.
 //   Applets:  os de applets/ são os didáticos e os únicos que vão ao site público; os de
 //             applets/autoria/ só aparecem em modelos/ e apendice/ (e em rascunhos/), e
 //             nenhuma subpasta de applets/ vai para docs/.
@@ -51,8 +53,10 @@ const warnings = [];
 const rel = (path) => relative(root, path);
 // Num rascunho, o erro vale como aviso, na fonte (rascunhos/…) e na página
 // (docs-autoria/rascunhos/…): uma fórmula que o KaTeX não desenha, por exemplo, chega à
-// página e aparece em vermelho (tools/prerender-math.ts a deixa passar ali).
-const inDrafts = (where) => where.startsWith('rascunhos/') || where.startsWith(`${siteName}/rascunhos/`);
+// página e aparece em vermelho (tools/prerender-math.ts a deixa passar ali). O mesmo numa
+// página de applets/rascunhos/ (a pasta editor-jsx, de _quarto-rascunhos.yml).
+const draftFolders = ['rascunhos/', 'applets/rascunhos/'];
+const inDrafts = (where) => draftFolders.some((folder) => where.startsWith(folder) || where.startsWith(`${siteName}/${folder}`));
 const fail = (where, message) => (inDrafts(where) ? warnings : errors).push(`${where}: ${message}`);
 const warn = (where, message) => warnings.push(`${where}: ${message}`);
 
@@ -223,9 +227,11 @@ if (!autoria) {
 
 // Os applets: os de applets/ (didáticos), os de applets/autoria/ (demonstrações e
 // ferramentas) e, só nos rascunhos, os de applets/rascunhos/, com o nome que a página usa
-// (name="autoria/vetor", name="rascunhos/vetor").
+// (name="autoria/vetor", name="rascunhos/vetor"). Os dos rascunhos também nas subpastas
+// (name="rascunhos/editor-jsx/vetor").
 const scripts = (folder, prefix = '') => (existsSync(join(root, folder)) ? readdirSync(join(root, folder)).filter((name) => name.endsWith('.js')).map((name) => prefix + name.replace(/\.js$/, '')) : []);
-const appletFiles = new Set([...scripts('applets'), ...scripts('applets/autoria', 'autoria/'), ...scripts('applets/rascunhos', 'rascunhos/')]);
+const draftScripts = list(join(root, 'applets', 'rascunhos'), '.js').map((path) => `rascunhos/${relative(join(root, 'applets', 'rascunhos'), path).replace(/\.js$/, '')}`);
+const appletFiles = new Set([...scripts('applets'), ...scripts('applets/autoria', 'autoria/'), ...draftScripts]);
 const usedApplets = new Set();
 const withApplet = [];
 const chapterApplets = new Set();

@@ -124,7 +124,7 @@ Do arquivo `.qmd` ao applet desenhado, uma página passa por quatro etapas.
 
 **1. Ao gerar o site** (`quarto render`), quatro filtros Lua, listados em `filters` no `_quarto.yml`, trabalham sobre o texto. O de blocos roda antes do Quarto (`at: pre-ast`), e por isso antes dos outros três, que rodam na ordem da lista:
 
-- `filters/blocks.lua` põe o rótulo dos blocos na linha do texto e transforma dicas e soluções em abas ([Blocos](autoria-de-capitulos.qmd#blocos), no Apêndice B).
+- `filters/blocks.lua` põe o rótulo dos blocos, divide o objetivo em duas partes (Objetivo e Pré-Requisitos) e transforma dicas e soluções em abas ([Blocos](autoria-de-capitulos.qmd#blocos), no Apêndice B).
 - `filters/macros.lua` transforma as macros do livro, como `\vet{AB}`, em TeX comum, em qualquer formato de saída: a fórmula chega ao KaTeX, às prévias e ao PDF sem depender de uma definição que só o navegador conheça. A lista das macros é `math/macros.json`, que os applets e os testes também leem.
 - `filters/annotations.lua` prepara as fórmulas comentadas: marca as partes e monta a lista de comentários e os rótulos.
 - `filters/applet.lua` transforma o bloco `.applet` e as partes dele em HTML simples, e põe `src/site/boot.js` em toda página.

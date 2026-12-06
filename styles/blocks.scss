@@ -15,35 +15,161 @@
   }
 }
 
-.objective {
-  padding: 1rem 1.1rem;
-}
+// ---- Os rótulos ----
 
-p:has(> .block-label:not(.run-in)) {
-  margin-bottom: 0.25rem;
-}
-
-.block-label {
+// O rótulo numa linha só dele, acima do texto (block-labels: above, a escolha do livro
+// desde 2026-12-06): pequeno, em maiúsculas e azul. Vale também para o título que o
+// Quarto põe num enunciado ("Definição 1.1 (Nome)"), no começo do primeiro parágrafo.
+// Os blocos ficam sem fundo, borda ou recuo. Veio do modelo C dos rascunhos de
+// 2026-12-05; os outros modelos estão em _interno/modelos-visuais/.
+.block-label,
+.theorem-title {
   display: block;
-  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
   font-weight: $font-weight-bold;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
   text-transform: uppercase;
   color: var(--color-accent-strong);
 }
 
-// O rótulo na linha do texto (block-labels: run-in), como o título de uma definição.
-// O bloco fica na margem do texto, sem recuo.
-.block-label.run-in {
+.theorem-title strong {
+  font-weight: inherit;
+}
+
+// A primeira letra um pouco maior, como em versaletes (pedido do autor, 2026-12-06).
+// O ::first-letter só vale num bloco: o rótulo na linha do texto não muda.
+.block-label::first-letter,
+.theorem-title::first-letter {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+// Uma fórmula no título fica como foi escrita: em maiúsculas, o u de \vec{u} viraria U.
+.theorem-title .katex {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+p:has(> .block-label:not(.run-in)) {
+  margin-bottom: 0.3rem;
+}
+
+// A observação comenta o texto: o rótulo dela em cinza.
+.note .block-label {
+  color: var(--color-text-soft);
+}
+
+// O rótulo na linha do texto (block-labels: run-in, a escolha até 2026-12-06), como o
+// título de uma definição. O filtro marca o enunciado do Quarto com .run-in.
+.block-label.run-in,
+.theorem.run-in .theorem-title {
   display: inline;
+  margin: 0;
   font-size: inherit;
   letter-spacing: 0;
+  line-height: inherit;
   text-transform: none;
+}
+
+.block-label.run-in {
   color: var(--color-text-strong);
 }
 
-.objective:has(> p > .run-in) {
-  padding: 0;
+.theorem.run-in .theorem-title {
+  font-weight: inherit;
+  color: inherit;
+
+  strong {
+    font-weight: bolder;
+  }
+}
+
+// ---- O objetivo, a abertura do capítulo ----
+
+// Com o rótulo acima do texto, o filtro divide o objetivo em duas partes
+// (.objective-part), lado a lado: o objetivo, com o texto um pouco maior, e os
+// pré-requisitos (a frase "Antes de começar: ..."), separados por uma linha fina. Sem
+// fundo nem caixa: o bloco se separa do texto pelo espaço. Numa tela estreita, os
+// pré-requisitos descem para baixo do objetivo. Veio do modelo 1, Colunas, dos
+// rascunhos de 2026-12-05 (_interno/modelos-visuais/).
+$objective-rule: color-mix(in srgb, var(--color-text) 28%, transparent);
+
+.objective:has(> .objective-part) {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  margin-block: 0.5rem 2.25rem;
+}
+
+.objective-part {
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  &:first-child {
+    padding-right: 1.75rem;
+  }
+
+  &:only-child {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  // A linha entre as colunas vai de cima a baixo do bloco.
+  & + & {
+    padding-left: 1.75rem;
+    border-left: 1px solid $objective-rule;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  li + li {
+    margin-top: 0.15rem;
+  }
+
+  // O título de cada parte na fonte dos títulos, em azul, sem maiúsculas: a primeira
+  // letra do tamanho das outras.
+  .block-label {
+    font-family: $headings-font-family;
+    font-size: 1.08rem;
+    font-weight: $headings-font-weight;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-transform: none;
+    color: var(--color-accent-strong);
+
+    &::first-letter {
+      font-size: 1em;
+    }
+  }
+}
+
+// O objetivo um pouco maior; os pré-requisitos no tamanho do texto.
+.objective-part:first-child > p:not(:has(> .block-label)) {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 767.98px) {
+  .objective:has(> .objective-part) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .objective-part {
+    &:first-child {
+      padding-right: 0;
+    }
+
+    & + & {
+      margin-top: 1.1rem;
+      padding: 1rem 0 0;
+      border-top: 1px solid $objective-rule;
+      border-left: 0;
+    }
+  }
 }
 
 // Exemplos e exercícios: uma família, distinguida pelo prefixo. O exercício com dica, o

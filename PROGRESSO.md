@@ -124,9 +124,9 @@ Etapas do caminho longo:
 
 - [x] Começo: este arquivo no branch
 - [x] O registro dos modelos (`_interno/modelos-visuais/`, `.gitignore`, Apêndice A)
-- [ ] A fonte (`vendor/fonts/`, `vendor/VERSIONS.md`, `_brand.yml`, as folhas,
+- [x] A fonte (`vendor/fonts/`, `vendor/VERSIONS.md`, `_brand.yml`, as folhas,
       `apply-prefs.html`, `camadas.svg`, `decisoes.md`)
-- [ ] Os rótulos e a abertura (o filtro, `blocks.scss` com a primeira letra maior,
+- [x] Os rótulos e a abertura (o filtro, `blocks.scss` com a primeira letra maior,
       `_quarto.yml`, Apêndices A e B, `modelos/blocos.qmd`, `tests/browser.mjs`,
       glossário, `decisoes.md`)
 - [ ] Os pré-requisitos do rascunho (sem commit)

@@ -1158,16 +1158,30 @@ await check('dicas e soluções: as outras formas (em linha, uma a uma, sanfona)
   await page.context().close();
 });
 
-await check('menos blocos: o bloco .note, com o título que o trecho pede, e o rótulo na linha do texto ou acima dele', async () => {
+await check('menos blocos: o bloco .note, com o título que o trecho pede; o rótulo acima do texto ou na linha dele; o objetivo em duas partes', async () => {
   const page = await open('modelos/blocos.html', { width: 1440 });
-  const note = page.locator('.note').first();
-  const label = note.locator('.block-label.run-in');
-  assert((await label.textContent()) === 'Erro comum.', `rótulo: ${await label.textContent()}`);
-  assert(await label.evaluate((el) => el.parentElement.textContent.length > 40 && getComputedStyle(el).display === 'inline'), 'o rótulo não está na linha do texto');
-  assert((await page.locator('.note .block-label').nth(1).textContent()) === 'Observação.', 'sem título, o rótulo não é o padrão');
-  // Com block-labels="above" num bloco em volta, o rótulo fica numa linha só dele.
-  const above = await page.locator('#rotulo-acima .block-label').evaluateAll((labels) => labels.map((el) => [el.textContent, getComputedStyle(el).display, el.parentElement.textContent.trim() === el.textContent]));
-  assert(JSON.stringify(above) === JSON.stringify([['Objetivo', 'block', true], ['Erro comum', 'block', true]]), `rótulos acima: ${JSON.stringify(above)}`);
+  // A forma do livro (block-labels: above): o rótulo numa linha só dele, com a primeira
+  // letra maior; também o título de um enunciado do Quarto.
+  const labels = await page.locator('.note .block-label').evaluateAll((list) => list.slice(0, 2).map((el) => [el.textContent, getComputedStyle(el).display, el.parentElement.textContent.trim() === el.textContent]));
+  assert(JSON.stringify(labels) === JSON.stringify([['Erro comum', 'block', true], ['Observação', 'block', true]]), `rótulos acima: ${JSON.stringify(labels)}`);
+  const letter = await page.locator('.note .block-label').first().evaluate((el) => parseFloat(getComputedStyle(el, '::first-letter').fontSize) / parseFloat(getComputedStyle(el).fontSize));
+  assert(Math.abs(letter - 1.2) < 0.01, `a primeira letra do rótulo tem ${letter} vezes o tamanho das outras`);
+  const title = await page.locator('.theorem:not(.run-in) .theorem-title').first().evaluate((el) => getComputedStyle(el).display);
+  assert(title === 'block', `o título do enunciado tem display ${title}`);
+  // O objetivo em duas partes lado a lado, cada uma com o seu título: o que vem depois
+  // de "Antes de começar:" fica na segunda, sem a frase.
+  const parts = await page.locator('.objective').first().locator(':scope > .objective-part').evaluateAll((list) => list.map((el) => {
+    const box = el.getBoundingClientRect();
+    return [el.querySelector('.block-label').textContent, el.textContent.includes('Antes de começar'), Math.round(box.top), getComputedStyle(el.querySelector('.block-label'), '::first-letter').fontSize === getComputedStyle(el.querySelector('.block-label')).fontSize];
+  }));
+  assert(parts.length === 2 && parts[0][0] === 'Objetivo' && parts[1][0] === 'Pré-Requisitos' && !parts[0][1] && !parts[1][1], `partes do objetivo: ${JSON.stringify(parts)}`);
+  assert(Math.abs(parts[0][2] - parts[1][2]) <= 1, `as duas partes não estão lado a lado: ${JSON.stringify(parts)}`);
+  assert(parts[0][3] && parts[1][3], 'no título das partes do objetivo, a primeira letra não é do tamanho das outras');
+  // Com block-labels="run-in" num bloco em volta, a forma de antes: o rótulo na linha
+  // do texto e o objetivo num bloco só, com a frase à vista.
+  const inline = await page.locator('#rotulo-na-linha').evaluate((section) => [...section.querySelectorAll('.block-label, .theorem-title')].map((el) => [el.textContent.replace(/\d+\.\d+/, 'n'), getComputedStyle(el).display, el.parentElement.textContent.length > 40]));
+  assert(JSON.stringify(inline) === JSON.stringify([['Objetivo.', 'inline', true], ['Definição n', 'inline', true], ['Erro comum.', 'inline', true]]), `rótulos na linha do texto: ${JSON.stringify(inline)}`);
+  assert(await page.locator('#rotulo-na-linha .objective').evaluate((el) => !el.querySelector('.objective-part') && el.textContent.includes('Antes de começar:')), 'com run-in, o objetivo não ficou num bloco só');
   await page.context().close();
 });
 

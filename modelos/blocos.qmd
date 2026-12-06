@@ -1,6 +1,6 @@
 # Blocos
 
-Os blocos que têm mais de uma forma, funcionando, com o que se escreve: as quatro formas de dicas e soluções, os blocos do `livro-quarto` ao lado dos de agora e o rótulo acima do texto. Todos os outros blocos estão no [modelo de capítulo](capitulo.qmd). O que cada bloco é, para que serve e quando não usar está no [Guia de autoria de capítulos](../apendice/autoria-de-capitulos.qmd#blocos), no Apêndice B.
+Os blocos que têm mais de uma forma, funcionando, com o que se escreve: as quatro formas de dicas e soluções, os blocos do `livro-quarto` ao lado dos de agora e o rótulo na linha do texto, a forma de antes. Todos os outros blocos estão no [modelo de capítulo](capitulo.qmd). O que cada bloco é, para que serve e quando não usar está no [Guia de autoria de capítulos](../apendice/autoria-de-capitulos.qmd#blocos), no Apêndice B.
 
 ## Dicas e soluções {#dicas}
 
@@ -219,13 +219,17 @@ Uma observação complementar.
 
 A troca de cada bloco de antes pelo de agora está em [Quando não usar](../apendice/autoria-de-capitulos.qmd#quando-nao-usar), no Apêndice B.
 
-## O rótulo acima do texto {#rotulo-acima}
+## O rótulo na linha do texto {#rotulo-na-linha}
 
-Com `block-labels="above"` num bloco em volta, o rótulo do objetivo e da observação fica numa linha só dele, acima do texto; sem ele, fica na linha do texto, a forma do livro. A escolha do livro inteiro é uma linha de `_quarto.yml`, `block-labels: run-in`.
+O livro põe o rótulo numa linha só dele, acima do texto, e divide o objetivo em duas partes, Objetivo e Pré-Requisitos: é a escolha `block-labels: above`, uma linha de `_quarto.yml`. Com `block-labels="run-in"` num bloco em volta, o rótulo fica na linha do texto, como "Definição 1.1" e "Objetivo.", e o objetivo fica num bloco só, com a frase "Antes de começar: ..." à vista: a forma do livro até 2026-12-06. Os modelos de aparência que não foram escolhidos estão em `_interno/modelos-visuais/`.
 
-:::: {block-labels="above"}
+:::: {block-labels="run-in"}
 ::: {.objective}
 Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
+:::
+
+::: {#def-modelo-rotulo-na-linha}
+O **conceito** é a definição precisa, com o título na linha do texto.
 :::
 
 ::: {.note title="Erro comum"}
@@ -234,7 +238,7 @@ Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segund
 ::::
 
 ```markdown
-:::: {block-labels="above"}
+:::: {block-labels="run-in"}
 ::: {.objective}
 Reconhecer cada componente de um capítulo; ...
 :::

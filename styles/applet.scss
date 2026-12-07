@@ -9,12 +9,16 @@
   margin: 1rem 0;
 }
 
+// A largura máxima de um board sem `width`: com a moldura, 85% da coluna de texto
+// (669 px). Numa coluna mais estreita, como no celular, ele ocupa a coluna toda.
+$board-max-width: 567px;
+
 // box-sizing: o JSXGraph conta com content-box, e a proporção deve descrever a área
 // do desenho, não a caixa com a moldura.
 .board {
   box-sizing: content-box;
   width: calc(100% - 2px);
-  max-width: var(--board-width, 640px);
+  max-width: var(--board-width, #{$board-max-width});
   aspect-ratio: 4 / 3;
   margin: 0 0 var(--space-block);
   border: 1px solid var(--color-border);
@@ -96,7 +100,7 @@
 // src/applet/applet.js põe cada board num .board-frame quando o applet é montado; o
 // frame toma o lugar do board no arranjo (as regras de .board acima valem até lá).
 .board-frame {
-  max-width: calc(var(--board-width, 640px) + 2px);
+  max-width: calc(var(--board-width, #{$board-max-width}) + 2px);
   margin: 0 0 var(--space-block);
 
   &.center {

@@ -28,19 +28,19 @@ Se o capítulo escreve algum quadro, aparecem só os quadros escritos. Se ele n�
 :::
 ```
 
-## Tamanho e centro
+## Tamanho
 
-`width` limita o quadro, que continua encolhendo em tela estreita. `.center` o põe no centro.
+O quadro fica no centro da coluna. Sem `width`, ele tem até 85% da coluna de texto; `width` dá outra largura, como `18rem`, e o quadro continua encolhendo em tela estreita.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: quadro estreito no centro"}
-[]{.board .center name="plane" width="18rem"}
+::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: quadro estreito"}
+[]{.board name="plane" width="18rem"}
 
 []{.controls .center}
 :::
 
 ```markdown
 ::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
-[]{.board .center name="plane" width="18rem"}
+[]{.board name="plane" width="18rem"}
 
 []{.controls .center}
 :::

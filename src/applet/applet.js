@@ -57,14 +57,14 @@ export function createApplet(block, JXG, customElements) {
 
   // Cada board fica num .board-frame com, logo acima dele, os botões de reiniciar e de
   // acessibilidade (decisão E5 do livro-base, revista em 2026-11-13). O frame toma o
-  // lugar do board no arranjo: a largura, o centro, o lado do texto que o contorna. O de
+  // lugar do board no arranjo: a largura e o lado do texto que o contorna. O de
   // um board escrito no capítulo fica de uma montagem para a outra; o de um board que o
   // applet pôs sai com ele.
   function frame(element) {
     if (element.parentElement?.classList.contains('board-frame')) return element.parentElement;
     const made = document.createElement('div');
     made.className = 'board-frame';
-    for (const name of ['center', 'float-right', 'float-left']) {
+    for (const name of ['float-right', 'float-left']) {
       if (element.classList.contains(name)) made.classList.add(name);
     }
     const width = element.style.getPropertyValue('--board-width');

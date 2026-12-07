@@ -115,7 +115,7 @@ jobs:
       - name: Testes no navegador já aprovados para este conteúdo
         if: steps.approved.outputs.cache-hit == 'true'
         run: |
-          echo "::notice::Os testes do navegador não rodaram: o site de autoria, tests/ e o Chrome são iguais aos de uma verificação aprovada (${{ steps.fingerprint.outputs.key }})."
+          echo "::notice::Os testes do navegador não rodaram: o que eles leem (o site de autoria, sem a data da página inicial, a parte de tests/ que eles usam e o Chrome) é igual ao de uma verificação aprovada (${{ steps.fingerprint.outputs.key }})."
 
       # As capturas de tela dos testes do navegador, para olhar na página da verificação,
       # também quando algo falha.

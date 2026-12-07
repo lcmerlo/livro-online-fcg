@@ -493,14 +493,15 @@ quarto render --to html
 node tests/check-site.mjs
 quarto render --profile autoria --to html
 node tests/check-site.mjs --autoria
+node --test "tests/unit/*.test.mjs"
 git diff
 ```
 
-O primeiro gera o site; o segundo confere imagens, `fig-alt`, títulos, fórmulas, links e âncoras. Um erro impede a publicação; um aviso, não, mas aponta algo a corrigir: corrija os dois. Os dois seguintes fazem o mesmo no site de autoria, que não é publicado, mas o GitHub o gera a cada envio: se ele não for gerado, a publicação também para. Um capítulo pode quebrá-lo sem quebrar o site público, porque um rótulo vale para o site de autoria inteiro. O último mostra o que mudou.
+O primeiro gera o site; o segundo confere imagens, `fig-alt`, títulos, fórmulas, links e âncoras. Um erro impede a publicação; um aviso, não, mas aponta algo a corrigir: corrija os dois. Os dois seguintes fazem o mesmo no site de autoria, que não é publicado, mas o GitHub o gera a cada envio: se ele não for gerado, a publicação também para. Um capítulo pode quebrá-lo sem quebrar o site público, porque um rótulo vale para o site de autoria inteiro. Os testes de unidade conferem, entre outras coisas, que cada applet usado está no catálogo com as páginas que o põem e que as seções citadas existem. O último mostra o que mudou.
 
 Depois, abra a página numa janela estreita (320 px) ou no celular. Os valores mínimos de acessibilidade e de telas estão no §32 dos Princípios; quais deles são regras fundamentais, nas diretrizes técnicas, §1.3.
 
-Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile autoria,rascunhos`): as verificações só o cobram na passagem para `em-teste/`, e com `--autoria` os problemas dele aparecem como avisos. Quem mexeu num applet, ou em qualquer outro código, roda também os testes de unidade e os do navegador, como diz o [Apêndice C](autoria-de-applets.qmd#antes-de-dar-por-pronto).
+Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile autoria,rascunhos`): as verificações só o cobram na passagem para `em-teste/`, e com `--autoria` os problemas dele aparecem como avisos. Os testes do navegador, que levam alguns minutos, rodam no GitHub a cada envio, antes de publicar; o que rodar no computador conforme o que mudou está no Apêndice A, em [Verificação](organizacao.qmd#verificacao), e quem mexeu num applet segue o [Apêndice C](autoria-de-applets.qmd#antes-de-dar-por-pronto).
 
 ## Quando algo dá errado {#quando-algo-da-errado}
 

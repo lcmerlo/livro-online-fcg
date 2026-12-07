@@ -1,6 +1,6 @@
 # Programas de terceiros que chegam ao estudante
 
-Copiados para cá para que o site não dependa de outro servidor: se um deles sai do ar, o livro continua funcionando, e nenhum deles fica sabendo de cada visita. Os arquivos vieram do `livro-base`. Uma versão nova se confere num branch: troque os arquivos pelos da versão nova (no pacote npm de cada um), mude a tabela e rode as verificações (`node tests/check-site.mjs`, nos dois modos, e os testes do navegador, `node browser.mjs`, em `tests/`) antes de integrar. Não edite os arquivos.
+Copiados para cá para que o site não dependa de outro servidor: se um deles sai do ar, o livro continua funcionando, e nenhum deles fica sabendo de cada visita. Os arquivos vieram do `livro-base`. Uma versão nova se confere num branch: troque os arquivos pelos da versão nova (no pacote npm de cada um), mude a tabela, rode as verificações (`node tests/check-site.mjs`, nos dois modos) e só integre com a verificação do pull request verde, que inclui os testes do navegador. Não edite os arquivos.
 
 | Programa | Versão | Licença | Arquivos usados | Origem |
 |---|---|---|---|---|

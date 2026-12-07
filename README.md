@@ -72,7 +72,7 @@ quarto render       - gera o site HTML completo em docs/ (o projeto não tem sa�
 node tests/check-site.mjs - verifica fontes e docs/ após o render, também os links internos e as âncoras (--strict trata avisos como erros)
 node --test "tests/unit/*.test.mjs" - testes de unidade (a paleta, as fórmulas comentadas e as contas e a escrita dos números dos applets, src/math/)
 quarto render --profile autoria --to html e node tests/check-site.mjs --autoria - geram e verificam o site de autoria, em docs-autoria/ (nos rascunhos, todo erro vira aviso)
-(cd tests && npm ci && node browser.mjs) - o site de autoria no Chrome, sem os rascunhos: larguras, teclado, toque, painel, applets e o axe-core, com até quatro páginas ao mesmo tempo (alguns minutos; depois do render do site de autoria)
+(cd tests && npm ci && node browser.mjs) - o site de autoria no Chrome, sem os rascunhos: larguras, teclado, toque, painel, applets e o axe-core, com até quatro páginas ao mesmo tempo (alguns minutos; depois do render do site de autoria). Roda no GitHub a cada envio; no computador, só um trecho, para reproduzir uma falha: node browser.mjs "trecho do nome"
 
 
 ## Applets
@@ -102,9 +102,10 @@ Trabalho em etapas vai num branch (`git switch -c nome-da-mudanca`, `git push -u
 - Inclui applet de ponto na reta
 
 ### Checklist antes de commit
+O que rodar depende do que mudou (Apêndice A, "Verificação", no site de autoria); numa página do site ou em código:
+
 - [ ] O projeto renderiza sem erro.
 - [ ] `node tests/check-site.mjs` (e, com `--autoria`, no site de autoria) não acusa erros, e `node --test "tests/unit/*.test.mjs"` passa.
-- [ ] Numa mudança de applet ou de `src/`, `node browser.mjs` (em `tests/`) passa.
 - [ ] O site de autoria renderiza sem erro (`quarto render --profile autoria --to html`).
 - [ ] O capítulo novo está listado em `_quarto.yml`.
 - [ ] Fórmulas, imagens e links funcionam.

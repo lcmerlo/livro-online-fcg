@@ -28,4 +28,4 @@ Quando sugerir mudanças relevantes, indique como testar:
 - `quarto preview --profile autoria`, com os applets dos modelos e dos capítulos de exemplo (`modelos/`); com `--profile autoria,rascunhos`, também os rascunhos
 - `node tests/check-site.mjs`, depois de `quarto render --to html`
 - `node tests/check-site.mjs --autoria`, depois de `quarto render --profile autoria --to html`, quando a mudança afetar o site de autoria (`modelos/`, `apendice/`, `em-teste/`)
-- `(cd tests && npm ci && node browser.mjs)`, depois do render do site de autoria, quando a mudança afetar os applets ou `src/`
+- os testes do navegador (`tests/browser.mjs`) rodam no GitHub a cada push e pull request; no computador, só um trecho, para reproduzir uma falha: `(cd tests && npm ci && node browser.mjs "trecho do nome")`, depois do render do site de autoria

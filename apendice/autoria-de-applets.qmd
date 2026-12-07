@@ -213,7 +213,7 @@ Um trecho que se repete em dois applets vira primeiro uma função em `src/`. S�
 
 ## Antes de dar por pronto {#antes-de-dar-por-pronto}
 
-Quem mexeu num applet, ou em qualquer código, roda os comandos abaixo. Os testes do navegador, os últimos, leem o site de autoria e levam alguns minutos:
+Quem mexeu num applet, ou em qualquer código, roda os comandos abaixo:
 
 ```bash
 quarto render --to html
@@ -221,10 +221,11 @@ node tests/check-site.mjs
 quarto render --profile autoria --to html
 node tests/check-site.mjs --autoria
 node --test "tests/unit/*.test.mjs"
-(cd tests && npm ci && node browser.mjs)
 ```
 
-Um applet de rascunho (`applets/rascunhos/`) não passa por eles: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Eles passam a valer quando o applet vai para `applets/` (com a página em `em-teste/`) ou para `applets/autoria/` (com a página em `modelos/` ou `apendice/`), com a ficha no [catálogo](indice-applets.qmd#catalogo). Com `quarto preview` aberto, não salve arquivos enquanto os testes do navegador rodam: a prévia refaz as páginas que eles leem.
+Os testes do navegador, que leem o site de autoria e levam alguns minutos, rodam no GitHub a cada envio, e o site só é publicado se eles passarem. No computador, rode só um trecho deles, para reproduzir uma falha: `(cd tests && npm ci && node browser.mjs "trecho do nome")`. Com `quarto preview` aberto, não salve arquivos enquanto ele roda: a prévia refaz as páginas que ele lê.
+
+Um applet de rascunho (`applets/rascunhos/`) não passa por essas verificações: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Elas passam a valer quando o applet vai para `applets/` (com a página em `em-teste/`) ou para `applets/autoria/` (com a página em `modelos/` ou `apendice/`), com a ficha no [catálogo](indice-applets.qmd#catalogo).
 
 Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
 

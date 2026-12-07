@@ -80,12 +80,15 @@ O GitHub só publica depois de todas as verificações (se algo falha, o site an
 
 ## Ao terminar
 
-- Verifique, quando possível:
-  - `node --test "tests/unit/*.test.mjs"`
-  - `quarto render --to html`
-  - `node tests/check-site.mjs`
-  - `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria` (o site de autoria, em `docs-autoria/`)
-  - numa mudança de applet ou de `src/`, e no caminho longo: `(cd tests && npm ci && node browser.mjs)`, que lê `docs-autoria/`, sem os rascunhos (alguns minutos; não edite nada nem rode `quarto render` enquanto roda)
-  - `git diff`
+- No computador, antes do commit, rode o que a mudança pode reprovar, conforme o que mudou; numa mudança de mais de um tipo, vale a linha mais exigente:
+
+  | O que mudou | O que rodar |
+  |---|---|
+  | Rascunho (`rascunhos/`, `applets/rascunhos/`) | só a prévia gerar a página (`quarto preview --profile autoria,rascunhos`); não há commit |
+  | Só documentos fora do site (`_interno/`, `AGENTS.md`, `README.md`, `.github/copilot-instructions.md`) | `node --test "tests/unit/*.test.mjs"` (confere as seções citadas) e `git diff` |
+  | Texto de páginas do site (`capitulos/`, `em-teste/`, `modelos/`, `apendice/`, páginas da raiz) | `node --test "tests/unit/*.test.mjs"`; `quarto render --to html` e `node tests/check-site.mjs`; `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria` (o site de autoria, em `docs-autoria/`); `git diff` |
+  | Applet, `src/`, `vendor/`, estilos, filtros, configuração, `tests/` | o mesmo; dos testes do navegador, só um trecho, para reproduzir uma falha ou conferir uma verificação nova: `(cd tests && npm ci && node browser.mjs "trecho do nome")` |
+
+- Os testes do navegador (`tests/browser.mjs`, alguns minutos, no site de autoria, sem os rascunhos) ficam para o GitHub, que roda tudo a cada push e pull request e só publica com tudo verde. Um commit reprovado na `main` não vai ao ar: conserte com outro commit ou `git revert`. Enquanto um trecho roda no computador, não edite nada nem rode `quarto render`.
 - Mostre o diff: o resumo (arquivos e linhas) e os trechos relevantes; o diff completo quando pedido.
 - Mensagens de commit curtas, no imperativo, com um assunto por commit.

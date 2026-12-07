@@ -232,7 +232,7 @@ Antes de um applet entrar num capítulo, com a página em `em-teste/`. Os itens 
   - [ ] **toque:** num celular, rolar a página passando o dedo sobre o quadro, fora dos pontos, e arrastar cada ponto tocando um pouco ao lado dele.
   - [ ] **várias partes:** a 320 px, cada quadro e cada expressão cabem na coluna; mexer num quadro atualiza os outros, as expressões e a descrição; cada quadro tem nome lido próprio, diferente dos outros da página.
 - [ ] Sem rastros do GeoGebra: `git grep -n -i -E "geogebra|ggb|material-" applets/` não acusa nada no applet novo.
-- [ ] As verificações do §8 sem erros, também as do site de autoria e os testes do navegador; o applet tem a sua ficha no catálogo (Apêndice G).
+- [ ] As verificações do §8 sem erros, também as do site de autoria e, no GitHub, os testes do navegador; o applet tem a sua ficha no catálogo (Apêndice G).
 - [ ] Desvios das regras provisórias explicados em comentário e no commit; `pendencias.md` e `decisoes.md` atualizados, se for o caso.
 
 ### 4.7 Relação com o JSX-quarto
@@ -278,7 +278,7 @@ Onde o livro faz diferente, e por quê:
 
 ## 8. Verificação e publicação
 
-- **Antes de integrar uma mudança:** os comandos do Apêndice B, "Antes de dar por pronto" (render, verificações, site de autoria, `git diff`); numa mudança de applet ou de código de `src/`, e no caminho longo, também os testes do navegador; nas outras, o GitHub os roda antes de publicar.
+- **Antes de integrar uma mudança:** no computador, só as verificações que ela pode reprovar, conforme o que mudou (a tabela do Apêndice A, "Verificação"); os testes do navegador, que levam minutos, ficam para o GitHub, que roda tudo antes de publicar. No computador, roda-se só um trecho deles, para reproduzir uma falha. Um commit reprovado na `main` não vai ao ar e se conserta com outro commit ou com `git revert`.
 - **As verificações** são três: os testes de unidade (`tests/unit/`), a das fontes e do site gerado (`tests/check-site.mjs`, com `--autoria` para o site de autoria) e a do navegador (`tests/browser.mjs`, no site de autoria, sem os rascunhos). As duas primeiras separam erros, que bloqueiam a publicação, de avisos, que não bloqueiam; nos rascunhos, todo erro vale como aviso. O que cada uma confere está no Apêndice A, "Verificação". Passar nelas sem erros é fundamental (regra 7); as regras delas, como as outras, são provisórias (§2.4).
 - **Publicação:** o GitHub Actions publica a cada push na `main`, depois dos testes de unidade, do render, das verificações do livro e do site de autoria e dos testes do navegador. Os testes do navegador não rodam de novo quando o que eles leem (o site de autoria gerado, `tests/` e o Chrome) é igual a um conteúdo já aprovado. Um erro interrompe a publicação, e o site anterior continua no ar. Só `docs/` vai ao ar; o site de autoria fica no computador de quem escreve.
 - **Caminho curto e caminho longo:** uma mudança que fica pronta num commit, de um assunto só, vai direto à `main`: o GitHub a verifica antes de publicar, e um `git revert` a desfaz. Trabalho em etapas, que passa por estados que não devem ir ao ar, ou que muda como o site é publicado, vai num branch, integrado por pull request com a verificação verde; num pull request, o GitHub faz as mesmas verificações, sem publicar.

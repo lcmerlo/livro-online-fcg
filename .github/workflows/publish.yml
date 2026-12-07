@@ -67,16 +67,24 @@ jobs:
       # GitHub que só se grava no fim, com tudo verde: se a chave já existe, o mesmo
       # conteúdo, byte a byte, já passou nesses testes, e eles não rodam de novo (num
       # push que só muda documentos, como as regras ou o README.md). A comparação é com
-      # o que já foi aprovado, e nunca com o commit anterior, que pode ter reprovado. A
-      # data da página inicial muda a cada dia, e com ela a chave; um cache sem uso por 7
-      # dias some; o de um pull request não vale para o push na main. Nesses casos, os
-      # testes rodam.
+      # o que já foi aprovado, e nunca com o commit anterior, que pode ter reprovado.
+      # Ficam fora da conta o que muda sem mudar o que os testes veem: de tests/, os
+      # testes de unidade e o check-site.mjs, que o navegador não usa (um arquivo novo de
+      # tests/ entra na conta: é o lado seguro); da página inicial, a data, que o Quarto
+      # escreve a cada dia (date: today, no _quarto.yml). Se ele mudar a marcação da
+      # data, ela volta a mudar a chave todo dia, e os testes só rodam mais vezes. Um
+      # cache sem uso por 7 dias some; o de um pull request não vale para o push na main.
+      # Nesses casos, os testes rodam.
       - name: Impressão digital do que os testes do navegador leem
         id: fingerprint
         run: |
           {
-            find docs-autoria tests -type f -not -path 'tests/node_modules/*' -not -path 'tests/output/*' -print0 \
+            find docs-autoria tests -type f -not -path 'docs-autoria/index.html' \
+              -not -path 'tests/node_modules/*' -not -path 'tests/output/*' \
+              -not -path 'tests/unit/*' -not -path 'tests/check-site.mjs' -print0 \
               | LC_ALL=C sort -z | xargs -0 sha256sum
+            sed 's|<p class="date">[^<]*</p>|<p class="date"></p>|' docs-autoria/index.html \
+              | sha256sum | sed 's|-$|docs-autoria/index.html, sem a data|'
             google-chrome --version
           } > "$RUNNER_TEMP/impressao-digital.txt"
           echo "key=navegador-aprovado-$(sha256sum "$RUNNER_TEMP/impressao-digital.txt" | cut -c1-40)" >> "$GITHUB_OUTPUT"
@@ -93,9 +101,12 @@ jobs:
       # No Chrome: larguras, teclado, toque, painel, applets e o axe-core, com até quatro
       # páginas ao mesmo tempo. O Chrome é o que a máquina do GitHub já tem
       # (/usr/bin/google-chrome, que tests/lib.mjs procura); o npm ci instala o Playwright
-      # e o axe-core, com versão fixa.
+      # e o axe-core, com versão fixa. Levam de 4 a 5 minutos; com 20, um travamento para
+      # e reprova, em vez de esperar as 6 horas do padrão do GitHub (em 2026-12-06, ficaram
+      # 71 minutos parados depois da largura 320, até o cancelamento à mão).
       - name: Testes no navegador
         if: steps.approved.outputs.cache-hit != 'true'
+        timeout-minutes: 20
         working-directory: tests
         run: |
           npm ci
@@ -104,7 +115,7 @@ jobs:
       - name: Testes no navegador já aprovados para este conteúdo
         if: steps.approved.outputs.cache-hit == 'true'
         run: |
-          echo "::notice::Os testes do navegador não rodaram: o site de autoria, tests/ e o Chrome são iguais aos de uma verificação aprovada (${{ steps.fingerprint.outputs.key }})."
+          echo "::notice::Os testes do navegador não rodaram: o que eles leem (o site de autoria, sem a data da página inicial, a parte de tests/ que eles usam e o Chrome) é igual ao de uma verificação aprovada (${{ steps.fingerprint.outputs.key }})."
 
       # As capturas de tela dos testes do navegador, para olhar na página da verificação,
       # também quando algo falha.

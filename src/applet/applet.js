@@ -72,7 +72,33 @@ export function createApplet(block, JXG, customElements) {
     element.before(made);
     made.append(element);
     if (created.includes(element)) created.push(made);
+    // Numa grade de cols, o quadro e os controles são duas células, e nada se prende.
+    const next = made.nextElementSibling;
+    if (next?.classList.contains('controls') && !made.parentElement.classList.contains('cols')) attachControls(made, next);
     return made;
+  }
+
+  // Controles escritos logo abaixo de um quadro, ou postos pelo applet quando há um
+  // quadro só, ficam presos a ele (pedido de 2026-12-07). Embaixo, dentro do frame: na
+  // largura do quadro e alinhados com ele. Com .beside, ao lado: o frame e os controles
+  // numa grade de duas colunas (a de cols), que se desfaz num espaço estreito, e aí os
+  // controles descem. Sem width, o quadro fica com 3/5 da largura; com width, até ela,
+  // e os controles com o resto, nunca menos de 12rem. Em qualquer outro lugar, os
+  // controles ficam soltos, onde o capítulo os pôs.
+  function attachControls(made, element) {
+    if (!element.classList.contains('beside')) {
+      made.append(element);
+      return;
+    }
+    const width = made.style.getPropertyValue('--board-width');
+    const scope = document.createElement('div');
+    scope.className = 'cols-scope';
+    const grid = document.createElement('div');
+    grid.className = 'cols';
+    grid.style.setProperty('--cols', width ? `minmax(0, calc(${width} + 2px)) minmax(12rem, 1fr)` : 'minmax(0, 3fr) minmax(12rem, 2fr)');
+    made.before(scope);
+    scope.append(grid);
+    grid.append(made, element);
   }
 
   function boardElement(name, spoken, optional) {
@@ -234,7 +260,8 @@ export function createApplet(block, JXG, customElements) {
 
   // Para onde vai um controle: a parte que ele nomeia, o primeiro .controls do
   // capítulo ou, para que um capítulo não os perca por descuido, logo abaixo dos
-  // boards. controls="none" no bloco esconde todos.
+  // boards (presos ao board, se for um só: finish). controls="none" no bloco esconde
+  // todos.
   function place(part) {
     if (block.dataset.controls === 'none') return document.createElement('div');
     const wanted = part && block.querySelector(`.controls[data-part="${part}"]`);
@@ -378,6 +405,10 @@ export function createApplet(block, JXG, customElements) {
     },
     finish() {
       if (boards.length > 1) linkBoards(boards);
+      // Os controles que o applet pôs, porque o capítulo não disse onde: com um quadro
+      // só, presos embaixo dele; com vários, soltos, embaixo de todos.
+      const placed = created.find((element) => element.classList.contains('controls'));
+      if (placed && boards.length === 1) attachControls(boards[0].containerObj.parentElement, placed);
       addBoardTools();
       buildFoot();
       notifyChange();

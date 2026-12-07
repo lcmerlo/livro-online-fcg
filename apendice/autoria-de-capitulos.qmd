@@ -451,7 +451,7 @@ Os dois-pontos: o bloco de fora tem mais `:` que os de dentro, para ficar claro 
 :   Um quadro. `name` é um dos nomes de quadro que o applet declara nas primeiras linhas do arquivo; só os quadros escritos são desenhados. Aceita `spoken` (padrão: o que o applet dá ao quadro), `width` (padrão: 85% da coluna de texto; como `width="50%"`, na medida das figuras), `ratio` (padrão: o formato do applet; como `3 / 1`, que solta as escalas dos eixos) e as classes `.float-right` e `.float-left`; sem elas, o quadro fica no centro da coluna. Cada quadro tem um nome lido diferente dos outros quadros da página.
 
 `[]{.controls}`
-:   O lugar dos controles (padrão: abaixo dos quadros). Aceita as classes `.center` e `.stack` (um embaixo do outro), e `name`, para o applet mandar controles para lá (o `part` dos controles, no [Apêndice G](indice-applets.qmd#controles)).
+:   O lugar dos controles. Logo abaixo de um quadro, eles ficam presos a ele: embaixo, na largura do quadro e alinhados com ele; com `.beside`, ao lado do quadro, e embaixo dele num espaço estreito, como no celular. Em qualquer outro lugar, ficam soltos, onde foram escritos, como os controles comuns a vários quadros; numa grade de `cols`, o quadro e os controles são duas células, e nada se prende. Sem `[]{.controls}`, os controles ficam presos ao quadro, se ele for um só, e soltos, embaixo de todos, se forem vários. Aceita as classes `.beside`, `.center` e `.stack` (um embaixo do outro), e `name`, para o applet mandar controles para lá (o `part` dos controles, no [Apêndice G](indice-applets.qmd#controles)).
 
 `[nome]{.live}`
 :   Uma expressão escrita pelo applet, que acompanha a figura; `nome` é uma das expressões que o applet declara nas primeiras linhas do arquivo. Sozinha na linha, fica em destaque; numa frase, fica em linha. Fora do bloco, pertence ao applet anterior na página, ou ao applet indicado por `of="id"`.
@@ -478,7 +478,9 @@ Sem nenhuma parte escrita, aparecem os quadros que não são opcionais, com os c
 | quadros de tamanho fixo, juntos | `::: {.board-group}` em volta deles |
 | mais largo que o texto | `.column-page-right` no bloco do applet |
 | sem controles | `controls="none"` no bloco do applet |
-| controles em outro lugar | `[]{.controls}` onde eles devem ficar, com `.center` ou `.stack` se quiser |
+| controles presos embaixo do quadro | `[]{.controls}` logo abaixo do quadro |
+| controles ao lado do quadro | `[]{.controls .beside}` logo abaixo do quadro |
+| controles soltos, como os comuns a vários quadros | `[]{.controls}` onde eles devem ficar, fora do lugar logo abaixo de um quadro, com `.center` ou `.stack` se quiser |
 | uma expressão no meio da frase | `[nome]{.live}`, dentro do bloco ou depois dele |
 | uma expressão de outro applet | `[nome]{.live of="id-do-applet"}` |
 

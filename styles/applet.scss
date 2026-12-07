@@ -217,6 +217,17 @@ div.live.is-steady .katex-display > .katex {
   }
 }
 
+// Controles presos a um quadro (src/applet/applet.js: attachControls). Embaixo, dentro
+// do .board-frame: na largura do quadro e alinhados com ele, à distância de sempre.
+.board-frame > .controls {
+  margin: var(--space-block) 0 0;
+}
+
+// Ao lado, na grade de duas colunas: no meio da altura do quadro.
+.cols > .controls.beside {
+  align-self: center;
+}
+
 // Pelo menos 24 px de altura (WCAG 2.5.8), e capaz de encolher numa célula estreita.
 .control {
   display: inline-flex;

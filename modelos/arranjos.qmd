@@ -80,6 +80,82 @@ Quadros de um applet que mostram o mesmo plano, como os três de [Combinação l
 :::
 ```
 
+## Controles presos ao quadro
+
+`[]{.controls}` logo abaixo de um quadro fica preso a ele: embaixo, na largura do quadro e alinhado com ele.
+
+::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles presos embaixo do quadro"}
+[]{.board name="plane" width="55%"}
+
+[]{.controls}
+:::
+
+```markdown
+::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="plane" width="55%"}
+
+[]{.controls}
+:::
+```
+
+Com `.beside`, os controles ficam ao lado do quadro, no meio da altura dele; num espaço estreito, como no celular, descem para baixo do quadro. Sem `width`, o quadro fica com 3/5 da largura; com `width`, até ela, e os controles com o resto, nunca menos de 30% (o quadro encolhe, se for preciso).
+
+::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles ao lado do quadro"}
+[]{.board name="plane"}
+
+[]{.controls .beside}
+:::
+
+```markdown
+::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="plane"}
+
+[]{.controls .beside}
+:::
+```
+
+Com `width` e `.stack`, um controle embaixo do outro:
+
+::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles ao lado de um quadro estreito, um embaixo do outro"}
+[]{.board name="plane" width="50%"}
+
+[]{.controls .beside .stack}
+:::
+
+```markdown
+[]{.board name="plane" width="50%"}
+
+[]{.controls .beside .stack}
+```
+
+## Controles soltos
+
+Em qualquer outro lugar, os controles ficam soltos, onde foram escritos: embaixo de vários quadros, comuns a todos, depois de um texto, numa célula de `cols`. Aqui, embaixo de dois quadros, no centro:
+
+:::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles soltos, comuns a dois quadros"}
+::: {cols="2"}
+[]{.board name="plane"}
+
+[]{.board name="number"}
+:::
+
+[]{.controls .center}
+::::
+
+```markdown
+:::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+::: {cols="2"}
+[]{.board name="plane"}
+
+[]{.board name="number"}
+:::
+
+[]{.controls .center}
+::::
+```
+
+Sem `[]{.controls}`, os controles ficam presos embaixo do quadro, se ele for um só, como em [O caso mais simples](#o-caso-mais-simples), e soltos, embaixo de todos, se forem vários. Numa grade de `cols`, o quadro e os controles são duas células, e nada se prende.
+
 ## Texto ao lado
 
 Qualquer conteúdo pode ser uma célula. Para juntar vários parágrafos numa célula, use um div sem classe (`::: {}`). Com `.middle`, as células ficam centradas na altura da fileira: um texto curto não fica pendurado no alto, ao lado de um quadro alto.

@@ -873,6 +873,51 @@ await check('o capítulo escolhe as partes: só o quadro, sem controles', async 
   await page.context().close();
 });
 
+await check('controles presos ao quadro, embaixo ou ao lado, e soltos; do mesmo jeito depois de remontar o applet', async () => {
+  // src/applet/applet.js: attachControls. O lugar de cada .controls, e as caixas.
+  const read = (page) =>
+    page.evaluate(() =>
+      Object.fromEntries(
+        [...document.querySelectorAll('.applet[data-applet]')].map((block) => {
+          const controls = [...block.querySelectorAll('.controls')];
+          const first = controls[0];
+          const box = (element) => element.getBoundingClientRect().toJSON();
+          const place = (element) => (element.parentElement === block ? 'solto' : element.parentElement.classList.contains('board-frame') ? 'preso' : element.parentElement.className || 'div');
+          return [
+            block.getAttribute('aria-label'),
+            first && { places: controls.map(place).join(','), controls: box(first), frame: box(block.querySelector('.board-frame')), board: box(block.querySelector('.board')) },
+          ];
+        }),
+      ),
+    );
+  for (const width of [1280, 390]) {
+    const page = await open('modelos/arranjos.html', { width });
+    await mountAll(page);
+    const parts = await read(page);
+    const show = (label) => `${label}: ${JSON.stringify(parts[label])}`;
+    const below = parts['Exemplo: controles presos embaixo do quadro'];
+    assert(below.places === 'preso' && near(below.controls.left, below.board.left, 1) && near(below.controls.width, below.frame.width, 1) && below.controls.top >= below.board.bottom, `${width} px, ${show('Exemplo: controles presos embaixo do quadro')}`);
+    assert(parts['Exemplo: o caso mais simples'].places === 'preso', `${width} px: sem []{.controls} e com um quadro só, os controles não ficaram presos a ele`);
+    const beside = parts['Exemplo: controles ao lado do quadro'];
+    const side = width === 1280 ? beside.controls.left >= beside.board.right && beside.controls.top < beside.board.bottom : beside.controls.top >= beside.board.bottom && near(beside.controls.left, beside.board.left, 1);
+    assert(beside.places === 'cols' && side, `${width} px, ${width === 1280 ? 'ao lado' : 'embaixo, sem espaço ao lado'}: ${show('Exemplo: controles ao lado do quadro')}`);
+    assert(parts['Exemplo: controles soltos, comuns a dois quadros'].places === 'solto', `${width} px, ${show('Exemplo: controles soltos, comuns a dois quadros')}`);
+    assert(parts['Exemplo: texto contornando o quadro'].places === 'solto', `${width} px: os controles depois do texto ficaram presos ao quadro`);
+
+    // Uma preferência que remonta os applets não repete nem muda de lugar os controles.
+    if (width === 1280) {
+      await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
+      await page.locator('input[data-pref="fields"]').check();
+      await page.locator('.settings-close').click();
+      await page.waitForTimeout(800);
+      const after = await read(page);
+      const places = (all) => Object.entries(all).map(([label, part]) => `${label}: ${part?.places}`).join('; ');
+      assert(places(after) === places(parts), `depois de remontar: ${places(after)}`);
+    }
+    await page.context().close();
+  }
+});
+
 await check('quadros com a mesma escala: um vetor tem o mesmo tamanho nos três quadros, em qualquer largura, depois de imprimir e depois de mudar a janela', async () => {
   // Em px por unidade; e cada quadro mostra pelo menos a região que o applet pediu.
   const scales = (page) =>

@@ -110,19 +110,22 @@ async function open(path, { width = 1280, height = 900, touch = false, reducedMo
 const openTerms = (page) =>
   page.evaluate(() => document.querySelectorAll('.term-toggle[aria-expanded="false"]').forEach((button) => button.click()));
 
-// Os applets são montados ao se aproximarem da tela: andar pela página monta todos.
-// A rolagem é instantânea: com a rolagem suave do site (smooth-scroll: true), cada passo
-// recomeçava uma animação, a página ficava até 30 000 px atrás do passo e depois saltava
-// por cima de applets inteiros, que não chegavam a ser montados.
+// Os applets são montados ao se aproximarem da tela: levar cada um ao meio da tela monta
+// todos, sem percorrer a página inteira, que nos apêndices, a 320 px, chega a 60 000 px.
+// Só os applets são carregados assim (src/applet/runtime.js, o único IntersectionObserver
+// de src/); se outra parte do site passar a ser, esta função tem de levá-la à tela também.
+// A rolagem é instantânea: com a rolagem suave do site (smooth-scroll: true), cada salto
+// recomeçaria uma animação, e a página ficaria para trás dos applets, sem montá-los.
 async function mountAll(page) {
   await openTerms(page);
   await page.evaluate(async () => {
-    const step = Math.max(200, innerHeight / 2);
-    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-      scrollTo({ top: y, behavior: 'instant' });
+    const blocks = [...document.querySelectorAll('.applet[data-applet]')];
+    if (blocks.length === 0) return;
+    for (const block of blocks) {
+      if (window.bookApplets?.has(block)) continue;
+      block.scrollIntoView({ block: 'center', behavior: 'instant' });
       await new Promise((resolve) => setTimeout(resolve, 60));
     }
-    const blocks = [...document.querySelectorAll('.applet[data-applet]')];
     for (let i = 0; i < 100 && blocks.some((block) => !window.bookApplets?.has(block)); i++) {
       await new Promise((resolve) => setTimeout(resolve, 100));
     }

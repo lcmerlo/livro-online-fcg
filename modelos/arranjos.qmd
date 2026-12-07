@@ -19,28 +19,28 @@ Duas linhas. O applet põe o quadro e, logo abaixo, os controles.
 Se o capítulo escreve algum quadro, aparecem só os quadros escritos. Se ele não diz onde ficam os controles, eles vêm logo abaixo dos quadros, para não sumirem por esquecimento; `controls="none"` os tira. Aqui, só o quadro:
 
 ::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: só o quadro" controls="none"}
-[]{.board name="plane" width="22rem"}
+[]{.board name="plane" width="55%"}
 :::
 
 ```markdown
 ::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor" controls="none"}
-[]{.board name="plane" width="22rem"}
+[]{.board name="plane" width="55%"}
 :::
 ```
 
 ## Tamanho
 
-O quadro fica no centro da coluna. Sem `width`, ele tem até 85% da coluna de texto; `width` dá outra largura, como `18rem`, e o quadro continua encolhendo em tela estreita.
+O quadro fica no centro da coluna. Sem `width`, ele tem até 85% da coluna de texto. `width` dá outra largura, na mesma medida das figuras: a porcentagem da coluna de texto do computador, como `0.45\textwidth` no LaTeX. A largura cresce com o tamanho do texto escolhido no painel de acessibilidade e só encolhe onde não cabe, como no celular.
 
 ::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: quadro estreito"}
-[]{.board name="plane" width="18rem"}
+[]{.board name="plane" width="45%"}
 
 []{.controls .center}
 :::
 
 ```markdown
 ::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
-[]{.board name="plane" width="18rem"}
+[]{.board name="plane" width="45%"}
 
 []{.controls .center}
 :::
@@ -173,7 +173,7 @@ Em tela larga, a classe `.column-page-right`, do Quarto, deixa o applet crescer 
 Uma expressão pode estar dentro ou fora do bloco do applet. Fora dele, ela pertence ao último applet que veio antes dela na página; com `of="id"`, ao applet que tem esse id.
 
 ::: {#exemplo-expressao .applet name="autoria/scalar-multiple" spoken="Exemplo: expressões no texto"}
-[]{.board name="plane" width="22rem"}
+[]{.board name="plane" width="55%"}
 
 []{.controls}
 :::
@@ -190,7 +190,7 @@ agora $a =$ [a]{.live}, e [product]{.live}.
 Num parágrafo, a marca liga uma palavra a um elemento da figura, pela cor do papel que o elemento tem: dado, resultado ou apoio. A marca é um sublinhado na cor do papel, e a palavra continua na cor do texto. Assim a cor pode ser mais clara: um sublinhado precisa de menos contraste com a página do que um texto colorido.
 
 ::: {#exemplo-marcas .applet name="autoria/scalar-multiple" spoken="Exemplo: palavras ligadas aos elementos da figura"}
-[]{.board name="plane" width="22rem"}
+[]{.board name="plane" width="55%"}
 
 []{.controls}
 :::

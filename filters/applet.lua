@@ -33,10 +33,6 @@ local function columns_template(value)
   return (value:gsub('([%d%.]+fr)', 'minmax(0, %1)'))
 end
 
-local function add_style(attributes, declaration)
-  attributes.style = (attributes.style and (attributes.style .. '; ') or '') .. declaration
-end
-
 -- A grade de dentro fica num escopo próprio: ela se desfaz numa coluna pela largura
 -- que de fato tem (uma container query), e não pela largura da janela.
 local function wrap_columns(div)
@@ -73,10 +69,7 @@ local function normalize_part(element, class)
   end
   if class == 'board' then
     take_spoken(attributes, string.format('quadro "%s"', attributes['data-part'] or ''))
-    if attributes.width then
-      add_style(attributes, '--board-width: ' .. attributes.width)
-      attributes.width = nil
-    end
+    -- O width do quadro já chega como --board-width (filters/widths.lua).
     if attributes.ratio then
       attributes['data-ratio'] = attributes.ratio
       attributes.ratio = nil

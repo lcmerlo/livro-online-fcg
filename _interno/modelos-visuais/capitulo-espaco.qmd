@@ -41,10 +41,10 @@ Pela @def-modelo-a-conceito, segue a consequência. Passe o mouse sobre a refer�
 A legenda: o que a figura significa no texto.
 :::
 
-::: {.figure-note .w30 #fig-modelo-a-estreita}
+::: {.figure-note #fig-modelo-a-estreita width="30%"}
 ![](../assets/img/segmentos/segmento-degenerado.png){fig-alt="A descrição de outra imagem."}
 
-Uma figura mais estreita: a classe `.w30` dá a largura da imagem, de `.w30` a `.w100`.
+Uma figura mais estreita: `width="30%"` dá a largura da imagem e da legenda.
 :::
 
 Na @fig-modelo-a-figura, um comentário sobre a figura.

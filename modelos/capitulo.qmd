@@ -35,10 +35,16 @@ Pela @def-modelo-conceito, segue a consequência. Passe o mouse sobre a referên
 A legenda: o que a figura significa no texto.
 :::
 
-::: {.figure-note .w30 #fig-modelo-estreita}
+::: {.figure-note #fig-modelo-estreita width="30%"}
 ![](../assets/img/segmentos/segmento-degenerado.png){fig-alt="A descrição de outra imagem."}
 
-Uma figura mais estreita: a classe `.w30` dá a largura da imagem, de `.w30` a `.w100`.
+Uma figura mais estreita: `width="30%"` dá a largura da imagem e da legenda.
+:::
+
+::: {.figure-note #fig-modelo-legenda width="50%" caption-width="80%"}
+![](../assets/img/segmentos/relacoes-entre-segmentos.png){fig-alt="A descrição de uma terceira imagem."}
+
+Uma legenda mais larga que a imagem: `caption-width="80%"` dá a largura da legenda, que, sem ele, é a da imagem.
 :::
 
 Na @fig-modelo, um comentário sobre a figura.

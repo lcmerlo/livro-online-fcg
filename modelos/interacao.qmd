@@ -17,7 +17,7 @@ Os botões que se repetem em todo applet têm um desenho, sem texto. O nome cont
 Os dois últimos estão sempre lá, nesta ordem, logo acima do quadro, tenha o applet controles ou não.
 
 ::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: botões com ícones"}
-[]{.board name="plane" width="24rem"}
+[]{.board name="plane" width="60%"}
 
 []{.controls}
 :::
@@ -29,7 +29,7 @@ Um botão próprio de um applet também pode ter só o desenho: `addButton('Rein
 Uma faixa de valores já funciona com o teclado: Tab chega a ela, e as setas mudam o valor. Quem marca **Campos para digitar os pontos e os valores** no painel de acessibilidade troca, ao lado de cada faixa de valores, o valor escrito ($a = 1.5$) por um campo, com ▲ e ▼; e cada ponto ganha uma fileira de campos, $P = ($ campo $,$ campo $)$. O leitor pode digitar 1.5, 1,5, 3/2 e, num ângulo, pi/6. Este exemplo mostra a alternativa ligada, sem mexer nas suas preferências:
 
 ::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: campos para a faixa de valores e para o ponto" show="fields"}
-[]{.board name="plane" width="24rem"}
+[]{.board name="plane" width="60%"}
 
 []{.controls}
 :::

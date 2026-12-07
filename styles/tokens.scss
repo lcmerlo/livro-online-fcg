@@ -67,6 +67,12 @@ $font-weight-bold: 600;
   // Espaços: entre um bloco e o seguinte; entre colunas e entre fileiras de colunas.
   --space-block: 0.75rem;
   --space-gap: 1.25rem;
+
+  // A coluna de texto do computador, 669 px (body-width, em _quarto.yml, menos o
+  // respiro dos lados), em rem (1rem = 17 px): a medida do width="50%" de figuras e
+  // quadros (filters/widths.lua). Em rem, uma largura cresce com o tamanho do texto
+  // escolhido no painel.
+  --text-width: calc(669rem / 17);
 }
 
 // O dedo esconde o que toca: um anel mais largo.

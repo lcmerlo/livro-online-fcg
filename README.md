@@ -52,7 +52,7 @@ tests/ 			- As verificações: testes de unidade (tests/unit/, também o catálo
 math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: Apêndice B, "As macros")
 tools/prerender-math.ts - Desenha as fórmulas depois do render (post-render em '_quarto.yml'): as páginas não levam o KaTeX ao navegador; os applets o carregam quando precisam
 tools/sidebar-sections.ts - Depois do render, põe as seções de cada capítulo no menu lateral (não há coluna "Neste capítulo")
-filters/ 		- Filtros Lua: as macros (macros.lua), os blocos (blocks.lua: objetivo, observação, dicas e soluções em abas), as fórmulas comentadas (annotations.lua) e os applets (applet.lua, que também põe o script de toda página)
+filters/ 		- Filtros Lua: as macros (macros.lua), os blocos (blocks.lua: objetivo, observação, dicas e soluções em abas), as larguras de figuras e quadros (widths.lua), as fórmulas comentadas (annotations.lua) e os applets (applet.lua, que também põe o script de toda página)
 capitulos/ 		- Capítulos listados em '_quarto.yml'
 em-teste/ 		- O que sai de um rascunho e se prepara para o livro, com todas as verificações; só no site de autoria
 rascunhos/ 		- Textos em andamento, fora do git (só o _metadata.yml vai para o git); um rascunho só precisa deixar o site de autoria ser gerado

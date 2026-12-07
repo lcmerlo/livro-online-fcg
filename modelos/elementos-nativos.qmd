@@ -13,7 +13,7 @@ Nos trechos, os pontos que se movem ($A$, $B$, $C$, $V$ e, na tangente, $P$) sã
 
 Um ponto que o estudante não move: parado, vazado ou calculado a partir de outros.
 
-[]{.board name="point" width="18rem"}
+[]{.board name="point" width="45%"}
 
 ```js
 board.create('point', [1, 1],
@@ -29,7 +29,7 @@ board.create('point', [() => A.X(), 0],
 
 O segmento, a reta e a semirreta, por dois pontos.
 
-[]{.board name="line" width="18rem"}
+[]{.board name="line" width="45%"}
 
 ```js
 board.create('line', [A, B],
@@ -46,7 +46,7 @@ board.create('line', [A, C],
 
 O ponto médio.
 
-[]{.board name="midpoint" width="18rem"}
+[]{.board name="midpoint" width="45%"}
 
 ```js
 board.create('midpoint', [A, B],
@@ -60,7 +60,7 @@ board.create('midpoint', [A, B],
 
 O ponto em que duas linhas se cortam. Uma reta e um círculo podem ter dois: o último pai, 0 ou 1, diz qual.
 
-[]{.board name="intersection" width="18rem"}
+[]{.board name="intersection" width="45%"}
 
 ```js
 const r = board.create('line', [A, B],
@@ -81,7 +81,7 @@ board.create('intersection', [r, c, 1],
 
 A perpendicular a uma reta, por um ponto.
 
-[]{.board name="perpendicular" width="18rem"}
+[]{.board name="perpendicular" width="45%"}
 
 ```js
 const r = board.create('line', [A, B],
@@ -96,7 +96,7 @@ board.create('perpendicular', [r, C],
 
 A paralela a uma reta, por um ponto.
 
-[]{.board name="parallel" width="18rem"}
+[]{.board name="parallel" width="45%"}
 
 ```js
 const r = board.create('line', [A, B],
@@ -111,7 +111,7 @@ board.create('parallel', [r, C],
 
 A reta que divide um ângulo ao meio. O vértice é o segundo pai.
 
-[]{.board name="bisector" width="18rem"}
+[]{.board name="bisector" width="45%"}
 
 ```js
 board.create('bisector', [A, V, C], {
@@ -127,7 +127,7 @@ board.create('bisector', [A, V, C], {
 
 O círculo, pelo centro e por um ponto dele, ou pelo centro e pelo raio.
 
-[]{.board name="circle" width="18rem"}
+[]{.board name="circle" width="45%"}
 
 ```js
 board.create('circle', [C, P],
@@ -142,7 +142,7 @@ board.create('circle', [C, 1],
 
 O círculo que passa por três pontos.
 
-[]{.board name="circumcircle" width="18rem"}
+[]{.board name="circumcircle" width="45%"}
 
 ```js
 const isFlat = () => Math.abs(
@@ -165,7 +165,7 @@ board.create('circumcircle', [A, B, C], {
 
 O polígono, com os vértices em ordem.
 
-[]{.board name="polygon" width="18rem"}
+[]{.board name="polygon" width="45%"}
 
 ```js
 board.create('polygon', [A, B, C],
@@ -178,7 +178,7 @@ board.create('polygon', [A, B, C],
 
 O ângulo de vértice $V$, de $VA$ até $VB$, no sentido anti-horário.
 
-[]{.board name="angle" width="18rem"}
+[]{.board name="angle" width="45%"}
 
 ```js
 board.create('angle', [A, V, B], {
@@ -203,7 +203,7 @@ Nos três primeiros quadros, `f` é a função `(x) => 2 + Math.sin(x)`.
 
 O gráfico de uma função, no quadro inteiro ou só num intervalo.
 
-[]{.board name="functiongraph" width="18rem"}
+[]{.board name="functiongraph" width="45%"}
 
 ```js
 board.create('functiongraph', [f],
@@ -218,7 +218,7 @@ board.create('functiongraph', [f, 1, 3],
 
 A tangente a um gráfico, num ponto preso a ele. A derivada, embaixo, é numérica.
 
-[]{.board name="tangent" width="18rem"}
+[]{.board name="tangent" width="45%"}
 
 [slope]{.live}
 
@@ -240,7 +240,7 @@ slope(P.X());
 
 Os retângulos de uma soma de Riemann: aqui, seis, com a altura dada pela ponta esquerda. A soma $S$ e a integral estão embaixo.
 
-[]{.board name="riemannsum" width="18rem"}
+[]{.board name="riemannsum" width="45%"}
 
 [sum]{.live}
 
@@ -263,7 +263,7 @@ JXG.Math.Numerics.I([0, B.X()], f);
 
 A curva paramétrica: $x(t)$, $y(t)$ e o intervalo de $t$.
 
-[]{.board name="curve" width="18rem"}
+[]{.board name="curve" width="45%"}
 
 ```js
 board.create('curve', [
@@ -279,7 +279,7 @@ board.create('curve', [
 
 Um texto, em TeX, num lugar dado por coordenadas.
 
-[]{.board name="text" width="18rem"}
+[]{.board name="text" width="45%"}
 
 ```js
 board.create('text',

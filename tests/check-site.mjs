@@ -148,6 +148,16 @@ const oldSyntax = [
 // que os mostram como "antes".
 const callout = /^:{3,}\s*\{[^}\n]*?\.(callout-[a-z]+)\b/gm;
 
+// As larguras de figuras e quadros, desde 2026-12-07, em % da coluna de texto do
+// computador (filters/widths.lua): width="50%", e caption-width na legenda de uma
+// figura. Outra unidade não é lida (o filtro só avisa), e as classes .w30 a .w100, de
+// antes, não têm mais estilo: a figura ficaria com a largura padrão, sem aviso. Erro
+// também nos exemplos de código, que ensinam a escrita.
+const sized = /\{[^{}\n]*\.(?:board|figure-note)(?=[\s}])[^{}\n]*\}/g;
+const sizeAttribute = /(?<![\w-])(width|caption-width)="([^"]*)"/g;
+const percent = /^\s*\d+(?:\.\d+)?\s*%\s*$/;
+const oldWidth = /\{[^{}\n]*?\.w(\d{2,3})(?=[\s}])/g;
+
 // ---------- Fontes ----------
 
 // Sem --autoria, as do livro e as do site de autoria que estão no git; com --autoria, só
@@ -185,6 +195,12 @@ for (const file of sources.filter(existsSync)) {
   }
   if (!showsOldSyntax(file)) {
     for (const m of text.matchAll(callout)) fail(at(m), `bloco .${m[1]}, um aviso do Quarto, que saiu: use ::: {.note} ou ::: {.note title="..."}`);
+  }
+  for (const m of text.matchAll(oldWidth)) fail(at(m), `classe .w${m[1]}, que saiu em 2026-12-07: use width="${m[1]}%"`);
+  for (const m of text.matchAll(sized)) {
+    for (const a of m[0].matchAll(sizeAttribute)) {
+      if (!percent.test(a[2])) fail(at(m), `${a[1]}="${a[2]}" não é lido: escreva em %, como ${a[1]}="50%" (metade da coluna de texto)`);
+    }
   }
   const reading = prose(text);
   for (const m of reading.matchAll(codeNames)) {

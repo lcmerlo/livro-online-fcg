@@ -9,9 +9,10 @@
   margin: 1rem 0;
 }
 
-// A largura máxima de um board sem `width`: com a moldura, 85% da coluna de texto
-// (669 px). Numa coluna mais estreita, como no celular, ele ocupa a coluna toda.
-$board-max-width: 567px;
+// A largura máxima de um board sem `width`: 85% da coluna de texto do computador, como
+// width="85%" (filters/widths.lua). Como no width, a medida é a do desenho, sem a
+// moldura. Numa coluna mais estreita, como no celular, ele ocupa a coluna toda.
+$board-max-width: calc(var(--text-width) * 0.85);
 
 // box-sizing: o JSXGraph conta com content-box, e a proporção deve descrever a área
 // do desenho, não a caixa com a moldura. O board fica no centro da coluna que ocupa:

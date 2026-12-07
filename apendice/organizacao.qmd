@@ -79,7 +79,7 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 | `src/applet/` | o que roda onde há applet: quadro, estado, controles, alternativas ao arraste |
 | `src/elements/` | os elementos novos do JSXGraph |
 | `src/math/` | contas e escrita de números, sem desenho |
-| `filters/` | os filtros Lua, que trabalham sobre o texto ao gerar o site: macros, blocos, fórmulas comentadas, applets e os diagramas dos comandos |
+| `filters/` | os filtros Lua, que trabalham sobre o texto ao gerar o site: macros, blocos, larguras, fórmulas comentadas, applets e os diagramas dos comandos |
 | `styles/` | o estilo, em SCSS; os valores ficam em `tokens.scss` e `_brand.yml` |
 | `math/macros.json` | as macros do livro: uma lista, lida pelo texto, pelos applets e pelos testes |
 | `tools/` | o que roda depois de `quarto render`: desenha as fórmulas e põe as seções no menu |
@@ -123,11 +123,13 @@ Quatro pastas são geradas, e por isso ficam fora do git e podem ser apagadas se
 
 Do arquivo `.qmd` ao applet desenhado, uma página passa por quatro etapas.
 
-**1. Ao gerar o site** (`quarto render`), quatro filtros Lua, listados em `filters` no `_quarto.yml`, trabalham sobre o texto. O de blocos roda antes do Quarto (`at: pre-ast`), e por isso antes dos outros três, que rodam na ordem da lista:
+**1. Ao gerar o site** (`quarto render`), os filtros Lua, listados em `filters` no `_quarto.yml`, trabalham sobre o texto. Os de blocos e de larguras rodam antes do Quarto (`at: pre-ast`), e por isso antes dos outros, que rodam na ordem da lista:
 
 - `filters/blocks.lua` põe o rótulo dos blocos, divide o objetivo em duas partes (Objetivo e Pré-Requisitos) e transforma dicas e soluções em abas ([Blocos](autoria-de-capitulos.qmd#blocos), no Apêndice B).
+- `filters/widths.lua` transforma a largura de uma figura ou de um quadro, como `width="50%"`, numa fração da coluna de texto (`--text-width`, em `styles/tokens.scss`), e a `caption-width` de uma figura na largura da legenda ([Figuras](autoria-de-capitulos.qmd#figuras), no Apêndice B).
 - `filters/macros.lua` transforma as macros do livro, como `\vet{AB}`, em TeX comum, em qualquer formato de saída: a fórmula chega ao KaTeX, às prévias e ao PDF sem depender de uma definição que só o navegador conheça. A lista das macros é `math/macros.json`, que os applets e os testes também leem.
 - `filters/annotations.lua` prepara as fórmulas comentadas: marca as partes e monta a lista de comentários e os rótulos.
+- `filters/diagram.lua` desenha as linhas dos diagramas dos comandos, nos apêndices (ver [Um termo do índice ou um exemplo nos apêndices](#termo-novo)).
 - `filters/applet.lua` transforma o bloco `.applet` e as partes dele em HTML simples, e põe `src/site/boot.js` em toda página.
 
 `resources`, em `_quarto.yml`, copia para `docs/` os módulos de `src/`, os applets, `vendor/` e `math/macros.json`, como estão.
@@ -166,7 +168,7 @@ O código que roda no navegador se divide em camadas. A tabela diz o que cada um
 | Conteúdo | `applets/**/*.js` | a matemática de cada applet | applet, elementos, contas |
 | Geração | `tools/*.ts` | o que roda depois de `quarto render`, com o Deno que vem com o Quarto | nada |
 
-::: {.figure-note .w100 .column-page-right #fig-camadas}
+::: {.figure-note .column-page-right #fig-camadas width="140%"}
 ![](../assets/img/apendice/camadas.svg){fig-alt="Grafo das camadas do código, com uma seta de cada camada para as que ela usa, como na tabela acima. No alto, a Página, que carrega a Partida; a Partida carrega o Applet, o Conteúdo, os Elementos e o JSXGraph. No meio, o Applet, que usa as Alternativas, o Estado e controles, o Quadro e a Aparência, e o Conteúdo, que usa o Applet, os Elementos e as Contas. Embaixo, a Aparência, as Contas e o JSXGraph, que não usam nenhuma outra camada. A Geração fica à parte."}
 
 As camadas e o que cada uma usa. A seta cheia vai de uma camada a outra que ela usa; a tracejada, a uma que ela carrega só quando precisa, isto é, só onde há applet. As caixas tracejadas vêm de fora, de `vendor/`.
@@ -182,6 +184,9 @@ A grade da página está em `styles/page.scss`, com os nomes de linha do Quarto,
 
 Coluna de texto
 :   Tem a largura de `body-width` em `_quarto.yml`: cerca de 670 px de texto, uns 80 caracteres por linha. Numa tela grande, as linhas não ficam mais longas.
+
+Larguras de figuras e quadros
+:   `width="50%"` é metade da coluna de texto do computador, como `0.5\textwidth` no LaTeX, num tamanho em rem (`--text-width`, em `styles/tokens.scss`): cresce com o tamanho do texto escolhido no painel e só encolhe onde não cabe, como no celular. Sem `width`, uma figura tem 70% e um quadro, 85%, no centro da coluna; a legenda tem a largura da figura. A conta está em `filters/widths.lua`.
 
 Menu lateral
 :   As seções de cada capítulo são subitens que se recolhem, postos por `tools/sidebar-sections.ts`; não há coluna "Neste capítulo". O menu fica preso à esquerda, com margem fixa e 200 px de largura (`sidebar-width`). Dá para ver as seções de um capítulo antes de abri-lo, e numa janela maior nada muda de lugar.

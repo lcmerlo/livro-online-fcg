@@ -176,20 +176,14 @@ main a {
   display: inline-block;
 }
 
-// Figuras com legenda: ::: {.figure-note .w30 #fig-...}. A classe .wNN dá a largura da
-// imagem (padrão: 70%); a legenda nunca fica mais estreita que metade da coluna.
+// Figuras com legenda: ::: {.figure-note #fig-... width="50%"}. width dá a largura da
+// imagem, em % da coluna de texto do computador (filters/widths.lua; padrão: 70%), e a
+// legenda tem a mesma largura, ou a de caption-width. Onde não cabem, as duas encolhem
+// até a coluna.
 .figure-note {
-  --figure-width: 70%;
-
-  @each $width in 30, 40, 50, 60, 70, 80, 90, 100 {
-    &.w#{$width} {
-      --figure-width: #{$width}#{'%'};
-    }
-  }
-
   img {
     display: block;
-    width: var(--figure-width);
+    width: var(--figure-width, calc(var(--text-width) * 0.7));
     max-width: 100%;
     height: auto;
     margin-inline: auto;
@@ -197,7 +191,7 @@ main a {
 
   figcaption,
   .quarto-float-caption {
-    width: max(var(--figure-width), 50%);
+    width: var(--caption-width, var(--figure-width, calc(var(--text-width) * 0.7)));
     max-width: 100%;
     margin-inline: auto;
     text-align: center;

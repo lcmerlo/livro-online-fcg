@@ -270,6 +270,56 @@ await check('as colunas se desfazem pela largura do applet, não pela da janela'
   await page.context().close();
 });
 
+await check('larguras em % da coluna do computador: figuras, legendas e quadros, no centro; crescem com o texto do painel e só encolhem onde não cabem', async () => {
+  // width="30%" mede 30% da coluna do computador (669 px), em rem (--text-width, em
+  // styles/tokens.scss): a medida acompanha a letra da raiz, que o painel aumenta.
+  const read = (page) =>
+    page.evaluate(() => {
+      const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+      const unit = ((669 / 17) * parseFloat(getComputedStyle(document.documentElement).fontSize)) / 100;
+      return {
+        unit,
+        column: box('main').width,
+        widths: Object.fromEntries(
+          [
+            ['#fig-modelo img', 70],
+            ['#fig-modelo figcaption', 70],
+            ['#fig-modelo-estreita img', 30],
+            ['#fig-modelo-estreita figcaption', 30],
+            ['#fig-modelo-legenda img', 50],
+            ['#fig-modelo-legenda figcaption', 80],
+          ].map(([selector, percent]) => [selector, { percent, width: box(selector).width }]),
+        ),
+      };
+    });
+  for (const [width, prefs] of [[1280], [1280, { textSize: '130' }], [390]]) {
+    const page = await open('modelos/capitulo.html', { width, prefs });
+    const { unit, column, widths } = await read(page);
+    for (const [selector, { percent, width: measured }] of Object.entries(widths)) {
+      const expected = Math.min(percent * unit, column);
+      assert(near(measured, expected, 1.5), `${width} px ${prefs ? '(texto a 130%)' : ''}: ${selector} com ${measured.toFixed(1)} px, e não ${expected.toFixed(1)} (${percent}%)`);
+    }
+    await page.context().close();
+
+    // Os quadros: 85% sem width, e o width="45%" do modelo, os dois no centro da coluna.
+    // A medida é a do desenho; o frame tem também a moldura, de 1 px de cada lado.
+    const lab = await open('modelos/arranjos.html', { width, prefs });
+    for (const [label, percent] of [['Exemplo: o caso mais simples', 85], ['Exemplo: quadro estreito', 45]]) {
+      const selector = `.applet[aria-label="${label}"]`;
+      await appletReady(lab, selector);
+      const place = await lab.evaluate((s) => {
+        const frame = document.querySelector(`${s} .board-frame`).getBoundingClientRect();
+        const block = document.querySelector(s).getBoundingClientRect();
+        const unit = ((669 / 17) * parseFloat(getComputedStyle(document.documentElement).fontSize)) / 100;
+        return { frame: frame.width, column: block.width, unit, left: frame.left - block.left, right: block.right - frame.right };
+      }, selector);
+      const expected = Math.min(percent * place.unit + 2, place.column);
+      assert(near(place.frame, expected, 1.5) && near(place.left, place.right, 1), `${width} px: "${label}" com ${place.frame.toFixed(1)} px (esperado ${expected.toFixed(1)}), ${place.left.toFixed(1)} px à esquerda e ${place.right.toFixed(1)} à direita`);
+    }
+    await lab.context().close();
+  }
+});
+
 // ---------- O padrão enxuto ----------
 
 console.log('\nPadrão enxuto');

@@ -39,6 +39,7 @@ acessibilidade.qmd 	- O que cada opção do painel de acessibilidade faz (o íco
 _quarto.yml 	- Configuração principal do livro
 _quarto-autoria.yml - Perfil autoria: o site de autoria, com os modelos, os capítulos de exemplo e os apêndices (as instruções), gerado em docs-autoria/ e fora do site publicado
 _quarto-rascunhos.yml - Perfil rascunhos (fora do git): a lista dos rascunhos de rascunhos/, usada junto com o perfil autoria
+copiar-rascunhos.sh - Copia os rascunhos (rascunhos/, applets/rascunhos/ e _quarto-rascunhos.yml), que ficam fora do git, para o repositório privado lcmerlo/livro-fcg-rascunhos, a cópia de segurança deles
 _brand.yml 		- Identidade visual
 _language.yml 	- Traduções dos títulos de definições, proposições etc.
 styles/ 		- Estilos próprios: as cores pelo que significam e as preferências do leitor (tokens.scss), a página (page.scss), os blocos (blocks.scss), as fórmulas comentadas (annotations.scss), os applets (applet.scss), o painel de acessibilidade (settings.scss) e, só no site de autoria, o Índice dos applets e a tabela das cores dos apêndices (autoria.scss)
@@ -72,6 +73,7 @@ quarto render       - gera o site HTML completo em docs/ (o projeto não tem sa�
 node tests/check-site.mjs - verifica fontes e docs/ após o render, também os links internos e as âncoras (--strict trata avisos como erros)
 node --test "tests/unit/*.test.mjs" - testes de unidade (a paleta, as fórmulas comentadas e as contas e a escrita dos números dos applets, src/math/)
 quarto render --profile autoria --to html e node tests/check-site.mjs --autoria - geram e verificam o site de autoria, em docs-autoria/ (nos rascunhos, todo erro vira aviso)
+./copiar-rascunhos.sh - atualiza a cópia de segurança dos rascunhos no repositório privado lcmerlo/livro-fcg-rascunhos (como recuperar: o README.md de lá)
 (cd tests && npm ci && node browser.mjs) - o site de autoria no Chrome, sem os rascunhos: larguras, teclado, toque, painel, applets e o axe-core (os apêndices, fora das regras de acessibilidade, só a 1280 px e sem o axe-core), com até quatro páginas ao mesmo tempo (alguns minutos; depois do render do site de autoria). Roda no GitHub a cada envio; no computador, só um trecho, para reproduzir uma falha: node browser.mjs "trecho do nome"
 
 
@@ -117,7 +119,7 @@ O que rodar depende do que mudou (Apêndice A, "Verificação", no site de autor
 ### Arquivos principais Git
 
 .gitignore (pastas e arquivos que não devem ir para o commit): ver o arquivo na raiz.
-Grupos principais: cache e saída do Quarto (`.quarto/`, `docs/`, `docs-autoria/`, `index.tex`, `*_files/`), os rascunhos (`rascunhos/`, menos o `_metadata.yml`, `applets/rascunhos/` e `_quarto-rascunhos.yml`: só existem no computador de quem escreve, e o git não os protege), `node_modules/`, `.DS_Store`, `*.code-workspace`, `_scratch/` (local, não versionado) e HTML gerado em `_interno/`, temporários do LaTeX.
+Grupos principais: cache e saída do Quarto (`.quarto/`, `docs/`, `docs-autoria/`, `index.tex`, `*_files/`), os rascunhos (`rascunhos/`, menos o `_metadata.yml`, `applets/rascunhos/` e `_quarto-rascunhos.yml`: o git não os protege; a cópia de segurança é o repositório privado `lcmerlo/livro-fcg-rascunhos`, atualizado por `./copiar-rascunhos.sh`), `node_modules/`, `.DS_Store`, `*.code-workspace`, `_scratch/` (local, não versionado) e HTML gerado em `_interno/`, temporários do LaTeX.
 
 ## Licença
 	Definir antes da divulgação (`_interno/diretrizes/pendencias.md`, §5).

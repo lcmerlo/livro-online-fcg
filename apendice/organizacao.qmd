@@ -89,6 +89,7 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 | `_quarto.yml` | a lista das páginas, na ordem do livro, e as escolhas que valem para o livro inteiro |
 | `_quarto-autoria.yml` | o perfil `autoria`: o que o Quarto acrescenta ao `_quarto.yml` com `--profile autoria`, as partes do site de autoria, os apêndices, a folha `styles/autoria.scss` e a pasta do site, `docs-autoria/` |
 | `_quarto-rascunhos.yml` | o perfil `rascunhos`, fora do git: a parte Rascunhos, usada junto com o perfil `autoria` |
+| `copiar-rascunhos.sh` | o comando que copia os rascunhos para a cópia de segurança deles, no repositório privado `lcmerlo/livro-fcg-rascunhos` ([Comandos](#comandos)) |
 | `_quarto-axe.yml` | o perfil `axe`: a verificação de acessibilidade do Quarto, no console |
 | `_brand.yml` | a paleta de cores, as fontes, o tamanho e a entrelinha do texto |
 | `_language.yml` | as traduções dos rótulos ("Demonstração", "Solução"…) |
@@ -101,7 +102,7 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 
 Os arquivos de `src/`, `filters/`, `styles/`, `tools/` e `tests/` vieram do `livro-base`, que está congelado desde a fusão: uma mudança neles se faz aqui.
 
-Quatro pastas são geradas, e por isso ficam fora do git e podem ser apagadas sem medo: `docs/` e `docs-autoria/`, que `quarto render` refaz, e `tests/node_modules/` e `tests/output/`, que `npm ci` e os testes do navegador refazem. Nunca edite um arquivo de `docs/`: a alteração some na próxima geração. Também ficam fora do git, só no computador de quem escreve, os rascunhos (`rascunhos/`, `applets/rascunhos/` e `_quarto-rascunhos.yml`), `_scratch/` e `.claude/`.
+Quatro pastas são geradas, e por isso ficam fora do git e podem ser apagadas sem medo: `docs/` e `docs-autoria/`, que `quarto render` refaz, e `tests/node_modules/` e `tests/output/`, que `npm ci` e os testes do navegador refazem. Nunca edite um arquivo de `docs/`: a alteração some na próxima geração. Também ficam fora do git, só no computador de quem escreve, os rascunhos (`rascunhos/`, `applets/rascunhos/` e `_quarto-rascunhos.yml`), `_scratch/` e `.claude/`. Dos rascunhos há uma cópia de segurança, no repositório privado `lcmerlo/livro-fcg-rascunhos`, que só muda quando se roda `./copiar-rascunhos.sh`.
 
 ## Diretrizes
 
@@ -339,6 +340,7 @@ Com `quarto preview` aberto, salvar um arquivo refaz páginas de `docs/` (com `-
 | Ver o livro enquanto escrevo | `quarto preview` | raiz |
 | Ver o site de autoria (modelos, capítulos de exemplo, apêndices) | `quarto preview --profile autoria` (com `--profile autoria,axe`, também a verificação de acessibilidade do Quarto, no console) | raiz |
 | Ver também os rascunhos | `quarto preview --profile autoria,rascunhos` | raiz |
+| Guardar os rascunhos na cópia de segurança, no repositório privado `lcmerlo/livro-fcg-rascunhos` (como recuperar: o `README.md` de lá) | `./copiar-rascunhos.sh` | raiz |
 | Editar um applet e ver no livro | `quarto preview --profile autoria,rascunhos`, com o applet num rascunho. A prévia não copia um `.js` salvo: salve também a página que o usa | raiz |
 | Gerar e verificar o site | `quarto render --to html` e `node tests/check-site.mjs` | raiz |
 | Gerar e verificar o site de autoria | `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria` | raiz |

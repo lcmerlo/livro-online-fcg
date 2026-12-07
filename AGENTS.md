@@ -14,7 +14,7 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 ## O site de autoria e os rascunhos
 
 - O site publicado é o `docs/`, gerado sem perfil. O perfil `autoria` (`_quarto-autoria.yml`, em `docs-autoria/`) gera o site de autoria, só no computador do autor: o livro, mais os modelos (`modelos/`: cada recurso funcionando, com o que se escreve, e os capítulos de exemplo), os apêndices A a G (`apendice/`: as instruções para quem escreve) e o que está em teste (`em-teste/`). Nenhuma página pública leva link para ele.
-- Um capítulo nasce em `rascunhos/`, com o applet em `applets/rascunhos/`, fora do git, listado em `_quarto-rascunhos.yml` (`quarto preview --profile autoria,rascunhos`): um rascunho só precisa deixar o site de autoria ser gerado. Daí vai para `em-teste/`, com todas as verificações, e para `capitulos/`. Nunca rode `git clean` nem `git add -f` nos rascunhos: o git não os protege.
+- Um capítulo nasce em `rascunhos/`, com o applet em `applets/rascunhos/`, fora do git, listado em `_quarto-rascunhos.yml` (`quarto preview --profile autoria,rascunhos`): um rascunho só precisa deixar o site de autoria ser gerado. Daí vai para `em-teste/`, com todas as verificações, e para `capitulos/`. Nunca rode `git clean` nem `git add -f` nos rascunhos: o git não os protege. A cópia de segurança deles fica no repositório privado `lcmerlo/livro-fcg-rascunhos`, e `./copiar-rascunhos.sh` a atualiza.
 - Os modelos mostram, os apêndices dizem a regra. Os rótulos dos modelos começam por `modelo-`, para não coincidir com os de um capítulo.
 - Os registros do `livro-base`, de onde veio o sistema atual, estão congelados em `_interno/livro-base/` (as questões D1–D10 e E1–E20 que os comentários citam).
 

@@ -2,7 +2,7 @@
 
 O que está em aberto no projeto: regras fundamentais adiadas, decisões a tomar, ajustes previstos e o que falta antes da divulgação. Cada item diz o que é, onde está e qual é o próximo passo. Quando um item se resolve, ele sai desta lista; se a solução for uma decisão, ela vai para `decisoes.md` (`diretrizes-tecnicas.md`, §2).
 
-Última revisão: 2026-12-06 (entraram a cópia dos rascunhos e a revisão das larguras dos testes do navegador, do trabalho das verificações mais rápidas).
+Última revisão: 2026-12-06 (saiu a cópia dos rascunhos, feita: o repositório privado `lcmerlo/livro-fcg-rascunhos` e o comando `./copiar-rascunhos.sh`; entrou a revisão das larguras dos testes do navegador, do trabalho das verificações mais rápidas).
 
 ## 1. Regras fundamentais adiadas
 
@@ -27,7 +27,6 @@ Nenhuma desde 2026-11-25. A alternativa ao arraste (§4.4 das diretrizes; WCAG 2
 | O quê | Por quê |
 |---|---|
 | Ferramentas de teste de cor como atributos do bloco `::: {.applet}`: `daltonismo="…"` (`board.emulateColorblindness`, do JSXGraph), `cinza` (`JXG.rgb2bw`) e `trocar="cor:cor …"` (troca as cores no quadro inteiro, para comparar paletas lado a lado sem mudar o applet) | propostas em 2026-11-04 junto com `paleta()` e deixadas para depois. Enquanto isso, o Chrome simula daltonismo na página inteira: Ferramentas do programador > Rendering > Emulate vision deficiencies |
-| Cópia de segurança dos rascunhos (`rascunhos/`, `applets/rascunhos/` e `_quarto-rascunhos.yml`) num repositório privado no GitHub, como a cópia privada do `livro-base`, com um comando para repetir a cópia | escolhida pelo autor em 2026-12-06 (proposta P5, opção a, das verificações mais rápidas): os rascunhos ficam fora do git e só no disco do computador do autor, sem outra cópia; o repositório do livro é público, e um branch não serviria. Antes de criar o repositório, combinar com o autor o nome dele e onde fica o comando. Continua valendo: nunca `git clean` nem `git add -f` nos rascunhos, no repositório do livro |
 | Testes do navegador em menos larguras (hoje 8, de 320 a 1920 px) e com um cache por página, que não rode de novo uma página que não mudou | deixados para depois em 2026-12-06: com 22 páginas e nenhum capítulo, os testes já levam uns 4 min no GitHub, dos quais cerca de 2 min nos testes dos componentes, que essas mudanças não tocam. Rever quando o livro tiver uns dez capítulos. O diagnóstico, com o tempo de cada verificação antes e depois, está em `git show a341355:PROGRESSO.md` |
 
 ## 4. Inconsistências registradas

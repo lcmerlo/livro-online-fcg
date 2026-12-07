@@ -2,7 +2,7 @@
 
 O que está em aberto no projeto: regras fundamentais adiadas, decisões a tomar, ajustes previstos e o que falta antes da divulgação. Cada item diz o que é, onde está e qual é o próximo passo. Quando um item se resolve, ele sai desta lista; se a solução for uma decisão, ela vai para `decisoes.md` (`diretrizes-tecnicas.md`, §2).
 
-Última revisão: 2026-12-06 (saiu a cópia dos rascunhos, feita: o repositório privado `lcmerlo/livro-fcg-rascunhos` e o comando `./copiar-rascunhos.sh`; entrou a revisão das larguras dos testes do navegador, do trabalho das verificações mais rápidas).
+Última revisão: 2026-12-07 (entraram três achados da troca das larguras das figuras e dos quadros: a verificação do rótulo `fig-`, uma figura sem ele num rascunho e a legenda de uma figura larga).
 
 ## 1. Regras fundamentais adiadas
 
@@ -28,6 +28,7 @@ Nenhuma desde 2026-11-25. A alternativa ao arraste (§4.4 das diretrizes; WCAG 2
 |---|---|
 | Ferramentas de teste de cor como atributos do bloco `::: {.applet}`: `daltonismo="…"` (`board.emulateColorblindness`, do JSXGraph), `cinza` (`JXG.rgb2bw`) e `trocar="cor:cor …"` (troca as cores no quadro inteiro, para comparar paletas lado a lado sem mudar o applet) | propostas em 2026-11-04 junto com `paleta()` e deixadas para depois. Enquanto isso, o Chrome simula daltonismo na página inteira: Ferramentas do programador > Rendering > Emulate vision deficiencies |
 | Testes do navegador em menos larguras (hoje 8, de 320 a 1920 px) e com um cache por página, que não rode de novo uma página que não mudou | deixados para depois em 2026-12-06: com 22 páginas e nenhum capítulo, os testes já levam uns 4 min no GitHub, dos quais cerca de 2 min nos testes dos componentes, que essas mudanças não tocam. Rever quando o livro tiver uns dez capítulos. O diagnóstico, com o tempo de cada verificação antes e depois, está em `git show a341355:PROGRESSO.md` |
+| `tests/check-site.mjs` acusar um bloco `.figure-note` sem rótulo `#fig-…` | sem o prefixo, o Quarto não faz dele uma figura: fica sem número, e a legenda sai como um parágrafo comum, na largura toda, sem `caption-width`. Achado em 2026-12-07, num rascunho (seção 4) |
 
 ## 4. Inconsistências registradas
 
@@ -37,6 +38,8 @@ Nenhuma desde 2026-11-25. A alternativa ao arraste (§4.4 das diretrizes; WCAG 2
 | Observações com o título em negrito dentro do texto (`::: {.note}` seguido de `**Adiante.**`): com o rótulo acima do texto (desde 2026-12-06), o site mostra "Observação" numa linha e "Adiante." na seguinte | rascunho `primeiras-nocoes.qmd` | trocar por `::: {.note title="Adiante"}`, a forma do Apêndice B, quando o capítulo for para `em-teste/` (o texto é do autor) |
 | A seção "Definição de Vetor", que o verificador toma por título de definição | rascunho `vetores-definicao-geometrica.qmd` | o autor decide o nome da seção; nos rascunhos é aviso, e em `em-teste/` vira erro |
 | O objetivo da coluna "Agora" fica em duas colunas dentro de meia página, apertado: as partes descem uma para baixo da outra pela largura da tela (abaixo de 768 px), e não pela do bloco | `modelos/blocos.qmd`, `styles/blocks.scss` | num capítulo, o bloco tem a largura do texto e não aperta; se um capítulo puser o objetivo numa coluna, trocar a consulta de tela por uma de contêiner (`@container`) |
+| A figura `#primeiras-nocoes-1` não tem o prefixo `fig-`: o Quarto não a trata como figura (sem número, e a legenda como um parágrafo comum, na largura toda) | rascunho `primeiras-nocoes.qmd` | trocar o rótulo por `#fig-…` quando o capítulo for para `em-teste/` (o texto é do autor) |
+| A legenda de uma figura com `.column-page-right` fica na largura do texto (669 px), embaixo de uma imagem de até 935 px, e não na largura da figura, a regra desde 2026-12-07; `caption-width` também não passa dela. Já era assim com `.w100` | a figura das camadas, no Apêndice A (`apendice/organizacao.qmd`); `styles/page.scss` | decidir se a legenda de uma figura larga acompanha a figura: o Quarto a põe na coluna do texto |
 
 ## 5. Antes da divulgação
 

@@ -6,7 +6,8 @@
 // Lê o site de autoria (docs-autoria/): ele tem as páginas do site público e as de
 // modelos/, apendice/ e em-teste/, onde estão os applets, os blocos e as fórmulas. Os
 // rascunhos (rascunhos/, se o site foi gerado com o perfil rascunhos) ficam de fora: um
-// rascunho só precisa deixar o site ser gerado. Veio do livro-base com a fusão dos dois
+// rascunho só precisa deixar o site ser gerado. Os apêndices passam só pelo que não é
+// de acessibilidade (abaixo, em `appendices`). Veio do livro-base com a fusão dos dois
 // projetos.
 // Cada verificação diz o que um leitor notaria se ela falhasse. As capturas de tela
 // vão para tests/output/.
@@ -33,6 +34,15 @@ const only = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
 if (!existsSync(join(site, 'modelos'))) throw new Error('sem docs-autoria/modelos/: rode `quarto render --profile autoria --to html` antes');
 const pagesIn = (folder) => (existsSync(join(site, folder)) ? readdirSync(join(site, folder)).filter((name) => name.endsWith('.html')).sort().map((name) => `${folder}/${name}`) : []);
 const pages = ['index.html', 'acessibilidade.html', ...['capitulos', 'em-teste', 'modelos', 'apendice'].flatMap(pagesIn)];
+// Os apêndices, as instruções para quem escreve, ficam fora das regras de acessibilidade
+// (diretrizes técnicas, §1.2, desde 2026-12-06): o estudante não os lê, e uma falha só de
+// acessibilidade num deles não deve parar a publicação. Entram numa largura só, 1280 px,
+// com o console, os pedidos a outros servidores, os quadros desenhados e o painel; ficam
+// fora das outras larguras, da rolagem para o lado, do botão a 320 px e do axe-core. As
+// outras páginas passam por tudo, também os modelos, onde se testam os componentes que o
+// estudante vê nos capítulos.
+const appendices = pages.filter((path) => path.startsWith('apendice/'));
+const accessiblePages = pages.filter((path) => !appendices.includes(path));
 const widths = [320, 375, 600, 768, 1024, 1280, 1440, 1920];
 
 // Várias páginas ao mesmo tempo, cada uma num contexto próprio do Chrome: as verificações
@@ -171,9 +181,18 @@ const liveText = async (page, name) => withoutRule(await page.locator(`.live[dat
 
 console.log('\nLarguras e páginas');
 
+// O que vale em toda página, também nos apêndices: os quadros desenhados, nenhum erro e
+// nenhum pedido a outros servidores.
+async function assertWorking(page, path) {
+  const unmounted = await page.evaluate(() => [...document.querySelectorAll('.board')].filter((b) => !b.querySelector('svg')).length);
+  assert(unmounted === 0, `${path}: ${unmounted} quadros não foram desenhados`);
+  assert(page.problems.length === 0, `${path}: ${page.problems[0]}`);
+  assert(page.foreign.size === 0, `${path}: pediu algo a ${[...page.foreign].join(', ')}`);
+}
+
 for (const width of widths) {
   await check(`largura ${width}: nenhuma página rola para o lado, sem erros e sem outros servidores`, async () => {
-    await inParallel(pages, async (path) => {
+    await inParallel(accessiblePages, async (path) => {
       const page = await open(path, { width, height: width < 500 ? 740 : 900, touch: width < 500 });
       await mountAll(page);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -182,18 +201,24 @@ for (const width of widths) {
         [...document.querySelectorAll('.board')].filter((b) => b.getBoundingClientRect().right > document.documentElement.clientWidth + 1).length,
       );
       assert(wide === 0, `${path}: ${wide} quadros passam da borda`);
-      const unmounted = await page.evaluate(() => [...document.querySelectorAll('.board')].filter((b) => !b.querySelector('svg')).length);
-      assert(unmounted === 0, `${path}: ${unmounted} quadros não foram desenhados`);
-      assert(page.problems.length === 0, `${path}: ${page.problems[0]}`);
-      assert(page.foreign.size === 0, `${path}: pediu algo a ${[...page.foreign].join(', ')}`);
+      await assertWorking(page, path);
       await page.context().close();
     });
   });
 }
 
+await check('apêndices, a 1280 px: sem erros, sem outros servidores e com os quadros desenhados', async () => {
+  await inParallel(appendices, async (path) => {
+    const page = await open(path);
+    await mountAll(page);
+    await assertWorking(page, path);
+    await page.context().close();
+  });
+});
+
 await check('largura 320, com todas as opções ligadas e o texto maior: nada rola para o lado', async () => {
   const prefs = { fields: 'on', tapMove: 'on', bigTargets: 'on', describe: 'on', contrast: 'on', wideSpacing: 'on', textSize: '150' };
-  await inParallel(pages, async (path) => {
+  await inParallel(accessiblePages, async (path) => {
     const page = await open(path, { width: 320, height: 640, touch: true, prefs });
     await mountAll(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -204,7 +229,7 @@ await check('largura 320, com todas as opções ligadas e o texto maior: nada ro
 });
 
 await check('largura 320: o botão de acessibilidade está visível em todas as páginas', async () => {
-  await inParallel(pages, async (path) => {
+  await inParallel(accessiblePages, async (path) => {
     const page = await open(path, { width: 320, height: 640, touch: true });
     const button = page.locator('#quarto-header a[href$="acessibilidade.html"]').first();
     assert(await button.isVisible(), `${path}: o botão não aparece`);
@@ -302,7 +327,7 @@ await check('uma página sem applet não baixa JSXGraph', async () => {
 console.log('\nPainel de acessibilidade');
 
 await check('o painel abre de qualquer página, em qualquer largura', async () => {
-  const cases = [320, 1280].flatMap((width) => pages.map((path) => ({ width, path })));
+  const cases = [...[320, 1280].flatMap((width) => accessiblePages.map((path) => ({ width, path }))), ...appendices.map((path) => ({ width: 1280, path }))];
   await inParallel(cases, async ({ width, path }) => {
     const page = await open(path, { width, height: 700, touch: width < 500 });
     await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
@@ -1610,7 +1635,7 @@ for (const [title, options] of [
   ['todas as opções ligadas', { width: 1280, prefs: { fields: 'on', tapMove: 'on', bigTargets: 'on', describe: 'on', contrast: 'on', reduceMotion: 'on', wideSpacing: 'on', textSize: '130' } }],
 ]) {
   await check(`axe, ${title}: nenhuma violação`, async () => {
-    await inParallel(pages, async (path) => {
+    await inParallel(accessiblePages, async (path) => {
       const page = await open(path, options);
       await mountAll(page);
       const violations = await axeRun(page);
@@ -2071,8 +2096,6 @@ await check('apêndice de cores: uma linha por cor, só o sólido abaixo de 3:1,
   await corButton.focus();
   await page.keyboard.press('Enter');
   assert(await page.locator('#samples-menu-0').isVisible(), 'Enter no nome da coluna Cor não abriu o menu');
-  const violations = await axeRun(page);
-  assert(violations.length === 0, `com o menu aberto: ${violations.join(' | ')}`);
   await page.keyboard.press('Escape');
   assert(!(await page.locator('#samples-menu-0').isVisible()), 'Esc não fechou o menu');
   assert(await corButton.evaluate((button) => button === document.activeElement), 'o foco não voltou ao botão');

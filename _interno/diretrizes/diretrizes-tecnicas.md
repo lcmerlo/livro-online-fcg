@@ -27,7 +27,7 @@ Assim, trocar um valor ou uma técnica (25 px por 30 px, por exemplo) é uma mud
 - **Todo o resto é provisório**, pela regra **"siga ou explique"**: vale por padrão; se atrapalhar o que foi pedido, faz-se diferente e explica-se o porquê no commit e na resposta ao autor. Um desvio que se repete vira proposta de mudar a regra.
 - **Por que uma regra é fundamental:** pelo dano ao estudante com o livro em uso, pelo custo alto de corrigir depois ou pela escolha explícita do autor. A regra fixa o objetivo, não a forma de cumpri-lo.
 - **Código que funciona** não se muda sem pedido, a menos que a mudança mostre ganho real (§1.6).
-- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`.
+- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`. Os apêndices (`apendice/`, as instruções para quem escreve, só no site de autoria) ficam fora das regras de acessibilidade (a regra 4 do §1.3, o contraste e os títulos), desde 2026-12-06: o estudante não os lê, e uma falha só de acessibilidade num deles não deve parar a publicação; continuam conferidos quanto a erros, ao que carregam e ao painel (Apêndice A, "Verificação"). Os modelos seguem todas: são onde se testam os componentes que o estudante vê nos capítulos.
 
 ### 1.3 As regras fundamentais
 

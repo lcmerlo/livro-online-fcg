@@ -11,6 +11,8 @@
 //             applet de applets/rascunhos/ usado fora deles é erro. Uma página de
 //             applets/rascunhos/ (a pasta editor-jsx, com a página ao lado do applet)
 //             também é rascunho.
+//   Apêndices: um iframe sem title e um applet sem spoken são avisos: os apêndices ficam
+//             fora das regras de acessibilidade (diretrizes técnicas, §1.2).
 //   Applets:  os de applets/ são os didáticos e os únicos que vão ao site público; os de
 //             applets/autoria/ só aparecem em modelos/ e apendice/ (e em rascunhos/), e
 //             nenhuma subpasta de applets/ vai para docs/.
@@ -59,6 +61,11 @@ const draftFolders = ['rascunhos/', 'applets/rascunhos/'];
 const inDrafts = (where) => draftFolders.some((folder) => where.startsWith(folder) || where.startsWith(`${siteName}/${folder}`));
 const fail = (where, message) => (inDrafts(where) ? warnings : errors).push(`${where}: ${message}`);
 const warn = (where, message) => warnings.push(`${where}: ${message}`);
+// Os apêndices, as instruções para quem escreve, ficam fora das regras de acessibilidade
+// (diretrizes técnicas, §1.2, desde 2026-12-06): neles, o que falta só à acessibilidade é
+// aviso, e não impede a publicação.
+const inAppendices = (where) => where.startsWith(`${siteName}/apendice/`);
+const failAccess = (where, message) => (inAppendices(where) ? warn : fail)(where, message);
 
 function list(folder, extension) {
   if (!existsSync(folder)) return [];
@@ -258,7 +265,7 @@ for (const file of pages) {
     else if (/^<link\b/.test(m[0]) && /\srel="stylesheet"/.test(m[0])) stylesheets.add(resolve(dirname(file), m[1].split(/[?#]/)[0]));
   }
   for (const m of html.matchAll(/<iframe\b[^>]*>/g)) {
-    if (!/\stitle="[^"]+"/.test(m[0])) fail(name, 'iframe sem title');
+    if (!/\stitle="[^"]+"/.test(m[0])) failAccess(name, 'iframe sem title');
   }
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt="[^"]+"/.test(m[0])) warn(name, `imagem sem alt: ${(m[0].match(/src="([^"]*)"/) ?? [])[1]}`);
@@ -271,7 +278,7 @@ for (const file of pages) {
     if (m[1].startsWith('autoria/') && !/^(?:modelos|apendice|rascunhos)\//.test(relative(site, file))) errors.push(`${name}: applet de autoria fora dos modelos e dos apêndices: num capítulo, use um applet de applets/ (ou passe ${m[1]}.js para applets/, com os import do sistema em ../src/ e a ficha no catálogo)`);
     if (!appletFiles.has(m[1])) fail(name, `applet sem arquivo: applets/${m[1]}.js`);
     else if (!existsSync(join(site, 'applets', `${m[1]}.js`))) fail(name, `applets/${m[1]}.js não chegou ao site: confira resources, em _quarto.yml`);
-    if (!/\saria-label="[^"]+"/.test(m[0])) fail(name, `applet sem spoken (o nome lido): ${m[1]}`);
+    if (!/\saria-label="[^"]+"/.test(m[0])) failAccess(name, `applet sem spoken (o nome lido): ${m[1]}`);
   }
 
   // Só o body: o head do Quarto repete ids de estilo de propósito. Só o id de uma tag, e

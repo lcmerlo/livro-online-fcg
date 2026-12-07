@@ -62,7 +62,7 @@ Depois do diagnóstico (abaixo), o autor respondeu: "Aprovo as propostas com as 
   - `check-site.mjs`: ver se algo de acessibilidade (alt, títulos, contraste das cores dos applets) **reprova** nos apêndices; se reprovar, passar a aviso nos apêndices, ou registrar em "Achados" para o autor.
   - Regras: §1.2 das diretrizes (a exceção dos apêndices), conferir §1.3 (regras 4 e 7) e §4.6; Apêndice A, "Verificação" (o trecho "o axe-core … em toda página"); `README.md`; o comentário do início do `browser.mjs`; linha em `decisoes.md`; `AGENTS.md`, se ele repetir o alcance.
   - Verificar: "Ao terminar" pela tabela da etapa 2 (mudança em `tests/`).
-- [ ] **4. P2: impressão digital e limite de tempo** (caminho longo: branch, por exemplo `impressao-digital`; este arquivo vai para o branch no primeiro commit)
+- [x] **4. P2: impressão digital e limite de tempo** (caminho longo: branch, por exemplo `impressao-digital`; este arquivo vai para o branch no primeiro commit)
   - `publish.yml`, passo "Impressão digital": de `tests/`, deixar de fora `tests/unit/` e `tests/check-site.mjs` (um arquivo novo de `tests/` entra por padrão: é o lado seguro); de `docs-autoria/index.html`, tirar a data antes de calcular (hoje `<p class="date">6 de dezembro de 2026</p>`, de `date: today` no `_quarto.yml`). Conferir que o padrão casa com a data no `index.html` gerado.
   - Passo "Testes no navegador": `timeout-minutes: 20`.
   - Comentários do `publish.yml`, §8 das diretrizes ("o site de autoria gerado, `tests/` e o Chrome"), Apêndice A, "Verificação" (o parágrafo "No GitHub"), `README.md` (linha do `publish.yml`).
@@ -97,6 +97,7 @@ Depois do diagnóstico (abaixo), o autor respondeu: "Aprovo as propostas com as 
 - **Etapa 4** (branch `impressao-digital`, 2026-12-06): no passo "Impressão digital", a conta deixa de fora `tests/unit/` e `tests/check-site.mjs` (de `tests/`, ficam `browser.mjs`, `lib.mjs`, `examples.mjs`, `figures.mjs`, `fixtures/`, `package.json` e `package-lock.json`: um arquivo novo entra, o lado seguro) e a data de `docs-autoria/index.html`: a página inicial entra com `<p class="date">…</p>` esvaziado por `sed` antes do hash. O passo "Testes no navegador" ganha `timeout-minutes: 20`. Material: comentários do `publish.yml`, diretrizes §8, Apêndice A ("Verificação"); o `README.md` ("browser.mjs, que não roda de novo num conteúdo já aprovado") continua certo e ficou. Sem linha em `decisoes.md`: muda uma técnica, não uma regra.
   - Conferido no Mac, no `docs-autoria/` gerado: o padrão casa com a data (linha 527, `<p class="date">6 de dezembro de 2026</p>`); com a data trocada por "17 de janeiro de 2027", a impressão digital sai igual; com outra mudança na página inicial, sai diferente. A data só aparece nessa página (nas outras, "2026-12-06" é texto do Apêndice B e de `modelos/blocos.qmd`).
   - Verificado pelo nível "código" (o `publish.yml` é configuração): testes de unidade (111 de 111), os dois renders e os dois `check-site` sem erro (74 avisos, todos dos rascunhos), `git diff`.
+  - GitHub, pull request #26 (commit `7a8e924`, execução 47729489354, verde): o navegador rodou, porque o Apêndice A mudou e a conta da impressão digital é nova: **285 s**; a verificação inteira, 330 s. Chave aprovada: `navegador-aprovado-8107d8e1…`. O commit seguinte, só com esta marca, deve pular o navegador.
 
 ## Achados
 

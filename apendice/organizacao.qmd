@@ -102,7 +102,7 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 
 Os arquivos de `src/`, `filters/`, `styles/`, `tools/` e `tests/` vieram do `livro-base`, que está congelado desde a fusão: uma mudança neles se faz aqui.
 
-Quatro pastas são geradas, e por isso ficam fora do git e podem ser apagadas sem medo: `docs/` e `docs-autoria/`, que `quarto render` refaz, e `tests/node_modules/` e `tests/output/`, que `npm ci` e os testes do navegador refazem. Nunca edite um arquivo de `docs/`: a alteração some na próxima geração. Também ficam fora do git, só no computador de quem escreve, os rascunhos (`rascunhos/`, `applets/rascunhos/` e `_quarto-rascunhos.yml`), `_scratch/` e `.claude/`. Dos rascunhos há uma cópia de segurança, no repositório privado `lcmerlo/livro-fcg-rascunhos`, que só muda quando se roda `./copiar-rascunhos.sh`.
+Quatro pastas são geradas, e por isso ficam fora do git e podem ser apagadas sem medo: `docs/` e `docs-autoria/`, que `quarto render` refaz, e `tests/node_modules/` e `tests/output/`, que `npm ci` e os testes do navegador refazem. Nunca edite um arquivo de `docs/`: a alteração some na próxima geração. Também ficam fora do git, só no computador de quem escreve, os rascunhos (`rascunhos/`, `applets/rascunhos/` e `_quarto-rascunhos.yml`), `_scratch/` e `.claude/`. Dos rascunhos há uma cópia de segurança, no repositório privado `lcmerlo/livro-fcg-rascunhos`, que muda quando `./copiar-rascunhos.sh` roda: à mão ou, no computador do autor, todo dia ao meio-dia ([Comandos](#comandos)).
 
 ## Diretrizes
 
@@ -340,13 +340,20 @@ Com `quarto preview` aberto, salvar um arquivo refaz páginas de `docs/` (com `-
 | Ver o livro enquanto escrevo | `quarto preview` | raiz |
 | Ver o site de autoria (modelos, capítulos de exemplo, apêndices) | `quarto preview --profile autoria` (com `--profile autoria,axe`, também a verificação de acessibilidade do Quarto, no console) | raiz |
 | Ver também os rascunhos | `quarto preview --profile autoria,rascunhos` | raiz |
-| Guardar os rascunhos na cópia de segurança, no repositório privado `lcmerlo/livro-fcg-rascunhos` (como recuperar: o `README.md` de lá) | `./copiar-rascunhos.sh` | raiz |
+| Guardar os rascunhos na cópia de segurança, no repositório privado `lcmerlo/livro-fcg-rascunhos` (como recuperar: o `README.md` de lá); no computador do autor, ele roda sozinho todo dia (abaixo) | `./copiar-rascunhos.sh` | raiz |
 | Editar um applet e ver no livro | `quarto preview --profile autoria,rascunhos`, com o applet num rascunho. A prévia não copia um `.js` salvo: salve também a página que o usa | raiz |
 | Gerar e verificar o site | `quarto render --to html` e `node tests/check-site.mjs` | raiz |
 | Gerar e verificar o site de autoria | `quarto render --profile autoria --to html` e `node tests/check-site.mjs --autoria` | raiz |
 | Rodar os testes de unidade | `node --test "tests/unit/*.test.mjs"` | raiz |
 | Reproduzir uma falha dos testes do navegador, que rodam no GitHub, depois de gerar o site de autoria (sem editar nada nem gerar o site enquanto rodam) | `npm ci` (uma vez) e `node browser.mjs "trecho do nome"`; todos: `node browser.mjs` | `tests/` |
 | Tirar as figuras dos exemplos de código dos apêndices, depois de gerar o site de autoria | `node figures.mjs` (só as que faltam ou cujo código mudou; `--all`, todas) | `tests/` |
+
+**A cópia diária dos rascunhos.** No computador do autor, o agendador do macOS, o launchd, roda `./copiar-rascunhos.sh` todo dia ao meio-dia, pelo arquivo `~/Library/LaunchAgents/local.livro-fcg.copiar-rascunhos.plist`. Se o Mac estiver dormindo nessa hora, a cópia sai quando ele acordar; se estiver desligado ou sem internet, aquele dia fica sem cópia. Cada execução fica anotada, com a data, em `~/Library/Logs/copiar-rascunhos.log`: "Copiado…", "Nada mudou desde a última cópia" ou o erro. O arquivo do agendador fica fora do git, como os rascunhos: num computador novo, é preciso criá-lo de novo. Para desligar a cópia diária:
+
+```sh
+launchctl bootout gui/$(id -u)/local.livro-fcg.copiar-rascunhos
+rm ~/Library/LaunchAgents/local.livro-fcg.copiar-rascunhos.plist
+```
 
 ## Receitas {#receitas}
 

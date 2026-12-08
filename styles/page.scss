@@ -67,6 +67,20 @@ h6 {
 
 // ---- Fórmulas ----
 
+// O tamanho das fórmulas. O KaTeX as aumenta para 1.21em, pensando num texto de letras
+// pequenas; ao lado da fonte do texto (_brand.yml), que as tem grandes, os números e as
+// maiúsculas das fórmulas ficavam uns 20% maiores que os do texto. Com 1.1em, as
+// minúsculas ficam quase do tamanho das do texto, e os números e as maiúsculas, uns 10%
+// maiores. O `body` vence a folha do KaTeX, que vem depois desta. Os rótulos dos
+// quadros (.JXGtext) ficam como eram: o tamanho deles vem de cada applet.
+body .katex {
+  font-size: 1.1em;
+}
+
+.JXGtext .katex {
+  font-size: 1.21em;
+}
+
 // Uma fórmula em destaque mais larga que a coluna (no celular, a 320 px) rola dentro
 // dela, em vez de ser cortada na borda. O KaTeX não quebra uma fórmula em destaque em
 // linhas. src/site/scrollers.js a põe ao alcance do Tab.

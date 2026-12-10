@@ -49,7 +49,7 @@ Uma figura mais estreita: `width="30%"` dá a largura da imagem e da legenda.
 
 Na @fig-modelo-b-figura, um comentário sobre a figura.
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
 :::
 

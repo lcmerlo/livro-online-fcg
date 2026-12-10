@@ -43,7 +43,7 @@ O **[nome do conceito]** é [definição precisa e rigorosa, mantendo clareza di
 
 Pela @def-modelo-nome-do-conceito, [consequência].
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 É frequente confundir $A$ com $B$. Lembre-se de que [explicação da distinção].
 :::
 
@@ -186,7 +186,7 @@ b) [Solução do segundo item.]
 
 ## Blocos 
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 Não confunda o **segmento** $AB$, que é um conjunto de pontos, com o seu **comprimento** $\dist(A,B)$, que é um número, nem com a **reta** que passa por $A$ e $B$, que não tem extremos.
 :::
 

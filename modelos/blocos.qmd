@@ -186,7 +186,7 @@ Um destaque.
 Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
 :::
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
 :::
 
@@ -208,7 +208,7 @@ Reconhecer cada componente de um capítulo; escrever um capítulo sem
 formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
 :::
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
 :::
 
@@ -232,7 +232,7 @@ Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar n
 O **conceito** é a definição precisa, com o título na linha do texto.
 :::
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
 :::
 ::::

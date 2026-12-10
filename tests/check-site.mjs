@@ -115,7 +115,7 @@ const removedBlocks = [
   [/^:{3,}\s*\{[^}\n]*#exrr-/gm, () => 'exercício #exrr-…, que saiu com a questão E15: use ::: {#exr-nome}'],
   [/^:{3,}\s*\{[^}\n]*\.prerequisites(?=[\s}])/gm, () => 'bloco .prerequisites, que saiu em 2026-11-25: use uma frase no fim do .objective ("Antes de começar: ...")'],
   [/^:{3,}\s*\{[^}\n]*\.interaction(?=[\s}])/gm, () => 'bloco .interaction, que saiu em 2026-11-25: nenhum bloco, a instrução é um parágrafo antes do applet'],
-  [/^:{3,}\s*\{[^}\n]*\.pitfall(?=[\s}])/gm, () => 'bloco .pitfall, que saiu em 2026-11-25: use ::: {.note title="Erro comum"}'],
+  [/^:{3,}\s*\{[^}\n]*\.pitfall(?=[\s}])/gm, () => 'bloco .pitfall, que saiu em 2026-11-25: use ::: {.note title="Cuidado"}'],
 ];
 
 // A marcação de antes do livro-quarto, que nenhum filtro conhece: os blocos de antes da
@@ -130,7 +130,7 @@ const oldSyntax = [
     ['\\.bloco-objetivo', '::: {.objective}'],
     ['\\.bloco-pre-requisitos', 'uma frase no fim do .objective ("Antes de começar: ...")'],
     ['\\.bloco-interacao', 'nenhum bloco: a instrução é um parágrafo antes do applet'],
-    ['\\.bloco-erro', '::: {.note title="Erro comum"}'],
+    ['\\.bloco-erro', '::: {.note title="Cuidado"}'],
     ['\\.bloco-checkpoint', '::: {#exr-nome}, com a resposta numa .solution'],
     ['\\.dica', '::: {.hint}'],
     ['\\.(?:solucao|resposta)', '::: {.solution}'],

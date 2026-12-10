@@ -49,7 +49,7 @@ Uma figura mais estreita: `width="30%"` dá a largura da imagem e da legenda.
 
 Na @fig-modelo-a-figura, um comentário sobre a figura.
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
 :::
 
@@ -186,7 +186,7 @@ O que separa os blocos é o espaço, e o que diz o que cada um é, o rótulo, nu
 
 - **Ritmo.** Entre dois blocos, quase o dobro do espaço entre dois parágrafos; antes de uma seção, mais ainda. A demonstração fica junto do enunciado e termina com um quadradinho (□), o sinal de fim de demonstração.
 - **Rótulo.** "Definição 1.1" na fonte dos títulos, em azul, acima do texto: o olho acha o começo de cada bloco ao descer a página.
-- **Apoio.** A observação (Erro comum, Aviso…) fica recuada, como um comentário à margem do texto principal.
+- **Apoio.** A observação (Cuidado, Aviso…) fica recuada, como um comentário à margem do texto principal.
 - **Regra atual.** É o que os Princípios (§23) pedem: agrupamento por proximidade e espaço em branco, sem cor, ícone ou fundo próprios. Muda só a medida dos espaços e a posição do rótulo (`block-labels: above`, que o livro já oferece).
 
 Os três modelos usam o mesmo texto, sem bloco novo: [A, Espaço](capitulo-espaco.qmd) · [B, Filete](capitulo-filete.qmd) · [C, Cartão](capitulo-cartao.qmd) · [o modelo atual](../modelos/capitulo.qmd). As quatro versões de um rascunho, lado a lado: [Comparar os modelos](comparar-modelos.qmd).

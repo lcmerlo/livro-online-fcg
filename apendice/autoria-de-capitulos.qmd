@@ -24,7 +24,7 @@ Identificador
 :   Uma palavra com `#` entre as chaves, como `#def-norma`: dá ao bloco um nome único na página, para o livro numerá-lo e para o texto citá-lo (`@def-norma`). O começo do nome (`def-`, `exr-`, `fig-`) diz o tipo; o resto é livre, em português, sem acento nem espaço.
 
 Atributo
-:   Um par `nome="valor"` entre as chaves, como `title="Erro comum"` ou `name="autoria/vector-multiple"`: uma opção do bloco. No JSXGraph, a palavra tem o mesmo espírito: as opções de um elemento.
+:   Um par `nome="valor"` entre as chaves, como `title="Cuidado"` ou `name="autoria/vector-multiple"`: uma opção do bloco. No JSXGraph, a palavra tem o mesmo espírito: as opções de um elemento.
 
 Trecho em linha
 :   `[texto]{…}`: o mesmo que um bloco, dentro de uma frase. `[$\vec{u}$]{.mark-given}` marca uma palavra; `[answer]{.live}` põe na frase uma expressão escrita pelo applet; `[]{.board name="..."}`, sem texto, marca o lugar de um quadro. O Quarto o chama de *span*.
@@ -157,7 +157,7 @@ Um bloco dá a um trecho uma forma que o leitor reconhece de longe: um rótulo, 
 | Bloco | Escreve-se | Para quê | Aparece como |
 |---|---|---|---|
 | Objetivo | `::: {.objective}` | o que o estudante vai saber fazer, e o que precisa saber antes | duas partes lado a lado, **Objetivo** e **Pré-Requisitos** |
-| Observação | `::: {.note}` ou `::: {.note title="Erro comum"}` | um comentário à parte do raciocínio: um erro comum, um cuidado, um destaque | **Observação**, ou o título dado, acima do texto |
+| Observação | `::: {.note}` ou `::: {.note title="Cuidado"}` | um comentário à parte do raciocínio: um erro comum, um cuidado, um destaque | **Observação**, ou o título dado, acima do texto |
 | Definição e proposição | `::: {#def-nome}`, `::: {#prp-nome}` | o que se define; o que se afirma e se prova | **Definição 1.2**, numerada, citável |
 | Teorema, lema e corolário | `::: {#thm-nome}`, `::: {#lem-nome}`, `::: {#cor-nome}` | os resultados de mais peso, os auxiliares e os que decorrem de outro | numerados, citáveis |
 | Demonstração | `::: {.proof}` | a prova de um resultado, quando ela não fica em texto corrido | **Demonstração.**, à vista |
@@ -174,7 +174,7 @@ Objetivo, com o que é preciso saber antes
 :   `::: {.objective}`, um por capítulo, logo depois do título, de uma ou duas frases. No fim dele, uma frase: "Antes de começar: ...", com links de revisão. O site mostra o bloco em duas partes, lado a lado: Objetivo, com o texto, e Pré-Requisitos, com o que vem depois de "Antes de começar:" (a primeira letra fica maiúscula); numa tela estreita, uma embaixo da outra. Com mais de um item, "Antes de começar:" pode ficar sozinho num parágrafo, com os itens numa lista embaixo. Sem a frase, só a parte Objetivo, na largura toda.
 
 Uma observação, com o título que o trecho pedir
-:   `::: {.note}` (sem título, o rótulo é "Observação"), `::: {.note title="Erro comum"}`, `::: {.note title="Importante"}` ou outro título. O título diz o que o trecho é: não há uma lista fixa de tipos de aviso. Um erro comum apresenta o equívoco e a correção.
+:   `::: {.note}` (sem título, o rótulo é "Observação"), `::: {.note title="Cuidado"}`, `::: {.note title="Importante"}` ou outro título. O título diz o que o trecho é: não há uma lista fixa de tipos de aviso. Um erro comum apresenta o equívoco e a correção.
 
 Definição e proposição
 :   `::: {#def-nome}` e `::: {#prp-nome}`. O nome, se houver, é um título dentro do bloco (`## Combinação linear`); use-o só quando nomear o resultado ajuda. O bloco contém o enunciado: exemplos e observações ficam depois dele. A numeração e a referência vêm do bloco: um título de seção "Definição" fora dele não conta.
@@ -194,7 +194,7 @@ Exercício
 Dica e solução
 :   `::: {.hint}` e `::: {.solution}`, dentro de um exercício ou de um exemplo, depois do enunciado e separadas por linhas em branco, como em [Dicas e soluções](#dicas-e-solucoes). Ficam fechadas: só se abrem por ação do estudante.
 
-Os rótulos ficam numa linha só deles, acima do texto, em letras pequenas e maiúsculas, com a primeira um pouco maior: os que o Quarto põe nos enunciados ("Definição 1.1", "Exercício 1.2") e o da observação ("Erro comum", em cinza). Os títulos das duas partes do objetivo ficam na fonte dos títulos. A outra forma, com o rótulo na linha do texto, está em [As escolhas do livro](#escolhas-do-livro).
+Os rótulos ficam numa linha só deles, acima do texto, em letras pequenas e maiúsculas, com a primeira um pouco maior: os que o Quarto põe nos enunciados ("Definição 1.1", "Exercício 1.2") e o da observação ("Cuidado", em cinza). Os títulos das duas partes do objetivo ficam na fonte dos títulos. A outra forma, com o rótulo na linha do texto, está em [As escolhas do livro](#escolhas-do-livro).
 
 ### Dicas e soluções {#dicas-e-solucoes}
 
@@ -265,7 +265,7 @@ O que pesar na escolha de `reveal`:
 | arrumar a página, pôr lado a lado, mudar uma cor | CSS, `style=` ou HTML | um [arranjo pronto](../modelos/arranjos.qmd); se nenhum serve, peça um novo |
 | a instrução de um applet | um bloco em volta dela | um parágrafo antes do applet, que começa pelo nome dele em negrito |
 | o que é preciso saber antes | um bloco próprio (`.prerequisites`, que saiu) | a frase "Antes de começar: ..." no fim do objetivo |
-| um erro comum, um aviso, um cuidado | `.pitfall` ou os avisos do Quarto (`.callout-note` e os outros), que saíram | `::: {.note title="Erro comum"}`, com o título que o trecho pedir |
+| um erro comum, um aviso, um cuidado | `.pitfall` ou os avisos do Quarto (`.callout-note` e os outros), que saíram | `::: {.note title="Cuidado"}`, com o título que o trecho pedir |
 | uma pergunta para conferir a leitura | `.checkpoint`, que saiu | um exercício, `::: {#exr-nome}`, com a resposta numa `.solution` |
 | uma definição com nome | um título de seção "Definição: ..." | `::: {#def-nome}`, com o nome num título dentro dele |
 | um exercício resolvido | `#exrr-…`, `.resolution` ou `.answer`, que saíram | `::: {#exr-nome}`, com a solução numa `.solution` |

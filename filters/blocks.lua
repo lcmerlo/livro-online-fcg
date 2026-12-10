@@ -6,7 +6,7 @@
 --                                "Antes de começar: ...", que este filtro põe à parte,
 --                                com o título "Pré-Requisitos" (com o rótulo acima do
 --                                texto; desde 2026-12-06)
---   ::: {.note title="Erro comum"} ... :::     uma observação, com o título que o
+--   ::: {.note title="Cuidado"} ... :::     uma observação, com o título que o
 --                                trecho pedir; sem título, "Observação"
 -- O título de um enunciado do Quarto ("Definição 1.1") é o Quarto que põe; aqui, só a
 -- marca .run-in no enunciado, quando o rótulo vai na linha do texto.

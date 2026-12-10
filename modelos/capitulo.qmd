@@ -49,7 +49,7 @@ Uma legenda mais larga que a imagem: `caption-width="80%"` dá a largura da lege
 
 Na @fig-modelo, um comentário sobre a figura.
 
-::: {.note title="Erro comum"}
+::: {.note title="Cuidado"}
 Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
 :::
 

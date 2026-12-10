@@ -37,8 +37,8 @@ Um applet começa por escrito, antes do código: o que o estudante faz, o que el
 | pedir um número digitado, quando digitar é a atividade | [`addNumberField`](indice-applets.qmd#addnumberfield) | um campo ao lado da faixa de valores: o painel já o dá a quem quer |
 | um valor que percorre uma faixa sozinho | [`makeAnimation`](indice-applets.qmd#makeanimation) e [`addPlayButton`](indice-applets.qmd#addplaybutton) | uma animação que começa sozinha |
 | um vetor de origem fixa, ou calculado | [`vector`](indice-applets.qmd#elemento-vector) | uma `arrow` |
-| um vetor com as duas pontas móveis | [`freevector`](indice-applets.qmd#elemento-freevector) | dois pontos e uma seta |
-| o mesmo vetor a partir de outro ponto, ou um múltiplo dele | [`vectorcopy`](indice-applets.qmd#elemento-vectorcopy) | refazer a conta da ponta |
+| um vetor com as duas pontas móveis | [`handlevector`](indice-applets.qmd#elemento-handlevector) | dois pontos e uma seta |
+| o mesmo vetor a partir de outro ponto, ou um múltiplo dele | [`parallelvector`](indice-applets.qmd#elemento-parallelvector) | refazer a conta da ponta |
 | uma figura que se arrasta inteira | [`translatable`](indice-applets.qmd#atributo-translatable) | um `group` do JSXGraph |
 | marcar um ângulo reto | [`rightangle`](indice-applets.qmd#elemento-rightangle) | um `angle`, cuja marca muda de tamanho com a escala |
 | um valor ao lado de um ponto, de um segmento ou de um ângulo | [`measure`](indice-applets.qmd#elemento-measure) | um `text`, que só serve a um lugar dado por coordenadas |
@@ -55,7 +55,7 @@ Um applet começa por escrito, antes do código: o que o estudante faz, o que el
 
 - **Antes de criar, procure** no [Catálogo dos applets](indice-applets.qmd#catalogo): às vezes basta escolher outras partes de um applet que já existe.
 - **Nomes em inglês, comentários em português.** O comentário usa o nome do código: o `board`, o `slider`, o `handle`, o `state`.
-- **O começo do nome diz o que a função faz.** `add…` põe uma parte na página (um quadro, uma faixa de valores); `make…` constrói algo que o applet usa sem pôr na página (o estado, uma animação); `create` é do JSXGraph: `plane.create(…)` cria um elemento no quadro `plane`. Os motivos estão em `_interno/glossario.md`.
+- **O começo do nome diz o que a função faz.** `add…` põe uma parte na página (um quadro, uma faixa de valores); `make…` constrói algo que o applet usa sem pôr na página (o estado, uma animação); `create` é do JSXGraph: `board.create(…)` cria um elemento no quadro. Os motivos estão em `_interno/glossario.md`.
 - **Um valor indefinido nunca vira 0.** A conta dá `NaN`, e o applet decide o que mostrar.
 - **Uma conta só** para a figura, a expressão e a descrição.
 - **O applet diz um papel, não uma cor** ([`role`](indice-applets.qmd#atributo-role)).
@@ -78,34 +78,34 @@ Um applet inteiro, com o vetor $\vec{u}$ e o múltiplo $a\vec{u}$:
 
 ![O que o código abaixo desenha.](figuras/exemplo-multiplo.png){.example-figure fig-alt="O quadro com os eixos, o vetor u da origem até (2, 1) e, sobre a mesma reta, o vetor a vezes u, com a = 1.5, até (3, 1.5); embaixo, a faixa de valores de a e a expressão a u = (3, 3/2)."}
 
-```{.js .example name="exemplo-multiplo" spoken="O vetor u e um múltiplo dele" boards="plane" live="product"}
+```{.js .example name="exemplo-multiplo" spoken="O vetor u e um múltiplo dele" boards="board" live="product"}
 // O vetor u e um múltiplo dele, com uma faixa de valores para o número a.
-// Partes: o quadro plane; a expressão product.
+// Partes: o quadro board; a expressão product.
 
 import { tex, text } from '../src/math/format.js';
-import { scale } from '../src/math/vec.js';
+import { vectorMultiple } from '../src/math/vec.js';
 
 export default function ({ addBoard, makeState, addSlider, addLive, addStatus }) {
   const s = makeState({ a: 1.5 });
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'O vetor u e um múltiplo dele',
     region: [-5, 4, 5, -4],
     axis: true,
   });
 
-  const U = plane.create('handle', [2, 1], {
+  const U = board.create('handle', [2, 1], {
     arrowTip: true,
     spoken: 'ponta de u',
   });
   const u = () => [U.X(), U.Y()];
-  const au = () => scale(s.a, u());
+  const au = () => vectorMultiple(s.a, u());
 
-  plane.create('vector', [[0, 0], au], {
+  board.create('vector', [[0, 0], au], {
     role: 'result',
     name: 'a\\vec{u}',
     side: 'right',
   });
-  plane.create('vector', [[0, 0], U], { name: '\\vec{u}' });
+  board.create('vector', [[0, 0], U], { name: '\\vec{u}' });
 
   addSlider('a', { min: -2, max: 2, step: 0.1 });
   addLive('product', () => `a\\vec{u} = ${tex.point(au())}`);
@@ -163,10 +163,10 @@ Movidos os pontos, uma construção pode deixar de existir. O JSXGraph esconde s
 - `circumcircle`, com os três pontos na mesma reta (o círculo fica parado no último lugar);
 - `intersection`, com as duas retas iguais (às vezes, um ponto num lugar errado).
 
-Para escondê-los, dê `visible` com a condição para a construção existir. [`between`](indice-applets.qmd#vec-between) e [`det`](indice-applets.qmd#vec-det) são contas com vetores:
+Para escondê-los, dê `visible` com a condição para a construção existir. [`vectorCoords`](indice-applets.qmd#vec-vectorcoords) e [`det`](indice-applets.qmd#vec-det) são contas com vetores:
 
 ```js
-const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
+const isFlat = () => Math.abs(det(vectorCoords(A, B), vectorCoords(A, C))) < 1e-9;
 board.create('circumcircle', [A, B, C], { role: 'result', visible: () => !isFlat() });
 ```
 
@@ -183,7 +183,7 @@ const multiple = () => expr.write(expr.times(s.a, '\\vec{u}'));
 addLive('product', () => `a\\vec{u} = ${multiple()} = ${tex.point(au())}`);
 ```
 
-Com $a = 1.5$ e $\vec{u} = (2, 1)$, isso dá $a\vec{u} = \tfrac{3}{2}\vec{u} = (3, \tfrac{3}{2})$. Com $a = 0$, o termo some, porque [`expr`](indice-applets.qmd#expr) tira os termos nulos: decida o que escrever nesse caso. O applet `scalar-multiple` escreve $0\vec{u}$.
+Com $a = 1.5$ e $\vec{u} = (2, 1)$, isso dá $a\vec{u} = \tfrac{3}{2}\vec{u} = (3, \tfrac{3}{2})$. Com $a = 0$, o termo some, porque [`expr`](indice-applets.qmd#expr) tira os termos nulos: decida o que escrever nesse caso. O applet `vector-multiple` escreve $0\vec{u}$.
 
 ### Valores exatos {#valores-exatos}
 

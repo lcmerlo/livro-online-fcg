@@ -146,7 +146,7 @@ O círculo que passa por três pontos.
 
 ```js
 const isFlat = () => Math.abs(
-  det(between(A, B), between(A, C))) < 1e-9;
+  det(vectorCoords(A, B), vectorCoords(A, C))) < 1e-9;
 board.create('circumcircle', [A, B, C], {
   role: 'result',
   visible: () => !isFlat(),

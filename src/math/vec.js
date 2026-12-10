@@ -3,9 +3,9 @@
 // Um resultado indefinido (vetor nulo, vetores paralelos) é NaN, nunca um 0 enganoso;
 // o applet decide o que mostrar nesse caso. Os ângulos são em radianos.
 
-export const between = (A, B) => [B.X() - A.X(), B.Y() - A.Y()];
-export const add = (...vectors) => vectors.reduce((sum, v) => sum.map((c, i) => c + v[i]));
-export const scale = (k, v) => v.map((c) => k * c);
+export const vectorCoords = (A, B) => [B.X() - A.X(), B.Y() - A.Y()];
+export const vectorSum = (...vectors) => vectors.reduce((sum, v) => sum.map((c, i) => c + v[i]));
+export const vectorMultiple = (k, v) => v.map((c) => k * c);
 export const dot = (u, v) => u.reduce((sum, c, i) => sum + c * v[i], 0);
 export const norm = (v) => Math.hypot(...v);
 export const perp = ([x, y]) => [-y, x];
@@ -14,7 +14,7 @@ export const cross = ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a 
 
 export function unit(v) {
   const length = norm(v);
-  return length ? scale(1 / length, v) : v.map(() => NaN);
+  return length ? vectorMultiple(1 / length, v) : v.map(() => NaN);
 }
 
 export function angle(u, v) {
@@ -36,4 +36,4 @@ export function projectionFactor(v, u) {
   return uu ? dot(u, v) / uu : NaN;
 }
 
-export const projection = (v, u) => scale(projectionFactor(v, u), u);
+export const projection = (v, u) => vectorMultiple(projectionFactor(v, u), u);

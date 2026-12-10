@@ -39,7 +39,7 @@ Os nomes `tex` e `text` são os mesmos dos módulos de `src/math/format.js`, que
 | `make` + o que se constrói | Constrói um objeto que o applet guarda e usa, sem pôr nada na página. | O objeto. | `makeState`, `makeAnimation`; e `makeExpr`, em `src/math/format.js` |
 | `on` + o acontecimento | Registra uma reação: a função passada roda a cada vez que o acontecimento se dá. | Nada. | `onChange` |
 | outro verbo | Uma ação sobre partes que já existem. | Nada. | `shareScale` |
-| substantivo | Um objeto ou um valor, nunca uma função que cria. | — | `JXG`; e, nos applets, as variáveis: `plane`, `s` (o state), `u` |
+| substantivo | Um objeto ou um valor, nunca uma função que cria. | — | `JXG`; e, nos applets, as variáveis: `board`, `s` (o state), `u` |
 
 ### `add` ou `make`?
 
@@ -47,8 +47,8 @@ Se o estudante vê o resultado no lugar em que a função é chamada, é `add`. 
 
 ```js
 const s = makeState({ a: 1.5 });                       // make: guarda os valores
-const plane = addBoard('plane', { region: [-5, 4, 5, -4] }); // add: põe o quadro
-const U = plane.create('handle', [2, 1]);              // create: o do JSXGraph
+const board = addBoard('board', { region: [-5, 4, 5, -4] }); // add: põe o quadro
+const U = board.create('handle', [2, 1]);              // create: o do JSXGraph
 addSlider('a', { min: -2, max: 2, step: 0.1 });         // add: põe a faixa
 addPlayButton(makeAnimation('a', { min: -2, max: 2 })); // make constrói; add põe o botão
 ```
@@ -57,7 +57,7 @@ addPlayButton(makeAnimation('a', { min: -2, max: 2 })); // make constrói; add p
 
 - **Sem ponto**, como `addSlider(…)` e `makeState(…)`: função do livro, que o applet recebe.
 - **Com ponto**, como `board.addChild(…)`, `board.addGrid()` e `P.makeGlider(c)`: método do JSXGraph. Um `add…` do JSXGraph liga uma coisa ao objeto antes do ponto; um `make…` do JSXGraph transforma esse objeto (`P.makeGlider(c)` prende o ponto `P` à curva `c`).
-- **`add` sozinho**, em `add(u, v)`: a soma de vetores de `src/math/vec.js`. Por isso o campo de número é `addNumberField`, e não `addNumber`, que se leria como "somar um número".
+- **`add` sozinho** não é nome de nada. A soma de vetores de `src/math/vec.js` é `vectorSum` (até 2026-12-09, `add`). O campo de número é `addNumberField`, e não `addNumber`, que se leria como "somar um número".
 
 ### Prefixos que não usamos
 
@@ -143,13 +143,15 @@ Nenhum dos sete elementos do livro tem o nome de um elemento do JSXGraph. Os par
 
 | Palavra | Sentidos | O cuidado |
 |---|---|---|
-| `add` | a soma de vetores, `add(u, v)`; o prefixo das funções que põem uma parte na página | Ver [Com ponto antes ou sem ponto](#com-ponto-antes-ou-sem-ponto). |
-| `board` | o board do JSXGraph | Num applet, a variável tem o nome do que o quadro mostra (`plane`, `graph`, `circle`). Num texto que fala de qualquer board, `board`, como no JSXGraph. Desde 2026-11-15, nunca uma função. |
+| `add` | o prefixo das funções que põem uma parte na página | Até 2026-12-09, também a soma de vetores, hoje `vectorSum`. Ver [Com ponto antes ou sem ponto](#com-ponto-antes-ou-sem-ponto). |
+| `board` | o board do JSXGraph; num applet, o quadro do plano, na variável e no nome da parte: `const board = addBoard('board', …)` e `[]{.board name="board"}` | Até 2026-12-09, o quadro do plano se chamava `plane`. Um outro quadro do mesmo applet tem o nome do que mostra (`number`, `graph`, `circle`). Num texto que fala de qualquer board, `board`, como no JSXGraph. Desde 2026-11-15, nunca uma função. |
+| `handlevector`, `parallelvector` | os elementos novos de vetor: o vetor com as duas pontas móveis, que são dois `handle` (`handlevector`), e o vetor desenhado a partir de outra origem, ou k vezes ele (`parallelvector`) | Até 2026-12-09, `freevector` e `vectorcopy` (pedido do autor). `parallelvector` não é o `parallel` do JSXGraph, que é uma reta: o `vector` no nome diz que é uma seta. |
+| `vectorCoords`, `vectorSum`, `vectorMultiple` | as contas de `src/math/vec.js`: as coordenadas do vetor de A a B, a soma de vetores e um número vezes um vetor | Até 2026-12-09, `between`, `add` e `scale` (pedido do autor). Com `vector` no começo, não se confundem com o prefixo `add` das funções do applet nem com o `scale` do JSXGraph e do CSS, que muda a escala de um desenho. `tests/unit/names.test.mjs` falha se os nomes antigos voltarem. |
 | `state` | o objeto que `makeState` devolve; num comentário, "o state" | `on`, `reset`, `snapshot` e `restore` são nomes reservados dentro dele: um valor com um desses nomes dá erro. |
 | `tex`, `text` | os módulos de `src/math/format.js`: TeX para as expressões, texto simples para o status; e, com o mesmo sentido, o par de atributos que escreve um valor: `tex` em TeX (o valor ao lado da faixa, os números de um eixo, os valores do `leaders`, o texto do `measure`) e `text` em texto simples (o valor que o leitor de tela diz numa faixa, o número no campo da alternativa) | Desde 2026-11-15 (P4 e P5). Antes: `text` no `measure`, que recebe TeX; `say` em `addSlider`; `format` no campo e no eixo; `formatX` e `formatY` no `leaders`. |
 | `step` | o incremento de um valor: o passo da faixa (`addSlider`), o dos ▲▼ no campo da alternativa (`field.step`) e no `handle` (`step`), e o de uma grade (`grid: { step }`) e de um eixo (`axis: { x: { step } }`) | Desde 2026-11-15 (P3). `animation.step()` e o desenho `'step'` aplicam esse incremento, como o `stepUp()` de um `<input>` do HTML aplica o `step` dele; ficam. |
 | `field` | o campo de digitar: o da alternativa ao arraste (a opção `field` de `addSlider`) e o de `addNumberField` | O mesmo sentido. |
-| `spoken` | o nome que só se ouve, em texto simples: o do `handle`, do `freevector`, de uma figura com `translatable`, de `addBoard`, de `addSlider` e do grupo de `addRadio`; no capítulo, o do applet e o do quadro, `spoken="..."`, que vira `aria-label` | Desde 2026-11-15, a única palavra para essa ideia, no código (P1) e no capítulo (P10). |
+| `spoken` | o nome que só se ouve, em texto simples: o do `handle`, do `handlevector`, de uma figura com `translatable`, de `addBoard`, de `addSlider` e do grupo de `addRadio`; no capítulo, o do applet e o do quadro, `spoken="..."`, que vira `aria-label` | Desde 2026-11-15, a única palavra para essa ideia, no código (P1) e no capítulo (P10). |
 | `caption` | o texto à vista de um controle ou de um campo, com fórmulas entre cifrões, como numa frase do capítulo: o do `handle` (antes dos campos das coordenadas), de `addCheckbox`, de `addNumberField`, de `addButton` e de cada opção de `addRadio` | Desde 2026-11-15 (P1). O leitor de tela ouve o mesmo texto, sem os cifrões e as macros (`plain`, em `src/math/format.js`). O `<caption>` do HTML, o título de uma tabela, tem o mesmo espírito: um texto à vista que dá nome a uma coisa. |
 | `annotated`, `beside`, `legend` | as formas das fórmulas comentadas (`filters/annotations.lua`, `src/site/annotations.js`): sem outra classe, os comentários em volta da fórmula; `.beside`, a lista ao lado dela; `.legend`, só os rótulos em volta e os comentários na lista embaixo | Desde 2026-11-17 (E18). O autor chegou a pedir `.compactLegend` para a lista ao lado; não entrou: as classes do projeto são em minúsculas com hífen, e "legend" ficaria com dois sentidos (regra 4). `.legend` não é o `<legend>` do HTML, o título de um grupo de campos: aqui é a legenda de um mapa, com marcas na figura e a explicação delas numa lista. Desde 2026-12-07, `.beside` também nos controles de um applet, com o mesmo sentido (regra 3): `[]{.controls .beside}`, os controles ao lado do quadro. |
 | `samples` | a tabela de todas as cores do apêndice de cores (`apendice/cores.qmd`, `applets/autoria/color-samples.js`): uma linha por cor, a coluna Cor (as subcélulas são `color-facts`) e uma coluna por visão; os menus do cabeçalho são `samples-menu`, com o `popover` do HTML, e o que o leitor escolheu neles fica em `choices` | Desde 2026-11-21, uma tabela só: `swatches` (`applets/color-swatches.js`, a lista pequena de todas as cores com o contraste) saiu, e a função que lê as cores do CSS passou de `brandColors` a `readBrandColors` (regra 2). Os filtros desta tabela não são os filtros Lua do Quarto (`filters/`): no código, a escolha é `choices`, e o teste de cada linha, `passes`. As contas são `compute…` (`computeContrast`, `computeDistance`), e não `measure…`, que já é o elemento `measure` e a função de `src/applet/theme.js` que lê uma medida; `write…` devolve um texto ou um trecho de HTML (`writeRatio`, `writeMenu`); `draw…`, um SVG. |
@@ -189,7 +191,7 @@ No código e nos comentários, o nome do código; no texto que o leitor do site 
 
 | # | O que contraria as regras | Proposta | Tipo |
 |---|---|---|---|
-| P1 | O nome lido pelo leitor de tela tem três palavras: `spoken` (`handle`, `freevector`, figuras com `translatable`), `name` (`addSlider`) e `label` (`addBoard`, `addCheckbox`, `addRadio`, `addNumberField` e o 1º argumento de `addButton`). E `label` é também do JSXGraph e do HTML. | **Feito em 2026-11-15:** `spoken` para o nome que só se ouve (`addBoard`, `addSlider`, o grupo de `addRadio`); `caption` para o texto à vista de um controle (`addCheckbox`, `addNumberField`, `addButton`, as opções de `addRadio`), que aceita fórmulas entre cifrões em todos eles, botão incluído. | muda código |
+| P1 | O nome lido pelo leitor de tela tem três palavras: `spoken` (`handle`, `handlevector`, figuras com `translatable`), `name` (`addSlider`) e `label` (`addBoard`, `addCheckbox`, `addRadio`, `addNumberField` e o 1º argumento de `addButton`). E `label` é também do JSXGraph e do HTML. | **Feito em 2026-11-15:** `spoken` para o nome que só se ouve (`addBoard`, `addSlider`, o grupo de `addRadio`); `caption` para o texto à vista de um controle (`addCheckbox`, `addNumberField`, `addButton`, as opções de `addRadio`), que aceita fórmulas entre cifrões em todos eles, botão incluído. | muda código |
 | P2 | O nome em TeX antes de um campo é `caption` no `handle`, com cifrões, e `symbol` em `addSlider`, sem cifrões. | **Feito em 2026-11-15, de outra forma:** o `caption` do `handle` é texto à vista ("ponta de $\vec{u}$"), como o de uma caixa de marcar, e fica com cifrões. O nome em TeX da faixa, `symbol`, virou `name`, como o do `handle` e o do slider do JSXGraph. | muda código |
 | P3 | `step` é o passo dos ▲▼ no `handle`; o passo da faixa em `addSlider`, cujos ▲▼ andam `field.jump`; o texto do botão "Avançar um passo" em `addPlayButton`; e o desenho desse botão (`icon: 'step'`). | **Feito em 2026-11-15:** `field.jump` virou `field.step`; os textos de `addPlayButton` foram para um grupo, `captions: { play, pause, step }`. O desenho `'step'` e `animation.step()` ficam: aplicam o incremento. | muda código |
 | P4 | O atributo `text` do `measure` recebe TeX. | **Feito em 2026-11-15:** `tex`. | muda código |

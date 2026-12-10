@@ -614,7 +614,7 @@ await check('Índice dos applets: um termo abre e fecha, sozinho na linha; um li
   await guide.waitForSelector('[data-tippy-root] .term-preview pre.diagram', { timeout: 3000 });
   await guide.waitForSelector('pre.example a.term-link', { timeout: 3000 });
   const commands = await guide.locator('pre.example a.term-link').allTextContents();
-  assert(commands.includes('addBoard') && commands.includes("'handle'") && commands.includes('scale'), `links no código: ${commands.join(', ')}`);
+  assert(commands.includes('addBoard') && commands.includes("'handle'") && commands.includes('vectorMultiple'), `links no código: ${commands.join(', ')}`);
   assert(new Set(commands).size === commands.length, `um comando com dois links: ${commands.join(', ')}`);
   assert(guide.problems.length === 0, guide.problems.join('\n'));
   await guide.context().close();
@@ -1387,7 +1387,7 @@ await check('reiniciar em cada quadro: com "tocar e destino", o botão não é t
 });
 
 // O vetor u de Interação (o drag-figures): as pontas, e o meio da seta na tela.
-const freeVector = (page) =>
+const handleVector = (page) =>
   page.evaluate((selector) => {
     const board = window.bookApplets.get(document.querySelector(selector)).boards[0];
     const [origin, tip] = board.handles;
@@ -1414,15 +1414,15 @@ await check('figura inteira: arrastar pela seta muda o vetor de lugar sem mudá-
   await appletReady(page, applet('autoria/drag-figures'));
   await page.locator(`${applet('autoria/drag-figures')} .board`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(200);
-  const before = await freeVector(page);
+  const before = await handleVector(page);
   await dragBy(page, before, 70, -30);
-  const moved = await freeVector(page);
+  const moved = await handleVector(page);
   assert(moved.origin[0] > before.origin[0] + 1 && moved.origin[1] > before.origin[1] + 0.3, `a origem foi de (${before.origin}) para (${moved.origin})`);
   assert(near(moved.direction[0], before.direction[0], 1e-6) && near(moved.direction[1], before.direction[1], 1e-6), `o vetor mudou: (${before.direction}) -> (${moved.direction})`);
 
   // Para a esquerda, em passos pequenos: a origem chega à borda antes do cursor.
   await dragBy(page, moved, -140, 0, 20);
-  const pushed = await freeVector(page);
+  const pushed = await handleVector(page);
   assert(near(pushed.origin[0], pushed.xMin, 0.02), `a origem ficou em x = ${pushed.origin[0]}, e a borda é ${pushed.xMin}`);
   assert(near(pushed.direction[0], before.direction[0], 1e-6) && near(pushed.direction[1], before.direction[1], 1e-6), `na borda o vetor se deformou: (${pushed.direction})`);
 
@@ -1433,7 +1433,7 @@ await check('figura inteira: arrastar pela seta muda o vetor de lugar sem mudá-
     return { left: box.left + board.handles[1].coords.scrCoords[1], top: box.top + board.handles[1].coords.scrCoords[2] };
   }, applet('autoria/drag-figures'));
   await dragBy(page, byTip, 30, 30);
-  const reshaped = await freeVector(page);
+  const reshaped = await handleVector(page);
   assert(!near(reshaped.direction[0], before.direction[0], 0.2) || !near(reshaped.direction[1], before.direction[1], 0.2), 'arrastar pela ponta não mudou o vetor');
   assert(near(reshaped.origin[0], pushed.origin[0], 1e-6), 'arrastar pela ponta moveu a origem');
   assert(page.problems.length === 0, page.problems[0]);
@@ -1453,11 +1453,11 @@ await check('figura inteira: o teclado chega à figura e a move; o triângulo se
   }, applet('autoria/drag-figures'));
   assert(focused.hasFocus, 'a seta não recebe o foco do teclado');
   assert(focused.label.startsWith('vetor u.'), `nome lido: ${focused.label}`);
-  const before = await freeVector(page);
+  const before = await handleVector(page);
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowUp');
   await page.waitForTimeout(100);
-  const after = await freeVector(page);
+  const after = await handleVector(page);
   assert(after.origin[0] > before.origin[0] && after.origin[1] > before.origin[1], `as setas não moveram a figura: (${before.origin}) -> (${after.origin})`);
   assert(near(after.direction[0], before.direction[0], 1e-6) && near(after.direction[1], before.direction[1], 1e-6), 'as setas mudaram o vetor');
 
@@ -1481,7 +1481,7 @@ await check('figura inteira: o teclado chega à figura e a move; o triângulo se
 
   await page.locator(`${applet('autoria/drag-figures')} .board-tools .applet-reset`).first().click();
   await page.waitForTimeout(150);
-  const reset = await freeVector(page);
+  const reset = await handleVector(page);
   assert(near(reset.origin[0], 0) && near(reset.origin[1], 0.5) && near((await triangle()).points[0][0], 0.5), 'Reiniciar não devolveu as figuras ao início');
   await page.context().close();
 });

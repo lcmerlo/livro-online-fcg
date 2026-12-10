@@ -16,8 +16,8 @@ Os botões que se repetem em todo applet têm um desenho, sem texto. O nome cont
 
 Os dois últimos estão sempre lá, nesta ordem, logo acima do quadro, tenha o applet controles ou não.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: botões com ícones"}
-[]{.board name="plane" width="60%"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: botões com ícones"}
+[]{.board name="board" width="60%"}
 
 []{.controls}
 :::
@@ -28,8 +28,8 @@ Um botão próprio de um applet também pode ter só o desenho: `addButton('Rein
 
 Uma faixa de valores já funciona com o teclado: Tab chega a ela, e as setas mudam o valor. Quem marca **Campos para digitar os pontos e os valores** no painel de acessibilidade troca, ao lado de cada faixa de valores, o valor escrito ($a = 1.5$) por um campo, com ▲ e ▼; e cada ponto ganha uma fileira de campos, $P = ($ campo $,$ campo $)$. O leitor pode digitar 1.5, 1,5, 3/2 e, num ângulo, pi/6. Este exemplo mostra a alternativa ligada, sem mexer nas suas preferências:
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: campos para a faixa de valores e para o ponto" show="fields"}
-[]{.board name="plane" width="60%"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: campos para a faixa de valores e para o ponto" show="fields"}
+[]{.board name="board" width="60%"}
 
 []{.controls}
 :::
@@ -55,8 +55,8 @@ addSlider('turns', {
 
 Cada quadro tem, logo acima dele, os dois botões: reiniciar e as opções de acessibilidade. O de reiniciar de qualquer quadro reinicia **todos** os quadros e os valores.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: os botões acima de cada quadro" cols="3fr 2fr"}
-[]{.board name="plane"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: os botões acima de cada quadro" cols="3fr 2fr"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
@@ -84,7 +84,7 @@ No vetor $\vec{u}$ abaixo, arrastar pelo meio da seta leva o vetor para outro lu
 :::::
 
 ```js
-board.create('freevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', translatable: true });
+board.create('handlevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', translatable: true });
 board.create('polygon', [A, B, C], { role: 'given', translatable: true, spoken: 'triângulo ABC' });
 ```
 
@@ -96,7 +96,7 @@ Numa animação, um número que muda de largura a cada passo faria a expressão 
 
 ::::: {.applet name="autoria/steady-numbers" spoken="Números numa animação, com e sem estabilização"}
 :::: {.middle cols="3fr 2fr"}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 ::: {}
 [point]{.live}
@@ -118,7 +118,7 @@ Com $a = 1$ e $b = -1$, a fórmula $\sqrt{a^2 + b^2}$ deve mostrar $\sqrt{2}$, e
 
 ::::: {.applet name="autoria/exact-values" spoken="A norma de um vetor, exata quando as coordenadas permitem"}
 :::: {.middle cols="2fr 3fr"}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 ::: {}
 [vector]{.live}

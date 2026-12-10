@@ -8,7 +8,7 @@
 // capítulo não pôs fica de fora.
 
 import { text } from '../../src/math/format.js';
-import { add } from '../../src/math/vec.js';
+import { vectorSum } from '../../src/math/vec.js';
 
 // O papel (role) dá o traço de cada elemento; nas alternativas, a cor vem pelo nome da
 // paleta de _brand.yml, o que só vale fora dos capítulos. Num capítulo, a cor é a do papel.
@@ -59,5 +59,5 @@ export default function ({ addBoard, addStatus, JXG }) {
   const [{ U, V }] = drawn;
   const u = () => [U.X(), U.Y()];
   const v = () => [V.X(), V.Y()];
-  addStatus(() => `Em todos os quadros, u = ${text.point(u())}, v = ${text.point(v())} e u + v = ${text.point(add(u(), v()))}.`);
+  addStatus(() => `Em todos os quadros, u = ${text.point(u())}, v = ${text.point(v())} e u + v = ${text.point(vectorSum(u(), v()))}.`);
 }

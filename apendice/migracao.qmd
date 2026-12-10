@@ -15,9 +15,9 @@ Reescrever um applet do GeoGebra é refazer a ideia, e não copiar a construçã
 | `A = (1, 2)`, um ponto livre | `handle` | o estudante o move; preso aos décimos, a não ser que o applet peça outra malha |
 | um ponto que depende de outros | `point`, com funções nos pais | nasce parado |
 | `Point(c)`, um ponto sobre um objeto do GeoGebra | `handle` com `c` nos pais | o ponto restrito |
-| `Vector(A, B)`, `Vector(P)` | `vector`, com `[A, B]` ou `[[0, 0], P]` | `freevector` se o estudante move as duas pontas |
-| `Translate(u, P)` | `vectorcopy`, com `[u, P]` | o mesmo vetor a partir de outro ponto |
-| `k * u`, desenhado | `vectorcopy`, com `[u, P, k]`; ou `vector`, com `[[0, 0], () => scale(k, u())]` | |
+| `Vector(A, B)`, `Vector(P)` | `vector`, com `[A, B]` ou `[[0, 0], P]` | `handlevector` se o estudante move as duas pontas |
+| `Translate(u, P)` | `parallelvector`, com `[u, P]` | o mesmo vetor a partir de outro ponto |
+| `k * u`, desenhado | `parallelvector`, com `[u, P, k]`; ou `vector`, com `[[0, 0], () => vectorMultiple(k, u())]` | |
 | `Segment`, `Line`, `Circle`, `Polygon` | `segment`, `line`, `circle`, `polygon` | sempre com `role` |
 | `Ray` | `line` com `straightFirst: false` | |
 | `Midpoint`, `Intersect` | `midpoint`, `intersection` | nativos do JSXGraph |
@@ -50,7 +50,7 @@ Reescrever um applet do GeoGebra é refazer a ideia, e não copiar a construçã
 | `Angle(u, v)` | `angle(u, v)`, de 0 a π; com um vetor nulo, `NaN` |
 | `UnitVector(u)`, `PerpendicularVector(u)` | `unit(u)`, `perp(u)` |
 | o determinante, o produto vetorial | `det(u, v)`, `cross(u, v)` |
-| as coordenadas de um vetor de `A` a `B` | `between(A, B)` |
+| as coordenadas de um vetor de `A` a `B` | `vectorCoords(A, B)` |
 | `round(x, 2)` | `tex.number(x)` ou `text.number(x)`, só na escrita: a conta continua com o número inteiro |
 | `Element(lista, i)` | `lista[i - 1]`: o GeoGebra conta a partir de 1 |
 | `a b`, a multiplicação sem sinal | `a * b` |

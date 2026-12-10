@@ -16,7 +16,7 @@
 // arrastada se encaixa na outra extremidade (vetor nulo) e na direção de outro vetor.
 
 import { expr, tex, text } from '../../src/math/format.js';
-import { add, coordsInBasis, det, dot, norm, scale } from '../../src/math/vec.js';
+import { coordsInBasis, det, dot, norm, vectorMultiple, vectorSum } from '../../src/math/vec.js';
 
 // Em px: é uma questão de pontaria, como a área de captura de um ponto. As setas do
 // teclado andam 10 px, e com 6 px uma delas sempre solta o encaixe.
@@ -82,7 +82,7 @@ function outerSide(p, q, fallback) {
 }
 
 const opposite = (side) => (side === 'left' ? 'right' : 'left');
-const fromPoint = (P, f) => () => add([P.X(), P.Y()], f());
+const fromPoint = (P, f) => () => vectorSum([P.X(), P.Y()], f());
 
 export default function ({ addBoard, shareScale, makeState, addSlider, addLive, addStatus, JXG }) {
   // Os três boards têm a mesma escala (shareScale): um vetor tem o mesmo tamanho em
@@ -125,7 +125,7 @@ export default function ({ addBoard, shareScale, makeState, addSlider, addLive, 
       const distance = (Math.abs(det(d, r)) / norm(d)) * pxPerUnit;
       if (distance < closest && distance / length < snapSine) {
         closest = distance;
-        target = add(base, scale(ratio(r, d), d));
+        target = vectorSum(base, vectorMultiple(ratio(r, d), d));
       }
     }
 
@@ -139,7 +139,7 @@ export default function ({ addBoard, shareScale, makeState, addSlider, addLive, 
   // Sem a malha dos décimos: ela levaria a extremidade encaixada de volta para a malha,
   // e os vetores deixariam de ser exatamente múltiplos.
   function snappingVector(target, ends, name, side, directions) {
-    const vector = target.create('freevector', ends, { name, side, snapToGrid: false });
+    const vector = target.create('handlevector', ends, { name, side, snapToGrid: false });
     vector.origin.on('drag', (event) => snap(vector.origin, vector.tip, directions(), event));
     vector.tip.on('drag', (event) => snap(vector.tip, vector.origin, directions(), event));
     return vector;
@@ -154,9 +154,9 @@ export default function ({ addBoard, shareScale, makeState, addSlider, addLive, 
   const v = () => V.Direction();
 
   const s = makeState({ a: 1.5, b: -1 });
-  const au = () => scale(s.a, u());
-  const bv = () => scale(s.b, v());
-  const sum = () => add(au(), bv());
+  const au = () => vectorMultiple(s.a, u());
+  const bv = () => vectorMultiple(s.b, v());
+  const sum = () => vectorSum(au(), bv());
 
   // ---- Segundo board: a·u, b·v e a·u + b·v ----
 
@@ -239,8 +239,8 @@ export default function ({ addBoard, shareScale, makeState, addSlider, addLive, 
     const commonDirection = () => (isNull(u()) ? v() : u());
     line(A, commonDirection, () => !isUnique() && !(isNull(u()) && isNull(v())));
 
-    const partA = () => scale(coefficients()[0], u());
-    const partB = () => scale(coefficients()[1], v());
+    const partA = () => vectorMultiple(coefficients()[0], u());
+    const partB = () => vectorMultiple(coefficients()[1], v());
     decomposition.create('vector', [A, fromPoint(A, partA)], {
       role: 'result',
       name: 'a\\vec{u}',

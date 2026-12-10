@@ -1,6 +1,6 @@
 -- Larguras de figuras e quadros, numa escrita só (pedidos de 2026-12-07):
 --   ::: {.figure-note #fig-nome width="50%" caption-width="80%"}
---   []{.board name="plane" width="50%"}
+--   []{.board name="board" width="50%"}
 -- 50% é metade da coluna de texto do computador, como 0.5\textwidth no LaTeX. A largura
 -- vira um tamanho fixo, em rem (--text-width, em styles/tokens.scss): cresce com o
 -- tamanho do texto escolhido no painel de acessibilidade e só encolhe onde não cabe,

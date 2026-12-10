@@ -37,11 +37,11 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
 :   O que se chama pelo nome, com os valores entre parênteses. Ex.: `addBoard`, `norm`, `Math.sqrt`. O que escrever antes de usá-la depende de onde ela vem:
 
     - **do applet:** peça na primeira linha, `export default function ({ addBoard, addLive }) {`;
-    - **de `vec.js` ou de `format.js`:** peça no começo do arquivo, `import { add, norm } from '../src/math/vec.js';` ou `import { tex, text } from '../src/math/format.js';`
+    - **de `vec.js` ou de `format.js`:** peça no começo do arquivo, `import { norm, vectorSum } from '../src/math/vec.js';` ou `import { tex, text } from '../src/math/format.js';`
     - **do JavaScript:** nada.
 
 [quadro]{#quadro}
-:   A área em que o JSXGraph desenha (`board`), criada com [`addBoard`](#addboard). Ex.: `plane`, `circle`, `graph`.
+:   A área em que o JSXGraph desenha (`board`), criada com [`addBoard`](#addboard). Ex.: `board`, `circle`, `graph`.
 
 [applet]{#applet}
 :   Um arquivo de `applets/` (didático) ou de `applets/autoria/` (demonstração ou ferramenta), que põe quadros, controles e expressões numa página. Os que existem estão no [catálogo](#catalogo). Ex.: `medians`, `sine-cosine`.
@@ -67,7 +67,7 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
     - `snapToGrid`, `snapSizeX`, `snapSizeY`: a malha a que o ponto se prende; sem eles, um ponto livre se prende aos décimos, e um restrito, a malha nenhuma;
     - `step` e `caption`: o passo e o nome dos campos, para quem escolheu digitar no painel de acessibilidade.
 
-    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`medians`](#applet-medians).
+    Ex.: [`vector-multiple`](#applet-vector-multiple), [`medians`](#applet-medians).
 
 [`point`]{#elemento-point}
 :   *nativo, ponto*\
@@ -124,14 +124,14 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
     - `nameVisible`: mostra ou esconde só o nome;
     - [`role`](#atributo-role), [`color`](#atributo-color) e [`weight`](#atributo-weight).
 
-    Com as duas pontas no mesmo lugar, o applet decide o que mostrar, com [`visible`](#atributo-visible). Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`linear-combination`](#applet-linear-combination).
+    Com as duas pontas no mesmo lugar, o applet decide o que mostrar, com [`visible`](#atributo-visible). Ex.: [`vector-multiple`](#applet-vector-multiple), [`linear-combination`](#applet-linear-combination).
 
-[`freevector`]{#elemento-freevector}
+[`handlevector`]{#elemento-handlevector}
 :   *novo, seta*\
     Um vetor com as duas pontas móveis: dois [`handle`](#elemento-handle) e um [`vector`](#elemento-vector) num comando só. `u.origin` e `u.tip` são os dois pontos.
 
     ```{.diagram}
-    board.create('freevector', [[x0, y0], [x1, y1]], { name, … })
+    board.create('handlevector', [[x0, y0], [x1, y1]], { name, … })
     [x0, y0] | a posição inicial da origem
     [x1, y1] | a posição inicial da ponta
     { name | os do vector e os abaixo
@@ -143,12 +143,12 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
 
     Ex.: [`linear-combination`](#applet-linear-combination), [`drag-figures`](#applet-drag-figures).
 
-[`vectorcopy`]{#elemento-vectorcopy}
+[`parallelvector`]{#elemento-parallelvector}
 :   *novo, seta*\
     Um vetor, ou um múltiplo dele, a partir de outro ponto. A cópia acompanha o original e tem a aparência dele.
 
     ```{.diagram}
-    board.create('vectorcopy', [u, P, k], { name, role })
+    board.create('parallelvector', [u, P, k], { name, role })
     u | o vetor copiado
     P | o ponto de onde a cópia sai
     k | opcional: o fator (padrão 1)
@@ -180,7 +180,7 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
     straightLast | false corta a reta em B
     ```
 
-    Ex.: [`scalar-multiple`](#applet-scalar-multiple).
+    Ex.: [`vector-multiple`](#applet-vector-multiple).
 
 [`perpendicular`]{#elemento-perpendicular}
 :   *nativo, linha*\
@@ -402,12 +402,12 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
 :   Uma conta, para ser feita depois: a cada redesenho, num valor que muda; em cada $x$, num gráfico. Ex.: `() => s.a`, `(x) => x ** 2`.
 
 [ponto]{#valor-ponto}
-:   Onde um elemento pede um ponto, vale qualquer uma destas formas; na documentação, `PointLike`. O [`handle`](#elemento-handle) e o [`freevector`](#elemento-freevector) são a exceção: pedem números.
+:   Onde um elemento pede um ponto, vale qualquer uma destas formas; na documentação, `PointLike`. O [`handle`](#elemento-handle) e o [`handlevector`](#elemento-handlevector) são a exceção: pedem números.
 
     - um ponto do quadro: `A`;
     - um par de números, para um ponto parado: `[2, 1]`;
     - um par de funções, para um ponto calculado: `[() => A.X(), () => 0]`;
-    - uma função que dá um par, também calculado: `() => scale(s.a, u())`.
+    - uma função que dá um par, também calculado: `() => vectorMultiple(s.a, u())`.
 
 ### Sem valor
 
@@ -512,7 +512,7 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
 
     ```{.diagram}
     board.create(type, parents, attributes)
-    board | o quadro, como plane
+    board | o quadro, criado por addBoard
     type | o tipo, entre aspas: 'segment'
     parents | os pais, numa lista: [A, B]
     attributes | os atributos, entre chaves: { role: 'result' }
@@ -606,7 +606,7 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
     Um quadro, no lugar que o capítulo marcou. Se o capítulo marcou outras partes e não esta, devolve `null`.
 
     ```{.diagram}
-    const plane = addBoard(name, { region, axis, grid, spoken })
+    const board = addBoard(name, { region, axis, grid, spoken })
     name | o nome no capítulo: []{.board name="..."}
     region | o que aparece: [xMin, yMax, xMax, yMin]
     axis, grid | true mostra os eixos e a malha
@@ -648,7 +648,7 @@ Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nati
     - `steps`: em quantos passos a animação avança para quem reduziu o movimento (padrão 10);
     - `steady`: com `false`, os números tremem enquanto mudam (padrão `true`).
 
-    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`steady-numbers`](#applet-steady-numbers).
+    Ex.: [`vector-multiple`](#applet-vector-multiple), [`steady-numbers`](#applet-steady-numbers).
 
 ### Controles {#controles}
 
@@ -669,7 +669,7 @@ Todos aceitam `part`: o nome do `[]{.controls name="..."}` em que o capítulo os
     - `tex` e `text`: as funções que escrevem o valor, à vista e para o leitor de tela;
     - `field`: ajusta o campo de quem escolheu digitar, quando a faixa guarda um número e mostra outro.
 
-    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`sine-cosine`](#applet-sine-cosine).
+    Ex.: [`vector-multiple`](#applet-vector-multiple), [`sine-cosine`](#applet-sine-cosine).
 
 [`addCheckbox`]{#addcheckbox}
 :   *nova, do applet*\
@@ -681,7 +681,7 @@ Todos aceitam `part`: o nome do `[]{.controls name="..."}` em que o capítulo os
     caption | o texto à vista, com fórmulas entre cifrões
     ```
 
-    Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`exact-values`](#applet-exact-values).
+    Ex.: [`vector-multiple`](#applet-vector-multiple), [`exact-values`](#applet-exact-values).
 
 [`addRadio`]{#addradio}
 :   *nova, do applet*\
@@ -721,7 +721,7 @@ Todos aceitam `part`: o nome do `[]{.controls name="..."}` em que o capítulo os
 
 [`addPlayButton`]{#addplaybutton}
 :   *nova, do applet*\
-    O botão que liga e pausa uma animação: `addPlayButton(makeAnimation(…))`. Ex.: [`scalar-multiple`](#applet-scalar-multiple), [`steady-numbers`](#applet-steady-numbers).
+    O botão que liga e pausa uma animação: `addPlayButton(makeAnimation(…))`. Ex.: [`vector-multiple`](#applet-vector-multiple), [`steady-numbers`](#applet-steady-numbers).
 
 ### Texto na página
 
@@ -735,7 +735,7 @@ Todos aceitam `part`: o nome do `[]{.controls name="..."}` em que o capítulo os
     () => tex | a função que escreve a expressão, em TeX
     ```
 
-    Ex.: [`medians`](#applet-medians), [`scalar-multiple`](#applet-scalar-multiple).
+    Ex.: [`medians`](#applet-medians), [`vector-multiple`](#applet-vector-multiple).
 
 [`addStatus`]{#addstatus}
 :   *nova, do applet*\
@@ -747,17 +747,17 @@ Todos aceitam `part`: o nome do `[]{.controls name="..."}` em que o capítulo os
 
 ### Vetores {#vetores}
 
-[`between`]{#vec-between}
+[`vectorCoords`]{#vec-vectorcoords}
 :   *nova, de `vec.js`*\
-    O vetor de um ponto a outro, $\vet{AB}$: `between(A, B)`.
+    O vetor de um ponto a outro, $\vet{AB}$: `vectorCoords(A, B)`.
 
-[`add`]{#vec-add}
+[`vectorSum`]{#vec-vectorsum}
 :   *nova, de `vec.js`*\
-    A soma de dois ou mais vetores: `add(u, v, w)`.
+    A soma de dois ou mais vetores: `vectorSum(u, v, w)`.
 
-[`scale`]{#vec-scale}
+[`vectorMultiple`]{#vec-vectormultiple}
 :   *nova, de `vec.js`*\
-    Um número vezes um vetor, $k\vec{u}$: `scale(k, u)`.
+    Um número vezes um vetor, $k\vec{u}$: `vectorMultiple(k, u)`.
 
 [`dot`]{#vec-dot}
 :   *nova, de `vec.js`*\
@@ -906,11 +906,11 @@ Os de `applets/autoria/`: só no site de autoria, nos modelos e nos apêndices. 
 
 Os dos capítulos de exemplo e do passo a passo do Apêndice F: mostram como é um applet para o estudante. Se um capítulo deles for para o livro, o applet passa para `applets/`, com a ficha para a seção "Didáticos".
 
-[`scalar-multiple`]{#applet-scalar-multiple}
+[`vector-multiple`]{#applet-vector-multiple}
 :   O vetor $\vec{u}$, com a ponta arrastável e presa aos inteiros, e o vetor $a\vec{u}$, com uma faixa de valores para $a$, de $-2$ a $2$. Uma caixa mostra a reta de $\vec{u}$, e uma animação faz $a$ percorrer a faixa.
 
     - **Pasta:** `applets/autoria/`
-    - **Partes:** quadros `plane` e `number` (opcional, a reta numérica); expressões `product` e `a`.
+    - **Partes:** quadros `board` e `number` (opcional, a reta numérica); expressões `product` e `a`.
     - **Casos especiais:** com $a = 0$, a expressão escreve $0\vec{u}$; com $\vec{u}$ nulo, a reta não aparece.
     - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point), [`line`](#elemento-line).
     - **Páginas:** [Múltiplo de um vetor](../modelos/multiplo-escalar.qmd), [Modelo de capítulo](../modelos/capitulo.qmd), [Esqueleto de capítulo](../modelos/esqueleto.qmd), [Arranjos](../modelos/arranjos.qmd), [Interação](../modelos/interacao.qmd).
@@ -921,7 +921,7 @@ Os dos capítulos de exemplo e do passo a passo do Apêndice F: mostram como é 
     - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `vectors`, `combination` e `decomposition`; expressões `answer` e `sum`.
     - **Casos especiais:** com $\vec{u}$ e $\vec{v}$ paralelos, "Decomposição impossível" ou "Existem infinitas decomposições", conforme $\vec{w}$; um vetor nulo some com o nome. Perto desses casos, a ponta arrastada se encaixa neles.
-    - **Elementos:** [`freevector`](#elemento-freevector), [`vector`](#elemento-vector), [`point`](#elemento-point), [`segment`](#elemento-segment), [`line`](#elemento-line).
+    - **Elementos:** [`handlevector`](#elemento-handlevector), [`vector`](#elemento-vector), [`point`](#elemento-point), [`segment`](#elemento-segment), [`line`](#elemento-line).
     - **Páginas:** [Combinação linear](../modelos/combinacao-linear.qmd).
 
 [`sine-cosine`]{#applet-sine-cosine}
@@ -937,7 +937,7 @@ Os dos capítulos de exemplo e do passo a passo do Apêndice F: mostram como é 
 :   As medianas de um triângulo e o baricentro. É o applet que o Apêndice F escreve passo a passo.
 
     - **Pasta:** `applets/autoria/`
-    - **Partes:** quadro `plane`; expressão `ratio`.
+    - **Partes:** quadro `board`; expressão `ratio`.
     - **Casos especiais:** com os vértices na mesma reta, o baricentro some, e o texto diz que não há triângulo.
     - **Elementos:** [`handle`](#elemento-handle), [`polygon`](#elemento-polygon), [`midpoint`](#elemento-midpoint), [`segment`](#elemento-segment), [`intersection`](#elemento-intersection).
     - **Páginas:** [Apêndice F](javascript-e-jsxgraph.qmd#passo-a-passo).
@@ -950,7 +950,7 @@ Mostram um recurso funcionando.
 :   Os elementos novos, um em cada quadro.
 
     - **Pasta:** `applets/autoria/`
-    - **Partes:** quadros `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure` e `leaders`.
+    - **Partes:** quadros `handle`, `vector`, `handlevector`, `parallelvector`, `rightangle`, `measure` e `leaders`.
     - **Páginas:** [Elementos novos](../modelos/elementos.qmd).
 
 [`native-gallery`]{#applet-native-gallery}
@@ -967,14 +967,14 @@ Mostram um recurso funcionando.
     - **Pasta:** `applets/autoria/`
     - **Partes:** quadros `vector` e `triangle`; expressões `components` e `area`.
     - **Casos especiais:** não tratados (vetor nulo, vértices na mesma reta).
-    - **Elementos:** [`freevector`](#elemento-freevector), [`handle`](#elemento-handle), [`vectorcopy`](#elemento-vectorcopy), [`polygon`](#elemento-polygon).
+    - **Elementos:** [`handlevector`](#elemento-handlevector), [`handle`](#elemento-handle), [`parallelvector`](#elemento-parallelvector), [`polygon`](#elemento-polygon).
     - **Páginas:** [Interação](../modelos/interacao.qmd#figuras).
 
 [`steady-numbers`]{#applet-steady-numbers}
 :   Números que mudam numa animação sem fazer a expressão tremer. Uma caixa desliga o cuidado, para comparar.
 
     - **Pasta:** `applets/autoria/`
-    - **Partes:** quadro `plane`; expressões `point` e `distance`.
+    - **Partes:** quadro `board`; expressões `point` e `distance`.
     - **Casos especiais:** não tratado (a curva passa pela origem, e aí o vetor é nulo).
     - **Elementos:** [`vector`](#elemento-vector), [`curve`](#elemento-curve), [`point`](#elemento-point).
     - **Páginas:** [Interação](../modelos/interacao.qmd#animacao).
@@ -983,7 +983,7 @@ Mostram um recurso funcionando.
 :   Valores exatos numa fórmula que muda: a norma de $\vec{u}$ aparece como $\sqrt{2}$, e não 1.41, e o vetor unitário, como fração ou raiz.
 
     - **Pasta:** `applets/autoria/`
-    - **Partes:** quadro `plane`; expressões `vector`, `norm` e `unit`.
+    - **Partes:** quadro `board`; expressões `vector`, `norm` e `unit`.
     - **Casos especiais:** com $\vec{u}$ nulo, a norma é 0, e o vetor unitário "não existe".
     - **Elementos:** [`handle`](#elemento-handle), [`vector`](#elemento-vector), [`point`](#elemento-point).
     - **Páginas:** [Interação](../modelos/interacao.qmd#exatos).
@@ -992,7 +992,7 @@ Mostram um recurso funcionando.
 :   A diferença entre números e funções nos pais: arrastado $A$, o ponto $P$, escrito com funções, vai junto; $Q$, escrito com números, fica.
 
     - **Pasta:** `applets/autoria/`
-    - **Partes:** quadro `plane`.
+    - **Partes:** quadro `board`.
     - **Casos especiais:** com $A$ na origem, $P$ e $A$ ficam no mesmo lugar.
     - **Elementos:** [`handle`](#elemento-handle), [`point`](#elemento-point).
     - **Páginas:** [Apêndice F](javascript-e-jsxgraph.qmd#numero-ou-funcao).

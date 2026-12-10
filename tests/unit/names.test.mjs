@@ -32,6 +32,16 @@ const retired = {
   shape: 'face, ou arrowTip na ponta de um vetor',
 };
 
+// Os nomes trocados em 2026-12-09, a pedido do autor: dois elementos e três contas de
+// src/math/vec.js. Não são opções; o teste dos textos, abaixo, os procura.
+const renamed = {
+  freevector: 'handlevector',
+  vectorcopy: 'parallelvector',
+  between: 'vectorCoords',
+  add: 'vectorSum',
+  scale: 'vectorMultiple',
+};
+
 // ---- Leitura do código ----
 
 // O trecho entre o parêntese, colchete ou chave em `open` e o que o fecha. Pula o que
@@ -144,7 +154,7 @@ test('nenhum elemento novo tem o nome de um elemento do JSXGraph', () => {
   assert.ok(native.size > 100, 'a lista de elementos do JSXGraph não foi lida');
   assert.deepEqual(
     elements.map(({ name }) => name).sort(),
-    ['freevector', 'handle', 'leaders', 'measure', 'rightangle', 'vector', 'vectorcopy'],
+    ['handle', 'handlevector', 'leaders', 'measure', 'parallelvector', 'rightangle', 'vector'],
     'os sete elementos do livro (Apêndice F, "Os termos": "os sete que o livro acrescenta")',
   );
   for (const { name } of elements) assert.ok(!native.has(name), `"${name}" já é um elemento do JSXGraph`);
@@ -194,7 +204,7 @@ test('cada atributo de um elemento novo está no Índice dos applets, e o índic
 test('os nomes trocados não voltam como opção de uma função do applet nem de um elemento', () => {
   const all = { ...apiOptions, ...Object.fromEntries(elements.map(({ name, options }) => [name, options])) };
   for (const [owner, options] of Object.entries(all)) {
-    assert.ok(options.length > 0 || owner === 'vectorcopy', `${owner}: nenhuma opção lida (a leitura do código falhou?)`);
+    assert.ok(options.length > 0 || owner === 'parallelvector', `${owner}: nenhuma opção lida (a leitura do código falhou?)`);
     for (const option of options) assert.ok(!(option in retired), `${owner}: "${option}" foi trocado por ${retired[option]}`);
   }
 });
@@ -206,6 +216,11 @@ test('os applets e os textos não usam os nomes trocados', () => {
     [/(?:^\s*|[{,]\s*)(shape|symbol|say|jump)\s*:/m, (name) => `${name}: foi trocado por ${retired[name]}`],
     [/\b(formatX|formatY)\b/, (name) => `${name} foi trocado por ${retired[name]}`],
     [/\b(writeLabel)\b/, () => 'writeLabel virou writeCaption'],
+    [/\b(freevector|vectorcopy)\b/, (name) => `${name} foi trocado por ${renamed[name]}`],
+    // Uma conta de vec.js com o nome antigo, pedida no import ou chamada como função
+    // solta: "board.add(…)" e "addBoard(…)" não contam.
+    [/import \{[^}]*\b(between|add|scale)\b[^}]*\} from '[^']*vec\.js'/, (name) => `${name}, de vec.js, foi trocado por ${renamed[name]}`],
+    [/(?<![\w.$-])(between|add|scale)\(/, (name) => `${name}, de vec.js, foi trocado por ${renamed[name]}`],
     // O label de JSXGraph continua valendo nos elementos; nas funções do applet, não.
     [/\badd(?:Board|Slider|Checkbox|Radio|NumberField)\(\s*[^,]+,\s*\{[^}]*?\b(label)\s*:/, () => `label: foi trocado por ${retired.label}`],
     // Regra 5: o TeX vai sem cifrões. Um name com $ é um caption.

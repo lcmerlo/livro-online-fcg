@@ -7,7 +7,7 @@
 // visible.
 
 import { tex } from '../../src/math/format.js';
-import { between, det } from '../../src/math/vec.js';
+import { det, vectorCoords } from '../../src/math/vec.js';
 
 const region = [-1, 4, 5, -1];
 const small = { region, axis: true, grid: true };
@@ -16,7 +16,7 @@ const f = (x) => 2 + Math.sin(x);
 // Com um dos lados sem comprimento, não há ângulo; com os três pontos na mesma reta, não há
 // círculo que passe por eles.
 const isAngle = (A, V, B) => A.Dist(V) > 0 && B.Dist(V) > 0;
-const isFlat = (A, B, C) => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
+const isFlat = (A, B, C) => Math.abs(det(vectorCoords(A, B), vectorCoords(A, C))) < 1e-9;
 
 export default function ({ addBoard, addLive, JXG }) {
   // ---- Pontos e linhas ----

@@ -2,7 +2,7 @@
 // as coordenadas dele mudam de sinal e de tamanho o tempo todo. Com a checkbox marcada
 // (o padrão do livro), os números são escritos de modo que as expressões não tremam;
 // desmarcada, mostram o que aconteceria sem esse cuidado.
-// Partes: plane, os controles e as expressões point e distance.
+// Partes: board, os controles e as expressões point e distance.
 
 import { tex, text } from '../../src/math/format.js';
 import { norm } from '../../src/math/vec.js';
@@ -14,15 +14,15 @@ export default function ({ addBoard, makeState, makeAnimation, addSlider, addChe
   const position = (t) => [2.6 * Math.cos(tau * t), 1.7 * Math.sin(2 * tau * t)];
   const P = () => position(s.t);
 
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'O ponto P percorre uma curva em forma de oito',
     region: [-3.5, 2.5, 3.5, -2.5],
     axis: true,
   });
-  plane.create('curve', [(t) => position(t)[0], (t) => position(t)[1], 0, 1], { role: 'support', dash: 0 });
-  plane.create('vector', [[0, 0], P], { role: 'result' });
-  plane.create('point', [() => P()[0], () => P()[1]], { color: 'result', name: 'P', withLabel: true });
-  plane.create('point', [0, 0]);
+  board.create('curve', [(t) => position(t)[0], (t) => position(t)[1], 0, 1], { role: 'support', dash: 0 });
+  board.create('vector', [[0, 0], P], { role: 'result' });
+  board.create('point', [() => P()[0], () => P()[1]], { color: 'result', name: 'P', withLabel: true });
+  board.create('point', [0, 0]);
 
   addPlayButton(makeAnimation('t', { min: 0, max: 1, speed: 0.06, mode: 'loop', steady: () => s.steady }));
   addSlider('t', { min: 0, max: 1, step: 0.005 });

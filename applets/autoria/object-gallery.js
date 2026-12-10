@@ -21,14 +21,14 @@ export default function ({ addBoard }) {
     vector.create('vector', [[1, 3.5], [4.5, 2.5]], { role: 'result', name: '\\vec{b}', side: 'right' });
   }
 
-  const free = addBoard('freevector', { spoken: 'Um vetor com as duas extremidades móveis', ...small });
-  free?.create('freevector', [[0.5, 0.5], [3, 2]], { name: '\\vec{u}' });
+  const free = addBoard('handlevector', { spoken: 'Um vetor com as duas extremidades móveis', ...small });
+  free?.create('handlevector', [[0.5, 0.5], [3, 2]], { name: '\\vec{u}' });
 
-  const copy = addBoard('vectorcopy', { spoken: 'Cópias de um vetor a partir de outros pontos', ...small });
+  const copy = addBoard('parallelvector', { spoken: 'Cópias de um vetor a partir de outros pontos', ...small });
   if (copy) {
-    const u = copy.create('freevector', [[0.5, 0.5], [2, 1.5]], { name: '\\vec{u}' });
-    copy.create('vectorcopy', [u, [2, 2.5]], { name: '\\vec{u}', role: 'support' });
-    copy.create('vectorcopy', [u, [0.5, 2], 2], { name: '2\\vec{u}', role: 'result' });
+    const u = copy.create('handlevector', [[0.5, 0.5], [2, 1.5]], { name: '\\vec{u}' });
+    copy.create('parallelvector', [u, [2, 2.5]], { name: '\\vec{u}', role: 'support' });
+    copy.create('parallelvector', [u, [0.5, 2], 2], { name: '2\\vec{u}', role: 'result' });
   }
 
   const mark = addBoard('rightangle', { spoken: 'A marca de ângulo reto', ...small });

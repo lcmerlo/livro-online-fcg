@@ -3,7 +3,7 @@
 // padrão do livro), a e b são frações simples, e a norma aparece exata: \sqrt{2}, e
 // não 1.41. Solta, a e b são decimais quaisquer, e a norma volta a ser um valor
 // aproximado, com o sinal de aproximação.
-// Partes: plane, os controles e as expressões vector, norm e unit.
+// Partes: board, os controles e as expressões vector, norm e unit.
 //
 // Caso especial: u nulo. A norma é 0, e o vetor unitário não existe.
 
@@ -13,13 +13,13 @@ import { norm } from '../../src/math/vec.js';
 export default function ({ addBoard, makeState, addCheckbox, addLive, addStatus }) {
   const s = makeState({ snap: true });
 
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'O vetor u, com a ponta arrastável',
     region: [-4, 3, 4, -3],
     axis: true,
     grid: true,
   });
-  const U = plane.create('handle', [1, -1], {
+  const U = board.create('handle', [1, -1], {
     arrowTip: true,
     spoken: 'ponta de u',
     caption: '$\\vec{u}$',
@@ -30,8 +30,8 @@ export default function ({ addBoard, makeState, addCheckbox, addLive, addStatus 
   const u = () => [U.X(), U.Y()];
   const isNull = () => norm(u()) < 1e-9;
 
-  plane.create('point', [0, 0]);
-  plane.create('vector', [[0, 0], U], { name: '\\vec{u}', side: 'right' });
+  board.create('point', [0, 0]);
+  board.create('vector', [[0, 0], U], { name: '\\vec{u}', side: 'right' });
 
   addCheckbox('snap', { caption: 'prender a ponta de $\\vec{u}$ à malha dos décimos' });
 

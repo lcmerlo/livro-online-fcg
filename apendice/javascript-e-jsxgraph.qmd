@@ -23,7 +23,7 @@ Lista
 :   Valores em ordem, entre colchetes: `[2, 1]`, `[A, B, C]`. Um par de números, como `[2, 1]`, é um ponto ou um vetor.
 
 Função
-:   Um trecho de código que recebe valores e devolve um valor. `scale(2, [1, 3])` devolve `[2, 6]`. A forma curta, `() => s.a * 2`, é a **função de seta**: sem nome, ela entrega a conta, e não o resultado, e por isso serve onde um valor precisa ser refeito a cada redesenho.
+:   Um trecho de código que recebe valores e devolve um valor. `vectorMultiple(2, [1, 3])` devolve `[2, 6]`. A forma curta, `() => s.a * 2`, é a **função de seta**: sem nome, ela entrega a conta, e não o resultado, e por isso serve onde um valor precisa ser refeito a cada redesenho.
 
 Parâmetro e argumento
 :   O parâmetro é o nome que a função espera; o argumento, o valor dado na chamada. Em `addSlider(key, options)`, `key` é um parâmetro; em `addSlider('a', { min: -2 })`, `'a'` é o argumento. Um parâmetro opcional tem um **padrão**, usado quando ele falta; nos apêndices, o padrão vem entre parênteses.
@@ -35,13 +35,13 @@ Classe e instância
 :   A classe é o molde de um tipo de objeto; a instância, cada objeto feito por ele. Cada ponto de um quadro é uma instância de `JXG.Point`, e todos têm os mesmos métodos. Os applets não escrevem classes: criam elementos com `board.create`. No capítulo, "classe" é outra coisa: a marca `.applet` de um bloco ([Apêndice B](autoria-de-capitulos.qmd#termos)).
 
 Módulo
-:   Um arquivo de JavaScript que oferece funções (`export`) e usa as de outros (`import`). `src/math/vec.js` oferece `add`, `scale`, `norm`; um applet as pede com `import { scale } from '../src/math/vec.js'`. Cada applet é um módulo que oferece uma função só, a do `export default`.
+:   Um arquivo de JavaScript que oferece funções (`export`) e usa as de outros (`import`). `src/math/vec.js` oferece `vectorSum`, `vectorMultiple`, `norm`; um applet as pede com `import { vectorMultiple } from '../src/math/vec.js'`. Cada applet é um módulo que oferece uma função só, a do `export default`.
 
 Biblioteca
 :   Módulos feitos para outros programas usarem: o JSXGraph e o KaTeX, em `vendor/`.
 
 Quadro
-:   A área de desenho do JSXGraph, o `board`, com as coordenadas do plano. É ele que cria os elementos: `plane.create(...)`. Num applet, um quadro se pede com [`addBoard`](indice-applets.qmd#addboard).
+:   A área de desenho do JSXGraph, o `board`, com as coordenadas do plano. É ele que cria os elementos: `board.create(...)`. Num applet, um quadro se pede com [`addBoard`](indice-applets.qmd#addboard).
 
 Elemento
 :   O que se cria num quadro com `board.create`: um ponto, um segmento, um texto, um vetor. Os que o JSXGraph traz são os **nativos** (`point`, `segment`, `circle` e mais de cem); os sete que o livro acrescenta são os [**novos**](indice-applets.qmd#elementos). Todo elemento é um objeto, mas o estado, uma lista e uma função não são elementos. Num texto sobre a página, "elemento" pode ser também um elemento do HTML, como `<button>`.
@@ -95,14 +95,14 @@ O "ou" se escreve `||`: `isNull() || isFlat()` vale quando uma das duas vale. Ma
 O JSXGraph é uma biblioteca de geometria interativa: desenha, no navegador, pontos, retas, curvas e textos que dependem uns dos outros. O livro usa a versão 1.14.3, que vem com o site, em `vendor/jsxgraph/`; a documentação completa está em [jsxgraph.org/docs](https://jsxgraph.org/docs/).
 
 O quadro
-:   Tudo acontece num quadro, com as coordenadas do plano. Num applet, ele se pede com `addBoard('plane', { region: [-5, 4, 5, -4] })`. A `region` é `[xMin, yMax, xMax, yMin]`: o canto de cima à esquerda e o de baixo à direita.
+:   Tudo acontece num quadro, com as coordenadas do plano. Num applet, ele se pede com `addBoard('board', { region: [-5, 4, 5, -4] })`. A `region` é `[xMin, yMax, xMax, yMin]`: o canto de cima à esquerda e o de baixo à direita.
 
 Os elementos
 :   Todo elemento se cria da mesma forma, nativo ou novo, e o quadro o devolve:
 
     ```{.diagram}
-    plane.create('segment', [A, B], { role: 'support' })
-    plane | o quadro
+    board.create('segment', [A, B], { role: 'support' })
+    board | o quadro
     'segment' | o tipo
     [A, B] | os pais: de que ele depende
     { role: 'support' } | os atributos: as opções
@@ -110,7 +110,7 @@ Os elementos
     ```
 
 Um elemento depende dos pais
-:   Arrastado `A`, o segmento `[A, B]` vem junto. Os pais podem ser funções: `plane.create('point', [() => A.X(), 0])` é o pé de $A$ no eixo $x$, recalculado a cada redesenho. Uma construção é isso: cada elemento a partir dos outros, sem refazer a conta à mão.
+:   Arrastado `A`, o segmento `[A, B]` vem junto. Os pais podem ser funções: `board.create('point', [() => A.X(), 0])` é o pé de $A$ no eixo $x$, recalculado a cada redesenho. Uma construção é isso: cada elemento a partir dos outros, sem refazer a conta à mão.
 
 Ler um elemento
 :   Pelos métodos: `A.X()` e `A.Y()`, as coordenadas; `A.Dist(B)`, a distância; `AB.L()`, o comprimento.
@@ -139,10 +139,10 @@ Por que só um dos outros dois pontos se move? $P$ e $Q$ nascem no mesmo lugar, 
 
 ```js
 // Números: a conta é feita uma vez, quando o ponto é criado.
-plane.create('point', [-A.X(), -A.Y()], { name: 'Q' });
+board.create('point', [-A.X(), -A.Y()], { name: 'Q' });
 
 // Funções: a conta é refeita a cada redesenho.
-plane.create('point', [() => -A.X(), () => -A.Y()], { name: 'P' });
+board.create('point', [() => -A.X(), () => -A.Y()], { name: 'P' });
 ```
 
 O `() =>` entrega a conta ao JSXGraph, e não o resultado, e o JSXGraph a refaz sempre que a figura muda. O mesmo vale nos atributos: `visible: () => s.showLine` mostra ou esconde um elemento conforme o estado.
@@ -157,14 +157,14 @@ O estudante move o ponto $P$; as linhas até os eixos, a expressão e a descriç
 
 ![O que o código abaixo desenha.](figuras/exemplo-coordenadas.png){.example-figure fig-alt="O quadro com os eixos e a malha; o ponto P em (2.5, 1.5), com as linhas tracejadas até os eixos e os valores 5/2 e 3/2 junto deles; embaixo, a expressão P = (5/2, 3/2)."}
 
-```{.js .example name="exemplo-coordenadas" spoken="O ponto P e as coordenadas dele" boards="plane" live="coords"}
+```{.js .example name="exemplo-coordenadas" spoken="O ponto P e as coordenadas dele" boards="board" live="coords"}
 // Um ponto livre P e as coordenadas dele, nos eixos e no texto.
-// Partes: o quadro plane; a expressão coords.
+// Partes: o quadro board; a expressão coords.
 
 import { tex, text } from '../src/math/format.js';
 
 export default function ({ addBoard, addLive, addStatus }) {
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'O ponto P e as coordenadas dele',
     region: [-1, 4, 5, -1],
     axis: true,
@@ -172,10 +172,10 @@ export default function ({ addBoard, addLive, addStatus }) {
   });
 
   // O ponto que o estudante move; nasce em (2.5, 1.5).
-  const P = plane.create('handle', [2.5, 1.5], { name: 'P' });
+  const P = board.create('handle', [2.5, 1.5], { name: 'P' });
 
   // As linhas de P até os eixos, com o valor de cada coordenada.
-  plane.create('leaders', [P]);
+  board.create('leaders', [P]);
 
   // A expressão e a descrição leem o mesmo ponto.
   addLive('coords', () => `P = ${tex.point(P)}`);
@@ -195,47 +195,47 @@ Os vetores $\vec{u}$ e $\vec{v}$ saem da origem, e a soma é a diagonal do paral
 
 ![O que o código abaixo desenha.](figuras/exemplo-soma.png){.example-figure fig-alt="O quadro com os eixos; os vetores u, até (3, 1), e v, até (1, 2), a soma u + v, até (4, 3), e, tracejadas, as cópias de u e de v que fecham o paralelogramo; embaixo, a caixa 'mostrar o paralelogramo', marcada, e a expressão u + v = (4, 3)."}
 
-```{.js .example name="exemplo-soma" spoken="Os vetores u e v e a soma u + v" boards="plane" live="sum"}
+```{.js .example name="exemplo-soma" spoken="Os vetores u e v e a soma u + v" boards="board" live="sum"}
 // A soma de dois vetores pela regra do paralelogramo.
-// Partes: o quadro plane; a expressão sum.
+// Partes: o quadro board; a expressão sum.
 
 import { tex, text } from '../src/math/format.js';
-import { add } from '../src/math/vec.js';
+import { vectorSum } from '../src/math/vec.js';
 
 export default function ({ addBoard, makeState, addCheckbox, addLive, addStatus }) {
   // O que o estudante controla, além dos pontos: a caixa do paralelogramo.
   const s = makeState({ showCopies: true });
 
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'Os vetores u e v e a soma u + v',
     region: [-1, 4, 5, -1],
     axis: true,
   });
 
   // As pontas de u e de v se arrastam; os vetores saem da origem.
-  const U = plane.create('handle', [3, 1], {
+  const U = board.create('handle', [3, 1], {
     arrowTip: true,
     spoken: 'ponta de u',
     caption: '$\\vec{u}$',
   });
-  const V = plane.create('handle', [1, 2], {
+  const V = board.create('handle', [1, 2], {
     arrowTip: true,
     spoken: 'ponta de v',
     caption: '$\\vec{v}$',
   });
-  const u = plane.create('vector', [[0, 0], U], { name: '\\vec{u}', side: 'right' });
-  const v = plane.create('vector', [[0, 0], V], { name: '\\vec{v}' });
+  const u = board.create('vector', [[0, 0], U], { name: '\\vec{u}', side: 'right' });
+  const v = board.create('vector', [[0, 0], V], { name: '\\vec{v}' });
 
   // A soma é uma conta: uma função que devolve o par, refeita a cada redesenho.
-  const sum = () => add([U.X(), U.Y()], [V.X(), V.Y()]);
-  plane.create('vector', [[0, 0], sum], {
+  const sum = () => vectorSum([U.X(), U.Y()], [V.X(), V.Y()]);
+  board.create('vector', [[0, 0], sum], {
     name: '\\vec{u} + \\vec{v}',
     role: 'result',
   });
 
   // Os outros dois lados: u a partir da ponta de v, e v a partir da ponta de u.
   for (const [vector, origin] of [[u, V], [v, U]]) {
-    plane.create('vectorcopy', [vector, origin], {
+    board.create('parallelvector', [vector, origin], {
       role: 'support',
       nameVisible: false,
       visible: () => s.showCopies,
@@ -251,7 +251,7 @@ export default function ({ addBoard, makeState, addCheckbox, addLive, addStatus 
 O que observar:
 
 - `sum` é uma função que devolve um par, e o `vector` a aceita como ponta: o livro cria o ponto invisível que a acompanha.
-- A cópia (`vectorcopy`) acompanha o original: arrastada a ponta de $\vec{u}$, o lado de cima do paralelogramo vem junto, sem uma conta a mais.
+- A cópia (`parallelvector`) acompanha o original: arrastada a ponta de $\vec{u}$, o lado de cima do paralelogramo vem junto, sem uma conta a mais.
 - A caixa muda `s.showCopies`, e o `visible` de cada cópia lê esse valor a cada redesenho.
 - O `for` cria as duas cópias com o mesmo código: para cada par `[vetor, origem]`, uma cópia.
 
@@ -261,33 +261,33 @@ A projeção ortogonal de $\vec{v}$ sobre a direção de $\vec{u}$, com o caso e
 
 ![O que o código abaixo desenha.](figuras/exemplo-projecao.png){.example-figure fig-alt="O quadro com os eixos; os vetores u, até (4, 1), e v, até (2, 3); a projeção de v sobre u, ao longo de u; a linha tracejada da ponta de v até o pé da projeção, com a marca de ângulo reto; embaixo, a expressão com as coordenadas da projeção."}
 
-```{.js .example name="exemplo-projecao" spoken="O vetor v e a projeção dele sobre u" boards="plane" live="projection"}
+```{.js .example name="exemplo-projecao" spoken="O vetor v e a projeção dele sobre u" boards="board" live="projection"}
 // A projeção ortogonal de v sobre a direção de u.
-// Partes: o quadro plane; a expressão projection.
+// Partes: o quadro board; a expressão projection.
 // Caso especial: u nulo; a projeção, a linha e a marca somem, e o texto diz por quê.
 
 import { tex, text } from '../src/math/format.js';
 import { norm, projection } from '../src/math/vec.js';
 
 export default function ({ addBoard, addLive, addStatus }) {
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'O vetor v e a projeção dele sobre u',
     region: [-1, 4, 5, -1],
     axis: true,
   });
 
-  const U = plane.create('handle', [4, 1], {
+  const U = board.create('handle', [4, 1], {
     arrowTip: true,
     spoken: 'ponta de u',
     caption: '$\\vec{u}$',
   });
-  const V = plane.create('handle', [2, 3], {
+  const V = board.create('handle', [2, 3], {
     arrowTip: true,
     spoken: 'ponta de v',
     caption: '$\\vec{v}$',
   });
-  plane.create('vector', [[0, 0], U], { name: '\\vec{u}', side: 'right', at: 0.85 });
-  plane.create('vector', [[0, 0], V], { name: '\\vec{v}' });
+  board.create('vector', [[0, 0], U], { name: '\\vec{u}', side: 'right', at: 0.85 });
+  board.create('vector', [[0, 0], V], { name: '\\vec{v}' });
 
   // As contas, uma vez só, para a figura, a expressão e a descrição.
   const u = () => [U.X(), U.Y()];
@@ -296,16 +296,16 @@ export default function ({ addBoard, addLive, addStatus }) {
   const p = () => projection(v(), u());
 
   // O pé da perpendicular: um ponto invisível, calculado, que serve de pai.
-  const H = plane.create('point', [() => p()[0], () => p()[1]], { visible: false });
+  const H = board.create('point', [() => p()[0], () => p()[1]], { visible: false });
   const exists = () => !isNull();
 
-  plane.create('vector', [[0, 0], H], {
+  board.create('vector', [[0, 0], H], {
     name: '\\proj{\\vec{u}}\\vec{v}',
     role: 'result',
     visible: exists,
   });
-  plane.create('segment', [V, H], { role: 'support', visible: exists });
-  plane.create('rightangle', [[0, 0], H, V], { visible: exists });
+  board.create('segment', [V, H], { role: 'support', visible: exists });
+  board.create('rightangle', [[0, 0], H, V], { visible: exists });
 
   addLive('projection', () =>
     isNull()
@@ -333,25 +333,25 @@ O ponto $P$ anda sobre o gráfico de $f(x) = 2 + \sen x$, e a reta tangente o ac
 
 ![O que o código abaixo desenha.](figuras/exemplo-tangente.png){.example-figure fig-alt="O quadro com os eixos; o gráfico de f(x) = 2 + sen x, o ponto P sobre ele, em x = 2, e a reta tangente em P; embaixo, a expressão f'(2) ≈ −0.42."}
 
-```{.js .example name="exemplo-tangente" spoken="O gráfico de f e a reta tangente em P" boards="plane" live="slope"}
+```{.js .example name="exemplo-tangente" spoken="O gráfico de f e a reta tangente em P" boards="board" live="slope"}
 // A reta tangente ao gráfico de f num ponto P, que anda sobre o gráfico.
-// Partes: o quadro plane; a expressão slope.
+// Partes: o quadro board; a expressão slope.
 
 import { tex, text } from '../src/math/format.js';
 
 export default function ({ addBoard, addLive, addStatus, JXG }) {
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'O gráfico de f e a reta tangente em P',
     region: [-1, 4, 7, -1],
     axis: true,
   });
 
   const f = (x) => 2 + Math.sin(x);
-  const graph = plane.create('functiongraph', [f], { role: 'given' });
+  const graph = board.create('functiongraph', [f], { role: 'given' });
 
   // Com o gráfico nos pais, o ponto só anda sobre ele: é um ponto restrito.
-  const P = plane.create('handle', [2, f(2), graph], { name: 'P' });
-  plane.create('tangent', [P], { role: 'result' });
+  const P = board.create('handle', [2, f(2), graph], { name: 'P' });
+  board.create('tangent', [P], { role: 'result' });
 
   // A derivada é numérica: D(f) é outra função, e D(f)(x) é f'(x), aproximado.
   const slope = JXG.Math.Numerics.D(f);
@@ -373,7 +373,7 @@ As três medianas de um triângulo se encontram num ponto, o baricentro $G$. O a
 **As medianas.** Arraste os vértices do triângulo.
 
 ::: {.applet name="autoria/medians" spoken="As medianas de um triângulo"}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 [ratio]{.live}
 :::
@@ -388,7 +388,7 @@ O applet, em `applets/rascunhos/medians.js`, começa só com o quadro:
 
 ```js
 export default function ({ addBoard }) {
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'O triângulo ABC, com as três medianas e o baricentro G',
     region: [-5, 4, 5, -4],
   });
@@ -401,7 +401,7 @@ A página, em `rascunhos/medianas.qmd`, põe o applet:
 # Medianas
 
 ::: {.applet name="rascunhos/medians" spoken="As medianas de um triângulo"}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 [ratio]{.live}
 :::
@@ -420,10 +420,10 @@ A página mostra um quadro vazio. A cada passo, salve o applet e depois a págin
 As linhas novas entram antes da última `}`, a que fecha a função:
 
 ```js
-  const A = plane.create('handle', [-4, -2], { name: 'A' });
-  const B = plane.create('handle', [3, -3], { name: 'B' });
-  const C = plane.create('handle', [1, 3], { name: 'C' });
-  plane.create('polygon', [A, B, C], { role: 'given' });
+  const A = board.create('handle', [-4, -2], { name: 'A' });
+  const B = board.create('handle', [3, -3], { name: 'B' });
+  const C = board.create('handle', [1, 3], { name: 'C' });
+  board.create('polygon', [A, B, C], { role: 'given' });
 ```
 
 Os vértices são pontos livres (`handle`), porque o estudante os move. O triângulo tem os três como pais, e por isso os acompanha.
@@ -431,13 +431,13 @@ Os vértices são pontos livres (`handle`), porque o estudante os move. O triân
 ### 3. Os pontos médios e as medianas {.unnumbered .unlisted}
 
 ```js
-  const D = plane.create('midpoint', [B, C], { name: 'D', withLabel: true });
-  const E = plane.create('midpoint', [C, A], { name: 'E', withLabel: true });
-  const F = plane.create('midpoint', [A, B], { name: 'F', withLabel: true });
+  const D = board.create('midpoint', [B, C], { name: 'D', withLabel: true });
+  const E = board.create('midpoint', [C, A], { name: 'E', withLabel: true });
+  const F = board.create('midpoint', [A, B], { name: 'F', withLabel: true });
 
-  const AD = plane.create('segment', [A, D], { role: 'support' });
-  const BE = plane.create('segment', [B, E], { role: 'support' });
-  plane.create('segment', [C, F], { role: 'support' });
+  const AD = board.create('segment', [A, D], { role: 'support' });
+  const BE = board.create('segment', [B, E], { role: 'support' });
+  board.create('segment', [C, F], { role: 'support' });
 ```
 
 Duas medianas ganham nome, `AD` e `BE`, porque o próximo passo precisa delas. A terceira só aparece na figura.
@@ -445,7 +445,7 @@ Duas medianas ganham nome, `AD` e `BE`, porque o próximo passo precisa delas. A
 ### 4. O baricentro {.unnumbered .unlisted}
 
 ```js
-  const G = plane.create('intersection', [AD, BE, 0], {
+  const G = board.create('intersection', [AD, BE, 0], {
     name: 'G',
     withLabel: true,
     color: 'result',
@@ -459,13 +459,13 @@ O `0` escolhe o primeiro ponto em que os dois elementos se cortam: dois segmento
 Com os três vértices na mesma reta, as medianas ficam uma sobre a outra, e não há ponto de encontro. O JSXGraph quase sempre esconde um ponto que não existe, mas os arredondamentos podem deixá-lo à vista, no lugar errado. Por isso, o applet confere o caso ele mesmo. Na primeira linha do arquivo, peça as contas com vetores:
 
 ```js
-import { between, det } from '../../src/math/vec.js';
+import { det, vectorCoords } from '../../src/math/vec.js';
 ```
 
 Antes da linha que cria `G`, escreva a pergunta "o triângulo é achatado?":
 
 ```js
-  const isFlat = () => Math.abs(det(between(A, B), between(A, C))) < 1e-9;
+  const isFlat = () => Math.abs(det(vectorCoords(A, B), vectorCoords(A, C))) < 1e-9;
 ```
 
 E, em `G`, o atributo que usa a resposta:
@@ -526,7 +526,7 @@ Peça `makeState` e `addCheckbox` na linha `export default`. Depois:
 Em cada mediana, o atributo novo:
 
 ```js
-  const AD = plane.create('segment', [A, D], {
+  const AD = board.create('segment', [A, D], {
     role: 'support',
     visible: () => s.showMedians,
   });
@@ -547,7 +547,7 @@ Guarde o polígono numa variável: ele tem o método `Area()`. Na página, a exp
 No applet:
 
 ```js
-  const triangle = plane.create('polygon', [A, B, C], { role: 'given' });
+  const triangle = board.create('polygon', [A, B, C], { role: 'given' });
   addLive('area', () => `\\text{área} = ${tex.number(triangle.Area())}`);
 ```
 
@@ -564,7 +564,7 @@ Procure *Circumcircle* na [documentação do JSXGraph](#documentacao), ou o [`ci
 
 ::: {.solution}
 ```js
-  plane.create('circumcircle', [A, B, C], {
+  board.create('circumcircle', [A, B, C], {
     role: 'support',
     visible: () => !isFlat(),
   });
@@ -585,7 +585,7 @@ Um erro no código faz a página escrever "Não foi possível carregar este appl
 | `Cannot access 'A' before initialization` | `A` é usado numa linha acima daquela em que é criado | crie `A` antes |
 | `Identifier 'A' has already been declared` | dois `const` com o mesmo nome | mude um dos nomes |
 | `A.x is not a function` | o método não existe com esse nome | confira as maiúsculas: `A.X()` |
-| `Cannot read properties of null (reading 'create')` | a página não pôs esse quadro, e `addBoard` devolveu `null` | escreva `plane?.create(...)` |
+| `Cannot read properties of null (reading 'create')` | a página não pôs esse quadro, e `addBoard` devolveu `null` | escreva `board?.create(...)` |
 | `Unexpected identifier 'region'` | falta uma vírgula, uma aspa ou um parêntese logo antes desse nome | confira a linha de cima |
 | `Can't create line with parent types ...` | os pais não servem para o elemento; a mensagem traz os que servem | confira os pais do elemento no [índice](indice-applets.qmd#elementos) |
 | `Unknown element type given: segmento` | não há um elemento com esse nome | confira o nome, em inglês, em [Elementos](indice-applets.qmd#elementos) |
@@ -626,7 +626,7 @@ Os exemplos da documentação usam o JSXGraph sozinho. Num applet do livro, esta
 
 | No exemplo | No applet do livro |
 |-----|-----|
-| `JXG.JSXGraph.initBoard('box', { boundingbox: [-5, 4, 5, -4] })` | `addBoard('plane', { region: [-5, 4, 5, -4] })` |
+| `JXG.JSXGraph.initBoard('box', { boundingbox: [-5, 4, 5, -4] })` | `addBoard('board', { region: [-5, 4, 5, -4] })` |
 | `'point'`, para um ponto que se arrasta | `'handle'` |
 | `'glider'` | `'handle'`, com a curva nos pais |
 | `'slider'` | `addSlider`, com o valor no estado; dentro do quadro, ele ficaria parado |

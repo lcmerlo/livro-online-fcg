@@ -6,7 +6,7 @@ Ver o que acontece com um vetor quando ele é multiplicado por um número.
 
 Arraste a ponta de $\vec{u}$ e mude o número $a$.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
 :::
 
 Com $a =$ [a]{.live}, a conta é [product]{.live}.

@@ -14,9 +14,9 @@ export default function ({ addBoard, addLive, addStatus }) {
     grid: true,
   });
   if (vectors) {
-    const u = vectors.create('freevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', translatable: true });
+    const u = vectors.create('handlevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', translatable: true });
     const C = vectors.create('handle', [3, 0.5], { name: 'C', color: 'result' });
-    vectors.create('vectorcopy', [u, C, 2], { name: '2\\vec{u}', role: 'result', side: 'right' });
+    vectors.create('parallelvector', [u, C, 2], { name: '2\\vec{u}', role: 'result', side: 'right' });
     addLive('components', () => `\\vec{u} = ${tex.point(u.Direction())}`);
     descriptions.push(() => `u = ${text.point(u.Direction())}, da origem ${text.point(u.origin)} à ponta ${text.point(u.tip)}.`);
   }

@@ -1,16 +1,16 @@
 # Arranjos
 
-Um applet aparece na página em **partes**: quadros, controles e expressões. O arquivo do applet diz *o que* se desenha; o capítulo diz *onde* cada parte fica, sempre com a mesma sintaxe, do caso mais simples ao mais rico. Cada arranjo está aqui funcionando, com o que se escreve; todos usam o mesmo applet, `scalar-multiple`, e só muda o que está em volta. Cada parte e cada opção, com o padrão, estão em [Um applet no capítulo](../apendice/autoria-de-capitulos.qmd#applet-no-capitulo), no Apêndice B.
+Um applet aparece na página em **partes**: quadros, controles e expressões. O arquivo do applet diz *o que* se desenha; o capítulo diz *onde* cada parte fica, sempre com a mesma sintaxe, do caso mais simples ao mais rico. Cada arranjo está aqui funcionando, com o que se escreve; todos usam o mesmo applet, `vector-multiple`, e só muda o que está em volta. Cada parte e cada opção, com o padrão, estão em [Um applet no capítulo](../apendice/autoria-de-capitulos.qmd#applet-no-capitulo), no Apêndice B.
 
 ## O caso mais simples
 
 Duas linhas. O applet põe o quadro e, logo abaixo, os controles.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: o caso mais simples"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: o caso mais simples"}
 :::
 
 ```markdown
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
 :::
 ```
 
@@ -18,13 +18,13 @@ Duas linhas. O applet põe o quadro e, logo abaixo, os controles.
 
 Se o capítulo escreve algum quadro, aparecem só os quadros escritos. Se ele não diz onde ficam os controles, eles vêm logo abaixo dos quadros, para não sumirem por esquecimento; `controls="none"` os tira. Aqui, só o quadro:
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: só o quadro" controls="none"}
-[]{.board name="plane" width="55%"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: só o quadro" controls="none"}
+[]{.board name="board" width="55%"}
 :::
 
 ```markdown
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor" controls="none"}
-[]{.board name="plane" width="55%"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor" controls="none"}
+[]{.board name="board" width="55%"}
 :::
 ```
 
@@ -32,15 +32,15 @@ Se o capítulo escreve algum quadro, aparecem só os quadros escritos. Se ele n�
 
 O quadro fica no centro da coluna. Sem `width`, ele tem até 85% da coluna de texto. `width` dá outra largura, na mesma medida das figuras: a porcentagem da coluna de texto do computador, como `0.45\textwidth` no LaTeX. A largura cresce com o tamanho do texto escolhido no painel de acessibilidade e só encolhe onde não cabe, como no celular.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: quadro estreito"}
-[]{.board name="plane" width="45%"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: quadro estreito"}
+[]{.board name="board" width="45%"}
 
 []{.controls .center}
 :::
 
 ```markdown
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
-[]{.board name="plane" width="45%"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="board" width="45%"}
 
 []{.controls .center}
 :::
@@ -52,29 +52,29 @@ A altura segue a região que o applet mostra, com a mesma escala nos dois eixos.
 
 Quadros de um applet que mostram o mesmo plano, como os três de [Combinação linear](combinacao-linear.qmd), têm a mesma escala em qualquer arranjo: um quadro estreito mostra menos plano, e não vetores menores. Quem decide isso é o applet; no capítulo, nada muda.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: quadro largo e baixo"}
-[]{.board name="plane" ratio="3 / 1"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: quadro largo e baixo"}
+[]{.board name="board" ratio="3 / 1"}
 
 []{.controls}
 :::
 
 ```markdown
-[]{.board name="plane" ratio="3 / 1"}
+[]{.board name="board" ratio="3 / 1"}
 ```
 
 ## Lado a lado
 
 `cols` divide o espaço: `cols="2"` em duas colunas iguais, `cols="7fr 5fr"` nessa proporção, `cols="auto"` em tantas colunas quantas couberem. A divisão se desfaz conforme a largura do próprio applet, e não a da janela: num espaço estreito, as partes ficam uma embaixo da outra.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: dois quadros lado a lado" cols="2" controls="none"}
-[]{.board name="plane"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: dois quadros lado a lado" cols="2" controls="none"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
 
 ```markdown
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor" cols="2"}
-[]{.board name="plane"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor" cols="2"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
@@ -84,15 +84,15 @@ Quadros de um applet que mostram o mesmo plano, como os três de [Combinação l
 
 `[]{.controls}` logo abaixo de um quadro fica preso a ele: embaixo, na largura do quadro e alinhado com ele.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles presos embaixo do quadro"}
-[]{.board name="plane" width="55%"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles presos embaixo do quadro"}
+[]{.board name="board" width="55%"}
 
 []{.controls}
 :::
 
 ```markdown
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
-[]{.board name="plane" width="55%"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="board" width="55%"}
 
 []{.controls}
 :::
@@ -100,15 +100,15 @@ Quadros de um applet que mostram o mesmo plano, como os três de [Combinação l
 
 Com `.beside`, os controles ficam ao lado do quadro, no meio da altura dele; num espaço estreito, como no celular, descem para baixo do quadro. Sem `width`, o quadro fica com 3/5 da largura; com `width`, até ela, e os controles com o resto, nunca menos de 30% (o quadro encolhe, se for preciso).
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles ao lado do quadro"}
-[]{.board name="plane"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles ao lado do quadro"}
+[]{.board name="board"}
 
 []{.controls .beside}
 :::
 
 ```markdown
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
-[]{.board name="plane"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="board"}
 
 []{.controls .beside}
 :::
@@ -116,14 +116,14 @@ Com `.beside`, os controles ficam ao lado do quadro, no meio da altura dele; num
 
 Com `width` e `.stack`, um controle embaixo do outro:
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles ao lado de um quadro estreito, um embaixo do outro"}
-[]{.board name="plane" width="50%"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles ao lado de um quadro estreito, um embaixo do outro"}
+[]{.board name="board" width="50%"}
 
 []{.controls .beside .stack}
 :::
 
 ```markdown
-[]{.board name="plane" width="50%"}
+[]{.board name="board" width="50%"}
 
 []{.controls .beside .stack}
 ```
@@ -132,9 +132,9 @@ Com `width` e `.stack`, um controle embaixo do outro:
 
 Em qualquer outro lugar, os controles ficam soltos, onde foram escritos: embaixo de vários quadros, comuns a todos, depois de um texto, numa célula de `cols`. Aqui, embaixo de dois quadros, no centro:
 
-:::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: controles soltos, comuns a dois quadros"}
+:::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles soltos, comuns a dois quadros"}
 ::: {cols="2"}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
@@ -143,9 +143,9 @@ Em qualquer outro lugar, os controles ficam soltos, onde foram escritos: embaixo
 ::::
 
 ```markdown
-:::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+:::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
 ::: {cols="2"}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
@@ -160,8 +160,8 @@ Sem `[]{.controls}`, os controles ficam presos embaixo do quadro, se ele for um 
 
 Qualquer conteúdo pode ser uma célula. Para juntar vários parágrafos numa célula, use um div sem classe (`::: {}`). Com `.middle`, as células ficam centradas na altura da fileira: um texto curto não fica pendurado no alto, ao lado de um quadro alto.
 
-::::: {.applet .middle name="autoria/scalar-multiple" spoken="Exemplo: texto ao lado do quadro" cols="7fr 5fr"}
-[]{.board name="plane"}
+::::: {.applet .middle name="autoria/vector-multiple" spoken="Exemplo: texto ao lado do quadro" cols="7fr 5fr"}
+[]{.board name="board"}
 
 :::: {}
 **O múltiplo de um vetor.** Mude $a$ e veja: $a\vec{u}$ fica sobre a mesma reta de $\vec{u}$.
@@ -173,8 +173,8 @@ Qualquer conteúdo pode ser uma célula. Para juntar vários parágrafos numa c�
 :::::
 
 ```markdown
-::::: {.applet .middle name="autoria/scalar-multiple" spoken="Múltiplo de um vetor" cols="7fr 5fr"}
-[]{.board name="plane"}
+::::: {.applet .middle name="autoria/vector-multiple" spoken="Múltiplo de um vetor" cols="7fr 5fr"}
+[]{.board name="board"}
 
 :::: {}
 **O múltiplo de um vetor.** Mude $a$ e veja...
@@ -190,8 +190,8 @@ Qualquer conteúdo pode ser uma célula. Para juntar vários parágrafos numa c�
 
 `.float-right` e `.float-left` põem o quadro à direita ou à esquerda, com o texto em volta. Numa janela com menos de 576 px de largura, o texto vai para baixo do quadro.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: texto contornando o quadro"}
-[]{.board .float-right name="plane"}
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: texto contornando o quadro"}
+[]{.board .float-right name="board"}
 
 **Vetores e flechas.** Uma flecha no plano tem uma origem e uma extremidade. Duas flechas com o mesmo comprimento, a mesma direção e o mesmo sentido representam o mesmo vetor: o vetor é o que elas têm em comum, e cada flecha é um representante dele.
 
@@ -201,8 +201,8 @@ Este texto contorna o quadro. Os parágrafos correm pela esquerda enquanto o qua
 :::
 
 ```markdown
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
-[]{.board .float-right name="plane"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board .float-right name="board"}
 
 **Vetores e flechas.** Uma flecha no plano...
 :::
@@ -212,18 +212,18 @@ Este texto contorna o quadro. Os parágrafos correm pela esquerda enquanto o qua
 
 `.board-group` mantém os quadros juntos, no centro; os que não cabem na linha passam para a de baixo.
 
-:::: {.applet name="autoria/scalar-multiple" spoken="Exemplo: quadros de tamanho fixo, juntos" controls="none"}
+:::: {.applet name="autoria/vector-multiple" spoken="Exemplo: quadros de tamanho fixo, juntos" controls="none"}
 ::: {.board-group}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
 ::::
 
 ```markdown
-:::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+:::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
 ::: {.board-group}
-[]{.board name="plane"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
@@ -234,22 +234,22 @@ Este texto contorna o quadro. Os parágrafos correm pela esquerda enquanto o qua
 
 Em tela larga, a classe `.column-page-right`, do Quarto, deixa o applet crescer até o fim da coluna da direita (240 px além do texto), e o texto continua na largura boa para ler. Em tela estreita, ela não muda nada.
 
-::: {.applet .column-page-right name="autoria/scalar-multiple" spoken="Exemplo: mais largo que o texto" cols="3fr 2fr" controls="none"}
-[]{.board name="plane"}
+::: {.applet .column-page-right name="autoria/vector-multiple" spoken="Exemplo: mais largo que o texto" cols="3fr 2fr" controls="none"}
+[]{.board name="board"}
 
 []{.board name="number"}
 :::
 
 ```markdown
-::: {.applet .column-page-right name="autoria/scalar-multiple" spoken="..." cols="3fr 2fr"}
+::: {.applet .column-page-right name="autoria/vector-multiple" spoken="..." cols="3fr 2fr"}
 ```
 
 ## Expressões no meio do texto
 
 Uma expressão pode estar dentro ou fora do bloco do applet. Fora dele, ela pertence ao último applet que veio antes dela na página; com `of="id"`, ao applet que tem esse id.
 
-::: {#exemplo-expressao .applet name="autoria/scalar-multiple" spoken="Exemplo: expressões no texto"}
-[]{.board name="plane" width="55%"}
+::: {#exemplo-expressao .applet name="autoria/vector-multiple" spoken="Exemplo: expressões no texto"}
+[]{.board name="board" width="55%"}
 
 []{.controls}
 :::
@@ -265,8 +265,8 @@ agora $a =$ [a]{.live}, e [product]{.live}.
 
 Num parágrafo, a marca liga uma palavra a um elemento da figura, pela cor do papel que o elemento tem: dado, resultado ou apoio. A marca é um sublinhado na cor do papel, e a palavra continua na cor do texto. Assim a cor pode ser mais clara: um sublinhado precisa de menos contraste com a página do que um texto colorido.
 
-::: {#exemplo-marcas .applet name="autoria/scalar-multiple" spoken="Exemplo: palavras ligadas aos elementos da figura"}
-[]{.board name="plane" width="55%"}
+::: {#exemplo-marcas .applet name="autoria/vector-multiple" spoken="Exemplo: palavras ligadas aos elementos da figura"}
+[]{.board name="board" width="55%"}
 
 []{.controls}
 :::

@@ -1,30 +1,30 @@
 // O vetor u, com a ponta arrastável, e o vetor a·u, com um slider para o número a,
 // uma checkbox que mostra a reta de u e uma animação.
-// Partes: `plane`; `number`, um segundo board, opcional, com a na reta numérica; as
+// Partes: `board`; `number`, um segundo board, opcional, com a na reta numérica; as
 // expressões `product` e `a`; e os controles.
 
 import { expr, tex, text } from '../../src/math/format.js';
-import { norm, scale } from '../../src/math/vec.js';
+import { norm, vectorMultiple } from '../../src/math/vec.js';
 
 export default function ({ addBoard, makeState, makeAnimation, addSlider, addCheckbox, addPlayButton, addLive, addStatus }) {
   const s = makeState({ a: 1.5, showLine: false });
 
-  const plane = addBoard('plane', {
+  const board = addBoard('board', {
     spoken: 'Os vetores u e a vezes u, com a ponta de u arrastável',
     region: [-5, 4, 5, -4],
     axis: true,
     grid: true,
   });
   // Presa aos inteiros: u fica simples, e a·u se lê de cabeça.
-  const U = plane.create('handle', [2, 1], { arrowTip: true, spoken: 'ponta de u', caption: '$\\vec{u}$', snapToGrid: true });
+  const U = board.create('handle', [2, 1], { arrowTip: true, spoken: 'ponta de u', caption: '$\\vec{u}$', snapToGrid: true });
   const u = () => [U.X(), U.Y()];
-  const au = () => scale(s.a, u());
+  const au = () => vectorMultiple(s.a, u());
   const isNull = () => norm(u()) === 0;
 
-  plane.create('point', [0, 0]);
-  plane.create('line', [[0, 0], U], { role: 'support', visible: () => s.showLine && !isNull() });
-  plane.create('vector', [[0, 0], au], { role: 'result', name: 'a\\vec{u}', side: 'right' });
-  plane.create('vector', [[0, 0], U], { name: '\\vec{u}' });
+  board.create('point', [0, 0]);
+  board.create('line', [[0, 0], U], { role: 'support', visible: () => s.showLine && !isNull() });
+  board.create('vector', [[0, 0], au], { role: 'result', name: 'a\\vec{u}', side: 'right' });
+  board.create('vector', [[0, 0], U], { name: '\\vec{u}' });
 
   const line = addBoard('number', {
     spoken: 'O número a na reta numérica',

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { add, angle, coordsInBasis, cross, det, dot, norm, perp, projection, projectionFactor, scale, unit } from '../../src/math/vec.js';
+import { angle, coordsInBasis, cross, det, dot, norm, perp, projection, projectionFactor, unit, vectorMultiple, vectorSum } from '../../src/math/vec.js';
 
 test('operações básicas', () => {
-  assert.deepEqual(add([1, 2], [3, 4], [5, 6]), [9, 12]);
-  assert.deepEqual(scale(2, [1, -1]), [2, -2]);
+  assert.deepEqual(vectorSum([1, 2], [3, 4], [5, 6]), [9, 12]);
+  assert.deepEqual(vectorMultiple(2, [1, -1]), [2, -2]);
   assert.equal(dot([1, 2], [3, 4]), 11);
   assert.equal(norm([3, 4]), 5);
   assert.deepEqual(perp([1, 0]), [-0, 1]);

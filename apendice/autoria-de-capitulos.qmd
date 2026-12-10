@@ -24,7 +24,7 @@ Identificador
 :   Uma palavra com `#` entre as chaves, como `#def-norma`: dá ao bloco um nome único na página, para o livro numerá-lo e para o texto citá-lo (`@def-norma`). O começo do nome (`def-`, `exr-`, `fig-`) diz o tipo; o resto é livre, em português, sem acento nem espaço.
 
 Atributo
-:   Um par `nome="valor"` entre as chaves, como `title="Erro comum"` ou `name="autoria/scalar-multiple"`: uma opção do bloco. No JSXGraph, a palavra tem o mesmo espírito: as opções de um elemento.
+:   Um par `nome="valor"` entre as chaves, como `title="Erro comum"` ou `name="autoria/vector-multiple"`: uma opção do bloco. No JSXGraph, a palavra tem o mesmo espírito: as opções de um elemento.
 
 Trecho em linha
 :   `[texto]{…}`: o mesmo que um bloco, dentro de uma frase. `[$\vec{u}$]{.mark-given}` marca uma palavra; `[answer]{.live}` põe na frase uma expressão escrita pelo applet; `[]{.board name="..."}`, sem texto, marca o lugar de um quadro. O Quarto o chama de *span*.
@@ -412,7 +412,7 @@ O applet põe o quadro e, logo abaixo dele, os controles.
 ```markdown
 **Múltiplo de um vetor.** Arraste a ponta de $\vec{u}$ e veja o que acontece com $a\vec{u}$.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Múltiplo de um vetor"}
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
 :::
 
 O que acontece com $a\vec{u}$ quando $a$ é negativo?

@@ -32,28 +32,28 @@ board.create('vector', [A, B], { role: 'result', side: 'right' });
 ::::
 
 :::: {}
-## `freevector` {.unnumbered .unlisted}
+## `handlevector` {.unnumbered .unlisted}
 
 Um vetor com as duas extremidades móveis. Na ponta, a própria seta faz o papel do ponto. Quando as duas extremidades coincidem, o nome passa para o ponto. Com `translatable: true`, a seta também se arrasta inteira, e o vetor muda de lugar sem mudar: veja em [Interação](interacao.qmd#figuras).
 
-[]{.board name="freevector"}
+[]{.board name="handlevector"}
 
 ```js
-const u = board.create('freevector', [[0, 0], [3, 2]],
+const u = board.create('handlevector', [[0, 0], [3, 2]],
   { name: '\\vec{u}' });
 ```
 ::::
 
 :::: {}
-## `vectorcopy` {.unnumbered .unlisted}
+## `parallelvector` {.unnumbered .unlisted}
 
 Um vetor, ou um múltiplo dele, desenhado a partir de outro ponto. Acompanha o original.
 
-[]{.board name="vectorcopy"}
+[]{.board name="parallelvector"}
 
 ```js
-board.create('vectorcopy', [u, [2, 2.5]], { name: '\\vec{u}' });
-board.create('vectorcopy', [u, O, 2], { role: 'result' });
+board.create('parallelvector', [u, [2, 2.5]], { name: '\\vec{u}' });
+board.create('parallelvector', [u, O, 2], { role: 'result' });
 ```
 ::::
 

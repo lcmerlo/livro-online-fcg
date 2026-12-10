@@ -134,7 +134,7 @@ Uma solução alternativa.
 
 **Vetores e múltiplos.** Arraste a ponta de $\vec{u}$. Pelo teclado, use Tab para escolher o ponto e as setas para movê-lo.
 
-::: {.applet name="autoria/scalar-multiple" spoken="Um vetor e um múltiplo dele"}
+::: {.applet name="autoria/vector-multiple" spoken="Um vetor e um múltiplo dele"}
 :::
 
 Uma pergunta de observação, logo depois do applet.

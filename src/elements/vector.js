@@ -1,10 +1,10 @@
 // Setas com um nome que não encosta na linha, em qualquer inclinação.
-//   vector      seta de A a B (pontos, pares, ou funções que devolvem um par)
-//   freevector  um vetor com as duas pontas móveis; na ponta, a seta faz o papel do ponto
-//   vectorcopy  um vetor (ou k vezes ele) desenhado a partir de outra origem
+//   vector          seta de A a B (pontos, pares, ou funções que devolvem um par)
+//   handlevector    um vetor com as duas pontas móveis; na ponta, a seta faz o papel do ponto
+//   parallelvector  um vetor (ou k vezes ele) desenhado a partir de outra origem
 // Atributos: name (TeX, ou uma função que o devolve), side ('left' | 'right' da
 // direção, ou uma função), at (fração do comprimento em que o nome fica), role, color,
-// weight. No freevector, translatable: true deixa arrastar a seta inteira: o vetor muda
+// weight. No handlevector, translatable: true deixa arrastar a seta inteira: o vetor muda
 // de lugar e continua o mesmo; snapToGrid, snapSizeX e snapSizeY valem para as duas
 // pontas (sem eles, a malha dos décimos, como todo handle). O resto vai direto para o
 // JSXGraph.
@@ -57,7 +57,7 @@ export function registerVectors(register) {
   // parents: as posições [start, end]. fixedOrigin deixa a origem parada; sem ele,
   // as duas pontas são móveis. Um vetor nulo não tem seta que carregue o nome, e
   // então o label da origem o mostra.
-  register('freevector', (board, [start, end], { name = '', spoken, color, fixedOrigin = false, translatable = false, step, snapToGrid, snapSizeX, snapSizeY, ...attributes }) => {
+  register('handlevector', (board, [start, end], { name = '', spoken, color, fixedOrigin = false, translatable = false, step, snapToGrid, snapSizeX, snapSizeY, ...attributes }) => {
     const said = spoken ?? plain(typeof name === 'function' ? '' : name);
     // O nome à vista antes dos campos das coordenadas: "ponta de u", com o u em TeX.
     const shown = typeof name === 'function' || !name ? said : `$${name}$`;
@@ -98,7 +98,7 @@ export function registerVectors(register) {
   });
 
   // parents: [vector, origin, k = 1]. Mantém a aparência do original, a não ser que se diga outra.
-  register('vectorcopy', (board, [vector, origin, k = 1], attributes) => {
+  register('parallelvector', (board, [vector, origin, k = 1], attributes) => {
     const start = asPoint(board, origin);
     const end = () => {
       const [x, y] = positionOf(start);

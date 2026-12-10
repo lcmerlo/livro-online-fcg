@@ -148,7 +148,7 @@ Do arquivo `.qmd` ao applet desenhado, uma página passa por quatro etapas.
 
 **4. Quando um applet chega perto da tela**, o navegador baixa `vendor/jsxgraph`, `vendor/katex`, `src/applet` e `src/elements`. O arquivo do applet (`applets/nome.js`, ou o de `applets/autoria/`) recebe `{ addBoard, makeState, addSlider, addLive, addStatus, ... }` e desenha. Quando muda uma preferência que afeta o desenho, `runtime.js` remonta o applet com o que o estudante já fez.
 
-O `name` do bloco precisa ser igual ao caminho do arquivo do applet dentro de `applets/`, sem `.js`: `name="autoria/scalar-multiple"` carrega `applets/autoria/scalar-multiple.js`, e `name="rascunhos/nome"`, `applets/rascunhos/nome.js`. Se não for, o render avisa, a página mostra "Não foi possível carregar este applet" e a verificação acusa erro.
+O `name` do bloco precisa ser igual ao caminho do arquivo do applet dentro de `applets/`, sem `.js`: `name="autoria/vector-multiple"` carrega `applets/autoria/vector-multiple.js`, e `name="rascunhos/nome"`, `applets/rascunhos/nome.js`. Se não for, o render avisa, a página mostra "Não foi possível carregar este applet" e a verificação acusa erro.
 
 ## As camadas do código {#camadas}
 
@@ -160,7 +160,7 @@ O código que roda no navegador se divide em camadas. A tabela diz o que cada um
 | Página | `src/site/prefs.js`, `settings.js`, `scrollers.js`, `annotations.js`, `boot.js` | preferências, painel de acessibilidade, abas, menu e fórmulas comentadas; pequena, vai para toda página | nada; carrega a partida, só onde há applet |
 | Aparência | `src/applet/theme.js`, `icons.js`, `tex.js` | os papéis e as medidas do CSS em atributos do JSXGraph; os desenhos dos botões; o TeX dos applets | o CSS; carrega o KaTeX |
 | Quadro | `src/applet/board.js` | a região, o plano fixo (sem deslocar nem ampliar), o toque, o ponto que não sai do quadro, as figuras que se arrastam inteiras, a escala comum a vários quadros | JSXGraph, aparência |
-| Elementos | `src/elements/` | os elementos novos: `handle`, `vector`, `freevector`, `vectorcopy`, `rightangle`, `measure` e `leaders` | JSXGraph, quadro, contas |
+| Elementos | `src/elements/` | os elementos novos: `handle`, `vector`, `handlevector`, `parallelvector`, `rightangle`, `measure` e `leaders` | JSXGraph, quadro, contas |
 | Estado e controles | `src/applet/state.js`, `controls.js` | o estado (os valores que o estudante controla), a animação, as faixas de valores, as caixas e os campos | contas, aparência |
 | Alternativas | `src/applet/access.js` | os campos com ▲ e ▼ e o tocar-e-destino, montados a partir dos pontos livres e restritos (`handle`) | estado e controles, aparência, contas |
 | Applet | `src/applet/applet.js` | o que o arquivo de um applet recebe; liga as camadas acima | quadro, estado e controles, alternativas, aparência, página |

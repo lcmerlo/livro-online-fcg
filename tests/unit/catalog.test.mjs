@@ -47,7 +47,7 @@ function readCatalog() {
 
 // ---- Leitura do código e das páginas ----
 
-// Os tipos criados com board.create (ou plane.create, circle.create...).
+// Os tipos criados com board.create (ou graph.create, circle.create...).
 const createdTypes = (source) => sorted([...source.matchAll(/\.create\(\s*'([a-z]+)'/gi)].map((m) => m[1].toLowerCase()));
 
 // As páginas que põem cada applet: ::: {.applet name="..."}, fora de comentários HTML

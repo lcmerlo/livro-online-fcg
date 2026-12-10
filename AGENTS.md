@@ -13,7 +13,7 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 
 ## O site de autoria e os rascunhos
 
-- O site publicado é o `docs/`, gerado sem perfil. O perfil `autoria` (`_quarto-autoria.yml`, em `docs-autoria/`) gera o site de autoria, só no computador do autor: o livro, mais os modelos (`modelos/`: cada recurso funcionando, com o que se escreve, e os capítulos de exemplo), os apêndices A a G (`apendice/`: as instruções para quem escreve) e o que está em teste (`em-teste/`). Nenhuma página pública leva link para ele.
+- O site publicado é o `docs/`, gerado sem perfil. O perfil `autoria` (`_quarto-autoria.yml`, em `docs-autoria/`) gera o site de autoria, que não vai ao ar: o livro, mais os modelos (`modelos/`: cada recurso funcionando, com o que se escreve, e os capítulos de exemplo), os apêndices A a G (`apendice/`: as instruções para quem escreve) e o que está em teste (`em-teste/`). O GitHub também o gera e o confere a cada envio, e uma falha nele para a publicação. Nenhuma página pública leva link para ele.
 - Um capítulo nasce em `rascunhos/`, com o applet em `applets/rascunhos/`, fora do git, listado em `_quarto-rascunhos.yml` (`quarto preview --profile autoria,rascunhos`): um rascunho só precisa deixar o site de autoria ser gerado. Daí vai para `em-teste/`, com todas as verificações, e para `capitulos/`. Nunca rode `git clean` nem `git add -f` nos rascunhos: o git não os protege. A cópia de segurança deles fica no repositório privado `lcmerlo/livro-fcg-rascunhos`, e `./copiar-rascunhos.sh` a atualiza.
 - Os modelos mostram, os apêndices dizem a regra. Os rótulos dos modelos começam por `modelo-`, para não coincidir com os de um capítulo.
 - Os registros do `livro-base`, de onde veio o sistema atual, estão congelados em `_interno/livro-base/` (as questões D1–D10 e E1–E20 que os comentários citam).
@@ -64,7 +64,7 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 
 ## Decisões e consistência
 
-- Uma decisão só está concluída quando todo o material está de acordo com ela: diretrizes, `README.md`, este arquivo, modelos, capítulos, componentes, estilos, applets e verificações. Procure o termo antigo com `git grep`. O que não der para ajustar agora vai para `pendencias.md`.
+- Uma decisão só está concluída quando todo o material está de acordo com ela: diretrizes, glossário, `README.md`, este arquivo, instruções do Copilot, apêndices, modelos, capítulos, configuração, filtros, estilos, `src/`, applets e verificações (com as pastas, nas diretrizes, §2.3). Procure o termo antigo com `git grep`. O que não der para ajustar agora vai para `pendencias.md`.
 - Registre a decisão em `_interno/diretrizes/decisoes.md` (data, decisão, motivo, material ajustado). Trocar um valor ou uma técnica sem mudar uma regra não precisa de registro: basta o commit.
 - Dependências que chegam ao estudante só entram por decisão; ferramentas de desenvolvimento entram quando automatizam uma verificação útil (`diretrizes-tecnicas.md`, §3).
 
@@ -72,7 +72,7 @@ Nomes públicos (arquivos de capítulo, labels, ids) ficam estáveis a partir da
 
 O GitHub só publica depois de todas as verificações (se algo falha, o site anterior fica no ar), e um `git revert` desfaz um commit. Por isso, o caminho curto é o normal.
 
-- **Curto:** a mudança fica pronta num commit, de um assunto só. Commit direto na `main` e push, sem branch, pull request nem registro; o pedido do autor já autoriza os dois. Antes, as verificações de "Ao terminar"; depois, acompanhe a do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
+- **Curto:** a mudança fica pronta num commit, de um assunto só. Commit direto na `main` e push, sem branch nem pull request; o pedido do autor já autoriza os dois. Registro em `decisoes.md` só se a mudança for uma decisão ("Decisões e consistência"). Antes, as verificações de "Ao terminar"; depois, acompanhe a do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
 - **Longo:** trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída). Branch e pull request, integrado com a verificação verde. A sessão pode cair no meio, e o que só estava na conversa se perde; por isso, no branch:
   - antes de começar, o `PROGRESSO.md` (em "Antes de mudar"), que entra no primeiro commit do branch;
   - uma etapa por vez, com cada subetapa marcada assim que termina; ao fim da etapa, os testes que a cobrem e o commit, que leva junto o arquivo com as marcas;

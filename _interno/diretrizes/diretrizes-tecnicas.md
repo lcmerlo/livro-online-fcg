@@ -14,12 +14,12 @@ Estas diretrizes dizem **o quê** e **o porquê**. **O como** (medidas, nomes de
 
 | Fica (o quê) | Sai (o como) |
 |---|---|
-| O ponto que se move se distingue do fixo pela forma, e o texto também diz | disco com anel, `pontoArrastavel`, 10 px e 25 px |
-| Nenhum número enganoso nos applets | a escrita "NaN", `finito`, `casos` |
+| O ponto que se move se distingue do fixo pela forma, e o texto também diz | disco com anel, o elemento `handle`, raio de 4 e captura de 10 |
+| Nenhum número enganoso nos applets | a escrita "NaN", `Number.isFinite`, `isUsable` |
 | A notação é definida num só lugar | `math/macros.json`, `filters/macros.lua` |
 | Ângulos notáveis aparecem como fração de π | denominadores de 1 a 9 ou 12 |
 
-Assim, trocar um valor ou uma técnica (25 px por 30 px, por exemplo) é uma mudança de código, com commit, sem decisão registrada nem edição destas diretrizes.
+Assim, trocar um valor ou uma técnica (a captura de 10 por 12, por exemplo) é uma mudança de código, com commit, sem decisão registrada nem edição destas diretrizes.
 
 ### 1.2 Regras fundamentais e provisórias
 
@@ -62,7 +62,7 @@ Em cada item, "flexível" diz o que não fica preso.
 
 ### 1.4 Os capítulos antigos
 
-Os 28 capítulos de antes da reescrita saíram do site em 2026-11-22 e do projeto em 2026-11-30, com as figuras deles (decisão do autor). Ficam no histórico do git: `git show 6840095:_interno/oficina/nao-publicados/eixos.qmd > eixos.qmd` recupera um deles.
+Os capítulos de antes da reescrita saíram do site em 2026-11-22 (os 20 que estavam nele) e do projeto em 2026-11-30 (todos os 28, com as figuras deles), por decisão do autor. Ficam no histórico do git: `git show 6840095:_interno/oficina/nao-publicados/eixos.qmd > eixos.qmd` recupera um deles.
 
 Os capítulos novos são escritos do zero, e todas as diretrizes valem para eles desde o primeiro rascunho. Um capítulo novo do mesmo assunto de um antigo pode reaproveitar o nome do arquivo: o endereço continua valendo.
 
@@ -73,7 +73,7 @@ Os capítulos novos são escritos do zero, e todas as diretrizes valem para eles
 | `Princípios e Especificações Operacionais-26-10-03.md` | Por que (aprendizagem, acessibilidade) e o que a fase inicial deve alcançar | o autor revê um princípio ou uma meta da fase |
 | `diretrizes-tecnicas.md` (este) | O quê e o porquê do desenvolvimento, e como decidir | muda uma regra ou o processo |
 | `decisoes.md` | O que foi decidido, quando e por quê | a cada decisão |
-| `pendencias.md` | O que está em aberto: regras fundamentais adiadas, decisões a tomar, o que falta antes da divulgação, applets a reescrever | algo é descoberto ou resolvido |
+| `pendencias.md` | O que está em aberto: regras fundamentais adiadas, decisões a tomar, ajustes técnicos previstos, inconsistências registradas e o que falta antes da divulgação | algo é descoberto ou resolvido |
 | `AGENTS.md`, `.github/copilot-instructions.md` | Resumo para assistentes de IA | estas diretrizes mudam |
 | `README.md` | Apresentação do projeto e comandos | comandos ou estrutura mudam |
 | Apêndices A a G (`apendice/`, no site de autoria) | Instruções para quem escreve: a organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas (A); como escrever e revisar um capítulo (B); como projetar e escrever um applet (C); as cores (D); as tabelas de conversão do GeoGebra (E); o JavaScript e o JSXGraph para quem começa a escrever applets, com os termos, exemplos comentados com a figura do resultado e um applet passo a passo (F); e o índice dos applets, para consultar: os elementos, os valores, os atributos, os métodos e as funções, e o catálogo, com uma ficha por applet (G) | muda o que descrevem: o A, quando o código muda (o apêndice acompanha); o B, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
@@ -122,10 +122,11 @@ Mudanças que não criam nem alteram uma regra (trocar um valor, testar uma idei
 
 1. Procure o que a decisão afeta, pelo termo antigo: `git grep -n -i "termo"`.
 2. Ajuste cada lugar. Onde procurar:
-   - diretrizes (`_interno/diretrizes/`), `README.md`, `AGENTS.md`, `.github/copilot-instructions.md`;
+   - diretrizes (`_interno/diretrizes/`), o glossário (`_interno/glossario.md`), `README.md`, `AGENTS.md`, `.github/copilot-instructions.md`;
    - modelos e apêndices (`modelos/`, `apendice/`) e páginas em teste (`em-teste/`); os rascunhos, fora do git, acompanham quando passam a teste;
    - capítulos, `index.qmd` e `acessibilidade.qmd`;
-   - filtros (`filters/`), estilos (`_brand.yml`, `styles/`), o que roda nas páginas (`src/`) e applets (`applets/`);
+   - configuração (`_quarto.yml`, `_quarto-autoria.yml`, o `_metadata.yml` de cada pasta de páginas), a notação (`math/macros.json`) e o que roda ao gerar o site (`tools/`);
+   - filtros (`filters/`), estilos (`_brand.yml`, `styles/`), o que roda nas páginas (`src/`), applets (`applets/`) e os programas de terceiros (`vendor/`, com `vendor/VERSIONS.md`);
    - verificações (`tests/check-site.mjs`, `tests/browser.mjs`, `tests/unit/`, `.github/workflows/publish.yml`) e o dicionário do corretor (`cspell.json`).
 3. Registre em `decisoes.md` o que foi ajustado.
 
@@ -167,9 +168,9 @@ Todos os applets do livro são applets JSXGraph próprios, escritos neste projet
 4. **Escrever e testar** o applet (§4.5) num rascunho: o texto em `rascunhos/` e o applet em `applets/rascunhos/`, vistos com `quarto preview --profile autoria,rascunhos`.
 5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/` (um applet de capítulo é didático), com a ficha dele no catálogo (Apêndice G).
 6. **Pôr no capítulo** o bloco `::: {.applet name="…" spoken="…"}` (Apêndice B, "Um applet no capítulo"), com a instrução e a pergunta escritas para o applet novo. É texto didático: o autor aprova.
-7. **Atualizar** `pendencias.md` (o applet sai da lista) e o que mais a troca afetar (§2.3).
+7. **Atualizar** o que mais a troca afetar (§2.3).
 
-Para ler o `.ggb` e decidir o destino de cada objeto, a referência de método é o manual de migração do JSX-quarto (`migracao/manual.qmd` e `migracao/dicionario.qmd`): inventariar, classificar cada objeto (estado, derivado, auxiliar, apresentação), modelar antes de desenhar, desenhar e ligar, limpar e verificar. Onde o livro e o JSX-quarto diferem, valem estas diretrizes (§4.7).
+Para ler o `.ggb` e decidir o destino de cada objeto, as tabelas de conversão estão no Apêndice E, "Migração" (os comandos, as expressões e as marcas do `geogebra.xml`); a referência de método é o manual de migração do JSX-quarto (`migracao/manual.qmd` e `migracao/dicionario.qmd`): inventariar, classificar cada objeto (estado, derivado, auxiliar, apresentação), modelar antes de desenhar, desenhar e ligar, limpar e verificar. Onde o livro e o JSX-quarto diferem, valem estas diretrizes (§4.7).
 
 ### 4.4 O que todo applet garante
 
@@ -180,8 +181,8 @@ As garantias marcadas como fundamentais vêm da lista do §1.3; as outras são p
 | Matemática correta (fundamental) | A figura, a descrição e os números mostrados vêm da mesma conta, escrita uma vez. As contas do applet são conteúdo matemático: o autor aprova. |
 | Casos especiais decididos (fundamental) | Cada caso especial (pontos coincidentes, vetores paralelos, divisão por zero) tem um comportamento escolhido e visível; nunca aparece um número enganoso (0, `NaN`, valores enormes). Se o caso importa para a aula, o estudante consegue alcançá-lo, por exemplo com encaixe na grade. |
 | Teclado (fundamental) | Tudo funciona pelo teclado (§32). |
-| Alternativa ao arraste | Toda ação de arraste tem alternativa sem arraste (§32): quem escolhe no painel de acessibilidade ganha campos para digitar as coordenadas de cada ponto e o valor de cada faixa de valores, ou move um ponto tocando nele e depois no destino. Vem com todo applet, montada a partir dos pontos e das faixas de valores, sem código no applet (`src/applet/access.js`), desde a fase 5 da migração. |
-| Descrição em texto | O que a figura mostra aparece em palavras (`addStatus`), refeito pouco depois do último movimento, para não anunciar cada passo do arraste. O leitor de tela a recebe sempre; à vista, só para quem a pede no painel. |
+| Alternativa ao arraste | Toda ação de arraste tem alternativa sem arraste (§32): quem escolhe no painel de acessibilidade ganha campos para digitar as coordenadas de cada ponto e o valor de cada faixa de valores, ou move um ponto tocando nele e depois no destino. Vem com todo applet, montada a partir dos pontos e das faixas de valores, sem código no applet, desde a fase 5 da migração. |
+| Descrição em texto | O que a figura mostra aparece em palavras, refeito pouco depois do último movimento, para não anunciar cada passo do arraste. O leitor de tela a recebe sempre; à vista, só para quem a pede no painel. |
 | Cor não é a única informação (fundamental) | Forma, rótulo ou texto também distinguem os objetos; contraste de pelo menos 3:1 com o fundo (§32; o contraste é provisório). |
 | Tela estreita (fundamental) e toque | Funciona a 320 px de largura e com toque; o quadro acompanha a largura da coluna e aparece no tamanho certo também quando começa escondido (aba ou bloco recolhido). O dedo fora dos pontos rola a página; sobre um ponto, arrasta o ponto; a região mostrada não se desloca nem muda de escala. |
 | Reinício | O botão de reiniciar, logo acima de cada quadro, volta pontos, valores e animações ao estado inicial, em todos os quadros do applet. |
@@ -202,7 +203,7 @@ Regras provisórias (§1.2). Desde a fase 5 da migração, um applet é escrito 
 - **A forma diz se o ponto se move.** O ponto arrastável, o fixo (ou que depende de outros) e o extremo aberto têm formas diferentes, e o arrastável é fácil de pegar com o dedo. A forma não substitui o texto: a instrução e o estado também dizem o que se move.
 - **Contas e escrita dos números num só lugar.** A figura e a descrição usam as mesmas funções de conta, e os números e as fórmulas são escritos por um só módulo, onde muda o formato. Uma conta não definida (vetor nulo, vetores paralelos) não vira 0 nem some: aparece de um jeito fácil de achar na ficha de aceitação, até o applet decidir o caso (§4.4; escrita provisória: `pendencias.md`, §2).
 - **Unidades.** As contas são feitas em radianos e em unidades do plano; graus só na saída. Um controle mostra a unidade que o estudante lê e é convertido na conta. Ângulos notáveis em radianos aparecem como fração de π. A velocidade de uma animação é escolhida pelo efeito visível.
-- **Cores pelos papéis.** Três papéis, um tom cada: **dado**, o que o estudante controla ou o que o enunciado fornece; **resultado**, o que o applet calcula a partir dos dados, foco da ideia; **apoio**, tracejado, para construções que ajudam a ler (cópias, projeções, linhas de chamada). Nomes, origem e pontos de referência ficam na cor do texto. Dois objetos do mesmo papel se distinguem pelo nome junto a eles, e não pela cor. Erro ou contraexemplo não tem cor própria: muda o traço, e a descrição diz o que há. Uma quarta cor se confundiria com as outras para quem tem daltonismo; um terceiro papel colorido é uma decisão (§6). O applet nunca escreve uma cor: usa as do livro. Nos testes, um applet pode chamar qualquer cor de `_brand.yml` pelo nome; num applet usado no livro, a cor vem do papel, e o verificador avisa.
+- **Cores pelos papéis.** Três papéis, um tom cada: **dado**, o que o estudante controla ou o que o enunciado fornece; **resultado**, o que o applet calcula a partir dos dados, foco da ideia; **apoio**, tracejado, para construções que ajudam a ler (cópias, projeções, linhas de chamada). Nomes, origem e pontos de referência ficam na cor do texto. Dois objetos do mesmo papel se distinguem pelo nome junto a eles, e não pela cor. Erro ou contraexemplo não tem cor própria: muda o traço, e a descrição diz o que há. Uma quarta cor se confundiria com as outras para quem tem daltonismo; um terceiro papel colorido é uma decisão (§6). O applet nunca escreve uma cor: usa as do livro. Nos testes, um applet pode chamar qualquer cor de `_brand.yml` pelo nome; num applet usado no livro, a cor vem do papel. O verificador avisa quando um applet de capítulo usa uma cor de teste; uma cor do livro chamada pelo nome passa sem aviso.
 - **Nomes no quadro como no texto.** Os nomes dos objetos são escritos como no capítulo (TeX, com as macros do livro), para que a figura e o texto mostrem a mesma notação. Os números dos eixos ficam em texto simples.
 - **Nomes no código.** Os elementos levam o nome que o estudante lê no texto (`A`, `B`, `u`, `v`); o resto do código fica em inglês, com os nomes de `_interno/glossario.md` (desde a fase 5 da migração; antes, em português); um nome novo entra no glossário, e `tests/unit/names.test.mjs` confere parte das regras dele.
 - **Comentários** explicam o porquê, em português.
@@ -273,7 +274,7 @@ Onde o livro faz diferente, e por quê:
   ```
 
   Labels só mudam por decisão, junto com todas as referências `@…`.
-- **Linguagem de autoria** (classes `.objective`, `.note`, `.hint`, `.solution`, `.annotated`, `.figure-note`; o bloco `.applet` e as partes `.board`, `.controls` e `.live`): mudar um nome exige ajustar, na mesma mudança, todos os capítulos, os modelos e o guia.
+- **Linguagem de autoria** (as classes, os blocos e os atributos que um capítulo escreve, como `.objective`, `.note`, `.solution`, `.annotated`, `.figure-note`, o bloco `.applet` com as partes `.board`, `.controls` e `.live`, `cols` e `width="…%"`; a lista completa é a do Apêndice B): mudar um nome exige ajustar, na mesma mudança, todos os capítulos, os modelos e o Apêndice B.
 - **Internos** (código de `src/` e `applets/`, `_interno/`, classes que os capítulos não usam): podem mudar quando houver ganho, dentro de um plano, com todas as referências ajustadas.
 
 ## 8. Verificação e publicação

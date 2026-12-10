@@ -18,14 +18,13 @@ Ao escolher entre código puro e biblioteca externa:
 - Recomende ferramenta ou biblioteca quando ela reduzir complexidade, bugs ou manutenção futura. Biblioteca que chega ao navegador do estudante só entra por decisão do autor.
 - Justifique brevemente a escolha com: “Optei por código puro porque...” ou “Optei por ferramenta porque...”.
 
-Nomes públicos (ids, labels, classes e shortcodes usados nos capítulos, funções exportadas) ficam estáveis; renomear exige plano e o ajuste de todas as referências.
+Nomes públicos (nomes dos arquivos de capítulo, labels, ids e títulos de seção) ficam estáveis a partir da divulgação. Os nomes da linguagem de autoria (as classes e os atributos que os capítulos escrevem) e os internos (o código de `src/` e `applets/`) podem mudar, dentro de um plano, com todas as referências ajustadas na mesma mudança (`_interno/diretrizes/diretrizes-tecnicas.md`, §7).
 
 As regras das diretrizes são fundamentais (uma lista curta, que não se contorna) ou provisórias (siga ou explique); ver `AGENTS.md`.
 
-Quando sugerir mudanças relevantes, indique como testar:
+Quando sugerir mudanças relevantes, indique como testar, conforme o que mudou (a tabela de "Ao terminar", no `AGENTS.md`):
 
-- `node --test "tests/unit/*.test.mjs"`, quando a mudança afetar `src/math/`, as cores, os nomes do código (`_interno/glossario.md`) ou um applet (a ficha dele no Apêndice G)
-- `quarto preview --profile autoria`, com os applets dos modelos e dos capítulos de exemplo (`modelos/`); com `--profile autoria,rascunhos`, também os rascunhos
-- `node tests/check-site.mjs`, depois de `quarto render --to html`
-- `node tests/check-site.mjs --autoria`, depois de `quarto render --profile autoria --to html`, quando a mudança afetar o site de autoria (`modelos/`, `apendice/`, `em-teste/`)
+- num rascunho (`rascunhos/`, `applets/rascunhos/`), só a prévia: `quarto preview --profile autoria,rascunhos`
+- em documentos fora do site (`_interno/`, `AGENTS.md`, `README.md`, este arquivo): `node --test "tests/unit/*.test.mjs"` e `git diff`
+- numa página do site, num applet, em `src/`, `vendor/`, estilos, filtros, configuração ou `tests/`: os testes de unidade; `node tests/check-site.mjs`, depois de `quarto render --to html`; `node tests/check-site.mjs --autoria`, depois de `quarto render --profile autoria --to html`; e `git diff`
 - os testes do navegador (`tests/browser.mjs`) rodam no GitHub a cada push e pull request; no computador, só um trecho, para reproduzir uma falha: `(cd tests && npm ci && node browser.mjs "trecho do nome")`, depois do render do site de autoria

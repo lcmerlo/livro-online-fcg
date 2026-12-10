@@ -109,7 +109,7 @@ O que rodar depende do que mudou (Apêndice A, "Verificação", no site de autor
 - [ ] O projeto renderiza sem erro.
 - [ ] `node tests/check-site.mjs` (e, com `--autoria`, no site de autoria) não acusa erros, e `node --test "tests/unit/*.test.mjs"` passa.
 - [ ] O site de autoria renderiza sem erro (`quarto render --profile autoria --to html`).
-- [ ] O capítulo novo está listado em `_quarto.yml`.
+- [ ] Um capítulo novo passou por `em-teste/` (listado em `_quarto-autoria.yml`) e, aprovado, foi para `capitulos/`, listado em `_quarto.yml`.
 - [ ] Fórmulas, imagens e links funcionam.
 - [ ] Applets carregam localmente.
 - [ ] O conteúdo funciona em tela estreita.

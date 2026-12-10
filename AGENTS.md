@@ -22,6 +22,11 @@ Este arquivo resume `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes)
 
 - **Primeiro o rascunho, sem commit.** Uma tarefa que gera ou modifica conteúdo ou código é feita primeiro em `rascunhos/` (o applet, em `applets/rascunhos/`), inteira ou em parte, para o autor avaliar e ajustar. O objetivo é não gastar commits e testes longos com algo que ainda pode mudar muito ou ser descartado: o caminho curto ou o longo (abaixo), com os commits e as verificações, só começa depois que o autor aprova o resultado, e a página aprovada segue para `em-teste/`. O código que não cabe num rascunho (`src/`, `styles/`, `filters/`) muda no lugar, também sem commit, para a prévia. Exceção: se o pedido é claro e a mudança é fácil de desfazer, ela pode ir direto pelo caminho curto. Na dúvida, faça ao autor uma pergunta curta antes de começar.
 - **Toda tarefa com mais de uma etapa, ou com uma etapa complexa, tem um `PROGRESSO.md` na raiz**, com o pedido copiado, as etapas e as decisões. Uma etapa é complexa quando é demorada ou envolve decisões que se perderiam se a sessão caísse. O arquivo fica fora do commit, exceto no caminho longo.
+  - **O arquivo acompanha o trabalho passo a passo.** Cada etapa se divide em subetapas curtas, cada uma com a sua caixa de marcar. Uma subetapa é o que se termina sem pausa: editar um arquivo, reescrever uma seção de um texto longo, rodar uma verificação, fazer um commit. Se uma subetapa crescer no meio do trabalho, divida-a ali mesmo.
+  - Ao terminar uma subetapa, marque-a antes de começar a seguinte, com uma nota do resultado (o commit, o arquivo, o que falhou). A marca é a última ação da subetapa: não fica para o fim da etapa nem para o fim da resposta.
+  - No alto do arquivo, a linha **Agora** diz qual subetapa está em curso e o que ficou pela metade. Atualize-a ao começar cada subetapa.
+  - Registre as decisões do autor no arquivo assim que forem tomadas.
+  - Ao retomar, leia a linha **Agora** e confira o disco (`git status`, `git diff`): a última edição pode ter ficado pela metade.
   - Se ao longo do processo forem encontradas informações pertinentes ao projeto (erros, conflitos, código obsoleto etc.) que peçam uma decisão posterior ou não façam parte da demanda atual, crie a seção "Achados" no `PROGRESSO.md` e registre-as lá, como informação, e não como etapa da tarefa atual.
   - Ao terminar, passe para `pendencias.md` o que dos achados continuar em aberto, e só então apague o `PROGRESSO.md`.
 - Leia o documento do assunto (mapa em `diretrizes-tecnicas.md`, §1.5).
@@ -69,10 +74,9 @@ O GitHub só publica depois de todas as verificações (se algo falha, o site an
 
 - **Curto:** a mudança fica pronta num commit, de um assunto só. Commit direto na `main` e push, sem branch, pull request nem registro; o pedido do autor já autoriza os dois. Antes, as verificações de "Ao terminar"; depois, acompanhe a do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
 - **Longo:** trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída). Branch e pull request, integrado com a verificação verde. A sessão pode cair no meio, e o que só estava na conversa se perde; por isso, no branch:
-  - antes de começar, um `PROGRESSO.md` na raiz, com o pedido copiado e a lista de etapas, cada uma marcável;
-  - uma etapa por vez: ao terminá-la, os testes que a cobrem, o commit e a marca no arquivo; decisões e achados vão para ele assim que surgem;
+  - antes de começar, o `PROGRESSO.md` (em "Antes de mudar"), que entra no primeiro commit do branch;
+  - uma etapa por vez, com cada subetapa marcada assim que termina; ao fim da etapa, os testes que a cobrem e o commit, que leva junto o arquivo com as marcas;
   - antes de uma alteração em muitos arquivos de uma vez (troca em massa, script), um commit, para que uma queda no meio se desfaça com `git checkout`;
-  - ao retomar, leia o `PROGRESSO.md` e confira o disco (`git status`, `git diff`): a última edição pode ter ficado pela metade;
   - ao concluir, rode "Ao terminar", leve ao `_interno/` o que o arquivo tiver de útil e apague-o num commit.
 - **Teste não vira regra.** Testar uma ideia ou trocar um valor fica no commit. Só vira regra, com linha em `decisoes.md` e todo o material de acordo, o que o autor disser que é regra; vale também para a memória do assistente.
 - **Alteração do autor.** Quando o autor pede para publicar uma alteração que ele mesmo fez, é o caminho curto, sem pedir explicação. Ela só muda num erro de forma (tabela "O que se pode mudar"), mostrado no diff; se uma verificação reprovar por outro motivo, diga ao autor o que reprovou e proponha o conserto.

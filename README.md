@@ -63,7 +63,7 @@ docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-autoria/ 	- Site de autoria (não versionado nem publicado)
 _interno/ 		- Material interno fora do livro: diretrizes/ (princípios, diretrizes técnicas, decisões, pendências), glossario.md (os nomes do código), livro-base/ (os registros do livro-base, congelados) e referencia/ (material anterior aos princípios, que não orienta o trabalho atual)
 .github/workflows/publish.yml - Verifica cada push na main e cada pull request (testes de unidade, render, check-site.mjs, também no site de autoria, e browser.mjs, que não roda de novo num conteúdo já aprovado); depois de um push na main, publica no GitHub Pages só se tudo passar
-AGENTS.md 		- Resumo das diretrizes para assistentes de IA
+AGENTS.md 		- Modo de trabalho dos assistentes de IA com o autor (as regras ficam nas diretrizes)
 
 ### Comandos principais
 quarto preview      - preview local

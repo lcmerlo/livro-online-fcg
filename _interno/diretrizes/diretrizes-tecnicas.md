@@ -1,6 +1,6 @@
 # Diretrizes técnicas
 
-Orientações para desenvolver o livro: applets, código, estilos, verificação e publicação, e o modo de tomar e aplicar decisões. Servem a quem escreve, a quem programa e aos assistentes de IA, para quem o `AGENTS.md` resume este documento.
+Orientações para desenvolver o livro: applets, código, estilos, verificação e publicação, e o modo de tomar e aplicar decisões. Servem a quem escreve, a quem programa e aos assistentes de IA; o modo de trabalho dos assistentes com o autor está no `AGENTS.md`, que manda ler este documento antes de qualquer tarefa e não o repete.
 
 O projeto está em fase de testes. Por isso, estas diretrizes **orientam sem engessar**: dizem o quê e o porquê, deixam o como para o código, e só uma lista curta de regras fundamentais fica fixa; o resto é provisório (§1). A justificativa pedagógica está no documento de Princípios (§ entre parênteses); a escrita de capítulos, no Apêndice B, "Guia de autoria de capítulos" (`apendice/autoria-de-capitulos.qmd`, no site de autoria).
 
@@ -27,7 +27,7 @@ Assim, trocar um valor ou uma técnica (a captura de 10 por 12, por exemplo) é 
 - **Todo o resto é provisório**, pela regra **"siga ou explique"**: vale por padrão; se atrapalhar o que foi pedido, faz-se diferente e explica-se o porquê no commit e na resposta ao autor. Um desvio que se repete vira proposta de mudar a regra.
 - **Por que uma regra é fundamental:** pelo dano ao estudante com o livro em uso, pelo custo alto de corrigir depois ou pela escolha explícita do autor. A regra fixa o objetivo, não a forma de cumpri-lo.
 - **Código que funciona** não se muda sem pedido, a menos que a mudança mostre ganho real (§1.6).
-- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`. Os apêndices (`apendice/`, as instruções para quem escreve, só no site de autoria) ficam fora das regras de acessibilidade (a regra 4 do §1.3, o contraste e os títulos), desde 2026-12-06: o estudante não os lê, e uma falha só de acessibilidade num deles não deve parar a publicação; continuam conferidos quanto a erros, ao que carregam e ao painel (Apêndice A, "Verificação"). Os modelos seguem todas: são onde se testam os componentes que o estudante vê nos capítulos.
+- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`. Os apêndices (`apendice/`, as instruções para quem escreve, só no site de autoria) ficam fora das regras de acessibilidade (a regra 4 do §1.3, o contraste e os títulos), desde 2026-12-06: o estudante não os lê, e uma falha só de acessibilidade num deles não deve parar a publicação; continuam conferidos quanto a erros, ao que carregam e ao painel (Apêndice A, "Verificação"). Desde 2026-12-10, ficam fora também das regras de redação do livro, que são para o texto do estudante (os Princípios e o Apêndice B): o leitor deles é quem escreve, quem programa e os assistentes, e eles se escrevem como um manual, em português claro, com cada termo definido na primeira vez e cada regra num lugar só, com um link nos outros. Os modelos seguem todas: são onde se testam os componentes que o estudante vê nos capítulos.
 
 ### 1.3 As regras fundamentais
 
@@ -74,7 +74,8 @@ Os capítulos novos são escritos do zero, e todas as diretrizes valem para eles
 | `diretrizes-tecnicas.md` (este) | O quê e o porquê do desenvolvimento, e como decidir | muda uma regra ou o processo |
 | `decisoes.md` | O que foi decidido, quando e por quê | a cada decisão |
 | `pendencias.md` | O que está em aberto: regras fundamentais adiadas, decisões a tomar, ajustes técnicos previstos, inconsistências registradas e o que falta antes da divulgação | algo é descoberto ou resolvido |
-| `AGENTS.md`, `.github/copilot-instructions.md` | Resumo para assistentes de IA | estas diretrizes mudam |
+| `AGENTS.md` | O modo de trabalho dos assistentes de IA com o autor (o rascunho primeiro, o `PROGRESSO.md`, os commits); não repete estas diretrizes, que ele manda ler antes de qualquer tarefa | muda o modo de trabalho, ou uma seção daqui que ele cita |
+| `.github/copilot-instructions.md` | O que é próprio do Copilot | muda o uso do Copilot |
 | `README.md` | Apresentação do projeto e comandos | comandos ou estrutura mudam |
 | Apêndices A a G (`apendice/`, no site de autoria) | Instruções para quem escreve: a organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas (A); como escrever e revisar um capítulo (B); como projetar e escrever um applet (C); as cores (D); as tabelas de conversão do GeoGebra (E); o JavaScript e o JSXGraph para quem começa a escrever applets, com os termos, exemplos comentados com a figura do resultado e um applet passo a passo (F); e o índice dos applets, para consultar: os elementos, os valores, os atributos, os métodos e as funções, e o catálogo, com uma ficha por applet (G) | muda o que descrevem: o A, quando o código muda (o apêndice acompanha); o B, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
 | `_interno/glossario.md` | Os nomes do código: o que cada nome quer dizer, e os que não se usam | entra um nome novo |
@@ -87,7 +88,7 @@ Material de referência, que não orienta o trabalho atual, em `_interno/referen
 
 - a decisão mais recente de `decisoes.md` vale sobre o texto mais antigo;
 - os princípios pedagógicos (Parte 1 dos Princípios) orientam todas as decisões; uma decisão que se afaste deles diz isso e ajusta o texto;
-- sobre como o projeto é, o código é o fato, e o Apêndice A é corrigido para acompanhá-lo.
+- os apêndices informam e avisam, no alto, que podem estar defasados: sobre as regras, valem estas diretrizes, que eles citam; sobre como o projeto é, o código é o fato, e o apêndice é corrigido para acompanhá-lo.
 
 ### 1.6 Mexer em código que funciona
 
@@ -281,13 +282,13 @@ Onde o livro faz diferente, e por quê:
 
 - **Antes de integrar uma mudança:** no computador, só as verificações que ela pode reprovar, conforme o que mudou (a tabela do Apêndice A, "Verificação"); os testes do navegador, que levam minutos, ficam para o GitHub, que roda tudo antes de publicar. No computador, roda-se só um trecho deles, para reproduzir uma falha. Um commit reprovado na `main` não vai ao ar e se conserta com outro commit ou com `git revert`.
 - **As verificações** são três: os testes de unidade (`tests/unit/`), a das fontes e do site gerado (`tests/check-site.mjs`, com `--autoria` para o site de autoria) e a do navegador (`tests/browser.mjs`, no site de autoria, sem os rascunhos). As duas primeiras separam erros, que bloqueiam a publicação, de avisos, que não bloqueiam; nos rascunhos, todo erro vale como aviso. O que cada uma confere está no Apêndice A, "Verificação". Passar nelas sem erros é fundamental (regra 7); as regras delas, como as outras, são provisórias (§2.4).
-- **Publicação:** o GitHub Actions publica a cada push na `main`, depois dos testes de unidade, do render, das verificações do livro e do site de autoria e dos testes do navegador. Os testes do navegador não rodam de novo quando o que eles leem (o site de autoria gerado, menos a data da página inicial, a parte de `tests/` que eles usam e o Chrome) é igual a um conteúdo já aprovado. Um erro interrompe a publicação, e o site anterior continua no ar. Só `docs/` vai ao ar; o site de autoria fica no computador de quem escreve.
-- **Caminho curto e caminho longo:** uma mudança que fica pronta num commit, de um assunto só, vai direto à `main`: o GitHub a verifica antes de publicar, e um `git revert` a desfaz. Trabalho em etapas, que passa por estados que não devem ir ao ar, ou que muda como o site é publicado, vai num branch, integrado por pull request com a verificação verde; num pull request, o GitHub faz as mesmas verificações, sem publicar.
+- **Publicação:** o GitHub Actions publica a cada push na `main`, depois dos testes de unidade, do render, das verificações do livro e do site de autoria e dos testes do navegador. Os testes do navegador não rodam de novo quando o que eles leem (o site de autoria gerado, menos a data da página inicial, a parte de `tests/` que eles usam e o Chrome) é igual a um conteúdo já aprovado. Um erro interrompe a publicação, e o site anterior continua no ar. Só `docs/` vai ao ar; o site de autoria é gerado e conferido também no GitHub, mas não é publicado, e nenhuma página pública leva link para ele.
+- **Caminho curto e caminho longo:** uma mudança que fica pronta num commit, de um assunto só, vai direto à `main`, sem branch nem pull request: o GitHub a verifica antes de publicar, e um `git revert` a desfaz; por isso, é o caminho normal. Trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão de dois projetos, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída), vai num branch, integrado por pull request com a verificação verde; num pull request, o GitHub faz as mesmas verificações, sem publicar.
 - **Commits:** mensagem curta, no imperativo, um assunto por commit.
 
 ## 9. Assistentes de IA
 
-O `AGENTS.md` resume estas diretrizes para os assistentes. O ponto central é o tipo de mudança:
+Os assistentes seguem estas diretrizes; o `AGENTS.md` tem só o modo de trabalho deles com o autor. O ponto central é o tipo de mudança:
 
 | Tipo | Exemplos | O assistente |
 |---|---|---|

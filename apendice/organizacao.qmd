@@ -94,8 +94,8 @@ Sem `--profile autoria`, o Quarto não gera essas páginas, e `docs/` é só o s
 | `_brand.yml` | a paleta de cores, as fontes, o tamanho e a entrelinha do texto |
 | `_language.yml` | as traduções dos rótulos ("Demonstração", "Solução"…) |
 | `cspell.json` | o corretor ortográfico (pt-BR e termos técnicos) |
-| `README.md`, `AGENTS.md` | o resumo do projeto e os comandos; o resumo das diretrizes para assistentes de IA |
-| `.github/` | `workflows/publish.yml`, o robô de verificação e publicação ([abaixo](#verificacao)), e `copilot-instructions.md`, o resumo das diretrizes para o Copilot |
+| `README.md`, `AGENTS.md` | o resumo do projeto e os comandos; o modo de trabalho dos assistentes de IA com o autor (as regras ficam nas diretrizes) |
+| `.github/` | `workflows/publish.yml`, o robô de verificação e publicação ([abaixo](#verificacao)), e `copilot-instructions.md`, o que é próprio do Copilot |
 | `docs/`, `docs-autoria/` | os sites gerados; só `docs/` vai ao ar |
 | `tests/node_modules/`, `tests/output/` | o que `npm ci` instala; as capturas de tela dos testes do navegador |
 | `_scratch/`, `.claude/` | anotações de trabalho; as configurações locais do Claude Code |

@@ -1,6 +1,6 @@
 # Arranjos
 
-Um applet aparece na página em **partes**: quadros, controles e expressões. O arquivo do applet diz *o que* se desenha; o capítulo diz *onde* cada parte fica, sempre com a mesma sintaxe, do caso mais simples ao mais rico. Cada arranjo está aqui funcionando, com o que se escreve; todos usam o mesmo applet, `vector-multiple`, e só muda o que está em volta. Cada parte e cada opção, com o padrão, estão em [Um applet no capítulo](../apendice/autoria-de-capitulos.qmd#applet-no-capitulo), no Apêndice B.
+Um applet aparece na página em **partes**: quadros, controles e expressões. O arquivo do applet diz *o que* se desenha; o capítulo diz *onde* cada parte fica, sempre com a mesma sintaxe, do caso mais simples ao mais rico. Cada arranjo está aqui funcionando, com o que se escreve; todos usam o mesmo applet, `vector-multiple`, e só muda o que está em volta. Cada parte e cada opção, com o padrão, estão em Autoria de capítulos, "[Um applet no capítulo](../autoria/autoria-de-capitulos.qmd#applet-no-capitulo)".
 
 ## O caso mais simples
 

@@ -1,4 +1,4 @@
--- O diagrama de um comando, nos apêndices: o comando numa linha e, embaixo,
+-- O diagrama de um comando, na parte Autoria: o comando numa linha e, embaixo,
 -- uma linha que liga cada parte dele à explicação. O autor escreve as partes, e este
 -- filtro desenha as linhas, sempre alinhadas:
 --

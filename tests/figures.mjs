@@ -1,4 +1,4 @@
-// Não é um teste: tira as figuras estáticas dos exemplos de código dos apêndices
+// Não é um teste: tira as figuras estáticas dos exemplos de código da parte Autoria
 // (tests/examples.mjs diz quais são). Cada exemplo roda como um applet, num navegador,
 // com o site de autoria já gerado, e a figura é a captura do bloco do applet, sem os
 // botões de cima do quadro.
@@ -6,8 +6,8 @@
 //   node figures.mjs              as figuras que faltam ou cujo código mudou
 //   node figures.mjs --all        todas
 //   node figures.mjs nome         só a do exemplo com esse name
-// Grava apendice/figuras/<name>.png e o resumo de cada código em
-// apendice/figuras/exemplos.json, que o teste de unidade compara com o texto.
+// Grava autoria/figuras/<name>.png e o resumo de cada código em
+// autoria/figuras/exemplos.json, que o teste de unidade compara com o texto.
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -18,7 +18,7 @@ import { launch, serve } from './lib.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const site = join(root, 'docs-autoria');
-const page = 'apendice/javascript-e-jsxgraph.html';
+const page = 'autoria/javascript-e-jsxgraph.html';
 if (!existsSync(join(site, page))) throw new Error(`sem docs-autoria/${page}: rode \`quarto render --profile autoria --to html\` antes`);
 
 const args = process.argv.slice(2);
@@ -55,9 +55,9 @@ for (const example of wanted) {
   const problems = [];
   tab.on('pageerror', (error) => problems.push(String(error)));
   tab.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
-  await tab.route('**/apendice/__figure__.html', (route) => route.fulfill({ contentType: 'text/html', body: pageWith(example) }));
+  await tab.route('**/autoria/__figure__.html', (route) => route.fulfill({ contentType: 'text/html', body: pageWith(example) }));
   await tab.route('**/applets/__figure__.js', (route) => route.fulfill({ contentType: 'text/javascript', body: example.code }));
-  await tab.goto(`http://localhost:${port}/apendice/__figure__.html`, { waitUntil: 'load' });
+  await tab.goto(`http://localhost:${port}/autoria/__figure__.html`, { waitUntil: 'load' });
   try {
     await tab.waitForFunction(() => window.bookApplets?.has(document.querySelector('.applet')), null, { timeout: 15000 });
     await tab.evaluate(() => document.fonts.ready);

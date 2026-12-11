@@ -2,9 +2,11 @@
 subtitle: "O necessário para escrever um capítulo: o esqueleto, os blocos, as fórmulas, as figuras e os applets; como conferir e o que fazer quando aparece um aviso"
 ---
 
-# Guia de autoria de capítulos
+# Autoria de capítulos
 
-Para quem escreve e revisa o texto dos capítulos. Não é preciso abrir nenhum arquivo de código: um capítulo é um arquivo de texto, com marcações simples para os blocos, as fórmulas e os applets. Quem programa os applets lê também o [Guia de autoria de applets](autoria-de-applets.qmd), no Apêndice C; a visão de conjunto do material está no [Apêndice A](organizacao.qmd).
+{{< include _aviso.qmd >}}
+
+Para quem escreve e revisa o texto dos capítulos. Não é preciso abrir nenhum arquivo de código: um capítulo é um arquivo de texto, com marcações simples para os blocos, as fórmulas e os applets. Quem programa os applets lê também [Autoria de applets](autoria-de-applets.qmd); a visão de conjunto do material está em [Organização do material](organizacao.qmd).
 
 Os modelos mostram tudo funcionando, com o que se escreve ao lado: o [modelo de capítulo](../modelos/capitulo.qmd), os [blocos](../modelos/blocos.qmd), as [fórmulas](../modelos/formulas.qmd), as [fórmulas comentadas](../modelos/formulas-comentadas.qmd) e os [arranjos](../modelos/arranjos.qmd) de um applet na página.
 
@@ -18,7 +20,7 @@ Bloco
 :   Um trecho entre duas linhas de dois-pontos, `::: {…}` e `:::`, como uma definição ou um exercício. O Quarto o chama de *div*. O que vai entre as chaves diz o que o bloco é. Um bloco pode ter outros dentro; o de fora tem mais dois-pontos que os de dentro, para ficar claro onde cada um termina.
 
 Classe
-:   Uma palavra com ponto entre as chaves, como `.objective` ou `.applet`: diz o tipo do bloco. Não tem relação com a classe do JavaScript, que aparece no [Apêndice F](javascript-e-jsxgraph.qmd#termos).
+:   Uma palavra com ponto entre as chaves, como `.objective` ou `.applet`: diz o tipo do bloco. Não tem relação com a classe do JavaScript, que aparece em JavaScript e JSXGraph, "[Os termos](javascript-e-jsxgraph.qmd#termos)".
 
 Identificador
 :   Uma palavra com `#` entre as chaves, como `#def-norma`: dá ao bloco um nome único na página, para o livro numerá-lo e para o texto citá-lo (`@def-norma`). O começo do nome (`def-`, `exr-`, `fig-`) diz o tipo; o resto é livre, em português, sem acento nem espaço.
@@ -53,7 +55,7 @@ Macro
 | `math/macros.json` | as macros, como `\vet` e `\norm`; uma mudança aqui vale para o livro inteiro: o texto, as prévias e os applets |
 | `assets/img/` | as imagens |
 | `applets/` | os applets didáticos, um arquivo por applet, com o nome usado no capítulo; as primeiras linhas dizem as partes dele (os quadros e as expressões), com os nomes que o capítulo usa |
-| `applets/autoria/` | as demonstrações e as ferramentas, só para os modelos e os apêndices; um capítulo não os usa |
+| `applets/autoria/` | as demonstrações e as ferramentas, só para os modelos e a parte Autoria; um capítulo não os usa |
 | `src/`, `filters/`, `styles/`, `tools/`, `vendor/` | código: não é preciso abri-los para escrever |
 
 ## Um capítulo novo {#capitulo-novo}
@@ -372,11 +374,11 @@ Arquivo da imagem
 :   `assets/img/<arquivo-do-capítulo>/<nome-descritivo>.svg` (ou `.png`), sem `Untitled.png` nem nomes gerados por ferramentas. Nos diagramas, SVG de preferência.
 
 Figura com legenda
-:   Um bloco `::: {.figure-note #fig-nome}` com a imagem e, depois dela, a legenda. Logo depois da imagem, `{fig-alt="..."}` descreve a figura para quem não a vê. O caminho da imagem parte da pasta do capítulo: `../assets/img/…`. A largura, como `width="50%"` (padrão: 70%), é a porcentagem da coluna de texto do computador, como `0.5\textwidth` no LaTeX; ela cresce com o tamanho do texto escolhido no painel de acessibilidade e só encolhe onde não cabe, como no celular. A legenda tem a largura da figura; `caption-width="80%"` dá outra. Com `.column-page-right`, uma figura larga cresce até o fim da coluna da direita, com até `width="140%"`. A mesma medida vale para a largura dos quadros. As figuras do [Apêndice A](organizacao.qmd#fig-katex-typst) foram escritas assim:
+:   Um bloco `::: {.figure-note #fig-nome}` com a imagem e, depois dela, a legenda. Logo depois da imagem, `{fig-alt="..."}` descreve a figura para quem não a vê. O caminho da imagem parte da pasta do capítulo: `../assets/img/…`. A largura, como `width="50%"` (padrão: 70%), é a porcentagem da coluna de texto do computador, como `0.5\textwidth` no LaTeX; ela cresce com o tamanho do texto escolhido no painel de acessibilidade e só encolhe onde não cabe, como no celular. A legenda tem a largura da figura; `caption-width="80%"` dá outra. Com `.column-page-right`, uma figura larga cresce até o fim da coluna da direita, com até `width="140%"`. A mesma medida vale para a largura dos quadros. As figuras de [Organização do material](organizacao.qmd#fig-katex-typst) foram escritas assim:
 
     ```markdown
     ::: {.figure-note #fig-katex-typst}
-    ![](../assets/img/apendice/katex-typst.png){fig-alt="Tabela com oito fórmulas..."}
+    ![](../assets/img/autoria/katex-typst.png){fig-alt="Tabela com oito fórmulas..."}
 
     As mesmas oito fórmulas no Chrome.
     :::
@@ -403,7 +405,7 @@ Link para outro capítulo
 
 No capítulo, todo applet tem a instrução, antes dele, e uma pergunta de observação, logo depois (§29, §30); começa em estado compreensível e com poucos controles. Os botões de reiniciar e de acessibilidade, o texto que descreve a figura (para o leitor de tela, e à vista para quem o pede), o teclado e as alternativas ao arraste vêm com todo applet: o capítulo não escreve nada para tê-los.
 
-Antes de pedir um applet novo, veja no [Catálogo dos applets](indice-applets.qmd#catalogo), no Apêndice G, se um que já existe faz o que o capítulo pede: a ficha de cada um diz o que ele mostra, as partes que o capítulo pode pôr e o que ele faz nos casos especiais. Às vezes basta escolher as partes. Como criar, testar e aceitar um applet novo, e como reescrever um GeoGebra: o [Apêndice C](autoria-de-applets.qmd) e as diretrizes técnicas, §4.
+Antes de pedir um applet novo, veja no Índice dos applets, "[Catálogo dos applets](indice-applets.qmd#catalogo)", se um que já existe faz o que o capítulo pede: a ficha de cada um diz o que ele mostra, as partes que o capítulo pode pôr e o que ele faz nos casos especiais. Às vezes basta escolher as partes. Como criar, testar e aceitar um applet novo, e como reescrever um GeoGebra: [Autoria de applets](autoria-de-applets.qmd) e as diretrizes técnicas, §4.
 
 ### O caso mais simples
 
@@ -445,13 +447,13 @@ Os dois-pontos: o bloco de fora tem mais `:` que os de dentro, para ficar claro 
 ### As partes e as opções {#partes}
 
 `::: {.applet name="..." spoken="..."}`
-:   O bloco. `name` é o caminho do arquivo dentro de `applets/`, sem o `.js`: `nome` para um applet de `applets/`, os didáticos, os únicos que um capítulo usa, e `autoria/nome` para um de `applets/autoria/`, que só os modelos e os apêndices usam (enquanto não houver applet didático, os exemplos deste apêndice usam os de autoria, e o verificador acusa um applet de autoria num capítulo). `spoken` é o nome que o leitor de tela diz, e todo applet precisa de um; no código do applet, a mesma ideia tem o mesmo nome, `spoken`. Aceita também `controls="none"`, sem controles (os botões de reiniciar e de acessibilidade continuam acima de cada quadro), `.column-page-right`, mais largo que o texto, até o fim da coluna da direita, e um identificador, `#nome`, para uma expressão de fora apontar para ele.
+:   O bloco. `name` é o caminho do arquivo dentro de `applets/`, sem o `.js`: `nome` para um applet de `applets/`, os didáticos, os únicos que um capítulo usa, e `autoria/nome` para um de `applets/autoria/`, que só os modelos e a parte Autoria usam (enquanto não houver applet didático, os exemplos deste capítulo usam os de autoria, e o verificador acusa um applet de autoria num capítulo). `spoken` é o nome que o leitor de tela diz, e todo applet precisa de um; no código do applet, a mesma ideia tem o mesmo nome, `spoken`. Aceita também `controls="none"`, sem controles (os botões de reiniciar e de acessibilidade continuam acima de cada quadro), `.column-page-right`, mais largo que o texto, até o fim da coluna da direita, e um identificador, `#nome`, para uma expressão de fora apontar para ele.
 
 `[]{.board name="..."}`
 :   Um quadro. `name` é um dos nomes de quadro que o applet declara nas primeiras linhas do arquivo; só os quadros escritos são desenhados. Aceita `spoken` (padrão: o que o applet dá ao quadro), `width` (padrão: 85% da coluna de texto; como `width="50%"`, na medida das figuras), `ratio` (padrão: o formato do applet; como `3 / 1`, que solta as escalas dos eixos) e as classes `.float-right` e `.float-left`; sem elas, o quadro fica no centro da coluna. Cada quadro tem um nome lido diferente dos outros quadros da página.
 
 `[]{.controls}`
-:   O lugar dos controles. Logo abaixo de um quadro, eles ficam presos a ele: embaixo, na largura do quadro e alinhados com ele; com `.beside`, ao lado do quadro, e embaixo dele num espaço estreito, como no celular. Em qualquer outro lugar, ficam soltos, onde foram escritos, como os controles comuns a vários quadros; numa grade de `cols`, o quadro e os controles são duas células, e nada se prende. Sem `[]{.controls}`, os controles ficam presos ao quadro, se ele for um só, e soltos, embaixo de todos, se forem vários. Aceita as classes `.beside`, `.center` e `.stack` (um embaixo do outro), e `name`, para o applet mandar controles para lá (o `part` dos controles, no [Apêndice G](indice-applets.qmd#controles)).
+:   O lugar dos controles. Logo abaixo de um quadro, eles ficam presos a ele: embaixo, na largura do quadro e alinhados com ele; com `.beside`, ao lado do quadro, e embaixo dele num espaço estreito, como no celular. Em qualquer outro lugar, ficam soltos, onde foram escritos, como os controles comuns a vários quadros; numa grade de `cols`, o quadro e os controles são duas células, e nada se prende. Sem `[]{.controls}`, os controles ficam presos ao quadro, se ele for um só, e soltos, embaixo de todos, se forem vários. Aceita as classes `.beside`, `.center` e `.stack` (um embaixo do outro), e `name`, para o applet mandar controles para lá (o `part` dos controles, no Índice dos applets, "[Controles](indice-applets.qmd#controles)").
 
 `[nome]{.live}`
 :   Uma expressão escrita pelo applet, que acompanha a figura; `nome` é uma das expressões que o applet declara nas primeiras linhas do arquivo. Sozinha na linha, fica em destaque; numa frase, fica em linha. Fora do bloco, pertence ao applet anterior na página, ou ao applet indicado por `of="id"`.
@@ -503,7 +505,7 @@ O primeiro gera o site; o segundo confere imagens, `fig-alt`, títulos, fórmula
 
 Depois, abra a página numa janela estreita (320 px) ou no celular. Os valores mínimos de acessibilidade e de telas estão no §32 dos Princípios; quais deles são regras fundamentais, nas diretrizes técnicas, §1.3.
 
-Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile autoria,rascunhos`): as verificações só o cobram na passagem para `em-teste/`, e com `--autoria` os problemas dele aparecem como avisos. Os testes do navegador, que levam alguns minutos, rodam no GitHub a cada envio, antes de publicar; o que rodar no computador conforme o que mudou está no Apêndice A, em [Verificação](organizacao.qmd#verificacao), e quem mexeu num applet segue o [Apêndice C](autoria-de-applets.qmd#antes-de-dar-por-pronto).
+Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile autoria,rascunhos`): as verificações só o cobram na passagem para `em-teste/`, e com `--autoria` os problemas dele aparecem como avisos. Os testes do navegador, que levam alguns minutos, rodam no GitHub a cada envio, antes de publicar; o que rodar no computador conforme o que mudou está em Organização do material, "[Verificação](organizacao.qmd#verificacao)", e quem mexeu num applet segue Autoria de applets, "[Antes de dar por pronto](autoria-de-applets.qmd#antes-de-dar-por-pronto)".
 
 ## Quando algo dá errado {#quando-algo-da-errado}
 
@@ -535,14 +537,14 @@ Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile auto
 | `comando TeX suspeito` | um comando todo em maiúsculas, com quatro letras ou mais: em geral, uma marca de trabalho esquecida no texto |
 | `link para uma página que não existe`, `link para uma âncora que não existe` | o endereço ou o `#nome` da seção mudou, ou tem um erro de digitação |
 | `link para um arquivo-fonte, que o Quarto copiou em vez de gerar a página` | o link aponta para uma página que não está na lista do livro, como uma do site de autoria num texto do site público: o Quarto não a gera e publica o arquivo `.qmd` no lugar dela. Tire o link (o site de autoria não é publicado) ou ponha a página na lista, em `_quarto.yml` |
-| `página do site de autoria que não foi gerada` | só com `--autoria`: um arquivo de `modelos/`, `apendice/` ou `em-teste/` que não está em `_quarto-autoria.yml` (ou um rascunho fora de `_quarto-rascunhos.yml`, como aviso), ou um site gerado antes do arquivo existir. Ponha o arquivo na lista que a mensagem diz e gere o site de novo |
+| `página do site de autoria que não foi gerada` | só com `--autoria`: um arquivo de `modelos/`, `autoria/` ou `em-teste/` que não está em `_quarto-autoria.yml` (ou um rascunho fora de `_quarto-rascunhos.yml`, como aviso), ou um site gerado antes do arquivo existir. Ponha o arquivo na lista que a mensagem diz e gere o site de novo |
 | `applet de rascunho fora dos rascunhos` | uma página fora de `rascunhos/` usa um applet de `applets/rascunhos/`: passe o applet para `applets/` (didático, com os `import` em `../src/`) ou para `applets/autoria/` (demonstração ou ferramenta, com os `import` como estão), e a ficha dele para o [catálogo](indice-applets.qmd#catalogo) |
-| `applet de autoria fora dos modelos e dos apêndices` | uma página de `capitulos/`, de `em-teste/` ou do livro usa um applet de `applets/autoria/`: num capítulo, só valem os de `applets/`. Escolha um applet didático do [catálogo](indice-applets.qmd#catalogo) ou passe o applet para `applets/`, com os `import` em `../src/` e a ficha na seção "Didáticos" |
+| `applet de autoria fora dos modelos e da parte Autoria` | uma página de `capitulos/`, de `em-teste/` ou do livro usa um applet de `applets/autoria/`: num capítulo, só valem os de `applets/`. Escolha um applet didático do [catálogo](indice-applets.qmd#catalogo) ou passe o applet para `applets/`, com os `import` em `../src/` e a ficha na seção "Didáticos" |
 | `applet de autoria ou de rascunho no site público` | só sem `--autoria`: `docs/` tem um arquivo de uma subpasta de `applets/`. O site público leva só os de `applets/`: confira o `resources` de `_quarto.yml` e rode `quarto render --to html` de novo |
 | `id repetido` | dois blocos ou seções com o mesmo nome na página, como `#def-norma` duas vezes: troque um deles |
 | `salto de título` | um nível pulado, como `####` logo depois de `##` |
 | `que saiu com a questão E15`, `que saiu em 2026-11-25`, `um aviso do Quarto, que saiu` | um bloco que não existe mais: `.resolution` ou `.answer`, que deixariam a solução à vista, `.checkpoint`, `#exrr-…`, `.prerequisites`, `.interaction`, `.pitfall` ou um aviso do Quarto (`.callout-note` e os outros); a mensagem diz a forma nova |
-| `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova. Só `modelos/` e `apendice/` a mostram, de propósito |
+| `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova. Só `modelos/` e `autoria/` a mostram, de propósito |
 | `depende de outro servidor` | uma imagem ou um vídeo vem de outro site: ponha o arquivo no projeto, em `assets/`. Numa folha de estilo, é uma fonte ou imagem pedida pelo tema: confira `_brand.yml` e `styles/` |
 | `não chegou ao site: confira resources, em _quarto.yml` | um arquivo que os applets carregam (o do applet, o JSXGraph, o KaTeX, as macros) não foi copiado para o site: a lista `resources` de `_quarto.yml` não o inclui |
-| `página do site de autoria no site público` | uma página de `modelos/`, `apendice/`, `em-teste/` ou `rascunhos/` em `docs/`: ela só entra pelo perfil `autoria`. Apague `docs/` e rode `quarto render --to html` de novo |
+| `página do site de autoria no site público` | uma página de `modelos/`, `autoria/`, `em-teste/` ou `rascunhos/` em `docs/`: ela só entra pelo perfil `autoria`. Apague `docs/` e rode `quarto render --to html` de novo |

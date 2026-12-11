@@ -1,6 +1,6 @@
-// Um número ou uma função nos pais de um ponto: o exemplo de "O básico do JSXGraph", no
-// Apêndice F. P e Q nascem no mesmo lugar, o simétrico de A em relação à origem; arrastado
-// A, só P, que tem funções nos pais, vai junto.
+// Um número ou uma função nos pais de um ponto: o exemplo de JavaScript e JSXGraph,
+// "O básico do JSXGraph". P e Q nascem no mesmo lugar, o simétrico de A em relação à
+// origem; arrastado A, só P, que tem funções nos pais, vai junto.
 // Partes: `board`.
 
 import { text } from '../../src/math/format.js';

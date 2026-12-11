@@ -7,6 +7,8 @@ number-sections: false
 
 # Índice dos applets
 
+{{< include _aviso.qmd >}}
+
 Clique num nome para ler a explicação. **Novo** é o que o livro criou; **nativo**, o que já vem com o JSXGraph ou com o JavaScript.
 
 ## Assuntos
@@ -900,11 +902,11 @@ Os de `applets/`: para o estudante, e os únicos que vão ao site publicado. Ain
 
 ### Autoria
 
-Os de `applets/autoria/`: só no site de autoria, nos modelos e nos apêndices. Servem para orientar o autor, e um capítulo não os usa (o verificador acusa).
+Os de `applets/autoria/`: só no site de autoria, nos modelos e na parte Autoria. Servem para orientar o autor, e um capítulo não os usa (o verificador acusa).
 
 #### Escritos como os didáticos
 
-Os dos capítulos de exemplo e do passo a passo do Apêndice F: mostram como é um applet para o estudante. Se um capítulo deles for para o livro, o applet passa para `applets/`, com a ficha para a seção "Didáticos".
+Os dos capítulos de exemplo e do passo a passo de JavaScript e JSXGraph: mostram como é um applet para o estudante. Se um capítulo deles for para o livro, o applet passa para `applets/`, com a ficha para a seção "Didáticos".
 
 [`vector-multiple`]{#applet-vector-multiple}
 :   O vetor $\vec{u}$, com a ponta arrastável e presa aos inteiros, e o vetor $a\vec{u}$, com uma faixa de valores para $a$, de $-2$ a $2$. Uma caixa mostra a reta de $\vec{u}$, e uma animação faz $a$ percorrer a faixa.
@@ -934,13 +936,13 @@ Os dos capítulos de exemplo e do passo a passo do Apêndice F: mostram como é 
     - **Páginas:** [Seno e cosseno](../modelos/seno-cosseno.qmd).
 
 [`medians`]{#applet-medians}
-:   As medianas de um triângulo e o baricentro. É o applet que o Apêndice F escreve passo a passo.
+:   As medianas de um triângulo e o baricentro. É o applet que JavaScript e JSXGraph escreve passo a passo.
 
     - **Pasta:** `applets/autoria/`
     - **Partes:** quadro `board`; expressão `ratio`.
     - **Casos especiais:** com os vértices na mesma reta, o baricentro some, e o texto diz que não há triângulo.
     - **Elementos:** [`handle`](#elemento-handle), [`polygon`](#elemento-polygon), [`midpoint`](#elemento-midpoint), [`segment`](#elemento-segment), [`intersection`](#elemento-intersection).
-    - **Páginas:** [Apêndice F](javascript-e-jsxgraph.qmd#passo-a-passo).
+    - **Páginas:** [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd#passo-a-passo).
 
 #### Demonstrativos
 
@@ -995,7 +997,7 @@ Mostram um recurso funcionando.
     - **Partes:** quadro `board`.
     - **Casos especiais:** com $A$ na origem, $P$ e $A$ ficam no mesmo lugar.
     - **Elementos:** [`handle`](#elemento-handle), [`point`](#elemento-point).
-    - **Páginas:** [Apêndice F](javascript-e-jsxgraph.qmd#numero-ou-funcao).
+    - **Páginas:** [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd#numero-ou-funcao).
 
 #### Ferramentas e testes
 
@@ -1015,4 +1017,4 @@ Ajudam a verificar ou a decidir algo.
 
     - **Pasta:** `applets/autoria/`
     - **Partes:** nenhum quadro; a tabela vai em `::: {#color-samples}`.
-    - **Páginas:** [Apêndice D](cores.qmd#todas-as-cores).
+    - **Páginas:** [Cores](cores.qmd#todas-as-cores).

@@ -1,5 +1,5 @@
-// Os exemplos de código com figura dos apêndices: um bloco ```{.js .example name="..."}
-// com um applet inteiro, cuja figura estática (apendice/figuras/<name>.png) o script
+// Os exemplos de código com figura da parte Autoria: um bloco ```{.js .example name="..."}
+// com um applet inteiro, cuja figura estática (autoria/figuras/<name>.png) o script
 // tests/figures.mjs tira num navegador. O teste tests/unit/figures.test.mjs confere que
 // cada exemplo tem a figura e que ela foi tirada do código que está no texto.
 //
@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-export const folder = 'apendice/';
+export const folder = 'autoria/';
 export const figures = `${folder}figuras/`;
 export const manifest = `${figures}exemplos.json`;
 

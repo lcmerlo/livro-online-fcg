@@ -2,13 +2,13 @@
 
 Orientações para desenvolver o livro: applets, código, estilos, verificação e publicação, e o modo de tomar e aplicar decisões. Servem a quem escreve, a quem programa e aos assistentes de IA; o modo de trabalho dos assistentes com o autor está no `AGENTS.md`, que manda ler este documento antes de qualquer tarefa e não o repete.
 
-O projeto está em fase de testes. Por isso, estas diretrizes **orientam sem engessar**: dizem o quê e o porquê, deixam o como para o código, e só uma lista curta de regras fundamentais fica fixa; o resto é provisório (§1). A justificativa pedagógica está no documento de Princípios (§ entre parênteses); a escrita de capítulos, no Apêndice B, "Guia de autoria de capítulos" (`apendice/autoria-de-capitulos.qmd`, no site de autoria).
+O projeto está em fase de testes. Por isso, estas diretrizes **orientam sem engessar**: dizem o quê e o porquê, deixam o como para o código, e só uma lista curta de regras fundamentais fica fixa; o resto é provisório (§1). A justificativa pedagógica está no documento de Princípios (§ entre parênteses); a escrita de capítulos, no capítulo Autoria de capítulos (`autoria/autoria-de-capitulos.qmd`, na parte Autoria do site de autoria).
 
 ## 1. Como usar estas diretrizes
 
 ### 1.1 O quê e o porquê, não o como
 
-Estas diretrizes dizem **o quê** e **o porquê**. **O como** (medidas, nomes de funções, valores, a construção passo a passo) fica no próprio código, numa variável ou num comentário onde o valor é usado. O Apêndice A, "Organização do material" (`apendice/organizacao.qmd`), diz onde procurar e guarda as receitas passo a passo, sem copiar o código.
+Estas diretrizes dizem **o quê** e **o porquê**. **O como** (medidas, nomes de funções, valores, a construção passo a passo) fica no próprio código, numa variável ou num comentário onde o valor é usado. O capítulo Organização do material (`autoria/organizacao.qmd`) diz onde procurar e guarda as receitas passo a passo, sem copiar o código.
 
 **Critério:** uma frase só fica nas diretrizes se continuasse valendo com o código reescrito do zero.
 
@@ -27,7 +27,7 @@ Assim, trocar um valor ou uma técnica (a captura de 10 por 12, por exemplo) é 
 - **Todo o resto é provisório**, pela regra **"siga ou explique"**: vale por padrão; se atrapalhar o que foi pedido, faz-se diferente e explica-se o porquê no commit e na resposta ao autor. Um desvio que se repete vira proposta de mudar a regra.
 - **Por que uma regra é fundamental:** pelo dano ao estudante com o livro em uso, pelo custo alto de corrigir depois ou pela escolha explícita do autor. A regra fixa o objetivo, não a forma de cumpri-lo.
 - **Código que funciona** não se muda sem pedido, a menos que a mudança mostre ganho real (§1.6).
-- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`. Os apêndices (`apendice/`, as instruções para quem escreve, só no site de autoria) ficam fora das regras de acessibilidade (a regra 4 do §1.3, o contraste e os títulos), desde 2026-12-06: o estudante não os lê, e uma falha só de acessibilidade num deles não deve parar a publicação; continuam conferidos quanto a erros, ao que carregam e ao painel (Apêndice A, "Verificação"). Desde 2026-12-10, ficam fora também das regras de redação do livro, que são para o texto do estudante (os Princípios e o Apêndice B): o leitor deles é quem escreve, quem programa e os assistentes, e eles se escrevem como um manual, em português claro, com cada termo definido na primeira vez e cada regra num lugar só, com um link nos outros. Os modelos seguem todas: são onde se testam os componentes que o estudante vê nos capítulos.
+- **Valem para todo o material do livro:** o código, os capítulos, as páginas da raiz e o site de autoria; nos rascunhos (`rascunhos/`, fora do git), as regras orientam e são cobradas na passagem para `em-teste/`. Os capítulos de Autoria (`autoria/`, as instruções para quem escreve, só no site de autoria; até 2026-12-11, os apêndices) ficam fora das regras de acessibilidade (a regra 4 do §1.3, o contraste e os títulos), desde 2026-12-06: o estudante não os lê, e uma falha só de acessibilidade num deles não deve parar a publicação; continuam conferidos quanto a erros, ao que carregam e ao painel (Organização do material, "Verificação"). Desde 2026-12-10, ficam fora também das regras de redação do livro, que são para o texto do estudante (os Princípios e Autoria de capítulos): o leitor deles é quem escreve, quem programa e os assistentes, e eles se escrevem como um manual, em português claro, com cada termo definido na primeira vez e cada regra num lugar só, com um link nos outros. Os modelos seguem todas: são onde se testam os componentes que o estudante vê nos capítulos.
 
 ### 1.3 As regras fundamentais
 
@@ -77,10 +77,10 @@ Os capítulos novos são escritos do zero, e todas as diretrizes valem para eles
 | `AGENTS.md` | O modo de trabalho dos assistentes de IA com o autor (o rascunho primeiro, o `PROGRESSO.md`, os commits); não repete estas diretrizes, que ele manda ler antes de qualquer tarefa | muda o modo de trabalho, ou uma seção daqui que ele cita |
 | `.github/copilot-instructions.md` | O que é próprio do Copilot | muda o uso do Copilot |
 | `README.md` | Apresentação do projeto e comandos | comandos ou estrutura mudam |
-| Apêndices A a G (`apendice/`, no site de autoria) | Instruções para quem escreve: a organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas (A); como escrever e revisar um capítulo (B); como projetar e escrever um applet (C); as cores (D); as tabelas de conversão do GeoGebra (E); o JavaScript e o JSXGraph para quem começa a escrever applets, com os termos, exemplos comentados com a figura do resultado e um applet passo a passo (F); e o índice dos applets, para consultar: os elementos, os valores, os atributos, os métodos e as funções, e o catálogo, com uma ficha por applet (G) | muda o que descrevem: o A, quando o código muda (o apêndice acompanha); o B, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
+| Os capítulos da parte Autoria (`autoria/`, no site de autoria) | Instruções para quem escreve, na ordem da leitura: Organização do material, isto é, como o projeto é hoje e onde está o como: as pastas, o caminho de uma página, as verificações, os comandos, as receitas; Autoria de capítulos, como escrever e revisar um capítulo; JavaScript e JSXGraph, para quem começa a escrever applets, com os termos, exemplos comentados com a figura do resultado e um applet passo a passo; Autoria de applets, como projetar e escrever um applet; o Índice dos applets, para consultar: os elementos, os valores, os atributos, os métodos e as funções, e o catálogo, com uma ficha por applet; Cores; e Migração, as tabelas de conversão do GeoGebra | muda o que descrevem: Organização do material, quando o código muda (o capítulo acompanha); Autoria de capítulos, quando muda um componente ou uma convenção de escrita; o catálogo, a cada applet novo (um teste de unidade confere) |
 | `_interno/glossario.md` | Os nomes do código: o que cada nome quer dizer, e os que não se usam | entra um nome novo |
 
-Os modelos (`modelos/`, no site de autoria) mostram cada recurso funcionando, com o que se escreve; a regra fica nos apêndices e neste conjunto de documentos. Os registros do `livro-base`, congelados desde a fusão dos dois projetos (2026-11-29), estão em `_interno/livro-base/`; os comentários do código citam deles as questões D1–D10 e E1–E20 (como "decisão E5 do livro-base").
+Os modelos (`modelos/`, no site de autoria) mostram cada recurso funcionando, com o que se escreve; a regra fica nos capítulos de Autoria e neste conjunto de documentos. Os registros do `livro-base`, congelados desde a fusão dos dois projetos (2026-11-29), estão em `_interno/livro-base/`; os comentários do código citam deles as questões D1–D10 e E1–E20 (como "decisão E5 do livro-base").
 
 Material de referência, que não orienta o trabalho atual, em `_interno/referencia/`: `relatorio-design-pedagogico-26-05-14.qmd` (fonte dos Princípios) e `biblioteca-estruturas-site-diretrizes.qmd` (padrões anteriores a outubro de 2026).
 
@@ -88,7 +88,7 @@ Material de referência, que não orienta o trabalho atual, em `_interno/referen
 
 - a decisão mais recente de `decisoes.md` vale sobre o texto mais antigo;
 - os princípios pedagógicos (Parte 1 dos Princípios) orientam todas as decisões; uma decisão que se afaste deles diz isso e ajusta o texto;
-- os apêndices informam e avisam, no alto, que podem estar defasados: sobre as regras, valem estas diretrizes, que eles citam; sobre como o projeto é, o código é o fato, e o apêndice é corrigido para acompanhá-lo.
+- os capítulos de Autoria informam e avisam, no alto, que podem estar desatualizados: sobre as regras, valem estas diretrizes, que eles citam; sobre como o projeto é, o código é o fato, e o capítulo é corrigido para acompanhá-lo.
 
 ### 1.6 Mexer em código que funciona
 
@@ -124,7 +124,7 @@ Mudanças que não criam nem alteram uma regra (trocar um valor, testar uma idei
 1. Procure o que a decisão afeta, pelo termo antigo: `git grep -n -i "termo"`.
 2. Ajuste cada lugar. Onde procurar:
    - diretrizes (`_interno/diretrizes/`), o glossário (`_interno/glossario.md`), `README.md`, `AGENTS.md`, `.github/copilot-instructions.md`;
-   - modelos e apêndices (`modelos/`, `apendice/`) e páginas em teste (`em-teste/`); os rascunhos, fora do git, acompanham quando passam a teste;
+   - modelos e capítulos de Autoria (`modelos/`, `autoria/`) e páginas em teste (`em-teste/`); os rascunhos, fora do git, acompanham quando passam a teste;
    - capítulos, `index.qmd` e `acessibilidade.qmd`;
    - configuração (`_quarto.yml`, `_quarto-autoria.yml`, o `_metadata.yml` de cada pasta de páginas), a notação (`math/macros.json`) e o que roda ao gerar o site (`tools/`);
    - filtros (`filters/`), estilos (`_brand.yml`, `styles/`), o que roda nas páginas (`src/`), applets (`applets/`) e os programas de terceiros (`vendor/`, com `vendor/VERSIONS.md`);
@@ -167,11 +167,11 @@ Todos os applets do livro são applets JSXGraph próprios, escritos neste projet
 2. **Especificação curta.** Objetos, o que se move, o que se calcula, os casos especiais e o que o applet mostra em cada um, a descrição e a pergunta associada.
 3. **O que já existe.** Se o JSX-quarto já tem um applet migrado do mesmo material, parta da ideia e da estrutura dele, adaptadas ao livro (§4.7). O original `.ggb` serve para conferir objetos, valores iniciais e casos especiais.
 4. **Escrever e testar** o applet (§4.5) num rascunho: o texto em `rascunhos/` e o applet em `applets/rascunhos/`, vistos com `quarto preview --profile autoria,rascunhos`.
-5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/` (um applet de capítulo é didático), com a ficha dele no catálogo (Apêndice G).
-6. **Pôr no capítulo** o bloco `::: {.applet name="…" spoken="…"}` (Apêndice B, "Um applet no capítulo"), com a instrução e a pergunta escritas para o applet novo. É texto didático: o autor aprova.
+5. **Ficha de aceitação** (§4.6), com a página em `em-teste/` e o applet já em `applets/` (um applet de capítulo é didático), com a ficha dele no catálogo (Índice dos applets).
+6. **Pôr no capítulo** o bloco `::: {.applet name="…" spoken="…"}` (Autoria de capítulos, "Um applet no capítulo"), com a instrução e a pergunta escritas para o applet novo. É texto didático: o autor aprova.
 7. **Atualizar** o que mais a troca afetar (§2.3).
 
-Para ler o `.ggb` e decidir o destino de cada objeto, as tabelas de conversão estão no Apêndice E, "Migração" (os comandos, as expressões e as marcas do `geogebra.xml`); a referência de método é o manual de migração do JSX-quarto (`migracao/manual.qmd` e `migracao/dicionario.qmd`): inventariar, classificar cada objeto (estado, derivado, auxiliar, apresentação), modelar antes de desenhar, desenhar e ligar, limpar e verificar. Onde o livro e o JSX-quarto diferem, valem estas diretrizes (§4.7).
+Para ler o `.ggb` e decidir o destino de cada objeto, as tabelas de conversão estão no capítulo Migração (os comandos, as expressões e as marcas do `geogebra.xml`); a referência de método é o manual de migração do JSX-quarto (`migracao/manual.qmd` e `migracao/dicionario.qmd`): inventariar, classificar cada objeto (estado, derivado, auxiliar, apresentação), modelar antes de desenhar, desenhar e ligar, limpar e verificar. Onde o livro e o JSX-quarto diferem, valem estas diretrizes (§4.7).
 
 ### 4.4 O que todo applet garante
 
@@ -194,10 +194,10 @@ As garantias marcadas como fundamentais vêm da lista do §1.3; as outras são p
 
 ### 4.5 Como se escreve um applet hoje
 
-Regras provisórias (§1.2). Desde a fase 5 da migração, um applet é escrito com o que o sistema do livro (`src/applet/`, `src/elements/`, vindo do `livro-base`) dá pronto; as funções e os elementos novos, um por um, estão no Apêndice G ("Índice dos applets"), e os passos, no Apêndice C, "Um applet novo", e no Apêndice A, "Receitas".
+Regras provisórias (§1.2). Desde a fase 5 da migração, um applet é escrito com o que o sistema do livro (`src/applet/`, `src/elements/`, vindo do `livro-base`) dá pronto; as funções e os elementos novos, um por um, estão no Índice dos applets, e os passos, em Autoria de applets, "Um applet novo", e em Organização do material, "Receitas".
 
 - **Um arquivo por applet**, registrado pelo nome do arquivo, que é o nome usado no capítulo.
-- **Uma pasta para cada tipo de applet:** `applets/`, os didáticos, para o estudante, e os únicos que vão ao site publicado; `applets/autoria/`, as demonstrações e as ferramentas, só no site de autoria, e um capítulo não as usa; `applets/rascunhos/`, os que estão em andamento, fora do git. O motivo: o estudante baixa só o que as páginas dele usam, e a pasta diz, sem abrir o arquivo, para quem o applet foi escrito. O nome do arquivo não se repete entre `applets/` e `applets/autoria/`, e todo applet dessas duas pastas tem a sua ficha no catálogo (Apêndice G).
+- **Uma pasta para cada tipo de applet:** `applets/`, os didáticos, para o estudante, e os únicos que vão ao site publicado; `applets/autoria/`, as demonstrações e as ferramentas, só no site de autoria, e um capítulo não as usa; `applets/rascunhos/`, os que estão em andamento, fora do git. O motivo: o estudante baixa só o que as páginas dele usam, e a pasta diz, sem abrir o arquivo, para quem o applet foi escrito. O nome do arquivo não se repete entre `applets/` e `applets/autoria/`, e todo applet dessas duas pastas tem a sua ficha no catálogo (Índice dos applets).
 - **Janela pela matemática.** O quadro mostra uma região do plano dada por números simples, e a mesma região em qualquer largura; nada é posicionado em pixels de tela. Afastamentos pequenos a partir de um objeto, como o nome ao lado do ponto, são aceitos.
 - **Só a figura tem fundo e borda.** Expressões, controles, a descrição e os botões de reiniciar e de acessibilidade ficam no fundo da página e se leem como parte do texto.
 - **O plano fica parado.** Ele não se desloca nem muda de escala (mouse, dedos, teclado), porque a região mostrada faz parte da matemática. No toque, o dedo fora dos pontos rola a página, como no resto do livro, e sobre um ponto o arrasta; quando dois pontos estão ao alcance do mesmo toque, vence o mais próximo; o ponto arrastado não sai da região mostrada. Todo quadro é criado pelo código comum que garante isso.
@@ -209,9 +209,9 @@ Regras provisórias (§1.2). Desde a fase 5 da migração, um applet é escrito 
 - **Nomes no código.** Os elementos levam o nome que o estudante lê no texto (`A`, `B`, `u`, `v`); o resto do código fica em inglês, com os nomes de `_interno/glossario.md` (desde a fase 5 da migração; antes, em português); um nome novo entra no glossário, e `tests/unit/names.test.mjs` confere parte das regras dele.
 - **Comentários** explicam o porquê, em português.
 - **Código compartilhado.** Uma construção usada por dois applets vai para um módulo comum; a de um applet só fica no próprio arquivo.
-- **Applets com várias partes.** Quadros, expressões e controles que o capítulo põe em lugares diferentes ficam dentro do bloco do applet; o applet trata como opcional a parte que o capítulo pode omitir; os quadros de um applet se redesenham juntos, e uma só descrição serve ao applet inteiro. Os arranjos na página são atributos e classes do livro, sem CSS nos capítulos (Apêndice B, "Um applet no capítulo").
+- **Applets com várias partes.** Quadros, expressões e controles que o capítulo põe em lugares diferentes ficam dentro do bloco do applet; o applet trata como opcional a parte que o capítulo pode omitir; os quadros de um applet se redesenham juntos, e uma só descrição serve ao applet inteiro. Os arranjos na página são atributos e classes do livro, sem CSS nos capítulos (Autoria de capítulos, "Um applet no capítulo").
 - **Controles.** Faixas, caixas de seleção, campos e botões ficam ligados a um estado: mudar um valor, venha a mudança de onde vier, redesenha a figura e acerta os outros controles, e "Reiniciar" volta tudo ao início.
-  - Por padrão, ficam logo abaixo do quadro, para que um capítulo que não os posicionou não os perca; o capítulo pode pô-los em outro lugar (Apêndice B, "Um applet no capítulo"). A ordem em que aparecem é a da tecla Tab.
+  - Por padrão, ficam logo abaixo do quadro, para que um capítulo que não os posicionou não os perca; o capítulo pode pô-los em outro lugar (Autoria de capítulos, "Um applet no capítulo"). A ordem em que aparecem é a da tecla Tab.
   - Cada controle tem um nome fixo, em texto simples, para o leitor de tela; as fórmulas que se veem ficam escondidas dele.
   - Uma faixa de valores não leva campo de digitar ao lado: quem prefere digitar escolhe os campos no painel. O campo aceita o número escrito com ponto ou com vírgula, e uma fração, como `3/2`.
   - A animação só começa pelo botão (regra fundamental 5) e para quando o estudante mexe no mesmo valor e no reinício; por isso funciona também com "Reduzir movimento".
@@ -234,7 +234,7 @@ Antes de um applet entrar num capítulo, com a página em `em-teste/`. Os itens 
   - [ ] **toque:** num celular, rolar a página passando o dedo sobre o quadro, fora dos pontos, e arrastar cada ponto tocando um pouco ao lado dele.
   - [ ] **várias partes:** a 320 px, cada quadro e cada expressão cabem na coluna; mexer num quadro atualiza os outros, as expressões e a descrição; cada quadro tem nome lido próprio, diferente dos outros da página.
 - [ ] Sem rastros do GeoGebra: `git grep -n -i -E "geogebra|ggb|material-" applets/` não acusa nada no applet novo.
-- [ ] As verificações do §8 sem erros, também as do site de autoria e, no GitHub, os testes do navegador; o applet tem a sua ficha no catálogo (Apêndice G).
+- [ ] As verificações do §8 sem erros, também as do site de autoria e, no GitHub, os testes do navegador; o applet tem a sua ficha no catálogo (Índice dos applets).
 - [ ] Desvios das regras provisórias explicados em comentário e no commit; `pendencias.md` e `decisoes.md` atualizados, se for o caso.
 
 ### 4.7 Relação com o JSX-quarto
@@ -255,7 +255,7 @@ Onde o livro faz diferente, e por quê (o que se adapta ao aproveitar código de
 ## 5. Notação matemática
 
 - A notação é definida num só lugar (regra fundamental 3) e vale no texto, nas prévias das referências cruzadas e nos applets (expressões, controles e nomes no quadro); o verificador confere as fórmulas com a mesma definição. Se o motor de fórmulas mudar ou surgir outro formato (PDF), a definição continua única.
-- As convenções de escrita (números, vetores, macros, símbolos) estão no Apêndice B, "Fórmulas", e valem também nos applets. As dos números e dos vetores são provisórias e serão reavaliadas (`pendencias.md`, §2).
+- As convenções de escrita (números, vetores, macros, símbolos) estão em Autoria de capítulos, "Fórmulas", e valem também nos applets. As dos números e dos vetores são provisórias e serão reavaliadas (`pendencias.md`, §2).
 
 ## 6. Aparência
 
@@ -275,7 +275,7 @@ Onde o livro faz diferente, e por quê (o que se adapta ao aproveitar código de
   ```
 
   Labels só mudam por decisão, junto com todas as referências `@…`.
-- **Linguagem de autoria** (as classes, os blocos e os atributos que um capítulo escreve, como `.objective`, `.note`, `.solution`, `.annotated`, `.figure-note`, o bloco `.applet` com as partes `.board`, `.controls` e `.live`, `cols` e `width="…%"`; a lista completa é a do Apêndice B): mudar um nome exige ajustar, na mesma mudança, todos os capítulos, os modelos e o Apêndice B.
+- **Linguagem de autoria** (as classes, os blocos e os atributos que um capítulo escreve, como `.objective`, `.note`, `.solution`, `.annotated`, `.figure-note`, o bloco `.applet` com as partes `.board`, `.controls` e `.live`, `cols` e `width="…%"`; a lista completa é a de Autoria de capítulos): mudar um nome exige ajustar, na mesma mudança, todos os capítulos, os modelos e Autoria de capítulos.
 - **Internos** (código de `src/` e `applets/`, `_interno/`, classes que os capítulos não usam): podem mudar quando houver ganho, dentro de um plano, com todas as referências ajustadas.
 
 ## 8. Verificação e publicação
@@ -283,10 +283,10 @@ Onde o livro faz diferente, e por quê (o que se adapta ao aproveitar código de
 - **Antes de integrar uma mudança:** no computador, só as verificações que ela pode reprovar, conforme o que mudou; numa mudança de mais de um tipo, vale o caso mais exigente:
   - num rascunho (`rascunhos/`, `applets/rascunhos/`), que não tem commit, só a prévia, que deve gerar a página;
   - em documentos fora do site (`_interno/`, `AGENTS.md`, `README.md`, as instruções do Copilot), os testes de unidade, que conferem as seções citadas;
-  - em páginas do site (os capítulos, as páginas em teste, os modelos, os apêndices e as da raiz) e em código (applets, `src/`, `vendor/`, estilos, filtros, configuração e `tests/`), também a geração do livro e do site de autoria e a verificação de cada um.
+  - em páginas do site (os capítulos, as páginas em teste, os modelos, os capítulos de Autoria e as da raiz) e em código (applets, `src/`, `vendor/`, estilos, filtros, configuração e `tests/`), também a geração do livro e do site de autoria e a verificação de cada um.
 
-  Os testes do navegador, que levam minutos, ficam para o GitHub, que roda tudo antes de publicar; no computador, roda-se só um trecho deles, para reproduzir uma falha. Os comandos estão no Apêndice A, "Verificação". Um commit reprovado na `main` não vai ao ar e se conserta com outro commit ou com `git revert`.
-- **As verificações** são três: os testes de unidade (`tests/unit/`), a das fontes e do site gerado (`tests/check-site.mjs`, com `--autoria` para o site de autoria) e a do navegador (`tests/browser.mjs`, no site de autoria, sem os rascunhos). As duas primeiras separam erros, que bloqueiam a publicação, de avisos, que não bloqueiam; nos rascunhos, todo erro vale como aviso. O que cada uma confere está no Apêndice A, "Verificação". Passar nelas sem erros é fundamental (regra 7); as regras delas, como as outras, são provisórias (§2.4).
+  Os testes do navegador, que levam minutos, ficam para o GitHub, que roda tudo antes de publicar; no computador, roda-se só um trecho deles, para reproduzir uma falha. Os comandos estão em Organização do material, "Verificação". Um commit reprovado na `main` não vai ao ar e se conserta com outro commit ou com `git revert`.
+- **As verificações** são três: os testes de unidade (`tests/unit/`), a das fontes e do site gerado (`tests/check-site.mjs`, com `--autoria` para o site de autoria) e a do navegador (`tests/browser.mjs`, no site de autoria, sem os rascunhos). As duas primeiras separam erros, que bloqueiam a publicação, de avisos, que não bloqueiam; nos rascunhos, todo erro vale como aviso. O que cada uma confere está em Organização do material, "Verificação". Passar nelas sem erros é fundamental (regra 7); as regras delas, como as outras, são provisórias (§2.4).
 - **Publicação:** o GitHub Actions publica a cada push na `main`, depois dos testes de unidade, do render, das verificações do livro e do site de autoria e dos testes do navegador. Os testes do navegador não rodam de novo quando o que eles leem (o site de autoria gerado, menos a data da página inicial, a parte de `tests/` que eles usam e o Chrome) é igual a um conteúdo já aprovado. Um erro interrompe a publicação, e o site anterior continua no ar. Só `docs/` vai ao ar; o site de autoria é gerado e conferido também no GitHub, mas não é publicado, e nenhuma página pública leva link para ele.
 - **Caminho curto e caminho longo:** uma mudança que fica pronta num commit, de um assunto só, vai direto à `main`, sem branch nem pull request: o GitHub a verifica antes de publicar, e um `git revert` a desfaz; por isso, é o caminho normal. Trabalho em etapas, que passa por estados que não devem ir ao ar (a fusão de dois projetos, um sistema novo), ou que muda como o site é publicado (`publish.yml`, as pastas de saída), vai num branch, integrado por pull request com a verificação verde; num pull request, o GitHub faz as mesmas verificações, sem publicar.
 - **Commits:** mensagem curta, no imperativo, um assunto por commit.

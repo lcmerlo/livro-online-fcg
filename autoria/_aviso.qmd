@@ -1,0 +1,8 @@
+<!-- O aviso do alto de cada capítulo de Autoria, escrito só aqui e incluído em todos, logo
+     depois do título, pelo shortcode include do Quarto (decisão do autor de 2026-12-10; o
+     texto, de 2026-12-11). O Quarto não gera página para um arquivo de nome começado
+     por "_". -->
+
+::: {.note title="O capítulo pode estar desatualizado"}
+As regras valem como estão nas diretrizes técnicas (`_interno/diretrizes/diretrizes-tecnicas.md`); os comandos, as pastas e os nomes, como estão no código.
+:::

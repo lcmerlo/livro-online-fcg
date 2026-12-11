@@ -1,5 +1,5 @@
-// O Índice dos applets (apendice/indice-applets.qmd) e os links até os termos dele. Só as
-// páginas de apendice/ carregam este arquivo (apendice/_metadata.yml). Sem JavaScript, as
+// O Índice dos applets (autoria/indice-applets.qmd) e os links até os termos dele. Só as
+// páginas de autoria/ carregam este arquivo (autoria/_metadata.yml). Sem JavaScript, as
 // explicações ficam abertas e os links continuam links.
 //
 //   - Cada termo do índice vira um botão, que abre e fecha as explicações dele. Um link
@@ -84,7 +84,7 @@ function reveal(hash) {
 
 const pages = new Map();
 
-// A página de um link, já lida: esta, ou outra de apendice/, pedida uma vez só.
+// A página de um link, já lida: esta, ou outra de autoria/, pedida uma vez só.
 function pageOf(url) {
   if (url.pathname === location.pathname) return Promise.resolve(document);
   const path = url.pathname;
@@ -114,7 +114,7 @@ function startOf(panel) {
 }
 
 // O que o balão mostra: o termo e o começo de cada explicação dele. Vale também para os
-// termos das outras listas de definições dos apêndices.
+// termos das outras listas de definições da parte Autoria.
 function previewOf(target, url) {
   const term = target.closest('dt');
   const panels = term ? panelsOf(term) : [];

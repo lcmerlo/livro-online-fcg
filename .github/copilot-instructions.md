@@ -22,4 +22,4 @@ Nomes públicos (nomes dos arquivos de capítulo, labels, ids e títulos de seç
 
 As regras das diretrizes são fundamentais (uma lista curta, que não se contorna) ou provisórias (siga ou explique); ver as diretrizes, §1.2.
 
-Quando sugerir mudanças relevantes, indique como testar, conforme o que mudou: as diretrizes, §8 (os comandos estão no Apêndice A, "Verificação"). Os testes do navegador (`tests/browser.mjs`) rodam no GitHub a cada push e pull request; no computador, só um trecho, para reproduzir uma falha.
+Quando sugerir mudanças relevantes, indique como testar, conforme o que mudou: as diretrizes, §8 (os comandos estão em Organização do material, "Verificação"). Os testes do navegador (`tests/browser.mjs`) rodam no GitHub a cada push e pull request; no computador, só um trecho, para reproduzir uma falha.

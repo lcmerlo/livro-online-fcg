@@ -1,8 +1,8 @@
 # Elementos nativos
 
-Os elementos do próprio JSXGraph que os applets do livro usam, cada um com o que se escreve. Os pais e os atributos de cada um estão em [Elementos](../apendice/indice-applets.qmd#elementos), no Apêndice G.
+Os elementos do próprio JSXGraph que os applets do livro usam, cada um com o que se escreve. Os pais e os atributos de cada um estão no Índice dos applets, "[Elementos](../autoria/indice-applets.qmd#elementos)".
 
-Nos trechos, os pontos que se movem ($A$, $B$, $C$, $V$ e, na tangente, $P$) são pontos livres ou restritos, criados com o [`handle`](elementos.qmd). Para trazer um exemplo da documentação do JSXGraph, veja [o que muda nele](../apendice/javascript-e-jsxgraph.qmd#trazer-um-exemplo), no Apêndice F. O `visible` da bissetriz, do círculo por três pontos e do ângulo os esconde [quando eles não existem](../apendice/autoria-de-applets.qmd#construcao-que-nao-existe).
+Nos trechos, os pontos que se movem ($A$, $B$, $C$, $V$ e, na tangente, $P$) são pontos livres ou restritos, criados com o [`handle`](elementos.qmd). Para trazer um exemplo da documentação do JSXGraph, veja [o que muda nele](../autoria/javascript-e-jsxgraph.qmd#trazer-um-exemplo), em JavaScript e JSXGraph. O `visible` da bissetriz, do círculo por três pontos e do ângulo os esconde [quando eles não existem](../autoria/autoria-de-applets.qmd#construcao-que-nao-existe).
 
 ## Pontos e linhas
 
@@ -296,4 +296,4 @@ board.create('text',
 
 :::::
 
-As contas numéricas, `D` e `I`, estão em [Cálculo](../apendice/indice-applets.qmd#numerics-d), no Apêndice G.
+As contas numéricas, `D` e `I`, estão em [Cálculo](../autoria/indice-applets.qmd#numerics-d), no Índice dos applets.

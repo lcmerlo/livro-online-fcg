@@ -4,11 +4,11 @@
 //   node browser.mjs fields     só as verificações cujo nome contém "fields"
 //   PARALLEL=1 node browser.mjs uma página de cada vez (o padrão é até 4 juntas)
 // Lê o site de autoria (docs-autoria/): ele tem as páginas do site público e as de
-// modelos/, apendice/ e em-teste/, onde estão os applets, os blocos e as fórmulas. Os
+// modelos/, autoria/ e em-teste/, onde estão os applets, os blocos e as fórmulas. Os
 // rascunhos (rascunhos/, se o site foi gerado com o perfil rascunhos) ficam de fora: um
-// rascunho só precisa deixar o site ser gerado. Os apêndices passam só pelo que não é
-// de acessibilidade (abaixo, em `appendices`). Veio do livro-base com a fusão dos dois
-// projetos.
+// rascunho só precisa deixar o site ser gerado. Os capítulos de Autoria passam só pelo que
+// não é de acessibilidade (abaixo, em `authoringPart`). Veio do livro-base com a fusão dos
+// dois projetos.
 // Cada verificação diz o que um leitor notaria se ela falhasse. As capturas de tela
 // vão para tests/output/.
 
@@ -33,16 +33,16 @@ const only = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
 // pasta, menos os rascunhos.
 if (!existsSync(join(site, 'modelos'))) throw new Error('sem docs-autoria/modelos/: rode `quarto render --profile autoria --to html` antes');
 const pagesIn = (folder) => (existsSync(join(site, folder)) ? readdirSync(join(site, folder)).filter((name) => name.endsWith('.html')).sort().map((name) => `${folder}/${name}`) : []);
-const pages = ['index.html', 'acessibilidade.html', ...['capitulos', 'em-teste', 'modelos', 'apendice'].flatMap(pagesIn)];
-// Os apêndices, as instruções para quem escreve, ficam fora das regras de acessibilidade
-// (diretrizes técnicas, §1.2, desde 2026-12-06): o estudante não os lê, e uma falha só de
-// acessibilidade num deles não deve parar a publicação. Entram numa largura só, 1280 px,
+const pages = ['index.html', 'acessibilidade.html', ...['capitulos', 'em-teste', 'modelos', 'autoria'].flatMap(pagesIn)];
+// Os capítulos de Autoria (autoria/), as instruções para quem escreve, ficam fora das regras
+// de acessibilidade (diretrizes técnicas, §1.2, desde 2026-12-06): o estudante não os lê, e
+// uma falha só de acessibilidade num deles não deve parar a publicação. Entram numa largura só, 1280 px,
 // com o console, os pedidos a outros servidores, os quadros desenhados e o painel; ficam
 // fora das outras larguras, da rolagem para o lado, do botão a 320 px e do axe-core. As
 // outras páginas passam por tudo, também os modelos, onde se testam os componentes que o
 // estudante vê nos capítulos.
-const appendices = pages.filter((path) => path.startsWith('apendice/'));
-const accessiblePages = pages.filter((path) => !appendices.includes(path));
+const authoringPart = pages.filter((path) => path.startsWith('autoria/'));
+const accessiblePages = pages.filter((path) => !authoringPart.includes(path));
 const widths = [320, 375, 600, 768, 1024, 1280, 1440, 1920];
 
 // Várias páginas ao mesmo tempo, cada uma num contexto próprio do Chrome: as verificações
@@ -121,7 +121,7 @@ const openTerms = (page) =>
   page.evaluate(() => document.querySelectorAll('.term-toggle[aria-expanded="false"]').forEach((button) => button.click()));
 
 // Os applets são montados ao se aproximarem da tela: levar cada um ao meio da tela monta
-// todos, sem percorrer a página inteira, que nos apêndices, a 320 px, chega a 60 000 px.
+// todos, sem percorrer a página inteira, que na parte Autoria, a 320 px, chega a 60 000 px.
 // Só os applets são carregados assim (src/applet/runtime.js, o único IntersectionObserver
 // de src/); se outra parte do site passar a ser, esta função tem de levá-la à tela também.
 // A rolagem é instantânea: com a rolagem suave do site (smooth-scroll: true), cada salto
@@ -181,7 +181,7 @@ const liveText = async (page, name) => withoutRule(await page.locator(`.live[dat
 
 console.log('\nLarguras e páginas');
 
-// O que vale em toda página, também nos apêndices: os quadros desenhados, nenhum erro e
+// O que vale em toda página, também na parte Autoria: os quadros desenhados, nenhum erro e
 // nenhum pedido a outros servidores.
 async function assertWorking(page, path) {
   const unmounted = await page.evaluate(() => [...document.querySelectorAll('.board')].filter((b) => !b.querySelector('svg')).length);
@@ -207,8 +207,8 @@ for (const width of widths) {
   });
 }
 
-await check('apêndices, a 1280 px: sem erros, sem outros servidores e com os quadros desenhados', async () => {
-  await inParallel(appendices, async (path) => {
+await check('parte Autoria, a 1280 px: sem erros, sem outros servidores e com os quadros desenhados', async () => {
+  await inParallel(authoringPart, async (path) => {
     const page = await open(path);
     await mountAll(page);
     await assertWorking(page, path);
@@ -377,7 +377,7 @@ await check('uma página sem applet não baixa JSXGraph', async () => {
 console.log('\nPainel de acessibilidade');
 
 await check('o painel abre de qualquer página, em qualquer largura', async () => {
-  const cases = [...[320, 1280].flatMap((width) => accessiblePages.map((path) => ({ width, path }))), ...appendices.map((path) => ({ width: 1280, path }))];
+  const cases = [...[320, 1280].flatMap((width) => accessiblePages.map((path) => ({ width, path }))), ...authoringPart.map((path) => ({ width: 1280, path }))];
   await inParallel(cases, async ({ width, path }) => {
     const page = await open(path, { width, height: 700, touch: width < 500 });
     await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
@@ -576,7 +576,7 @@ await check('o teclado sempre funciona: Tab até o ponto e setas', async () => {
 });
 
 await check('Índice dos applets: um termo abre e fecha, sozinho na linha; um link o abre e mostra o começo dele num balão; o código dos exemplos leva aos termos', async () => {
-  const page = await open('apendice/indice-applets.html');
+  const page = await open('autoria/indice-applets.html');
   const toggle = (id) => page.locator(`dt:has(#${id}) .term-toggle`);
   const panel = page.locator('dt:has(#elemento-midpoint) + dd');
   const top = (id) => page.locator(`#${id}`).evaluate((node) => Math.round(node.getBoundingClientRect().top));
@@ -605,9 +605,9 @@ await check('Índice dos applets: um termo abre e fecha, sozinho na linha; um li
   assert(page.problems.length === 0, page.problems.join('\n'));
   await page.context().close();
 
-  // Noutro apêndice: o balão de um link, com o diagrama, e os comandos do código do exemplo,
-  // cada um com um link só.
-  const guide = await open('apendice/autoria-de-applets.html');
+  // Noutro capítulo de Autoria: o balão de um link, com o diagrama, e os comandos do código
+  // do exemplo, cada um com um link só.
+  const guide = await open('autoria/autoria-de-applets.html');
   const link = guide.locator('main table a[href$="#elemento-vector"]').first();
   await link.scrollIntoViewIfNeeded();
   await link.hover();
@@ -2158,8 +2158,8 @@ await check('só a página com fórmula comentada baixa o script das linhas', as
 
 console.log('\nCores');
 
-await check('apêndice de cores: uma linha por cor, só o sólido abaixo de 3:1, o apoio tracejado, e o alto contraste troca os papéis do livro sem repetir as linhas', async () => {
-  const page = await open('apendice/cores.html');
+await check('capítulo Cores: uma linha por cor, só o sólido abaixo de 3:1, o apoio tracejado, e o alto contraste troca os papéis do livro sem repetir as linhas', async () => {
+  const page = await open('autoria/cores.html');
   await mountAll(page);
   const read = () =>
     page.evaluate(() => {
@@ -2275,7 +2275,7 @@ await check('capturas de tela', async () => {
     ['modelos/seno-cosseno.html', 'seno-cosseno', {}],
     ['modelos/arranjos.html', 'arranjos', {}],
     ['modelos/elementos.html', 'elementos', {}],
-    ['apendice/cores.html', 'cores', {}],
+    ['autoria/cores.html', 'cores', {}],
     ['modelos/capitulo.html', 'capitulo', {}],
     ['modelos/formulas-comentadas.html', 'formulas-comentadas', {}],
     ['modelos/interacao.html', 'interacao', {}],

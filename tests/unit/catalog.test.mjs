@@ -1,4 +1,4 @@
-// O catálogo dos applets (a última parte de apendice/indice-applets.qmd) contra o código e
+// O catálogo dos applets (a última parte de autoria/indice-applets.qmd) contra o código e
 // as páginas: cada applet tem uma ficha, e os campos "Pasta", "Elementos" e "Páginas" dizem
 // onde está o arquivo do applet, o que ele cria e as páginas que o põem. Um applet novo, um
 // elemento a mais ou uma página nova com o applet fazem o teste falhar até a ficha ser
@@ -13,7 +13,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 // Uma pasta que ainda não existe (em-teste/, antes da primeira página) não tem nada.
 const list = (folder, ending) => (existsSync(new URL(folder, root)) ? readdirSync(new URL(folder, root)).filter((file) => file.endsWith(ending)).map((file) => `${folder}${file}`) : []);
 
-const catalogFile = 'apendice/indice-applets.qmd';
+const catalogFile = 'autoria/indice-applets.qmd';
 // Os applets de applets/ (didáticos, os únicos do site publicado) e de applets/autoria/
 // (demonstrações e ferramentas). A ficha usa o nome do arquivo, sem a pasta: ele é único
 // entre as duas. A página escreve a pasta de autoria no name (name="autoria/nome"), e a
@@ -25,7 +25,7 @@ const folderOf = new Map(appletFiles.map(({ folder, name }) => [name, folder]));
 const pageName = (name) => (folderOf.get(name) === 'applets/' ? name : `${posix.basename(folderOf.get(name))}/${name}`);
 // As páginas do livro e as do site de autoria que estão no git; os rascunhos (e os applets
 // deles, em applets/rascunhos/) ficam de fora: não precisam de ficha.
-const pages = ['index.qmd', 'acessibilidade.qmd', ...['capitulos/', 'em-teste/', 'modelos/', 'apendice/'].flatMap((folder) => list(folder, '.qmd'))];
+const pages = ['index.qmd', 'acessibilidade.qmd', ...['capitulos/', 'em-teste/', 'modelos/', 'autoria/'].flatMap((folder) => list(folder, '.qmd'))];
 
 const sorted = (values) => [...new Set(values)].sort();
 const ticked = (text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1]);

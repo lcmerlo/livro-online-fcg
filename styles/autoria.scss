@@ -1,12 +1,12 @@
 /*-- scss:rules --*/
 
-// O que só as páginas do site de autoria usam: o Índice dos applets (Apêndice G), os
-// exemplos de código dos apêndices e a tabela das cores do Apêndice D. O perfil autoria
+// O que só as páginas do site de autoria usam: o Índice dos applets, os exemplos de
+// código da parte Autoria e a tabela das cores do capítulo Cores. O perfil autoria
 // (_quarto-autoria.yml) acrescenta esta folha ao tema; o site público não carrega regras
 // de páginas que não tem. As cores, as medidas e o resto vêm das folhas de _quarto.yml,
 // que valem nos dois sites.
 
-// ---- O Índice dos applets (apendice/indice-applets.qmd) ----
+// ---- O Índice dos applets (autoria/indice-applets.qmd) ----
 
 // Cada lista de definições é um grupo de termos, com o nome do grupo na linha de cima.
 // Fechada, a página parece um índice remissivo. Aberto, um termo fica sozinho na linha,
@@ -189,10 +189,10 @@
   }
 }
 
-// ---- Os exemplos de código dos apêndices ----
+// ---- Os exemplos de código da parte Autoria ----
 
 // O diagrama de um comando: as linhas │ e └─ ligam cada parte do comando à
-// explicação. Ao contrário do resto do código (apendice/_metadata.yml), ele não quebra
+// explicação. Ao contrário do resto do código (autoria/_metadata.yml), ele não quebra
 // a linha, que desalinharia as setas: numa tela estreita, só ele rola para o lado.
 pre.diagram {
   overflow-x: auto;
@@ -247,7 +247,7 @@ code a.term-link:any-link {
   text-underline-offset: 0.2em;
 }
 
-// ---- O apêndice de cores (apendice/cores.qmd) ----
+// ---- O capítulo Cores (autoria/cores.qmd) ----
 
 // A tabela de todas as cores (applets/autoria/color-samples.js), uma cor por linha. Rola dentro
 // da coluna quando não cabe, como as do texto (styles/page.scss), e a coluna Cor fica

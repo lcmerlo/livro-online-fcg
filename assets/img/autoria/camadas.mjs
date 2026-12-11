@@ -1,7 +1,7 @@
-// Gera camadas.svg, o grafo das camadas do código do Apêndice A (apendice/organizacao.qmd,
-// seção "As camadas do código"): node assets/img/apendice/camadas.mjs
+// Gera camadas.svg, o grafo de Organização do material, "As camadas do código"
+// (autoria/organizacao.qmd): node assets/img/autoria/camadas.mjs
 // As setas vêm dos import de cada arquivo; uma camada nova ou um import novo entre
-// camadas pede uma caixa ou uma seta aqui e uma linha na tabela do apêndice.
+// camadas pede uma caixa ou uma seta aqui e uma linha na tabela do capítulo.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

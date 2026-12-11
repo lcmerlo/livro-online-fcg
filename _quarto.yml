@@ -60,7 +60,7 @@ format:
     # fora do site publicado.
     # Fórmulas: o KaTeX de vendor/katex/, que vem com o site, e não de outro
     # servidor; o verificador desenha as fórmulas com o mesmo arquivo. O caminho é
-    # relativo à página: as páginas de uma pasta (capitulos/, modelos/, apendice/…)
+    # relativo à página: as páginas de uma pasta (capitulos/, modelos/, autoria/…)
     # sobem um nível, no _metadata.yml de cada pasta.
     html-math-method:
       method: katex
@@ -87,8 +87,8 @@ block-labels: above
 # roda antes do Quarto, que faz de um bloco #fig- uma figura: width="50%" numa figura
 # ou num quadro vira metade da coluna de texto. Por último, os applets (filters/applet.lua),
 # que põe em toda página HTML o que roda em toda página (src/site/boot.js). O dos
-# diagramas (filters/diagram.lua) só age num bloco ```{.diagram}, que só as fichas dos
-# apêndices usam.
+# diagramas (filters/diagram.lua) só age num bloco ```{.diagram}, que só as fichas da
+# parte Autoria usam.
 filters:
   - filters/macros.lua
   - filters/annotations.lua
@@ -149,4 +149,4 @@ book:
     # como no livro-base.
     - acessibilidade.qmd
     # O perfil autoria (_quarto-autoria.yml) acrescenta as partes do site de autoria no
-    # fim desta lista, e os apêndices.
+    # fim desta lista, com a parte Autoria por último.

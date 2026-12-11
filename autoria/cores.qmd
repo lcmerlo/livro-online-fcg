@@ -1,6 +1,8 @@
 # Cores
 
-Todas as cores ficam em `_brand.yml`: as do livro e, para testes, as das paletas comparadas no projeto `JSX-quarto`, com os mesmos valores do `livro-quarto`. Num applet do livro, a cor vem do papel do elemento: `{ role: 'given' }` (dado), `{ role: 'result' }` (resultado) ou `{ role: 'support' }` (apoio), e o valor de cada papel está em `styles/tokens.scss`. Um applet de teste usa qualquer cor pelo nome: `{ color: 'blue-oi' }`. O modelo e as regras estão em [Organização do material](organizacao.qmd#cores), no Apêndice A.
+{{< include _aviso.qmd >}}
+
+Todas as cores ficam em `_brand.yml`: as do livro e, para testes, as das paletas comparadas no projeto `JSX-quarto`, com os mesmos valores do `livro-quarto`. Num applet do livro, a cor vem do papel do elemento: `{ role: 'given' }` (dado), `{ role: 'result' }` (resultado) ou `{ role: 'support' }` (apoio), e o valor de cada papel está em `styles/tokens.scss`. Um applet de teste usa qualquer cor pelo nome: `{ color: 'blue-oi' }`. O modelo e as regras estão em Organização do material, "[Cores](organizacao.qmd#cores)".
 
 ## Todas as cores {#todas-as-cores}
 

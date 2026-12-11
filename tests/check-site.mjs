@@ -5,16 +5,17 @@
 //              (_quarto-autoria.yml), depois de `quarto render --profile autoria --to
 //              html`, e confere todas as páginas dele; das fontes, só as dos rascunhos
 //              (as outras são conferidas sem --autoria). Uma página de modelos/,
-//              apendice/ ou em-teste/ que o perfil não gerou é erro.
+//              autoria/ ou em-teste/ que o perfil não gerou é erro.
 //   Rascunhos: em rascunhos/ (fora do git, com o perfil rascunhos), todo erro vira
 //             aviso: um rascunho só precisa deixar o site de autoria ser gerado. Um
 //             applet de applets/rascunhos/ usado fora deles é erro. Uma página de
 //             applets/rascunhos/ (a pasta editor-jsx, com a página ao lado do applet)
 //             também é rascunho.
-//   Apêndices: um iframe sem title e um applet sem spoken são avisos: os apêndices ficam
-//             fora das regras de acessibilidade (diretrizes técnicas, §1.2).
+//   Autoria:  nos capítulos de Autoria (autoria/), um iframe sem title, uma imagem sem
+//             alt e um applet sem spoken são avisos: eles ficam fora das regras de
+//             acessibilidade (diretrizes técnicas, §1.2).
 //   Applets:  os de applets/ são os didáticos e os únicos que vão ao site público; os de
-//             applets/autoria/ só aparecem em modelos/ e apendice/ (e em rascunhos/), e
+//             applets/autoria/ só aparecem em modelos/ e autoria/ (e em rascunhos/), e
 //             nenhuma subpasta de applets/ vai para docs/.
 //   Fontes:   imagens que não existem, títulos usados como definições, TeX mal escrito,
 //             cor sem #, nomes do código na prosa (board, slider, handle, glider,
@@ -32,7 +33,7 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,7 +49,7 @@ const siteName = autoria ? outputDir('_quarto-autoria.yml', 'docs-autoria') : ou
 const site = join(root, siteName);
 
 // As pastas do site de autoria. Nenhuma página delas vai ao site público.
-const authoring = ['modelos', 'apendice', 'em-teste', 'rascunhos'];
+const authoring = ['modelos', 'autoria', 'em-teste', 'rascunhos'];
 
 const errors = [];
 const warnings = [];
@@ -61,11 +62,11 @@ const draftFolders = ['rascunhos/', 'applets/rascunhos/'];
 const inDrafts = (where) => draftFolders.some((folder) => where.startsWith(folder) || where.startsWith(`${siteName}/${folder}`));
 const fail = (where, message) => (inDrafts(where) ? warnings : errors).push(`${where}: ${message}`);
 const warn = (where, message) => warnings.push(`${where}: ${message}`);
-// Os apêndices, as instruções para quem escreve, ficam fora das regras de acessibilidade
-// (diretrizes técnicas, §1.2, desde 2026-12-06): neles, o que falta só à acessibilidade é
-// aviso, e não impede a publicação.
-const inAppendices = (where) => where.startsWith(`${siteName}/apendice/`);
-const failAccess = (where, message) => (inAppendices(where) ? warn : fail)(where, message);
+// Os capítulos de Autoria (autoria/), as instruções para quem escreve, ficam fora das regras
+// de acessibilidade (diretrizes técnicas, §1.2, desde 2026-12-06): neles, o que falta só à
+// acessibilidade é aviso, e não impede a publicação.
+const inAuthoringPart = (where) => where.startsWith(`${siteName}/autoria/`);
+const failAccess = (where, message) => (inAuthoringPart(where) ? warn : fail)(where, message);
 
 function list(folder, extension) {
   if (!existsSync(folder)) return [];
@@ -83,7 +84,7 @@ const withoutComments = (text) => text.replace(/<!--[\s\S]*?-->/g, blank);
 // No texto do site, os nomes do código vão em português (questão E16, 2026-11-16): o board
 // é quadro, o slider é faixa de valores, o handle é ponto livre, o glider é ponto restrito
 // e o state é estado. Os nomes de antes (ponto móvel, ponto deslizante) também não voltam.
-// "Ponto móvel" só vale onde o texto fala dos applets (modelos/, apendice/ e as páginas
+// "Ponto móvel" só vale onde o texto fala dos applets (modelos/, autoria/ e as páginas
 // da raiz): no texto didático, em capitulos/, em-teste/ e rascunhos/, é o ponto variável
 // da geometria analítica, e não o elemento do JSXGraph (o autor, em 2026-11-26).
 // O código fica de fora: cercas (também as recuadas ou abertas logo depois do `:` de
@@ -108,7 +109,7 @@ const prose = (text) =>
 // E3, que serviam à migração aos poucos dos capítulos do livro-quarto, reescritos do
 // zero. Nenhum filtro os conhece mais: .resolution e .answer sairiam como um div comum,
 // com a solução à vista do estudante; os outros, sem rótulo nem número. Por isso é erro,
-// e não aviso, e vale também para os exemplos de código dos apêndices.
+// e não aviso, e vale também para os exemplos de código dos capítulos de Autoria.
 const removedBlocks = [
   [/^:{3,}\s*\{[^}\n]*\.(resolution|answer)(?=[\s}])/gm, (m) => `bloco .${m[1]}, que saiu com a questão E15: use ::: {.solution}`],
   [/^:{3,}\s*\{[^}\n]*\.checkpoint(?=[\s}])/gm, () => 'bloco .checkpoint, que saiu com a questão E15: use ::: {#exr-nome}, um exercício como os outros'],
@@ -122,9 +123,9 @@ const removedBlocks = [
 // fase 7 do plano de migração e os applets de antes da fase 5 (os shortcodes applet e
 // geogebra, o bloco com nome=, as partes .quadro, .controles e .leitura). Uma .solucao
 // sairia com a solução à vista, e um shortcode, como texto na página. É erro também nos
-// exemplos de código; só modelos/ e apendice/ a mostram, de propósito (a coluna "antes"
+// exemplos de código; só modelos/ e autoria/ a mostram, de propósito (a coluna "antes"
 // de modelos/blocos.qmd). A mensagem de cada um diz a troca.
-const showsOldSyntax = (file) => /^(?:modelos|apendice)\//.test(rel(file));
+const showsOldSyntax = (file) => /^(?:modelos|autoria)\//.test(rel(file));
 const oldSyntax = [
   ...[
     ['\\.bloco-objetivo', '::: {.objective}'],
@@ -144,7 +145,7 @@ const oldSyntax = [
 
 // Os avisos do Quarto, de antes da decisão E3 do livro-base, saíram na fase 7 do plano de
 // migração: a folha dos blocos não os desenha, e um aviso sairia com a aparência padrão do
-// Quarto, fora do sistema dos blocos. Erro em toda fonte, menos em modelos/ e apendice/,
+// Quarto, fora do sistema dos blocos. Erro em toda fonte, menos em modelos/ e autoria/,
 // que os mostram como "antes".
 const callout = /^:{3,}\s*\{[^}\n]*?\.(callout-[a-z]+)\b/gm;
 
@@ -164,7 +165,7 @@ const oldWidth = /\{[^{}\n]*?\.w(\d{2,3})(?=[\s}])/g;
 // as dos rascunhos, que ficam fora do git e só existem no computador de quem escreve.
 const sources = autoria
   ? list(join(root, 'rascunhos'), '.qmd')
-  : [join(root, 'index.qmd'), join(root, 'acessibilidade.qmd'), ...['capitulos', 'modelos', 'em-teste', 'apendice'].flatMap((folder) => list(join(root, folder), '.qmd'))];
+  : [join(root, 'index.qmd'), join(root, 'acessibilidade.qmd'), ...['capitulos', 'modelos', 'em-teste', 'autoria'].flatMap((folder) => list(join(root, folder), '.qmd'))];
 
 for (const file of sources.filter(existsSync)) {
   const text = withoutComments(readFileSync(file, 'utf8'));
@@ -222,16 +223,17 @@ if (pages.length === 0) {
   else warn(`${siteName}/`, 'nenhuma página: rode `quarto render` antes');
 }
 
-// Cada arquivo de modelos/, apendice/ e em-teste/ tem a sua página no site de autoria. Sem
+// Cada arquivo de modelos/, autoria/ e em-teste/ tem a sua página no site de autoria. Sem
 // ela, o arquivo não está na lista de _quarto-autoria.yml e nunca é gerado nem conferido.
-// Um rascunho fora de _quarto-rascunhos.yml só é aviso, e só quando o site foi gerado com
-// os rascunhos. E, sem --autoria, nenhuma página dessas pastas: elas não vão ao site
-// público.
+// Um arquivo de nome começado por "_", como autoria/_aviso.qmd, não é página: o Quarto não
+// o gera, e ele entra em outras páginas pelo shortcode include. Um rascunho fora de
+// _quarto-rascunhos.yml só é aviso, e só quando o site foi gerado com os rascunhos. E, sem
+// --autoria, nenhuma página dessas pastas: elas não vão ao site público.
 if (autoria && pages.length) {
   const withDrafts = existsSync(join(site, 'rascunhos'));
   for (const folder of authoring) {
     if (folder === 'rascunhos' && !withDrafts) continue;
-    for (const file of list(join(root, folder), '.qmd')) {
+    for (const file of list(join(root, folder), '.qmd').filter((path) => !basename(path).startsWith('_'))) {
       const page = join(site, relative(root, file).replace(/\.qmd$/, '.html'));
       const profile = folder === 'rascunhos' ? '_quarto-rascunhos.yml, na parte "Rascunhos", e rode `quarto render --profile autoria,rascunhos --to html`' : '_quarto-autoria.yml e rode `quarto render --profile autoria --to html`';
       if (!existsSync(page)) fail(rel(file), `página do site de autoria que não foi gerada: ponha o arquivo em ${profile}`);
@@ -292,15 +294,15 @@ for (const file of pages) {
     withApplet.push(name);
     if (/^(?:capitulos|em-teste)\//.test(relative(site, file))) chapterApplets.add(m[1]);
     if (m[1].startsWith('rascunhos/') && !inDrafts(name)) errors.push(`${name}: applet de rascunho fora dos rascunhos: passe applets/${m[1]}.js para applets/ (didático) ou para applets/autoria/ (demonstração ou ferramenta), com a ficha no catálogo`);
-    if (m[1].startsWith('autoria/') && !/^(?:modelos|apendice|rascunhos)\//.test(relative(site, file))) errors.push(`${name}: applet de autoria fora dos modelos e dos apêndices: num capítulo, use um applet de applets/ (ou passe ${m[1]}.js para applets/, com os import do sistema em ../src/ e a ficha no catálogo)`);
+    if (m[1].startsWith('autoria/') && !/^(?:modelos|autoria|rascunhos)\//.test(relative(site, file))) errors.push(`${name}: applet de autoria fora dos modelos e da parte Autoria: num capítulo, use um applet de applets/ (ou passe ${m[1]}.js para applets/, com os import do sistema em ../src/ e a ficha no catálogo)`);
     if (!appletFiles.has(m[1])) fail(name, `applet sem arquivo: applets/${m[1]}.js`);
     else if (!existsSync(join(site, 'applets', `${m[1]}.js`))) fail(name, `applets/${m[1]}.js não chegou ao site: confira resources, em _quarto.yml`);
     if (!/\saria-label="[^"]+"/.test(m[0])) failAccess(name, `applet sem spoken (o nome lido): ${m[1]}`);
   }
 
   // Só o body: o head do Quarto repete ids de estilo de propósito. Só o id de uma tag, e
-  // fora dos blocos de código: num trecho de código, como `{.applet id="…"}` no apêndice
-  // de migração, o texto também tem id="…", com o < escrito &lt; mas as aspas, às vezes,
+  // fora dos blocos de código: num trecho de código, como `{.applet id="…"}` no capítulo
+  // Migração, o texto também tem id="…", com o < escrito &lt; mas as aspas, às vezes,
   // sem troca.
   const seen = new Set();
   const body = html.slice(html.indexOf('<body')).replace(/<pre\b[\s\S]*?<\/pre>/g, '');

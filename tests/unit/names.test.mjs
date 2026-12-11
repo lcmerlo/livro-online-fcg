@@ -15,9 +15,9 @@ const elementFiles = list('src/elements/', '.js');
 const appletFiles = [...list('applets/', '.js'), ...list('applets/autoria/', '.js')];
 const codeFiles = [...list('src/applet/', '.js'), ...list('src/site/', '.js'), ...list('src/math/', '.js'), ...elementFiles, ...appletFiles];
 // Sem os rascunhos, fora do git: as regras valem neles como orientação.
-const textFiles = ['apendice/', 'modelos/', 'em-teste/', 'capitulos/'].flatMap((folder) => list(folder, '.qmd'));
-// O Apêndice G: as funções, os elementos e os atributos, um termo para cada um.
-const indexFile = 'apendice/indice-applets.qmd';
+const textFiles = ['autoria/', 'modelos/', 'em-teste/', 'capitulos/'].flatMap((folder) => list(folder, '.qmd'));
+// O Índice dos applets: as funções, os elementos e os atributos, um termo para cada um.
+const indexFile = 'autoria/indice-applets.qmd';
 
 // Os nomes trocados em 2026-11-15 (pendências P1 a P6 do glossário) e o que ficou no
 // lugar de cada um. Nenhum volta como opção de uma função do applet ou de um elemento.
@@ -155,7 +155,7 @@ test('nenhum elemento novo tem o nome de um elemento do JSXGraph', () => {
   assert.deepEqual(
     elements.map(({ name }) => name).sort(),
     ['handle', 'handlevector', 'leaders', 'measure', 'parallelvector', 'rightangle', 'vector'],
-    'os sete elementos do livro (Apêndice F, "Os termos": "os sete que o livro acrescenta")',
+    'os sete elementos do livro (JavaScript e JSXGraph, "Os termos": "os sete que o livro acrescenta")',
   );
   for (const { name } of elements) assert.ok(!native.has(name), `"${name}" já é um elemento do JSXGraph`);
 });
@@ -193,7 +193,7 @@ test('cada atributo de um elemento novo está no Índice dos applets, e o índic
       assert.ok(new RegExp(`\\b${option}\\b`).test(term.text) || general.some((attribute) => attribute.name === option), `${name}: "${option}" não está no índice`);
     }
   }
-  // O que o livro não usa vai para o JSXGraph (um elemento aceita tudo o que o JSXGraph aceita: Apêndice A, "Diretrizes"): o índice pode citar esses.
+  // O que o livro não usa vai para o JSXGraph (um elemento aceita tudo o que o JSXGraph aceita: Organização do material, "Diretrizes"): o índice pode citar esses.
   const ours = new Set([...elements.flatMap(({ options }) => options), ...apiOptions['elemento nativo'], ...apiOptions['ponto nativo'], 'translatable']);
   const native = new Set(['elements', 'point', 'text', 'line', 'angle'].flatMap((type) => Object.keys(JXG.Options[type]).map((name) => name.toLowerCase())));
   for (const { name } of general) assert.ok(ours.has(name) || native.has(name.toLowerCase()), `${indexFile}: o atributo "${name}" não existe`);

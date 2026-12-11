@@ -1,6 +1,6 @@
 # Fórmulas
 
-As fórmulas do livro, com o que se escreve para tê-las. Como se escreve uma fórmula, e quais são as macros, está em [Fórmulas](../apendice/autoria-de-capitulos.qmd#formulas), no Apêndice B; por que o KaTeX, e onde entra o Typst, no [Apêndice A](../apendice/organizacao.qmd#katex-typst).
+As fórmulas do livro, com o que se escreve para tê-las. Como se escreve uma fórmula, e quais são as macros, está em Autoria de capítulos, "[Fórmulas](../autoria/autoria-de-capitulos.qmd#formulas)"; por que o KaTeX, e onde entra o Typst, em Organização do material, "[Por que o KaTeX, e onde entra o Typst](../autoria/organizacao.qmd#katex-typst)".
 
 ## No texto e em destaque
 
@@ -51,7 +51,7 @@ As das funções, com as que já são do TeX (`\cos`, `\sec`, `\arccos` e `\cosh
 
 ## A seta de `\vet` {#vet}
 
-A macro `\vet` escreve `\overrightarrow`, o comando comum do TeX para uma seta sobre uma expressão, e o desenho da seta é ajustado num só lugar do estilo do site (os três números estão no [Apêndice A](../apendice/organizacao.qmd#formulas)).
+A macro `\vet` escreve `\overrightarrow`, o comando comum do TeX para uma seta sobre uma expressão, e o desenho da seta é ajustado num só lugar do estilo do site (os três números estão em Organização do material, "[Fórmulas](../autoria/organizacao.qmd#formulas)").
 
 | | O que a macro escreve | Como aparece |
 |---|---|---|

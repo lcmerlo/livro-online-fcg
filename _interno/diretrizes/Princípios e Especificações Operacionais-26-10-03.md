@@ -27,9 +27,9 @@ As passagens sem correspondência remetem, provavelmente, a uma versão revista 
 
 Documentos relacionados (nesta pasta, salvo indicação):
 
-- o Apêndice B, "Guia de autoria de capítulos" (`apendice/autoria-de-capitulos.qmd`, no site de autoria): orientações curtas para quem escreve capítulos (§36);
+- o capítulo Autoria de capítulos (`autoria/autoria-de-capitulos.qmd`, na parte Autoria do site de autoria): orientações curtas para quem escreve capítulos (§36);
 - `diretrizes-tecnicas.md`: como desenvolver o livro e como tomar e aplicar decisões; traz o mapa de todos os documentos e o que fazer quando eles divergem;
-- o Apêndice A, "Organização do material" (`apendice/organizacao.qmd`), `decisoes.md` e `pendencias.md`: o projeto como é hoje, o que foi decidido e o que está em aberto;
+- o capítulo Organização do material (`autoria/organizacao.qmd`), `decisoes.md` e `pendencias.md`: o projeto como é hoje, o que foi decidido e o que está em aberto;
 - `relatorio-design-pedagogico-26-05-14.qmd` e `biblioteca-estruturas-site-diretrizes.qmd`, em `_interno/referencia/`: material de apoio anterior a este documento, mantido como referência.
 
 # Parte 1 — Princípios
@@ -689,7 +689,7 @@ Essa organização é uma referência de funções, **não** uma instrução par
 | `chapters/` | `capitulos/` e `index.qmd`; antes de publicados, `rascunhos/` (fora do git) e `em-teste/`, só no site de autoria (desde 2026-11-29) |
 | `references/` | nenhuma: a bibliografia ainda não está ativada (`README.md`, "Bibliografia") |
 | `tests/` | `tests/` |
-| documentação interna | `_interno/diretrizes/`, `_interno/glossario.md`, `_interno/livro-base/` (os registros do `livro-base`, congelados) e `_interno/referencia/`; as instruções para quem escreve e os exemplos de uso, como páginas do site de autoria: `apendice/` (Apêndices A a G) e `modelos/` (desde 2026-11-29) |
+| documentação interna | `_interno/diretrizes/`, `_interno/glossario.md`, `_interno/livro-base/` (os registros do `livro-base`, congelados) e `_interno/referencia/`; as instruções para quem escreve e os exemplos de uso, como páginas do site de autoria: `autoria/` (a parte Autoria; até 2026-12-11, os apêndices, em `apendice/`) e `modelos/` (desde 2026-11-29) |
 
 Dentro de `applets/`, deve-se adotar convenção clara de nomes (o nome do arquivo é o usado no capítulo) e separar código reutilizável, que vai para `src/`, de implementações específicas.
 

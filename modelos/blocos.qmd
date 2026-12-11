@@ -1,6 +1,6 @@
 # Blocos
 
-Os blocos que têm mais de uma forma, funcionando, com o que se escreve: as quatro formas de dicas e soluções, os blocos do `livro-quarto` ao lado dos de agora e o rótulo na linha do texto, a forma de antes. Todos os outros blocos estão no [modelo de capítulo](capitulo.qmd). O que cada bloco é, para que serve e quando não usar está no [Guia de autoria de capítulos](../apendice/autoria-de-capitulos.qmd#blocos), no Apêndice B.
+Os blocos que têm mais de uma forma, funcionando, com o que se escreve: as quatro formas de dicas e soluções, os blocos do `livro-quarto` ao lado dos de agora e o rótulo na linha do texto, a forma de antes. Todos os outros blocos estão no [modelo de capítulo](capitulo.qmd). O que cada bloco é, para que serve e quando não usar está em Autoria de capítulos, "[Blocos](../autoria/autoria-de-capitulos.qmd#blocos)".
 
 ## Dicas e soluções {#dicas}
 
@@ -144,7 +144,7 @@ Uma solução alternativa.
 :::
 ::::
 
-A forma do livro inteiro é uma linha de `_quarto.yml`, `reveal: tabs`. O que pesar na escolha de cada uma está em [As escolhas do livro](../apendice/autoria-de-capitulos.qmd#escolhas-do-livro), no Apêndice B.
+A forma do livro inteiro é uma linha de `_quarto.yml`, `reveal: tabs`. O que pesar na escolha de cada uma está em Autoria de capítulos, "[As escolhas do livro](../autoria/autoria-de-capitulos.qmd#escolhas-do-livro)".
 
 ## Os blocos de antes e os de agora {#menos-blocos}
 
@@ -217,7 +217,7 @@ Uma observação complementar.
 :::
 ```
 
-A troca de cada bloco de antes pelo de agora está em [Quando não usar](../apendice/autoria-de-capitulos.qmd#quando-nao-usar), no Apêndice B.
+A troca de cada bloco de antes pelo de agora está em Autoria de capítulos, "[Quando não usar](../autoria/autoria-de-capitulos.qmd#quando-nao-usar)".
 
 ## O rótulo na linha do texto {#rotulo-na-linha}
 

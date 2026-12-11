@@ -1,6 +1,6 @@
 # Interação
 
-O que todo applet tem sem escrever nada, funcionando: os botões, os campos para quem não arrasta, o reinício em cada quadro, as figuras que se arrastam inteiras, os números de uma animação e os valores exatos. Onde o applet escreve alguma coisa, o trecho está aqui. A lista do que vem pronto, com o arquivo que faz cada coisa, está em [O que o applet não precisa escrever](../apendice/autoria-de-applets.qmd#no-applet), no Apêndice C.
+O que todo applet tem sem escrever nada, funcionando: os botões, os campos para quem não arrasta, o reinício em cada quadro, as figuras que se arrastam inteiras, os números de uma animação e os valores exatos. Onde o applet escreve alguma coisa, o trecho está aqui. A lista do que vem pronto, com o arquivo que faz cada coisa, está em Autoria de applets, "[O que o applet não precisa escrever](../autoria/autoria-de-applets.qmd#no-applet)".
 
 ## Ícones nos botões
 
@@ -88,11 +88,11 @@ board.create('handlevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', transla
 board.create('polygon', [A, B, C], { role: 'given', translatable: true, spoken: 'triângulo ABC' });
 ```
 
-O atributo é o [`translatable`](../apendice/indice-applets.qmd#atributo-translatable), no Apêndice G.
+O atributo é o [`translatable`](../autoria/indice-applets.qmd#atributo-translatable), no Índice dos applets.
 
 ## Números que não tremem na animação {#animacao}
 
-Numa animação, um número que muda de largura a cada passo faria a expressão tremer. Enquanto a animação roda, o livro escreve os números com as casas fixas, guarda o lugar do sinal, escreve menos vezes por segundo e não deixa a caixa da expressão encolher ([Números numa animação](../apendice/autoria-de-applets.qmd#numeros-animacao), no Apêndice C). Anime com a caixa marcada e, depois, desmarcada:
+Numa animação, um número que muda de largura a cada passo faria a expressão tremer. Enquanto a animação roda, o livro escreve os números com as casas fixas, guarda o lugar do sinal, escreve menos vezes por segundo e não deixa a caixa da expressão encolher ([Números numa animação](../autoria/autoria-de-applets.qmd#numeros-animacao), em Autoria de applets). Anime com a caixa marcada e, depois, desmarcada:
 
 ::::: {.applet name="autoria/steady-numbers" spoken="Números numa animação, com e sem estabilização"}
 :::: {.middle cols="3fr 2fr"}
@@ -150,4 +150,4 @@ addLive('unit', () => {
 });
 ```
 
-Os dois métodos, quando um valor é tratado como exato e como os números são escritos, estão em [Valores exatos](../apendice/autoria-de-applets.qmd#valores-exatos), no Apêndice C.
+Os dois métodos, quando um valor é tratado como exato e como os números são escritos, estão em Autoria de applets, "[Valores exatos](../autoria/autoria-de-applets.qmd#valores-exatos)".

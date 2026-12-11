@@ -6,7 +6,7 @@ Livro interativo online de **Fundamentos de Cálculo e Geometria - FCG**,  desen
 Em desenvolvimento. O site publicado leva o aviso "Material em construção". Os capítulos estão sendo escritos do zero. Os de antes saíram do site em 2026-11-22 e do projeto em 2026-11-30 (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.4).
 
 ## Componentes de um capítulo
-Repertório, não roteiro obrigatório: cada capítulo usa os componentes de que precisa, na ordem que o conteúdo pedir (ver o Apêndice B, "O esqueleto de um capítulo", no site de autoria).
+Repertório, não roteiro obrigatório: cada capítulo usa os componentes de que precisa, na ordem que o conteúdo pedir (ver Autoria de capítulos, "O esqueleto de um capítulo", no site de autoria).
 
 Objetivo
 Pré-requisitos
@@ -37,19 +37,19 @@ Exercícios de fixação
 index.qmd 		- Página inicial
 acessibilidade.qmd 	- O que cada opção do painel de acessibilidade faz (o ícone do cabeçalho leva a ela sem JavaScript)
 _quarto.yml 	- Configuração principal do livro
-_quarto-autoria.yml - Perfil autoria: o site de autoria, com os modelos, os capítulos de exemplo e os apêndices (as instruções), gerado em docs-autoria/ e fora do site publicado
+_quarto-autoria.yml - Perfil autoria: o site de autoria, com os modelos, os capítulos de exemplo e a parte Autoria (as instruções), gerado em docs-autoria/ e fora do site publicado
 _quarto-rascunhos.yml - Perfil rascunhos (fora do git): a lista dos rascunhos de rascunhos/, usada junto com o perfil autoria
 copiar-rascunhos.sh - Copia os rascunhos (rascunhos/, applets/rascunhos/ e _quarto-rascunhos.yml), que ficam fora do git, para o repositório privado lcmerlo/livro-fcg-rascunhos, a cópia de segurança deles
 _brand.yml 		- Identidade visual
 _language.yml 	- Traduções dos títulos de definições, proposições etc.
-styles/ 		- Estilos próprios: as cores pelo que significam e as preferências do leitor (tokens.scss), a página (page.scss), os blocos (blocks.scss), as fórmulas comentadas (annotations.scss), os applets (applet.scss), o painel de acessibilidade (settings.scss) e, só no site de autoria, o Índice dos applets e a tabela das cores dos apêndices (autoria.scss)
+styles/ 		- Estilos próprios: as cores pelo que significam e as preferências do leitor (tokens.scss), a página (page.scss), os blocos (blocks.scss), as fórmulas comentadas (annotations.scss), os applets (applet.scss), o painel de acessibilidade (settings.scss) e, só no site de autoria, o Índice dos applets e a tabela do capítulo Cores (autoria.scss)
 src/site/ 		- O que roda em toda página (boot.js, posto por filters/applet.lua): o painel de acessibilidade (settings.js, prefs.js), aberto pelo ícone do cabeçalho, pela segunda parada do Tab e pelo botão acima de cada quadro; a seção atual no menu, o ícone que recolhe o menu e as abas das dicas e soluções; numa página com fórmula comentada, annotations.js; numa página com applet, os applets
 src/applet/ 	- O que roda onde há applet: o quadro, o estado, os controles, as alternativas ao arraste (sem compilação)
 src/elements/ 	- Os elementos novos do JSXGraph: handle, vector, marcas
 src/math/ 		- Contas e escrita de números, sem desenho
-applets/ 		- Os applets didáticos, um arquivo por applet, os únicos no site publicado; o nome do arquivo é o nome usado no capítulo; applets/autoria/, as demonstrações e ferramentas, só no site de autoria (name="autoria/nome"); applets/rascunhos/, fora do git, os dos rascunhos; cada um, menos os rascunhos, tem uma ficha no Apêndice G
+applets/ 		- Os applets didáticos, um arquivo por applet, os únicos no site publicado; o nome do arquivo é o nome usado no capítulo; applets/autoria/, as demonstrações e ferramentas, só no site de autoria (name="autoria/nome"); applets/rascunhos/, fora do git, os dos rascunhos; cada um, menos os rascunhos, tem uma ficha no Índice dos applets
 tests/ 			- As verificações: testes de unidade (tests/unit/, também o catálogo dos applets e as regras dos nomes), as fontes e o site gerado (tests/check-site.mjs) e o site de autoria no Chrome (tests/browser.mjs, com o Playwright e o axe-core de tests/package.json)
-math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: Apêndice B, "As macros")
+math/macros.json 	- As macros do livro, expandidas em toda fórmula por filters/macros.lua (a lista, com o uso de cada uma: Autoria de capítulos, "As macros")
 tools/prerender-math.ts - Desenha as fórmulas depois do render (post-render em '_quarto.yml'): as páginas não levam o KaTeX ao navegador; os applets o carregam quando precisam
 tools/sidebar-sections.ts - Depois do render, põe as seções de cada capítulo no menu lateral (não há coluna "Neste capítulo")
 filters/ 		- Filtros Lua: as macros (macros.lua), os blocos (blocks.lua: objetivo, observação, dicas e soluções em abas), as larguras de figuras e quadros (widths.lua), as fórmulas comentadas (annotations.lua) e os applets (applet.lua, que também põe o script de toda página)
@@ -57,7 +57,7 @@ capitulos/ 		- Capítulos listados em '_quarto.yml'
 em-teste/ 		- O que sai de um rascunho e se prepara para o livro, com todas as verificações; só no site de autoria
 rascunhos/ 		- Textos em andamento, fora do git (só o _metadata.yml vai para o git); um rascunho só precisa deixar o site de autoria ser gerado
 modelos/ 		- Cada recurso funcionando, com o que se escreve (o modelo de capítulo, o esqueleto, blocos, fórmulas, arranjos, interação, elementos, cores) e os três capítulos de exemplo; só no site de autoria
-apendice/ 		- As instruções para quem escreve, Apêndices A a G: organização do material, autoria de capítulos e de applets, cores, as tabelas de conversão, o JavaScript e o JSXGraph para quem começa e o índice dos applets; só no site de autoria
+autoria/ 		- A parte Autoria, as instruções para quem escreve: organização do material, autoria de capítulos, o JavaScript e o JSXGraph para quem começa, autoria de applets, o índice dos applets, cores e as tabelas de conversão; só no site de autoria
 vendor/ 		- KaTeX, JSXGraph, fontes e um recorte da fonte de ícones, copiados para que o site não dependa de outro servidor (versões e licenças em vendor/VERSIONS.md)
 docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-autoria/ 	- Site de autoria (não versionado nem publicado)
@@ -68,22 +68,22 @@ AGENTS.md 		- Modo de trabalho dos assistentes de IA com o autor (as regras fica
 ### Comandos principais
 quarto preview      - preview local
 quarto preview --profile axe - preview local com a verificação de acessibilidade do Quarto (resultado no console do navegador)
-quarto preview --profile autoria - preview local do site de autoria (modelos, capítulos de exemplo, apêndices); com `--profile autoria,rascunhos`, também os rascunhos; com `--profile autoria,axe`, também a verificação de acessibilidade
+quarto preview --profile autoria - preview local do site de autoria (modelos, capítulos de exemplo, parte Autoria); com `--profile autoria,rascunhos`, também os rascunhos; com `--profile autoria,axe`, também a verificação de acessibilidade
 quarto render       - gera o site HTML completo em docs/ (o projeto não tem saída em PDF)
 node tests/check-site.mjs - verifica fontes e docs/ após o render, também os links internos e as âncoras (--strict trata avisos como erros)
 node --test "tests/unit/*.test.mjs" - testes de unidade (a paleta, as fórmulas comentadas e as contas e a escrita dos números dos applets, src/math/)
 quarto render --profile autoria --to html e node tests/check-site.mjs --autoria - geram e verificam o site de autoria, em docs-autoria/ (nos rascunhos, todo erro vira aviso)
 ./copiar-rascunhos.sh - atualiza a cópia de segurança dos rascunhos no repositório privado lcmerlo/livro-fcg-rascunhos (como recuperar: o README.md de lá)
-(cd tests && npm ci && node browser.mjs) - o site de autoria no Chrome, sem os rascunhos: larguras, teclado, toque, painel, applets e o axe-core (os apêndices, fora das regras de acessibilidade, só a 1280 px e sem o axe-core), com até quatro páginas ao mesmo tempo (alguns minutos; depois do render do site de autoria). Roda no GitHub a cada envio; no computador, só um trecho, para reproduzir uma falha: node browser.mjs "trecho do nome"
+(cd tests && npm ci && node browser.mjs) - o site de autoria no Chrome, sem os rascunhos: larguras, teclado, toque, painel, applets e o axe-core (a parte Autoria, fora das regras de acessibilidade, só a 1280 px e sem o axe-core), com até quatro páginas ao mesmo tempo (alguns minutos; depois do render do site de autoria). Roda no GitHub a cada envio; no computador, só um trecho, para reproduzir uma falha: node browser.mjs "trecho do nome"
 
 
 ## Applets
 
-Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Os didáticos, para o estudante, ficam em `applets/`, e só eles vão ao site publicado; as demonstrações e as ferramentas, em `applets/autoria/`, só no site de autoria. Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a uma das duas pastas com a ficha dele no catálogo (Apêndice G).
+Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Os didáticos, para o estudante, ficam em `applets/`, e só eles vão ao site publicado; as demonstrações e as ferramentas, em `applets/autoria/`, só no site de autoria. Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a uma das duas pastas com a ficha dele no catálogo (Índice dos applets).
 
-- Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Apêndice B, "Um applet no capítulo", e a página Arranjos dos modelos, no site de autoria.
+- Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Autoria de capítulos, "Um applet no capítulo", e a página Arranjos dos modelos, no site de autoria.
 - O que cada applet garante, como é aceito e por quê: `_interno/diretrizes/diretrizes-tecnicas.md`, §4.
-- Como criar um applet, passo a passo: Apêndice C, "Um applet novo", no site de autoria.
+- Como criar um applet, passo a passo: Autoria de applets, "Um applet novo", no site de autoria.
 
 ## Versionamento e Repositório Remoto - Git e GitHub
 
@@ -104,7 +104,7 @@ Trabalho em etapas vai num branch (`git switch -c nome-da-mudanca`, `git push -u
 - Inclui applet de ponto na reta
 
 ### Checklist antes de commit
-O que rodar depende do que mudou (Apêndice A, "Verificação", no site de autoria); numa página do site ou em código:
+O que rodar depende do que mudou (Organização do material, "Verificação", no site de autoria); numa página do site ou em código:
 
 - [ ] O projeto renderiza sem erro.
 - [ ] `node tests/check-site.mjs` (e, com `--autoria`, no site de autoria) não acusa erros, e `node --test "tests/unit/*.test.mjs"` passa.

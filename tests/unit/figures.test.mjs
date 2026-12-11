@@ -1,4 +1,4 @@
-// As figuras estáticas dos exemplos de código dos apêndices (tests/examples.mjs): cada
+// As figuras estáticas dos exemplos de código da parte Autoria (tests/examples.mjs): cada
 // exemplo tem a sua figura, mostrada no texto, e ela foi tirada do código que está lá.
 // Mudou o código de um exemplo, o teste falha até a figura ser tirada de novo:
 //   (cd tests && node figures.mjs)

@@ -6,8 +6,8 @@
      trecho pedir). Exercício com dica, exercício resolvido e pergunta para conferir são
      todos #exr (questão E15). Os rótulos daqui começam por "modelo-", e os de um
      capítulo, nunca: valem para o livro inteiro, e o site de autoria põe os dois juntos.
-     O que cada bloco é, e quando usar, está no Apêndice B
-     (apendice/autoria-de-capitulos.qmd). -->
+     O que cada bloco é, e quando usar, está em Autoria de capítulos
+     (autoria/autoria-de-capitulos.qmd). -->
 
 ::: {.objective}
 Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: nenhum pré-requisito, porque esta página é só um exemplo de forma.

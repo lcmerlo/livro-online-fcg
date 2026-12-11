@@ -2,11 +2,13 @@
 subtitle: "Para quem programa os applets: como projetar um applet, as diretrizes, os passos de um applet novo e o que o livro faz sem que o applet peça"
 ---
 
-# Guia de autoria de applets
+# Autoria de applets
 
-Um applet é um arquivo de JavaScript em `applets/` (os didáticos, para o estudante) ou em `applets/autoria/` (demonstrações e ferramentas, só para os modelos e os apêndices). Ele desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. Este guia se lê em ordem. Para consultar um elemento, um atributo, um método ou uma função, o lugar é o [Índice dos applets](indice-applets.qmd), no Apêndice G, que tem também os applets que já existem. Um link para um nome do índice, em qualquer apêndice, mostra o começo da explicação quando o cursor passa sobre ele.
+{{< include _aviso.qmd >}}
 
-Quem nunca escreveu um applet começa pelo [Apêndice F](javascript-e-jsxgraph.qmd), com os termos do JavaScript e do JSXGraph, exemplos comentados e um applet passo a passo. O que o capítulo escreve para pôr um applet na página está no [Apêndice B](autoria-de-capitulos.qmd#applet-no-capitulo); as camadas do código, no [Apêndice A](organizacao.qmd#camadas).
+Um applet é um arquivo de JavaScript em `applets/` (os didáticos, para o estudante) ou em `applets/autoria/` (demonstrações e ferramentas, só para os modelos e a parte Autoria). Ele desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. Este capítulo se lê em ordem. Para consultar um elemento, um atributo, um método ou uma função, o lugar é o [Índice dos applets](indice-applets.qmd), que tem também os applets que já existem. Um link para um nome do índice, em qualquer capítulo de Autoria, mostra o começo da explicação quando o cursor passa sobre ele.
+
+Quem nunca escreveu um applet começa por [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd), com os termos do JavaScript e do JSXGraph, exemplos comentados e um applet passo a passo. O que o capítulo escreve para pôr um applet na página está em Autoria de capítulos, "[Um applet no capítulo](autoria-de-capitulos.qmd#applet-no-capitulo)"; as camadas do código, em Organização do material, "[As camadas do código](organizacao.qmd#camadas)".
 
 Os modelos mostram tudo funcionando: o que todo applet tem sem escrever nada, em [Interação](../modelos/interacao.qmd); os elementos lado a lado, em [Elementos novos](../modelos/elementos.qmd) e [Elementos nativos](../modelos/elementos-nativos.qmd); e os arranjos na página, em [Arranjos](../modelos/arranjos.qmd).
 
@@ -225,7 +227,7 @@ node --test "tests/unit/*.test.mjs"
 
 Os testes do navegador, que leem o site de autoria e levam alguns minutos, rodam no GitHub a cada envio, e o site só é publicado se eles passarem. No computador, rode só um trecho deles, para reproduzir uma falha: `(cd tests && npm ci && node browser.mjs "trecho do nome")`. Com `quarto preview` aberto, não salve arquivos enquanto ele roda: a prévia refaz as páginas que ele lê.
 
-Um applet de rascunho (`applets/rascunhos/`) não passa por essas verificações: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Elas passam a valer quando o applet vai para `applets/` (com a página em `em-teste/`) ou para `applets/autoria/` (com a página em `modelos/` ou `apendice/`), com a ficha no [catálogo](indice-applets.qmd#catalogo).
+Um applet de rascunho (`applets/rascunhos/`) não passa por essas verificações: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Elas passam a valer quando o applet vai para `applets/` (com a página em `em-teste/`) ou para `applets/autoria/` (com a página em `modelos/` ou `autoria/`), com a ficha no [catálogo](indice-applets.qmd#catalogo).
 
 Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
 
@@ -235,4 +237,4 @@ Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
 - num celular;
 - com um leitor de tela.
 
-As mensagens ao gerar as páginas e na verificação do site, com o que fazer, estão em [Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado), no Apêndice B; as do navegador, em [Quando o applet não funciona](javascript-e-jsxgraph.qmd#erros), no Apêndice F.
+As mensagens ao gerar as páginas e na verificação do site, com o que fazer, estão em Autoria de capítulos, "[Quando algo dá errado](autoria-de-capitulos.qmd#quando-algo-da-errado)"; as do navegador, em JavaScript e JSXGraph, "[Quando o applet não funciona](javascript-e-jsxgraph.qmd#erros)".

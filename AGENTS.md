@@ -14,6 +14,10 @@ Este arquivo não repete as diretrizes: tem só o modo de trabalho dos assistent
 4. Manter os applets em `applets/` e nas subpastas dela (um arquivo por applet) e o texto nos capítulos.
 5. Preservar a publicação no GitHub Pages.
 
+## Nas respostas
+
+- **Numere as respostas de um chat.** Cada resposta começa por **R** e o número da rodada (**R1**, **R2**…), recomeçando de 1 em cada chat. Uma rodada é uma mensagem do autor e a resposta a ela. Para citar uma resposta anterior, use o número com o assunto em poucas palavras ("R5, sobre se mudar o `AGENTS.md` atrapalha a tarefa"). Depois de um resumo da conversa, continue do último número. Nos arquivos (`PROGRESSO.md`, `decisoes.md`), cite pela data e pelas palavras do autor, e não pelo número.
+
 ## Antes de mudar
 
 - **Primeiro o rascunho, sem commit.** Uma tarefa que gera ou modifica conteúdo ou código é feita primeiro em `rascunhos/` (o applet, em `applets/rascunhos/`), inteira ou em parte, para o autor avaliar e ajustar. O objetivo é não gastar commits e testes longos com algo que ainda pode mudar muito ou ser descartado: o caminho curto ou o longo (abaixo), com os commits e as verificações, só começa depois que o autor aprova o resultado, e a página aprovada segue para `em-teste/`. O código que não cabe num rascunho (`src/`, `styles/`, `filters/`) muda no lugar, também sem commit, para a prévia. Exceção: se o pedido é claro e a mudança é fácil de desfazer, ela pode ir direto pelo caminho curto. Na dúvida, faça ao autor uma pergunta curta antes de começar.

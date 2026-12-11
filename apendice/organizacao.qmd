@@ -323,7 +323,7 @@ Nomes, origem e pontos de referência usam a cor do texto. Erro ou contraexemplo
 `(cd tests && npm ci && node browser.mjs)`
 :   Depois de gerar o site de autoria. Faz mais de 70 verificações no Chrome: larguras de 320 a 1920 px, grade da página, cabeçalho, menu, painel, abas, arraste, teclado, toque, campos, botões acima do quadro, figuras, animação, reiniciar, menos movimento, contraste alto, frações, expressões que não pulam, casos especiais, fórmulas comentadas, o console e o axe-core (WCAG 2.2 A e AA) em toda página, menos nos apêndices. Os apêndices ficam fora das regras de acessibilidade (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.2): passam só a 1280 px, com o console, os pedidos a outros servidores, os quadros desenhados e o painel, além dos testes próprios do Índice dos applets e das cores. O `npm ci` instala o que ele usa, na pasta `tests/`. Lê o site de autoria, sem os rascunhos, e confere até quatro páginas ao mesmo tempo nas verificações que passam por todas elas (`PARALLEL=1 node browser.mjs`, uma de cada vez). Leva alguns minutos e grava capturas de tela em `tests/output/`, para olhar. Roda no GitHub, a cada envio (abaixo); no computador, só um trecho, para reproduzir uma falha ou conferir uma verificação nova: `node browser.mjs "trecho do nome"`.
 
-**No computador**, antes do commit, rode o que a mudança pode reprovar, conforme o que mudou; numa mudança de mais de um tipo, vale a linha mais exigente:
+**No computador**, antes do commit, rode o que a mudança pode reprovar, conforme o que mudou (a regra está em `_interno/diretrizes/diretrizes-tecnicas.md`, §8; a tabela traz os comandos); numa mudança de mais de um tipo, vale a linha mais exigente:
 
 | O que mudou | O que rodar |
 |---|---|

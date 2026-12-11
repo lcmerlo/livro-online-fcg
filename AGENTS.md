@@ -4,7 +4,7 @@ Livro online de matemática interativa em Quarto (HTML publicado no GitHub Pages
 
 **Antes de qualquer tarefa, leia `_interno/diretrizes/diretrizes-tecnicas.md` (as diretrizes).** Elas têm as regras do projeto, que valem para qualquer pessoa: as fundamentais e as provisórias (§1), como decidir e aplicar uma decisão a todo o material (§2), as dependências (§3), os applets (§4), os nomes e os endereços (§7), as verificações e o caminho curto e o longo (§8) e o que o autor aprova antes de cada tipo de mudança (§9). Ao retomar uma tarefa, ou depois de um resumo da conversa, releia as seções do assunto.
 
-Este arquivo não repete as diretrizes: tem só o modo de trabalho dos assistentes com o autor. Os apêndices (`apendice/`, no site de autoria) informam e podem estar defasados: as regras se conferem nas diretrizes; os comandos, as pastas e os nomes, no código. O Apêndice A (`apendice/organizacao.qmd`) diz onde está cada coisa.
+Este arquivo não repete as diretrizes: tem só o modo de trabalho dos assistentes com o autor. Os apêndices (no site de autoria) informam e podem estar defasados: as regras se conferem nas diretrizes; os comandos, as pastas e os nomes, no código. O Apêndice A, "Organização do material", diz onde está cada coisa.
 
 ## Prioridades
 
@@ -38,7 +38,7 @@ Este arquivo não repete as diretrizes: tem só o modo de trabalho dos assistent
 
 O caminho curto e o longo estão nas diretrizes, §8; o curto é o normal. O que cabe ao assistente em cada um:
 
-- **Curto:** o pedido do autor já autoriza o commit direto na `main` e o push. Antes, rode o que a mudança pode reprovar (a tabela do Apêndice A, "Verificação"); depois, acompanhe a verificação do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
+- **Curto:** o pedido do autor já autoriza o commit direto na `main` e o push. Antes, rode o que a mudança pode reprovar (diretrizes, §8; os comandos, no Apêndice A, "Verificação"); depois, acompanhe a verificação do GitHub. Na resposta, uma linha basta: o que o estudante vê e como desfazer. Se o pedido for só para ver, a mudança fica sem commit, para a prévia.
 - **Longo:** uma etapa por vez, e ao fim de cada uma, os testes que a cobrem e o commit no branch. Antes de uma alteração em muitos arquivos de uma vez (troca em massa, script), um commit, para que uma queda no meio se desfaça com `git checkout`. Ao concluir, as verificações e o pull request.
 - **Teste não vira regra** (diretrizes, §2.2), nem na memória do assistente: só o que o autor disser que é regra.
 - **Alteração do autor.** Quando o autor pede para publicar uma alteração que ele mesmo fez, é o caminho curto, sem pedir explicação. Ela só muda num erro de forma (diretrizes, §9, "Forma prevista nas diretrizes"), mostrado no diff; se uma verificação reprovar por outro motivo, diga ao autor o que reprovou e proponha o conserto.

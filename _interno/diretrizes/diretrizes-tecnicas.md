@@ -239,9 +239,9 @@ Antes de um applet entrar num capítulo, com a página em `em-teste/`. Os itens 
 
 ### 4.7 Relação com o JSX-quarto
 
-O JSX-quarto (<https://github.com/lcmerlo/JSX-quarto>) é o laboratório dos applets: lá se testam elementos, cores, arranjos e a migração do GeoGebra. O livro adota, por decisão, o que foi testado lá. Aproveitar código do JSX-quarto é desejável quando poupa trabalho, desde que adaptado às regras do livro; a origem fica num comentário no código, e cada diferença, na decisão que adotou a parte correspondente (`decisoes.md`).
+O JSX-quarto (<https://github.com/lcmerlo/JSX-quarto>) foi o laboratório dos applets até novembro de 2026: lá se testaram elementos, cores, arranjos e a migração do GeoGebra, e o livro adotou, por decisão, parte do que foi testado. Hoje ele é referência: o sistema dos applets veio do `livro-base` (2026-11-25), e um componente novo se testa no próprio livro, no site de autoria. Aproveitar código do JSX-quarto, ou um applet já migrado lá (§4.3, passo 3), é desejável quando poupa trabalho, desde que adaptado às regras do livro; a origem fica num comentário no código.
 
-Onde o livro faz diferente, e por quê:
+Onde o livro faz diferente, e por quê (o que se adapta ao aproveitar código de lá):
 
 - **Carregamento:** os módulos dos applets e o JSXGraph, sem compilação, são carregados só quando um applet chega perto da tela. Nada vem de outro servidor (CDN, Google Fonts): o site continua funcionando se um deles sair do ar, nenhum deles fica sabendo de cada visita, e a versão fica fixada. O verificador acusa o que uma página carregar de fora.
 - **Cores:** três papéis (§4.5), e não uma cor por objeto; escolha do autor em 2026-11-04, depois de comparar quatro modelos lado a lado. Nos testes, as cores do JSX-quarto são chamadas pelo nome.

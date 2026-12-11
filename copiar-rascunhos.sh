@@ -8,6 +8,17 @@
 # continua no histórico de lá. Ficam de fora o .DS_Store e as pastas *_files/, que o
 # Quarto gera. Só lê os rascunhos: nada muda neste repositório. Como recuperar: o
 # README.md de lá.
+#
+# A cópia diária, no computador do autor: o agendador do macOS, o launchd, roda este
+# comando todo dia ao meio-dia, pelo arquivo
+# ~/Library/LaunchAgents/local.livro-fcg.copiar-rascunhos.plist. Se o Mac estiver
+# dormindo nessa hora, a cópia sai quando ele acordar; se estiver desligado ou sem
+# internet, aquele dia fica sem cópia. Cada execução fica anotada, com a data, em
+# ~/Library/Logs/copiar-rascunhos.log: "Copiado…", "Nada mudou desde a última cópia" ou
+# o erro. O arquivo do agendador fica fora do git, como os rascunhos: num computador
+# novo, é preciso criá-lo de novo. Para desligar a cópia diária:
+#   launchctl bootout gui/$(id -u)/local.livro-fcg.copiar-rascunhos
+#   rm ~/Library/LaunchAgents/local.livro-fcg.copiar-rascunhos.plist
 
 set -euo pipefail
 

@@ -1,6 +1,6 @@
 # Glossário dos nomes do código
 
-Para quem escreve applets ou mexe na base. Diz como escolher um nome novo, o que significam os nomes que já existem e com o que cada um pode ser confundido. Os nomes são em inglês; as explicações, em português (Organização do material, "Diretrizes"; `diretrizes-tecnicas.md`, §4.5). Veio do `livro-base` com a fusão dos dois projetos (2026-11-29) e continua ativo aqui.
+Para quem escreve applets ou mexe na base. Diz como escolher um nome novo, o que significam os nomes que já existem e com o que cada um pode ser confundido. Os nomes são em inglês; as explicações, em português (`diretrizes-tecnicas.md`, §4.5). Veio do `livro-base` com a fusão dos dois projetos (2026-11-29) e continua ativo aqui.
 
 A explicação de cada elemento novo e de cada atributo, e a de cada função do applet, estão no Índice dos applets, `autoria/indice-applets.qmd`; os termos do JavaScript e do JSXGraph, em JavaScript e JSXGraph, "Os termos". Aqui ficam o critério de cada nome e os cuidados.
 

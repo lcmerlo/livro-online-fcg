@@ -193,7 +193,7 @@ test('cada atributo de um elemento novo está no Índice dos applets, e o índic
       assert.ok(new RegExp(`\\b${option}\\b`).test(term.text) || general.some((attribute) => attribute.name === option), `${name}: "${option}" não está no índice`);
     }
   }
-  // O que o livro não usa vai para o JSXGraph (um elemento aceita tudo o que o JSXGraph aceita: Organização do material, "Diretrizes"): o índice pode citar esses.
+  // O que o livro não usa vai para o JSXGraph (um elemento aceita tudo o que o JSXGraph aceita: Autoria de applets, "O que não é elemento"): o índice pode citar esses.
   const ours = new Set([...elements.flatMap(({ options }) => options), ...apiOptions['elemento nativo'], ...apiOptions['ponto nativo'], 'translatable']);
   const native = new Set(['elements', 'point', 'text', 'line', 'angle'].flatMap((type) => Object.keys(JXG.Options[type]).map((name) => name.toLowerCase())));
   for (const { name } of general) assert.ok(ours.has(name) || native.has(name.toLowerCase()), `${indexFile}: o atributo "${name}" não existe`);

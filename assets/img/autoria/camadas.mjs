@@ -1,7 +1,10 @@
 // Gera camadas.svg, o grafo de Organização do material, "As camadas do código"
 // (autoria/organizacao.qmd): node assets/img/autoria/camadas.mjs
-// As setas vêm dos import de cada arquivo; uma camada nova ou um import novo entre
-// camadas pede uma caixa ou uma seta aqui e uma linha na tabela do capítulo.
+// As caixas e as setas são escritas aqui, à mão: não são tiradas do código. Uma seta
+// diz que uma camada usa a outra, por um import ou pelo que a outra deixa pronto (os
+// Elementos usam o board.theme e o board.handles que o Quadro grava no board). Uma
+// camada nova, ou uma dependência nova entre duas camadas, pede uma caixa ou uma seta
+// aqui e uma linha na tabela do capítulo.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -13,9 +16,9 @@ const boxH = 46;
 const nodes = [
   ['pagina', 'Página', 'src/site/', 160, 45, 150],
   ['geracao', 'Geração', 'tools/*.ts', 640, 45, 150],
-  ['partida', 'Partida', 'src/applet/runtime.js', 380, 135, 200],
-  ['applet', 'Applet', 'src/applet/applet.js', 200, 235, 180],
-  ['conteudo', 'Conteúdo', 'applets/**/*.js', 595, 235, 150],
+  ['partida', 'Carregador', 'src/applet/runtime.js', 380, 135, 200],
+  ['applet', 'Montagem', 'src/applet/applet.js', 200, 235, 180],
+  ['conteudo', 'Applets', 'applets/**/*.js', 595, 235, 150],
   ['alternativas', 'Alternativas', 'access.js', 128, 345, 130],
   ['estado', 'Estado e controles', 'state.js, controls.js', 315, 345, 192],
   ['quadro', 'Quadro', 'board.js', 470, 345, 110],

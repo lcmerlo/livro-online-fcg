@@ -32,13 +32,13 @@
 <text x="640" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Geração</text>
 <text x="640" y="59" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">tools/*.ts</text>
 <rect x="280" y="112" width="200" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
-<text x="380" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Partida</text>
+<text x="380" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Carregador</text>
 <text x="380" y="149" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">src/applet/runtime.js</text>
 <rect x="110" y="212" width="180" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
-<text x="200" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Applet</text>
+<text x="200" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Montagem</text>
 <text x="200" y="249" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">src/applet/applet.js</text>
 <rect x="520" y="212" width="150" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
-<text x="595" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Conteúdo</text>
+<text x="595" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Applets</text>
 <text x="595" y="249" text-anchor="middle" font-size="13" fill="#212529" font-family="Menlo, Consolas, monospace">applets/**/*.js</text>
 <rect x="63" y="322" width="130" height="46" rx="6" fill="#f1f3f5" stroke="#212529" stroke-width="1.2"/>
 <text x="128" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">Alternativas</text>

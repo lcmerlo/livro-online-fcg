@@ -42,6 +42,10 @@ pnpm-debug.log*
 # Relatórios e rascunhos locais de auditoria
 _scratch/
 
+# O acompanhamento de uma tarefa longa do assistente: nunca entra num commit (AGENTS.md,
+# "Antes de mudar"; decisão de 2026-12-10).
+/PROGRESSO*.md
+
 # usualmente gerados por LaTeX
 *.pdf
 *.aux

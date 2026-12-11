@@ -284,7 +284,8 @@ for (const file of pages) {
     if (!/\stitle="[^"]+"/.test(m[0])) failAccess(name, 'iframe sem title');
   }
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
-    if (!/\salt="[^"]+"/.test(m[0])) warn(name, `imagem sem alt: ${(m[0].match(/src="([^"]*)"/) ?? [])[1]}`);
+    // Erro desde 2026-12-11 (regra fundamental 4); antes, aviso, até a divulgação.
+    if (!/\salt="[^"]+"/.test(m[0])) failAccess(name, `imagem sem alt: ${(m[0].match(/src="([^"]*)"/) ?? [])[1]}`);
   }
   for (const m of html.matchAll(/<div\b[^>]*\bdata-applet="([^"]*)"[^>]*>/g)) {
     usedApplets.add(m[1]);

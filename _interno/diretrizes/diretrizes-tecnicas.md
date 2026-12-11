@@ -260,7 +260,7 @@ Onde o livro faz diferente, e por quê:
 ## 6. Aparência
 
 - **Cada valor definido uma vez** (regra fundamental 6): as cores numa paleta com nomes, e os papéis de cor como variáveis do livro. Applets e capítulos usam esses nomes, nunca cores escritas à mão (§24, §35). Quando um valor aparece em dois arquivos, um prevalece e o outro engana: escolhe-se um e apaga-se o outro (como o tamanho e a entrelinha do texto, que desde 2026-11-25 estão só em `_brand.yml`).
-- **Cores do livro e cores de teste.** A paleta tem as cores do livro, as únicas que os papéis usam, e as cores de teste, que são as paletas comparadas no JSX-quarto. As de teste servem aos applets de teste e não chegam aos capítulos.
+- **Cores do livro e cores de teste.** A paleta tem as cores do livro, as únicas que os papéis usam, também no contraste alto, e as cores de teste, que são as paletas comparadas no JSX-quarto. As de teste servem aos applets de teste e não chegam aos capítulos.
 - **Novas cores no livro ou outro modelo de cor** entram por decisão, depois de medir o contraste e conferir com simulação de daltonismo (§24, §32). Uma cor de teste passa a ser do livro só por essa decisão.
 
 ## 7. Nomes e endereços

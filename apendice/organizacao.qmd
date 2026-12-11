@@ -282,7 +282,7 @@ As macros do livro funcionam também aí, porque são expandidas antes de qualqu
 
 Uma cor é definida uma única vez. Para mudar a cor dos dados, por exemplo, altere a paleta ou o papel, e não o JavaScript.
 
-As 82 cores do `livro-quarto` continuam em `_brand.yml`, com os mesmos valores (`tests/unit/palette.test.mjs` confere), em duas seções: as **cores do livro**, as únicas que os papéis usam, e as **cores de teste**, do JSX-quarto (`blue-oi`, `red-tb`…), que um applet de teste chama pelo nome. O caminho de uma cor: `_brand.yml` dá o valor (`blue-8`); `styles/tokens.scss` o dá a um papel (`--color-given`); o CSS compilado leva o papel às páginas, e `src/applet/theme.js` o lê no navegador, para os applets (`role: 'given'`).
+As 82 cores do `livro-quarto` continuam em `_brand.yml`, com os mesmos valores (`tests/unit/palette.test.mjs` confere), em duas seções: as **cores do livro**, as únicas que os papéis usam (também as do contraste alto, `blue-cb` e `orange-cb`, que vêm do IBM Carbon e guardam o nome de lá), e as **cores de teste**, do JSX-quarto (`blue-oi`, `red-tb`…), que um applet de teste chama pelo nome. O caminho de uma cor: `_brand.yml` dá o valor (`blue-8`); `styles/tokens.scss` o dá a um papel (`--color-given`); o CSS compilado leva o papel às páginas, e `src/applet/theme.js` o lê no navegador, para os applets (`role: 'given'`).
 
 Num applet, a cor vem do papel do elemento:
 

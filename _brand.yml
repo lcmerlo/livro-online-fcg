@@ -43,13 +43,19 @@ color:
 
     red-6: "#991B1B"
 
+    # O dado e o resultado do contraste alto (styles/tokens.scss): do IBM Carbon, com o
+    # nome de lá, e cores do livro desde 2026-12-11 (decisoes.md).
+    blue-cb:   "#002D9C"   # blue-80
+    orange-cb: "#8A3800"   # orange-70
+
     # ---- Cores de teste (do JSX-quarto) ----
     # As paletas comparadas no JSX-quarto, com os nomes de lá: <matiz>-<fonte>,
     # com o nome oficial no comentário quando é outro. Fontes:
     #   ds Desmos · oi Okabe–Ito · tb Tol Bright · tm Tol Muted · td Tol Dark
     #   cb IBM Carbon · d2 ColorBrewer Dark2
     # Os neutros do JSX-quarto (white-1, sand-0, sand-1, sand-2, graphite-1,
-    # gray-5) são as cores do livro acima, com os mesmos valores.
+    # gray-5) são as cores do livro acima, com os mesmos valores; blue-cb e orange-cb,
+    # do IBM Carbon, também estão lá, com o mesmo nome.
     # Servem aos testes: um applet de teste (modelos/teste-cores.qmd) as usa pelo nome,
     # { color: '<nome>' } (src/applet/theme.js), e o verificador avisa se um
     # applet de capítulo fizer isso. Abaixo de 3:1 sobre o branco, servem só a preenchimentos:
@@ -116,10 +122,9 @@ color:
     red-cb:          "#FA4D56"   # red-50
     red-dark-cb:     "#570408"   # red-90
     green-cb:        "#198038"   # green-60
-    blue-cb:         "#002D9C"   # blue-80
     blue-dark-cb:    "#012749"   # cyan-90
     yellow-cb:       "#B28600"   # yellow-50
-    orange-cb:       "#8A3800"   # orange-70
+    # blue-cb e orange-cb estão nas cores do livro, acima.
 
     # ColorBrewer Dark2 (sem nomes oficiais: o número entre parênteses)
     teal-d2:    "#1B9E77"   # 1

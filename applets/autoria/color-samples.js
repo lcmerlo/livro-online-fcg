@@ -90,8 +90,9 @@ const grayChroma = 0.045;
 
 // ---- Paletas e papéis ----
 
-// A paleta de uma cor de teste vem do fim do nome (<cor>-<origem>, em _brand.yml); uma
-// cor sem origem é do livro, e a paleta dela é a genérica.
+// A paleta de uma cor vem do fim do nome (<cor>-<origem>, em _brand.yml); uma cor sem
+// origem é do livro, e a paleta dela é a genérica. Uma cor com origem é de teste, menos
+// blue-cb e orange-cb, as do contraste alto, que são do livro.
 const palettes = { ds: 'Desmos', oi: 'Okabe–Ito', tb: 'Tol Bright', tm: 'Tol Muted', td: 'Tol Dark', cb: 'IBM Carbon', d2: 'ColorBrewer Dark2' };
 const findPalette = (name) => palettes[name.split('-').at(-1)] ?? 'Genérica';
 

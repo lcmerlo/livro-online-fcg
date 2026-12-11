@@ -457,8 +457,9 @@ if (theme) {
 }
 
 // Num capítulo (e em em-teste/, a caminho de um), a cor de um applet vem de um role; as
-// cores de teste ficam nos modelos e nos rascunhos.
-const testColor = /\bcolor:\s*['"][a-z-]+-(?:ds|oi|tb|tm|td|cb|d2)['"]/;
+// cores de teste ficam nos modelos e nos rascunhos. blue-cb e orange-cb, do IBM Carbon,
+// são cores do livro (as do contraste alto) e passam, como as outras do livro.
+const testColor = /\bcolor:\s*['"](?!(?:blue|orange)-cb['"])[a-z-]+-(?:ds|oi|tb|tm|td|cb|d2)['"]/;
 for (const name of chapterApplets) {
   const source = join(root, 'applets', `${name}.js`);
   if (!existsSync(source)) continue;

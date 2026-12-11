@@ -689,7 +689,7 @@ Essa organização é uma referência de funções, **não** uma instrução par
 | `chapters/` | `capitulos/` e `index.qmd`; antes de publicados, `rascunhos/` (fora do git) e `em-teste/`, só no site de autoria (desde 2026-11-29) |
 | `references/` | nenhuma: a bibliografia ainda não está ativada (`README.md`, "Bibliografia") |
 | `tests/` | `tests/` |
-| documentação interna | `_interno/diretrizes/`, `_interno/glossario.md`, `_interno/livro-base/` (os registros do `livro-base`, congelados) e `_interno/referencia/`; as instruções para quem escreve e os exemplos de uso, como páginas do site de autoria: `autoria/` (a parte Autoria; até 2026-12-11, os apêndices, em `apendice/`) e `modelos/` (desde 2026-11-29) |
+| documentação interna | `_interno/diretrizes/`, `_interno/glossario.md`, `_interno/livro-base/` (os registros do `livro-base`, congelados) e `_interno/referencia/`; as instruções para quem escreve e os exemplos de uso, como páginas do site de autoria: `autoria/` (a parte Autoria, com os exemplos funcionando; até 2026-12-11, os apêndices, em `apendice/`, e os exemplos em `modelos/`, desde 2026-11-29); as páginas que os testes do navegador abrem, em `componentes/` (a parte Componentes, desde 2026-12-11) |
 
 Dentro de `applets/`, deve-se adotar convenção clara de nomes (o nome do arquivo é o usado no capítulo) e separar código reutilizável, que vai para `src/`, de implementações específicas.
 

@@ -54,7 +54,7 @@ jobs:
 
       # O site de autoria (_quarto-autoria.yml) não é publicado, mas, se ele não renderizar
       # ou não passar na verificação, a publicação para: é onde tema, filtros e applets se
-      # conferem, nos modelos, nos capítulos de exemplo e na parte Autoria. Os rascunhos ficam
+      # conferem, nas páginas da parte Componentes (componentes/) e na parte Autoria. Os rascunhos ficam
       # fora do git e não chegam aqui.
       - name: Renderizar o site de autoria
         run: quarto render --profile autoria --to html

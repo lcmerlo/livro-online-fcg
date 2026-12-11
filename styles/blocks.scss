@@ -21,7 +21,8 @@
 // desde 2026-12-06): pequeno, em maiúsculas e azul. Vale também para o título que o
 // Quarto põe num enunciado ("Definição 1.1 (Nome)"), no começo do primeiro parágrafo.
 // Os blocos ficam sem fundo, borda ou recuo. Veio do modelo C dos rascunhos de
-// 2026-12-05; os outros modelos estão em _interno/modelos-visuais/.
+// 2026-12-05; os outros modelos estavam em _interno/modelos-visuais/, apagada em
+// 2026-12-11 (no histórico: git show e658dff:_interno/modelos-visuais/README.md).
 .block-label,
 .theorem-title {
   display: block;
@@ -93,7 +94,7 @@ p:has(> .block-label:not(.run-in)) {
 // pré-requisitos (a frase "Antes de começar: ..."), separados por uma linha fina. Sem
 // fundo nem caixa: o bloco se separa do texto pelo espaço. Numa tela estreita, os
 // pré-requisitos descem para baixo do objetivo. Veio do modelo 1, Colunas, dos
-// rascunhos de 2026-12-05 (_interno/modelos-visuais/).
+// rascunhos de 2026-12-05 (_interno/modelos-visuais/, apagada em 2026-12-11).
 $objective-rule: color-mix(in srgb, var(--color-text) 28%, transparent);
 
 .objective:has(> .objective-part) {

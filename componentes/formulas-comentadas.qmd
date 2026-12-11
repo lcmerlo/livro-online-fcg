@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Fórmulas comentadas
 
 As quatro formas de comentar as partes de uma fórmula, com a mesma fórmula, e outros casos de cada uma. Cada parte marcada ganha uma caixa na cor do seu comentário, e uma linha da mesma cor liga a caixa ao comentário (ou, na legenda, ao número dele). Os comentários são exemplos para ver o mecanismo, e não texto revisado do livro. Como se escreve, e qual forma escolher, está em Autoria de capítulos, "[Fórmulas comentadas](../autoria/autoria-de-capitulos.qmd#formulas-comentadas)".

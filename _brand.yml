@@ -56,7 +56,7 @@ color:
     # Os neutros do JSX-quarto (white-1, sand-0, sand-1, sand-2, graphite-1,
     # gray-5) são as cores do livro acima, com os mesmos valores; blue-cb e orange-cb,
     # do IBM Carbon, também estão lá, com o mesmo nome.
-    # Servem aos testes: um applet de teste (modelos/teste-cores.qmd) as usa pelo nome,
+    # Servem aos testes: um applet de rascunho as usa pelo nome,
     # { color: '<nome>' } (src/applet/theme.js), e o verificador avisa se um
     # applet de capítulo fizer isso. Abaixo de 3:1 sobre o branco, servem só a preenchimentos:
     # yellow-oi, grey-tm, yellow-tm, cyan-tm, cyan-tb, grey-tb, yellow-tb,

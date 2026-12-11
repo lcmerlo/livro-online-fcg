@@ -17,7 +17,7 @@
 // que é gerado) não fazem o teste falhar só no computador. Ficam de fora também os
 // registros, que não se reescrevem (`_interno/diretrizes/decisoes.md` e os do livro-base,
 // congelados), e o que vem de fora (`vendor/`). Ficam sem conferência os "§N" que não dizem
-// o documento: os de Autoria de capítulos e de `modelos/esqueleto.qmd`, como "(§23, §35)",
+// o documento: os de Autoria de capítulos e de `componentes/esqueleto.qmd`, como "(§23, §35)",
 // que pela convenção de Autoria de capítulos são dos Princípios; os da tabela de
 // Organização do material que compara o sistema do livro-base com as diretrizes; e as
 // citações internas de cada texto.

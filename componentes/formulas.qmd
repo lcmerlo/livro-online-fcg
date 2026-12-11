@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Fórmulas
 
 As fórmulas do livro, com o que se escreve para tê-las. Como se escreve uma fórmula, e quais são as macros, está em Autoria de capítulos, "[Fórmulas](../autoria/autoria-de-capitulos.qmd#formulas)"; por que o KaTeX, e onde entra o Typst, em Organização do material, "[Por que o KaTeX, e onde entra o Typst](../autoria/organizacao.qmd#katex-typst)".
@@ -99,24 +103,24 @@ $$
 
 Uma referência a um bloco ou a uma fórmula numerada leva o número dele, e a prévia, ao passar o mouse, mostra o bloco com as fórmulas já desenhadas.
 
-::: {#def-modelo-norma}
+::: {#def-componente-norma}
 A norma de $\vec{u} = (x, y)$ em $\R^2$ é $\norm{\vec{u}} = \sqrt{x^2 + y^2}$.
 :::
 
 $$
 \norm{a\vec{u}} = |a|\,\norm{\vec{u}}
-$$ {#eq-modelo-multiplo}
+$$ {#eq-componente-multiplo}
 
-Pela @def-modelo-norma, $\norm{(3, 4)} = 5$; pela @eq-modelo-multiplo, $\norm{(1.5, 2)} = \norm{0.5\,(3, 4)} = 0.5 \cdot 5 = 2.5$.
+Pela @def-componente-norma, $\norm{(3, 4)} = 5$; pela @eq-componente-multiplo, $\norm{(1.5, 2)} = \norm{0.5\,(3, 4)} = 0.5 \cdot 5 = 2.5$.
 
 ```markdown
-::: {#def-modelo-norma}
+::: {#def-componente-norma}
 A norma de $\vec{u} = (x, y)$ em $\R^2$ é $\norm{\vec{u}} = \sqrt{x^2 + y^2}$.
 :::
 
 $$
 \norm{a\vec{u}} = |a|\,\norm{\vec{u}}
-$$ {#eq-modelo-multiplo}
+$$ {#eq-componente-multiplo}
 
-Pela @def-modelo-norma, $\norm{(3, 4)} = 5$; pela @eq-modelo-multiplo, …
+Pela @def-componente-norma, $\norm{(3, 4)} = 5$; pela @eq-componente-multiplo, …
 ```

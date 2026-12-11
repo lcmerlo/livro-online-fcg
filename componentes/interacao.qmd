@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Interação
 
 O que todo applet tem sem escrever nada, funcionando: os botões, os campos para quem não arrasta, o reinício em cada quadro, as figuras que se arrastam inteiras, os números de uma animação e os valores exatos. Onde o applet escreve alguma coisa, o trecho está aqui. A lista do que vem pronto, com o arquivo que faz cada coisa, está em Autoria de applets, "[O que o applet não precisa escrever](../autoria/autoria-de-applets.qmd#no-applet)".

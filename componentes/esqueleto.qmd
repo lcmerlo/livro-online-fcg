@@ -1,16 +1,20 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
 
 # Título do Capítulo
 
 <!--
-Modelo de capítulo. Condensa em seções as quatro ênfases de uso do §22 dos Princípios
-(conteúdo, exemplo e prática, exploração e síntese), usando os componentes atuais do
-livro, na sintaxe de Autoria de capítulos, "Blocos" (desde a fase 7 da migração). Origem: _scratch/rascunhos-antigos/gemini-code-*.qmd.
+Esqueleto de capítulo, para os testes do navegador (até 2026-12-11, na parte Modelos; o
+mesmo texto, para copiar, está em Autoria de capítulos, "O esqueleto de um capítulo").
+Condensa em seções as quatro ênfases de uso do §22 dos Princípios (conteúdo, exemplo e
+prática, exploração e síntese), usando os componentes atuais do livro, na sintaxe de
+Autoria de capítulos, "Blocos" (desde a fase 7 da migração). Origem:
+_scratch/rascunhos-antigos/gemini-code-*.qmd.
 
-Como usar: copiar para rascunhos/nome.qmd, listar em _quarto-rascunhos.yml, substituir
-os [colchetes] e apagar o que não se aplica: ordem e presença dos componentes variam com o
-conteúdo (§5, §22). Os rótulos ({#def-…}, {#exr-…}) são globais no livro e devem ser
-únicos, também entre o capítulo e esta página, que o perfil autoria põe no mesmo livro:
-aqui, todos começam por "modelo-", e os de um capítulo, nunca.
+Os rótulos ({#def-…}, {#exr-…}) são globais no livro e devem ser únicos, também entre um
+capítulo e esta página, que o perfil autoria põe no mesmo livro: aqui, todos começam por
+"componente-", e os de um capítulo, nunca.
 Navegação anterior/próxima é gerada pelo livro; não escrever links de navegação.
 -->
 
@@ -32,7 +36,7 @@ $$
 [\text{expressão central}]
 $$
 
-::: {#def-modelo-nome-do-conceito}
+::: {#def-componente-nome-do-conceito}
 O **[nome do conceito]** é [definição precisa e rigorosa, mantendo clareza didática].
 :::
 
@@ -41,7 +45,7 @@ O **[nome do conceito]** é [definição precisa e rigorosa, mantendo clareza di
 1. **Primeira etapa:** [apresentação da relação básica].
 2. **Segunda etapa:** [conexão entre a notação simbólica e a representação].
 
-Pela @def-modelo-nome-do-conceito, [consequência].
+Pela @def-componente-nome-do-conceito, [consequência].
 
 ::: {.note title="Cuidado"}
 É frequente confundir $A$ com $B$. Lembre-se de que [explicação da distinção].
@@ -55,7 +59,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 ::: {.applet name="autoria/vector-multiple" spoken="[Nome do applet para o leitor de tela]"}
 :::
 
-::: {#exr-modelo-conferir-ideia-central}
+::: {#exr-componente-conferir-ideia-central}
 [Pergunta de verificação rápida sobre a ideia central.]
 
 (A) [alternativa]
@@ -71,7 +75,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 
 ### Exemplo resolvido
 
-::: {#exm-modelo-resolvido}
+::: {#exm-componente-resolvido}
 **Problema.** [Enunciado.]
 
 **Estratégia.** [Ideia que guia a resolução, em uma ou duas frases.]
@@ -94,7 +98,7 @@ Por que [justificativa de um passo-chave da resolução]?
 
 ### Prática guiada
 
-::: {#exr-modelo-nome-do-exercicio}
+::: {#exr-componente-nome-do-exercicio}
 [Enunciado de um exercício análogo ao exemplo, com outros dados.]
 
 ::: {.hint}
@@ -132,7 +136,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 2. [Para quais valores … ?]
 :::
 
-::: {#exr-modelo-conferir-observacao}
+::: {#exr-componente-conferir-observacao}
 [Pergunta que consolida o que foi observado.]
 
 (A) [alternativa]
@@ -156,7 +160,7 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 
 ### Prática de recuperação
 
-::: {#exr-modelo-nome-da-questao-integradora}
+::: {#exr-componente-nome-da-questao-integradora}
 [Questão que integra conteúdos deste e de capítulos anteriores, em itens quando útil.]
 
 a) [Primeiro item.]
@@ -170,7 +174,7 @@ b) [Solução do segundo item.]
 
 ### Desafio
 
-::: {#exr-modelo-nome-do-desafio}
+::: {#exr-componente-nome-do-desafio}
 [Enunciado de aprofundamento, além do que o capítulo exige.]
 
 ::: {.solution}
@@ -202,37 +206,37 @@ Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab pa
 
 ## Definições, Proposições, etc
 
-::: {#def-modelo-rotulo}
+::: {#def-componente-rotulo}
 Aqui vai a definição
 :::
 
-::: {#prp-modelo-rotulo}
+::: {#prp-componente-rotulo}
 Aqui vai a proposição 
 :::
 
-::: {#thm-modelo-rotulo}
+::: {#thm-componente-rotulo}
 Aqui vai o teorema
 :::
 
-::: {#lem-modelo-rotulo}
+::: {#lem-componente-rotulo}
 Aqui vai o lema
 :::
 
-::: {#cor-modelo-rotulo}
+::: {#cor-componente-rotulo}
 Aqui vai o corolário
 :::
 
-::: {#exm-modelo-função-1}
+::: {#exm-componente-função-1}
 Aqui vai o exemplo
 ::: 
 
-::: {#exr-modelo-coprimento-segmento-deg}
+::: {#exr-componente-coprimento-segmento-deg}
 O comprimento de um segmento não degenerado pode ser zero? 
 :::
 
 ::: {.proof}
 Aqui vai a demonstração!!!!
 
-Veja @cor-modelo-rotulo, @def-modelo-rotulo, lllslslsls
+Veja @cor-componente-rotulo, @def-componente-rotulo, lllslslsls
 :::
 

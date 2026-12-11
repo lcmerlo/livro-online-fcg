@@ -8,7 +8,7 @@ subtitle: "O necessário para escrever um capítulo: o esqueleto, os blocos, as 
 
 Para quem escreve e revisa o texto dos capítulos. Não é preciso abrir nenhum arquivo de código: um capítulo é um arquivo de texto, com marcações simples para os blocos, as fórmulas e os applets. Quem programa os applets lê também [Autoria de applets](autoria-de-applets.qmd); a visão de conjunto do material está em [Organização do material](organizacao.qmd).
 
-Os modelos mostram tudo funcionando, com o que se escreve ao lado: o [modelo de capítulo](../modelos/capitulo.qmd), os [blocos](../modelos/blocos.qmd), as [fórmulas](../modelos/formulas.qmd), as [fórmulas comentadas](../modelos/formulas-comentadas.qmd) e os [arranjos](../modelos/arranjos.qmd) de um applet na página.
+Cada recurso está funcionando neste capítulo, junto da explicação, com o que se escreve: os [blocos](#blocos-funcionando), as [formas de dicas e soluções](#reveal-funcionando), as [fórmulas](#formulas-funcionando), as [fórmulas comentadas](#anotadas-funcionando) e os [arranjos](#arranjos) de um applet na página (até 2026-12-11, nas páginas da parte Modelos).
 
 As orientações deste guia são provisórias, pela regra "siga ou explique", menos as que repetem uma regra fundamental (`_interno/diretrizes/diretrizes-tecnicas.md`, §1.2 e §1.3). Valem para os capítulos desde o primeiro rascunho. A justificativa de cada orientação está nos Princípios (`_interno/diretrizes/Princípios e Especificações Operacionais-26-10-03.md`), no § entre parênteses. Quando este guia diverge de outro documento, a divergência é um defeito a corrigir; o que fazer até lá está nas diretrizes técnicas, §1.5.
 
@@ -36,7 +36,7 @@ Macro
 
 ## Diretrizes
 
-- **Nada de CSS, `style=` ou HTML para arrumar a página** (§23, §35). Os arranjos prontos estão em [Arranjos](../modelos/arranjos.qmd). Se nenhum serve, peça um novo.
+- **Nada de CSS, `style=` ou HTML para arrumar a página** (§23, §35). Os arranjos prontos estão em [Os arranjos funcionando](#arranjos). Se nenhum serve, peça um novo.
 - **Dois blocos com rótulo:** objetivo e observação. Uma pergunta para conferir é um exercício.
 - **Toda imagem com `fig-alt`, todo applet com `spoken`.**
 - **Tudo vem deste site:** imagem, vídeo ou página de outro servidor não entra.
@@ -55,12 +55,12 @@ Macro
 | `math/macros.json` | as macros, como `\vet` e `\norm`; uma mudança aqui vale para o livro inteiro: o texto, as prévias e os applets |
 | `assets/img/` | as imagens |
 | `applets/` | os applets didáticos, um arquivo por applet, com o nome usado no capítulo; as primeiras linhas dizem as partes dele (os quadros e as expressões), com os nomes que o capítulo usa |
-| `applets/autoria/` | as demonstrações e as ferramentas, só para os modelos e a parte Autoria; um capítulo não os usa |
+| `applets/autoria/` | as demonstrações e as ferramentas, só para as partes Autoria e Componentes; um capítulo não os usa |
 | `src/`, `filters/`, `styles/`, `tools/`, `vendor/` | código: não é preciso abri-los para escrever |
 
 ## Um capítulo novo {#capitulo-novo}
 
-1. **Copie o modelo.** `modelos/capitulo.qmd` para `rascunhos/`, com outro nome, e apague o que não precisar; troque os rótulos, que nos modelos começam por `modelo-` (num capítulo, nunca). O [modelo de capítulo](../modelos/capitulo.qmd) mostra todos os blocos funcionando, e cada um tem uma forma só; o [esqueleto](../modelos/esqueleto.qmd) traz as quatro ênfases do §22 dos Princípios, com colchetes para preencher. O modelo de capítulo é a página-modelo do §37; um capítulo novo, escolhido pelo autor, pode passar a sê-lo. Onde a página e as diretrizes divergem, valem as diretrizes.
+1. **Copie um esqueleto** para um arquivo de `rascunhos/` e apague o que não precisar: o de [O esqueleto de um capítulo](#esqueleto), abaixo, ou o [mais longo](#esqueleto-22), com as quatro ênfases do §22 dos Princípios e colchetes para preencher (até 2026-12-11, a página Esqueleto de capítulo, da parte Modelos). Os rótulos (`{#def-…}`, `{#exr-…}`) valem para o livro inteiro e não se repetem: os da parte Autoria começam por `autoria-`, e os das páginas da parte Componentes, por `componente-`; os de um capítulo, nunca. Todos os blocos estão funcionando em [Os blocos funcionando](#blocos-funcionando). A página-modelo do §37 era, até 2026-12-11, o modelo de capítulo da parte Modelos, com os mesmos blocos; um capítulo novo, escolhido pelo autor, pode passar a sê-lo.
 2. **Liste o rascunho** em `_quarto-rascunhos.yml`, fora do git, na parte "Rascunhos". Um rascunho só precisa deixar o site de autoria ser gerado: os outros problemas são avisos. Pronto para o livro, ele passa a `em-teste/` (e a `_quarto-autoria.yml`), onde todas as verificações valem; aprovado, a `capitulos/`, com a linha em `chapters`, no `_quarto.yml`, antes de Acessibilidade. As três pastas ficam no mesmo nível: os caminhos das imagens não mudam.
 3. **Veja enquanto escreve.** Rode `quarto preview --profile autoria,rascunhos` e abra o endereço que aparece no terminal. A cada arquivo salvo, a página se atualiza sozinha. O menu lateral das outras páginas só mostra um título de seção novo depois de `quarto render --to html`.
 4. **Escreva**, com o [esqueleto](#esqueleto) abaixo, cada bloco na forma de [Blocos](#blocos), as fórmulas como em [Fórmulas](#formulas) e o applet como em [Um applet no capítulo](#applet-no-capitulo).
@@ -138,7 +138,7 @@ Nomes estáveis
 :   Títulos, arquivos, rótulos (`{#def-…}`, `{#fig-…}`) e ids são âncoras e endereços (§26): ficam estáveis. Para renomear um capítulo publicado sem quebrar o endereço antigo, use `aliases` (diretrizes técnicas, §7).
 
 Dentro de uma seção
-:   O texto prepara; a definição ou o resultado fixa; o applet explora, com a instrução num parágrafo antes dele e uma pergunta de observação depois; o exemplo aplica; o exercício confere. Os capítulos de exemplo usam só parte disso.
+:   O texto prepara; a definição ou o resultado fixa; o applet explora, com a instrução num parágrafo antes dele e uma pergunta de observação depois; o exemplo aplica; o exercício confere.
 
 Um tópico
 :   Trata **uma ideia principal** (§5, §22). A ordem e a presença dos componentes variam com o conteúdo; não preencha componente só para completar a lista.
@@ -151,6 +151,178 @@ Um tópico
 
 Síntese
 :   Uma tabela no fim, com os conceitos, os símbolos e a ideia de cada um. É opcional.
+
+### O esqueleto pelas quatro ênfases {#esqueleto-22}
+
+Um esqueleto mais longo, com as quatro ênfases de uso do §22 dos Princípios (conteúdo, exemplo e prática, exploração e síntese), em seções. Copie para `rascunhos/nome.qmd`, liste em `_quarto-rascunhos.yml`, substitua os [colchetes] e apague o que não se aplica: a ordem e a presença dos componentes variam com o conteúdo (§5, §22). A navegação para o capítulo anterior e o próximo é gerada pelo livro: não escreva links de navegação. Origem: `_scratch/rascunhos-antigos/gemini-code-*.qmd`.
+
+````markdown
+# Título do Capítulo
+
+::: {.objective}
+Ao final deste capítulo, você será capaz de [verbo] [conceito central]. Antes de começar: [Pré-requisito 1](../index.qmd) e [Pré-requisito 2](../index.qmd).
+:::
+
+## Ideia central e desenvolvimento
+
+### Ideia central
+
+[Apresentação direta e sucinta da ideia matemática central, em uma frase ou parágrafo curto.]
+
+### Desenvolvimento conceitual
+
+[Apresentação do conteúdo aproximando a notação verbal da notação matemática.]
+
+$$
+[\text{expressão central}]
+$$
+
+::: {#def-nome-do-conceito}
+O **[nome do conceito]** é [definição precisa e rigorosa, mantendo clareza didática].
+:::
+
+### Explicação em etapas
+
+1. **Primeira etapa:** [apresentação da relação básica].
+2. **Segunda etapa:** [conexão entre a notação simbólica e a representação].
+
+Pela @def-nome-do-conceito, [consequência].
+
+::: {.note title="Cuidado"}
+É frequente confundir $A$ com $B$. Lembre-se de que [explicação da distinção].
+:::
+
+
+**[Título do applet].** [Objetivo em uma frase.]
+
+Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab para selecionar um ponto e as setas para movê-lo. [Estado ou resultado relevante] aparece em texto abaixo do quadro.
+
+::: {.applet name="autoria/vector-multiple" spoken="[Nome do applet para o leitor de tela]"}
+:::
+
+::: {#exr-conferir-ideia-central}
+[Pergunta de verificação rápida sobre a ideia central.]
+
+(A) [alternativa]
+(B) [alternativa]
+(C) [alternativa]
+
+::: {.solution}
+**Resposta correta: (B).** [Explicação que mostre por que as demais não servem.]
+:::
+:::
+
+## Exemplo e prática
+
+### Exemplo resolvido
+
+::: {#exm-resolvido}
+**Problema.** [Enunciado.]
+
+**Estratégia.** [Ideia que guia a resolução, em uma ou duas frases.]
+
+**Resolução.**
+
+1. **Identificação dos dados:**
+   $$[\text{dados}]$$
+
+2. **[Segundo passo]:**
+   $$[\text{cálculo}]$$
+
+3. **[Terceiro passo]:**
+   $$[\text{conclusão}]$$
+
+::: {.note title="Autoexplicação"}
+Por que [justificativa de um passo-chave da resolução]?
+:::
+:::
+
+### Prática guiada
+
+::: {#exr-nome-do-exercicio}
+[Enunciado de um exercício análogo ao exemplo, com outros dados.]
+
+::: {.hint}
+[Pista que não entrega a resposta.]
+:::
+
+::: {.solution}
+1. [Primeiro passo.]
+2. [Segundo passo.]
+3. [Conclusão.]
+:::
+:::
+
+## Exploração interativa
+
+### Predição
+
+::: {.note title="Pense antes de mexer"}
+O que você espera que aconteça com [objeto] quando [parâmetro] aumenta?
+:::
+
+### Manipulação guiada
+
+**[Título do applet].** [Objetivo em uma frase.]
+
+Arraste [os pontos ou controles] com o mouse ou o dedo. Pelo teclado, use Tab para selecionar um ponto e as setas para movê-lo. [Estado ou resultado relevante] aparece em texto abaixo do quadro.
+
+::: {.applet name="autoria/vector-multiple" spoken="[Nome do applet para o leitor de tela]"}
+:::
+
+### Observação e análise
+
+::: {.note title="Perguntas de orientação"}
+1. [O que acontece com … quando …?]
+2. [Para quais valores … ?]
+:::
+
+::: {#exr-conferir-observacao}
+[Pergunta que consolida o que foi observado.]
+
+(A) [alternativa]
+(B) [alternativa]
+(C) [alternativa]
+
+::: {.solution}
+**Resposta correta: (B).** [Explicação ligada à observação feita no applet.]
+:::
+:::
+
+## Síntese e consolidação
+
+### Mapa de conceitos-chave
+
+| Conceito | Representação simbólica | Ideia principal |
+|:---|:---|:---|
+| **[Conceito 1]** | $[\ldots]$ | [Ideia em uma frase.] |
+| **[Conceito 2]** | $[\ldots]$ | [Ideia em uma frase.] |
+| **[Conceito 3]** | $[\ldots]$ | [Ideia em uma frase.] |
+
+### Prática de recuperação
+
+::: {#exr-nome-da-questao-integradora}
+[Questão que integra conteúdos deste e de capítulos anteriores, em itens quando útil.]
+
+a) [Primeiro item.]
+b) [Segundo item.]
+
+::: {.solution}
+a) [Solução do primeiro item.]
+b) [Solução do segundo item.]
+:::
+:::
+
+### Desafio
+
+::: {#exr-nome-do-desafio}
+[Enunciado de aprofundamento, além do que o capítulo exige.]
+
+::: {.solution}
+[Solução do desafio.]
+:::
+:::
+````
 
 ## Blocos {#blocos}
 
@@ -198,6 +370,181 @@ Dica e solução
 
 Os rótulos ficam numa linha só deles, acima do texto, em letras pequenas e maiúsculas, com a primeira um pouco maior: os que o Quarto põe nos enunciados ("Definição 1.1", "Exercício 1.2") e o da observação ("Cuidado", em cinza). Os títulos das duas partes do objetivo ficam na fonte dos títulos. A outra forma, com o rótulo na linha do texto, está em [As escolhas do livro](#escolhas-do-livro).
 
+### Os blocos funcionando {#blocos-funcionando}
+
+Todos os tipos de bloco, com texto de exemplo, como aparecem num capítulo (até 2026-12-11, na página Modelo de capítulo, da parte Modelos). Os títulos de seção abaixo fazem parte do exemplo.
+
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: nenhum pré-requisito, porque esta página é só um exemplo de forma.
+:::
+
+#### Primeira seção
+
+Um parágrafo de introdução, aproximando a notação verbal da notação matemática, como $\vet{AB}$, $\norm{\vec{u}}$ e $\R$.
+
+::: {#def-autoria-conceito}
+O **conceito** é a definição precisa, escrita neste bloco.
+:::
+
+::: {#def-autoria-com-titulo}
+## Nome opcional
+
+O **outro conceito** é outra definição, agora com título.
+:::
+
+Pela @def-autoria-conceito, segue a consequência. Passe o mouse sobre a referência para ver a prévia, com fórmulas e macros.
+
+::: {.figure-note #fig-autoria}
+![](../assets/img/segmentos/segmento-ab-reta-suporte.png){fig-alt="A descrição da imagem, para quem não a vê."}
+
+A legenda: o que a figura significa no texto.
+:::
+
+::: {.figure-note #fig-autoria-estreita width="30%"}
+![](../assets/img/segmentos/segmento-degenerado.png){fig-alt="A descrição de outra imagem."}
+
+Uma figura mais estreita: `width="30%"` dá a largura da imagem e da legenda.
+:::
+
+::: {.figure-note #fig-autoria-legenda width="50%" caption-width="80%"}
+![](../assets/img/segmentos/relacoes-entre-segmentos.png){fig-alt="A descrição de uma terceira imagem."}
+
+Uma legenda mais larga que a imagem: `caption-width="80%"` dá a largura da legenda, que, sem ele, é a da imagem.
+:::
+
+Na @fig-autoria, um comentário sobre a figura.
+
+::: {.note title="Cuidado"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+
+#### Resultados
+
+::: {#prp-autoria-resultado}
+## Nome do resultado, opcional
+
+Se $a \in \R$ e $\vec{u} \neq \vec{0}$, então $\norm{a\vec{u}} = |a|\,\norm{\vec{u}}$.
+:::
+
+De fato, a demonstração fica em texto corrido, fora do bloco.
+
+::: {#thm-autoria-teorema}
+O enunciado de um teorema.
+:::
+
+::: {#lem-autoria-lema}
+O enunciado de um lema.
+:::
+
+::: {#cor-autoria-corolario}
+O enunciado de um corolário.
+:::
+
+::: {.proof}
+A demonstração em bloco, quando preferível. Veja @lem-autoria-lema e @prp-autoria-resultado.
+:::
+
+#### Exemplo e prática
+
+::: {#exm-autoria-exemplo}
+Se $\vec{u} = (1, 2)$, então $\norm{\vec{u}} = \sqrt{5}$.
+:::
+
+::: {#exr-autoria-exercicio}
+Um exercício com uma dica.
+
+::: {.hint}
+Uma pista que não entrega a resposta.
+:::
+:::
+
+::: {#exr-autoria-resolvido}
+Um exercício resolvido com dica e solução.
+
+::: {.hint}
+Uma pista.
+:::
+
+::: {.solution}
+1. O primeiro passo.
+2. A conclusão.
+:::
+:::
+
+::: {#exr-autoria-varias}
+Um exercício com duas soluções, cada uma com as suas dicas: cada dica vale para a solução escrita logo depois dela.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+
+#### Exploração interativa
+
+**Vetores e múltiplos.** Arraste a ponta de $\vec{u}$. Pelo teclado, use Tab para escolher o ponto e as setas para movê-lo.
+
+::: {.applet name="autoria/vector-multiple" spoken="Um vetor e um múltiplo dele"}
+:::
+
+Uma pergunta de observação, logo depois do applet.
+
+::: {#exr-autoria-pergunta}
+Uma pergunta conceitual breve.
+
+(A) uma alternativa
+(B) outra alternativa
+(C) mais uma alternativa
+
+::: {.solution}
+**Resposta correta: (B).** A explicação.
+:::
+:::
+
+#### Avisos
+
+::: {.note}
+Uma observação complementar.
+:::
+
+::: {.note title="Dica"}
+Uma sugestão.
+:::
+
+::: {.note title="Aviso"}
+Um aviso.
+:::
+
+::: {.note title="Cuidado"}
+Um cuidado.
+:::
+
+::: {.note title="Importante"}
+Um destaque.
+:::
+
+#### Síntese
+
+| Conceito | Símbolo | Ideia principal |
+|:---|:---|:---|
+| **Vetor** | $\vec{u}$ | direção, sentido e comprimento |
+| **Norma** | $\norm{\vec{u}}$ | o comprimento |
+
 ### Dicas e soluções {#dicas-e-solucoes}
 
 Dicas e soluções viram abas que começam fechadas: uma linha de botões e, embaixo, a parte aberta. Abrir uma aba fecha as outras, e um segundo toque a recolhe. Um exercício com uma dica e uma solução:
@@ -243,10 +590,10 @@ Isso dá quatro abas: Dica 1, Solução 1, Dica 2, Solução 2. Duas dicas segui
 Duas escolhas valem para o livro inteiro e ficam em `_quarto.yml`. Um bloco em volta de um trecho troca a escolha só nele, como `:::: {reveal="steps"}`.
 
 `reveal` (padrão `tabs`)
-:   Como aparecem dicas e soluções: `tabs`, as abas; `inline`, palavras sublinhadas logo abaixo do enunciado, sem a linha das abas; `steps`, como as abas, mas as dicas de uma solução aparecem uma de cada vez, a seguinte só quando o estudante pede (serve quando a ordem das dicas importa); `accordion`, um item embaixo do outro. As quatro estão funcionando em [Blocos](../modelos/blocos.qmd#dicas), nos modelos.
+:   Como aparecem dicas e soluções: `tabs`, as abas; `inline`, palavras sublinhadas logo abaixo do enunciado, sem a linha das abas; `steps`, como as abas, mas as dicas de uma solução aparecem uma de cada vez, a seguinte só quando o estudante pede (serve quando a ordem das dicas importa); `accordion`, um item embaixo do outro. As quatro estão funcionando abaixo, em [As quatro formas de `reveal`](#reveal-funcionando).
 
 `block-labels` (padrão `above`)
-:   Onde fica o rótulo dos enunciados, do objetivo e da observação: `above`, numa linha só dele, acima do texto, e o objetivo em duas partes, Objetivo e Pré-Requisitos; `run-in`, na linha do texto, como "Definição 1.1" e "Objetivo.", e o objetivo num bloco só, com a frase "Antes de começar: ..." à vista (a forma do livro até 2026-12-06). As duas estão em [O rótulo na linha do texto](../modelos/blocos.qmd#rotulo-na-linha), nos modelos; os modelos de aparência que não foram escolhidos, em `_interno/modelos-visuais/`.
+:   Onde fica o rótulo dos enunciados, do objetivo e da observação: `above`, numa linha só dele, acima do texto, e o objetivo em duas partes, Objetivo e Pré-Requisitos; `run-in`, na linha do texto, como "Definição 1.1" e "Objetivo.", e o objetivo num bloco só, com a frase "Antes de começar: ..." à vista (a forma do livro até 2026-12-06). A forma `run-in` está funcionando abaixo, em [O rótulo na linha do texto](#rotulo-na-linha); a `above` é a de todos os blocos desta página.
 
 O que pesar na escolha de `reveal`:
 
@@ -259,12 +606,180 @@ O que pesar na escolha de `reveal`:
 | Teclado e leitor de tela | cada botão diz se a parte está aberta | o mesmo | o mesmo; a nova dica recebe o foco | o do navegador |
 | JavaScript que o site carrega | 12 linhas, uma vez só, para a página inteira | o mesmo | mais 12 linhas | nenhum |
 
+#### As quatro formas de `reveal` {#reveal-funcionando}
+
+O mesmo exercício nas quatro formas de `reveal`. Cada dica pertence à solução escrita logo depois dela: aqui, a primeira solução tem duas dicas, e a segunda, uma.
+
+##### Abas, a forma do livro {.unnumbered .unlisted}
+
+Uma linha de botões e, embaixo, a parte aberta. Tudo começa fechado; abrir uma parte fecha as outras. As duas dicas da primeira solução viram uma sanfona dentro da aba.
+
+::: {#exr-autoria-blocos-abas}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+
+```markdown
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+```
+
+##### As outras três formas {.unnumbered .unlisted}
+
+O mesmo exercício, escrito do mesmo jeito, com um bloco em volta que troca a forma só nele, como `:::: {reveal="inline"}`.
+
+**Em linha** (`reveal="inline"`). As partes são palavras sublinhadas logo abaixo do enunciado, sem a linha das abas; o que está aberto fica marcado por um fio à esquerda.
+
+:::: {reveal="inline"}
+::: {#exr-autoria-blocos-linha}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+::::
+
+**Dicas uma a uma** (`reveal="steps"`). Como as abas, mas as dicas de uma solução aparecem em sequência: a segunda só depois que o estudante pede mais uma.
+
+:::: {reveal="steps"}
+::: {#exr-autoria-blocos-passos}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+::::
+
+**Sanfona** (`reveal="accordion"`). Um item embaixo do outro, uma linha por parte.
+
+:::: {reveal="accordion"}
+::: {#exr-autoria-blocos-sanfona}
+Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
+
+::: {.hint}
+A primeira pista para a primeira solução.
+:::
+
+::: {.hint}
+A segunda pista, mais próxima da resposta.
+:::
+
+::: {.solution}
+A primeira solução.
+:::
+
+::: {.hint}
+Uma pista para outro caminho.
+:::
+
+::: {.solution}
+Uma solução alternativa.
+:::
+:::
+::::
+
+#### O rótulo na linha do texto {#rotulo-na-linha}
+
+Com `block-labels="run-in"` num bloco em volta:
+
+:::: {block-labels="run-in"}
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
+:::
+
+::: {#def-autoria-rotulo-na-linha}
+O **conceito** é a definição precisa, com o título na linha do texto.
+:::
+
+::: {.note title="Cuidado"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+::::
+
+```markdown
+:::: {block-labels="run-in"}
+::: {.objective}
+Reconhecer cada componente de um capítulo; ...
+:::
+::::
+```
+
 ### Quando não usar {#quando-nao-usar}
 
 | Para | Não use | Use |
 |---|---|---|
 | dar destaque a uma frase do raciocínio | um bloco: ele tira a frase do fio do texto | o texto corrido, com **negrito** se for preciso |
-| arrumar a página, pôr lado a lado, mudar uma cor | CSS, `style=` ou HTML | um [arranjo pronto](../modelos/arranjos.qmd); se nenhum serve, peça um novo |
+| arrumar a página, pôr lado a lado, mudar uma cor | CSS, `style=` ou HTML | um [arranjo pronto](#arranjos); se nenhum serve, peça um novo |
 | a instrução de um applet | um bloco em volta dela | um parágrafo antes do applet, que começa pelo nome dele em negrito |
 | o que é preciso saber antes | um bloco próprio (`.prerequisites`, que saiu) | a frase "Antes de começar: ..." no fim do objetivo |
 | um erro comum, um aviso, um cuidado | `.pitfall` ou os avisos do Quarto (`.callout-note` e os outros), que saíram | `::: {.note title="Cuidado"}`, com o título que o trecho pedir |
@@ -273,7 +788,78 @@ O que pesar na escolha de `reveal`:
 | um exercício resolvido | `#exrr-…`, `.resolution` ou `.answer`, que saíram | `::: {#exr-nome}`, com a solução numa `.solution` |
 | uma dica solta no texto | `.hint` fora de um exercício ou exemplo | a dica dentro do exercício a que ela pertence |
 
-Os blocos que saíram dão erro em `node tests/check-site.mjs`, que diz a forma nova: com a questão E15, `.checkpoint`, `.resolution`, `.answer` e `#exrr-…`; em 2026-11-25, `.prerequisites`, `.interaction` e `.pitfall`, e em 2026-11-27, os avisos `callout-…` do Quarto, que serviam à migração aos poucos dos capítulos do `livro-quarto`, agora reescritos do zero. Os dois lado a lado estão em [Blocos](../modelos/blocos.qmd#menos-blocos), nos modelos.
+Os blocos que saíram dão erro em `node tests/check-site.mjs`, que diz a forma nova: com a questão E15, `.checkpoint`, `.resolution`, `.answer` e `#exrr-…`; em 2026-11-25, `.prerequisites`, `.interaction` e `.pitfall`, e em 2026-11-27, os avisos `callout-…` do Quarto, que serviam à migração aos poucos dos capítulos do `livro-quarto`, agora reescritos do zero. Os dois lado a lado estão logo abaixo.
+
+#### Os blocos de antes e os de agora {#menos-blocos}
+
+O `livro-quarto` tinha um bloco para cada coisa: objetivo, pré-requisitos, interação, erro comum, pergunta para conferir e os avisos do Quarto. Agora são dois blocos com rótulo, o objetivo e a observação; o resto é uma frase, um parágrafo ou um exercício (questões E3 e E15). Na coluna da esquerda, o que se escrevia lá; na da direita, o mesmo conteúdo como se escreve aqui, funcionando.
+
+:::::: {.column-page-right cols="2"}
+::::: {}
+**Antes**, no `livro-quarto`
+
+```markdown
+::: {.bloco-objetivo}
+Reconhecer cada componente de um capítulo;
+escrever um capítulo sem formatar nada à mão.
+:::
+
+::: {.bloco-pre-requisitos}
+Vetores no plano e a norma de um vetor.
+:::
+
+::: {.bloco-erro}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro
+é um vetor, e o segundo, um número.
+:::
+
+::: {.callout-note title="Nota"}
+Uma observação complementar.
+:::
+
+::: {.callout-important title="Importante"}
+Um destaque.
+:::
+```
+:::::
+
+::::: {}
+**Agora**
+
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
+:::
+
+::: {.note title="Cuidado"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+
+::: {.note}
+Uma observação complementar.
+:::
+
+::: {.note title="Importante"}
+Um destaque.
+:::
+:::::
+::::::
+
+O que se escreve na coluna da direita:
+
+```markdown
+::: {.objective}
+Reconhecer cada componente de um capítulo; escrever um capítulo sem
+formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
+:::
+
+::: {.note title="Cuidado"}
+Não confunda $\vec{u}$ com $\norm{\vec{u}}$: o primeiro é um vetor, e o segundo, um número.
+:::
+
+::: {.note}
+Uma observação complementar.
+:::
+```
 
 ## Fórmulas {#formulas}
 
@@ -323,7 +909,130 @@ As macros são uma lista só, `math/macros.json`, expandida em toda fórmula, em
 
 `\cos`, `\sec`, `\arccos` e `\cosh` já são do TeX e têm o mesmo nome em português: escreva-os como estão.
 
-Use as macros: não escreva à mão `\overrightarrow`, `\vec{AB}`, `\lVert`, `\|…\|`, `\langle`, `\sphericalangle`, `\mathbb{R}`, a distância `d(P, r)`, os nomes em inglês (`\sin`, `\tan`) nem o `\operatorname` de um nome da tabela. Para mudar a notação em todo o livro, edite `math/macros.json`, em que cada barra invertida aparece dobrada (`"\\R": "\\mathbb{R}"`): o texto, as prévias e os applets mudam juntos. Uma macro nova entra nessa lista, e só nela (por que num só lugar: diretrizes técnicas, §5). Os exemplos estão em [Fórmulas](../modelos/formulas.qmd), nos modelos.
+Use as macros: não escreva à mão `\overrightarrow`, `\vec{AB}`, `\lVert`, `\|…\|`, `\langle`, `\sphericalangle`, `\mathbb{R}`, a distância `d(P, r)`, os nomes em inglês (`\sin`, `\tan`) nem o `\operatorname` de um nome da tabela. Para mudar a notação em todo o livro, edite `math/macros.json`, em que cada barra invertida aparece dobrada (`"\\R": "\\mathbb{R}"`): o texto, as prévias e os applets mudam juntos. Uma macro nova entra nessa lista, e só nela (por que num só lugar: diretrizes técnicas, §5). Os exemplos estão logo abaixo, em [As fórmulas funcionando](#formulas-funcionando).
+
+### As fórmulas funcionando {#formulas-funcionando}
+
+Os exemplos das fórmulas do livro, com o que se escreve para tê-los (até 2026-12-11, na página Fórmulas, da parte Modelos). Por que o KaTeX, e onde entra o Typst, está em Organização do material, "[Por que o KaTeX, e onde entra o Typst](organizacao.qmd#katex-typst)".
+
+#### No texto e em destaque
+
+Uma fórmula no meio da frase, como $\norm{a\vec{u}} = |a|\,\norm{\vec{u}}$, e uma em destaque, num parágrafo só dela:
+
+$$
+\vet{AB} = B - A
+$$
+
+```markdown
+Uma fórmula no meio da frase, como $\norm{a\vec{u}} = |a|\,\norm{\vec{u}}$,
+e uma em destaque, num parágrafo só dela:
+
+$$
+\vet{AB} = B - A
+$$
+```
+
+#### A notação, num só lugar
+
+As macros estão em `math/macros.json`. O texto, as prévias de referências, os quadros, os controles e o PDF leem a mesma lista: $\vet{AB}$, $\norm{\vec{u}}$, $\N$, $\Z$, $\Q$, $\R$, $\C$, $\sen\theta$ e $\med{AB}$.
+
+```markdown
+$\vet{AB}$, $\norm{\vec{u}}$, $\N$, $\Z$, $\Q$, $\R$, $\C$, $\sen\theta$ e $\med{AB}$
+```
+
+As dos vetores e das distâncias:
+
+$$
+\pe{\vec{u}}{\vec{v}}, \quad \ang{\vec{u}, \vec{v}}, \quad \proj{\vec{u}}\vec{v}, \quad \comp{\vec{u}}\vec{v}, \quad \bignorm{\lambda\norm{\vec{u}}\vec{v}}, \quad \dist(P, r)
+$$
+
+```markdown
+$$
+\pe{\vec{u}}{\vec{v}}, \quad \ang{\vec{u}, \vec{v}}, \quad \proj{\vec{u}}\vec{v}, \quad
+\comp{\vec{u}}\vec{v}, \quad \bignorm{\lambda\norm{\vec{u}}\vec{v}}, \quad \dist(P, r)
+$$
+```
+
+As das funções, com as que já são do TeX (`\cos`, `\sec`, `\arccos` e `\cosh`):
+
+| | O que se escreve | Como aparece |
+|---|---|---|
+| Trigonométricas | `\sen x`, `\cos x`, `\tg x`, `\cotg x`, `\sec x`, `\cossec x` | $\sen x$, $\cos x$, $\tg x$, $\cotg x$, $\sec x$, $\cossec x$ |
+| Inversas | `\arcsen x`, `\arccos x`, `\arctg x`, `\arccotg x`, `\arcsec x`, `\arccossec x` | $\arcsen x$, $\arccos x$, $\arctg x$, $\arccotg x$, $\arcsec x$, $\arccossec x$ |
+| Hiperbólicas | `\senh x`, `\cosh x` | $\senh x$, $\cosh x$ |
+| Domínio e imagem | `\dom(f)`, `\img(f)` | $\dom(f)$, $\img(f)$ |
+
+#### A seta de `\vet` {#vet}
+
+A macro `\vet` escreve `\overrightarrow`, o comando comum do TeX para uma seta sobre uma expressão, e o desenho da seta é ajustado num só lugar do estilo do site (os três números estão em Organização do material, "[Fórmulas](organizacao.qmd#formulas)").
+
+| | O que a macro escreve | Como aparece |
+|---|---|---|
+| Antes | `\overset{\rightarrow}{AB}` | $\overset{\rightarrow}{AB}$, $\overset{\rightarrow}{P_1P_2}$, $x_{\overset{\rightarrow}{AB}}$ |
+| A seta do KaTeX, sem ajuste | `\overrightarrow{AB}` | [$\overrightarrow{AB}$, $\overrightarrow{P_1P_2}$, $x_{\overrightarrow{AB}}$]{.arrow-default} |
+| Agora | `\overrightarrow{AB}`, com o ajuste | $\vet{AB}$, $\vet{P_1P_2}$, $x_{\vet{AB}}$ |
+
+A seta de agora acompanha a largura da expressão, é um pouco mais curta que ela e centrada nela, tem a ponta 20% menor que a do KaTeX e fica perto das letras sem tocá-las; nos índices, diminui junto com as letras:
+
+$$
+\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \proj{\vet{A'B'}}\vec{v}
+$$
+
+```markdown
+$$
+\vet{AB} = B - A, \qquad \vet{OP} + \vet{PQ} = \vet{OQ}, \qquad \proj{\vet{A'B'}}\vec{v}
+$$
+```
+
+As setas escritas à mão, `\overrightarrow`, `\overleftarrow` e `\overleftrightarrow`, recebem o mesmo ajuste: $\overleftrightarrow{AB}$.
+
+#### O símbolo de paralelo {#paralelo}
+
+`\parallel` e `\nparallel` têm as barras inclinadas e mais curtas que as da norma:
+
+$$
+\vec{u} \parallel \vec{v}, \qquad \vec{u} \nparallel \vec{w}, \qquad \norm{\vec{u}} = 2
+$$
+
+```markdown
+$$
+\vec{u} \parallel \vec{v}, \qquad \vec{u} \nparallel \vec{w}, \qquad \norm{\vec{u}} = 2
+$$
+```
+
+#### Uma fórmula longa
+
+Uma fórmula longa rola dentro da coluna, sem levar a página junto:
+
+$$
+\vet{AB} + \vet{BC} + \vet{CD} + \vet{DE} + \vet{EF} + \vet{FG} + \vet{GH} + \vet{HI} = \vet{AI}
+$$
+
+#### Referências cruzadas
+
+Uma referência a um bloco ou a uma fórmula numerada leva o número dele, e a prévia, ao passar o mouse, mostra o bloco com as fórmulas já desenhadas.
+
+::: {#def-autoria-norma}
+A norma de $\vec{u} = (x, y)$ em $\R^2$ é $\norm{\vec{u}} = \sqrt{x^2 + y^2}$.
+:::
+
+$$
+\norm{a\vec{u}} = |a|\,\norm{\vec{u}}
+$$ {#eq-autoria-multiplo}
+
+Pela @def-autoria-norma, $\norm{(3, 4)} = 5$; pela @eq-autoria-multiplo, $\norm{(1.5, 2)} = \norm{0.5\,(3, 4)} = 0.5 \cdot 5 = 2.5$.
+
+```markdown
+::: {#def-autoria-norma}
+A norma de $\vec{u} = (x, y)$ em $\R^2$ é $\norm{\vec{u}} = \sqrt{x^2 + y^2}$.
+:::
+
+$$
+\norm{a\vec{u}} = |a|\,\norm{\vec{u}}
+$$ {#eq-autoria-multiplo}
+
+Pela @def-autoria-norma, $\norm{(3, 4)} = 5$; pela @eq-autoria-multiplo, …
+```
 
 ### Fórmulas comentadas {#formulas-comentadas}
 
@@ -352,7 +1061,7 @@ As formas
 A chave
 :   Para um comentário de poucas palavras, colado na parte, `\underbrace{...}_{...}` ou `\overbrace{...}^{...}`, do próprio KaTeX, sem bloco.
 
-As quatro formas, com a mesma fórmula, estão em [Fórmulas comentadas](../modelos/formulas-comentadas.qmd), nos modelos. Qual escolher:
+As quatro formas, com a mesma fórmula, estão funcionando depois desta tabela, em [As quatro formas](#anotadas-funcionando). Qual escolher:
 
 | | Linhas | Ao lado | Legenda | Chave |
 |---|---|---|---|---|
@@ -365,6 +1074,51 @@ As quatro formas, com a mesma fórmula, estão em [Fórmulas comentadas](../mode
 | PDF | a fórmula sem marcas e a lista | o mesmo | o mesmo | igual ao site |
 
 As linhas mostram de perto a que parte cada comentário se refere, enquanto os comentários cabem em volta da fórmula. A forma ao lado aceita comentários de qualquer tamanho e mantém a fórmula sozinha na linha dela. A legenda também aceita comentários de qualquer tamanho, e deixa em volta da fórmula só os números: quem lê o comentário o procura na lista pelo número.
+
+#### As quatro formas {#anotadas-funcionando}
+
+A mesma fórmula nas quatro formas (até 2026-12-11, na página Fórmulas comentadas, da parte Modelos). Os comentários são exemplos para ver o mecanismo, e não texto revisado do livro. Estreite a janela, aumente o texto no painel de acessibilidade ou abra num celular: onde não cabem os comentários em volta da fórmula, a lista ao lado dela ou os números em volta dela, os comentários ficam numa lista embaixo, com os números, e cada um começa pela parte a que se refere.
+
+##### Linhas {.unnumbered .unlisted}
+
+::: {#comparacao-linhas .annotated}
+$$
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+$$
+
+1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$. É zero exatamente quando $P$ está em $r$.
+2. A norma de $(a, b)$, vetor perpendicular a $r$.
+:::
+
+##### Ao lado {.unnumbered .unlisted}
+
+::: {#comparacao-ao-lado .annotated .beside}
+$$
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+$$
+
+1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$. É zero exatamente quando $P$ está em $r$.
+2. A norma de $(a, b)$, vetor perpendicular a $r$.
+:::
+
+##### Legenda {.unnumbered .unlisted}
+
+::: {#comparacao-legenda .annotated .legend}
+$$
+\dist(P,r) = \frac{\note{1}{|ax_0 + by_0 + c|}}{\note{2}{\sqrt{a^2 + b^2}}}
+$$
+
+1. O primeiro membro da equação de $r$, calculado em $P = (x_0, y_0)$. É zero exatamente quando $P$ está em $r$.
+2. A norma de $(a, b)$, vetor perpendicular a $r$.
+:::
+
+##### Chave {.unnumbered .unlisted}
+
+$$
+\dist(P,r) = \frac{\overbrace{|ax_0 + by_0 + c|}^{\text{zero quando } P \in r}}{\underbrace{\sqrt{a^2 + b^2}}_{\text{norma de } (a,\, b)}}
+$$
+
+A chave só comporta poucas palavras: um comentário longo alarga a fórmula, e no celular ela passa a rolar para o lado.
 
 ## Figuras {#figuras}
 
@@ -391,7 +1145,7 @@ Imagens decorativas e de terceiros
 :   Imagem puramente decorativa deve ser evitada. De uma imagem de terceiros, registre a origem (§43).
 
 Palavra ligada a um elemento da figura
-:   `[$\vec{u}$]{.mark-given}`, `.mark-result` ou `.mark-support`: a palavra ganha um sublinhado na cor do papel do elemento (dado, resultado ou apoio). O exemplo funcionando está em [Arranjos](../modelos/arranjos.qmd#texto-e-cor), nos modelos.
+:   `[$\vec{u}$]{.mark-given}`, `.mark-result` ou `.mark-support`: a palavra ganha um sublinhado na cor do papel do elemento (dado, resultado ou apoio). O exemplo funcionando está em [Texto e cor](#texto-e-cor), nos arranjos.
 
 ## Referências e links
 
@@ -447,7 +1201,7 @@ Os dois-pontos: o bloco de fora tem mais `:` que os de dentro, para ficar claro 
 ### As partes e as opções {#partes}
 
 `::: {.applet name="..." spoken="..."}`
-:   O bloco. `name` é o caminho do arquivo dentro de `applets/`, sem o `.js`: `nome` para um applet de `applets/`, os didáticos, os únicos que um capítulo usa, e `autoria/nome` para um de `applets/autoria/`, que só os modelos e a parte Autoria usam (enquanto não houver applet didático, os exemplos deste capítulo usam os de autoria, e o verificador acusa um applet de autoria num capítulo). `spoken` é o nome que o leitor de tela diz, e todo applet precisa de um; no código do applet, a mesma ideia tem o mesmo nome, `spoken`. Aceita também `controls="none"`, sem controles (os botões de reiniciar e de acessibilidade continuam acima de cada quadro), `.column-page-right`, mais largo que o texto, até o fim da coluna da direita, e um identificador, `#nome`, para uma expressão de fora apontar para ele.
+:   O bloco. `name` é o caminho do arquivo dentro de `applets/`, sem o `.js`: `nome` para um applet de `applets/`, os didáticos, os únicos que um capítulo usa, e `autoria/nome` para um de `applets/autoria/`, que só as partes Autoria e Componentes usam (enquanto não houver applet didático, os exemplos deste capítulo usam os de autoria, e o verificador acusa um applet de autoria num capítulo). `spoken` é o nome que o leitor de tela diz, e todo applet precisa de um; no código do applet, a mesma ideia tem o mesmo nome, `spoken`. Aceita também `controls="none"`, sem controles (os botões de reiniciar e de acessibilidade continuam acima de cada quadro), `.column-page-right`, mais largo que o texto, até o fim da coluna da direita, e um identificador, `#nome`, para uma expressão de fora apontar para ele.
 
 `[]{.board name="..."}`
 :   Um quadro. `name` é um dos nomes de quadro que o applet declara nas primeiras linhas do arquivo; só os quadros escritos são desenhados. Aceita `spoken` (padrão: o que o applet dá ao quadro), `width` (padrão: 85% da coluna de texto; como `width="50%"`, na medida das figuras), `ratio` (padrão: o formato do applet; como `3 / 1`, que solta as escalas dos eixos) e as classes `.float-right` e `.float-left`; sem elas, o quadro fica no centro da coluna. Cada quadro tem um nome lido diferente dos outros quadros da página.
@@ -486,7 +1240,289 @@ Sem nenhuma parte escrita, aparecem os quadros que não são opcionais, com os c
 | uma expressão no meio da frase | `[nome]{.live}`, dentro do bloco ou depois dele |
 | uma expressão de outro applet | `[nome]{.live of="id-do-applet"}` |
 
-Cada receita está funcionando em [Arranjos](../modelos/arranjos.qmd), nos modelos, com o que se escreve ao lado.
+Cada receita está funcionando logo abaixo, com o que se escreve ao lado.
+
+### Os arranjos funcionando {#arranjos}
+
+Cada arranjo está aqui funcionando, com o que se escreve (até 2026-12-11, na página Arranjos, da parte Modelos). Todos usam o mesmo applet, `vector-multiple`, e só muda o que está em volta.
+
+#### O caso mais simples
+
+Duas linhas. O applet põe o quadro e, logo abaixo, os controles.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: o caso mais simples"}
+:::
+
+```markdown
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+:::
+```
+
+#### Só o que interessa
+
+Se o capítulo escreve algum quadro, aparecem só os quadros escritos. Se ele não diz onde ficam os controles, eles vêm logo abaixo dos quadros, para não sumirem por esquecimento; `controls="none"` os tira. Aqui, só o quadro:
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: só o quadro" controls="none"}
+[]{.board name="board" width="55%"}
+:::
+
+```markdown
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor" controls="none"}
+[]{.board name="board" width="55%"}
+:::
+```
+
+#### Tamanho
+
+O quadro fica no centro da coluna. Sem `width`, ele tem até 85% da coluna de texto. `width` dá outra largura, na mesma medida das figuras: a porcentagem da coluna de texto do computador, como `0.45\textwidth` no LaTeX. A largura cresce com o tamanho do texto escolhido no painel de acessibilidade e só encolhe onde não cabe, como no celular.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: quadro estreito"}
+[]{.board name="board" width="45%"}
+
+[]{.controls .center}
+:::
+
+```markdown
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="board" width="45%"}
+
+[]{.controls .center}
+:::
+```
+
+#### Formato do quadro
+
+A altura segue a região que o applet mostra, com a mesma escala nos dois eixos. `ratio` pede outro formato, com as escalas livres (a de $x$ pode ser diferente da de $y$), como num gráfico de função. Num celular, esse quadro tem uma altura mínima, para não virar uma faixa fina demais para ler.
+
+Quadros de um applet que mostram o mesmo plano, como os três do applet [`linear-combination`](indice-applets.qmd#applet-linear-combination), têm a mesma escala em qualquer arranjo: um quadro estreito mostra menos plano, e não vetores menores. Quem decide isso é o applet; no capítulo, nada muda.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: quadro largo e baixo"}
+[]{.board name="board" ratio="3 / 1"}
+
+[]{.controls}
+:::
+
+```markdown
+[]{.board name="board" ratio="3 / 1"}
+```
+
+#### Lado a lado
+
+`cols` divide o espaço: `cols="2"` em duas colunas iguais, `cols="7fr 5fr"` nessa proporção, `cols="auto"` em tantas colunas quantas couberem. A divisão se desfaz conforme a largura do próprio applet, e não a da janela: num espaço estreito, as partes ficam uma embaixo da outra.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: dois quadros lado a lado" cols="2" controls="none"}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+
+```markdown
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor" cols="2"}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+```
+
+#### Controles presos ao quadro
+
+`[]{.controls}` logo abaixo de um quadro fica preso a ele: embaixo, na largura do quadro e alinhado com ele.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles presos embaixo do quadro"}
+[]{.board name="board" width="55%"}
+
+[]{.controls}
+:::
+
+```markdown
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="board" width="55%"}
+
+[]{.controls}
+:::
+```
+
+Com `.beside`, os controles ficam ao lado do quadro, no meio da altura dele; num espaço estreito, como no celular, descem para baixo do quadro. Sem `width`, o quadro fica com 3/5 da largura; com `width`, até ela, e os controles com o resto, nunca menos de 30% (o quadro encolhe, se for preciso).
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles ao lado do quadro"}
+[]{.board name="board"}
+
+[]{.controls .beside}
+:::
+
+```markdown
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board name="board"}
+
+[]{.controls .beside}
+:::
+```
+
+Com `width` e `.stack`, um controle embaixo do outro:
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles ao lado de um quadro estreito, um embaixo do outro"}
+[]{.board name="board" width="50%"}
+
+[]{.controls .beside .stack}
+:::
+
+```markdown
+[]{.board name="board" width="50%"}
+
+[]{.controls .beside .stack}
+```
+
+#### Controles soltos
+
+Em qualquer outro lugar, os controles ficam soltos, onde foram escritos: embaixo de vários quadros, comuns a todos, depois de um texto, numa célula de `cols`. Aqui, embaixo de dois quadros, no centro:
+
+:::: {.applet name="autoria/vector-multiple" spoken="Exemplo: controles soltos, comuns a dois quadros"}
+::: {cols="2"}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+
+[]{.controls .center}
+::::
+
+```markdown
+:::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+::: {cols="2"}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+
+[]{.controls .center}
+::::
+```
+
+Sem `[]{.controls}`, os controles ficam presos embaixo do quadro, se ele for um só, como em [O caso mais simples](#o-caso-mais-simples), e soltos, embaixo de todos, se forem vários. Numa grade de `cols`, o quadro e os controles são duas células, e nada se prende.
+
+#### Texto ao lado
+
+Qualquer conteúdo pode ser uma célula. Para juntar vários parágrafos numa célula, use um div sem classe (`::: {}`). Com `.middle`, as células ficam centradas na altura da fileira: um texto curto não fica pendurado no alto, ao lado de um quadro alto.
+
+::::: {.applet .middle name="autoria/vector-multiple" spoken="Exemplo: texto ao lado do quadro" cols="7fr 5fr"}
+[]{.board name="board"}
+
+:::: {}
+**O múltiplo de um vetor.** Mude $a$ e veja: $a\vec{u}$ fica sobre a mesma reta de $\vec{u}$.
+
+[product]{.live}
+
+[]{.controls .stack}
+::::
+:::::
+
+```markdown
+::::: {.applet .middle name="autoria/vector-multiple" spoken="Múltiplo de um vetor" cols="7fr 5fr"}
+[]{.board name="board"}
+
+:::: {}
+**O múltiplo de um vetor.** Mude $a$ e veja...
+
+[product]{.live}
+
+[]{.controls .stack}
+::::
+:::::
+```
+
+#### Texto contornando o quadro
+
+`.float-right` e `.float-left` põem o quadro à direita ou à esquerda, com o texto em volta. Numa janela com menos de 576 px de largura, o texto vai para baixo do quadro.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: texto contornando o quadro"}
+[]{.board .float-right name="board"}
+
+**Vetores e flechas.** Uma flecha no plano tem uma origem e uma extremidade. Duas flechas com o mesmo comprimento, a mesma direção e o mesmo sentido representam o mesmo vetor: o vetor é o que elas têm em comum, e cada flecha é um representante dele.
+
+Este texto contorna o quadro. Os parágrafos correm pela esquerda enquanto o quadro está ao lado e, quando ele termina, voltam a ocupar a largura toda da coluna. Por isso o contorno combina com quadros pequenos e com textos que comentam o quadro: quem lê vê a figura enquanto lê a explicação, sem rolar a página.
+
+[]{.controls}
+:::
+
+```markdown
+::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+[]{.board .float-right name="board"}
+
+**Vetores e flechas.** Uma flecha no plano...
+:::
+```
+
+#### Quadros de tamanho fixo, juntos
+
+`.board-group` mantém os quadros juntos, no centro; os que não cabem na linha passam para a de baixo.
+
+:::: {.applet name="autoria/vector-multiple" spoken="Exemplo: quadros de tamanho fixo, juntos" controls="none"}
+::: {.board-group}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+::::
+
+```markdown
+:::: {.applet name="autoria/vector-multiple" spoken="Múltiplo de um vetor"}
+::: {.board-group}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+::::
+```
+
+#### Mais largo que o texto
+
+Em tela larga, a classe `.column-page-right`, do Quarto, deixa o applet crescer até o fim da coluna da direita (240 px além do texto), e o texto continua na largura boa para ler. Em tela estreita, ela não muda nada.
+
+::: {.applet .column-page-right name="autoria/vector-multiple" spoken="Exemplo: mais largo que o texto" cols="3fr 2fr" controls="none"}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+
+```markdown
+::: {.applet .column-page-right name="autoria/vector-multiple" spoken="..." cols="3fr 2fr"}
+```
+
+#### Expressões no meio do texto
+
+Uma expressão pode estar dentro ou fora do bloco do applet. Fora dele, ela pertence ao último applet que veio antes dela na página; com `of="id"`, ao applet que tem esse id.
+
+::: {#exemplo-expressao .applet name="autoria/vector-multiple" spoken="Exemplo: expressões no texto"}
+[]{.board name="board" width="55%"}
+
+[]{.controls}
+:::
+
+Enquanto você mexe no applet acima, este parágrafo acompanha: agora $a =$ [a]{.live}, e [product]{.live}.
+
+```markdown
+Enquanto você mexe no applet acima, este parágrafo acompanha:
+agora $a =$ [a]{.live}, e [product]{.live}.
+```
+
+#### Texto e cor
+
+Num parágrafo, a marca liga uma palavra a um elemento da figura, pela cor do papel que o elemento tem: dado, resultado ou apoio. A marca é um sublinhado na cor do papel, e a palavra continua na cor do texto. Assim a cor pode ser mais clara: um sublinhado precisa de menos contraste com a página do que um texto colorido.
+
+::: {#exemplo-marcas .applet name="autoria/vector-multiple" spoken="Exemplo: palavras ligadas aos elementos da figura"}
+[]{.board name="board" width="55%"}
+
+[]{.controls}
+:::
+
+No applet acima, [$\vec{u}$]{.mark-given} é dado, [$a\vec{u}$]{.mark-result} é o resultado e, ao marcar a caixa, a [reta de $\vec{u}$]{.mark-support} aparece como apoio. Cada sublinhado tem a cor do elemento da figura a que a palavra se refere.
+
+```markdown
+[$\vec{u}$]{.mark-given} é dado,
+[$a\vec{u}$]{.mark-result} é o resultado e,
+ao marcar a caixa, a [reta de $\vec{u}$]{.mark-support}
+aparece como apoio.
+```
 
 ## Antes de dar por pronto {#antes-de-dar-por-pronto}
 
@@ -537,14 +1573,14 @@ Num rascunho, basta o site de autoria ser gerado (`quarto preview --profile auto
 | `comando TeX suspeito` | um comando todo em maiúsculas, com quatro letras ou mais: em geral, uma marca de trabalho esquecida no texto |
 | `link para uma página que não existe`, `link para uma âncora que não existe` | o endereço ou o `#nome` da seção mudou, ou tem um erro de digitação |
 | `link para um arquivo-fonte, que o Quarto copiou em vez de gerar a página` | o link aponta para uma página que não está na lista do livro, como uma do site de autoria num texto do site público: o Quarto não a gera e publica o arquivo `.qmd` no lugar dela. Tire o link (o site de autoria não é publicado) ou ponha a página na lista, em `_quarto.yml` |
-| `página do site de autoria que não foi gerada` | só com `--autoria`: um arquivo de `modelos/`, `autoria/` ou `em-teste/` que não está em `_quarto-autoria.yml` (ou um rascunho fora de `_quarto-rascunhos.yml`, como aviso), ou um site gerado antes do arquivo existir. Ponha o arquivo na lista que a mensagem diz e gere o site de novo |
+| `página do site de autoria que não foi gerada` | só com `--autoria`: um arquivo de `componentes/`, `autoria/` ou `em-teste/` que não está em `_quarto-autoria.yml` (ou um rascunho fora de `_quarto-rascunhos.yml`, como aviso), ou um site gerado antes do arquivo existir. Ponha o arquivo na lista que a mensagem diz e gere o site de novo |
 | `applet de rascunho fora dos rascunhos` | uma página fora de `rascunhos/` usa um applet de `applets/rascunhos/`: passe o applet para `applets/` (didático, com os `import` em `../src/`) ou para `applets/autoria/` (demonstração ou ferramenta, com os `import` como estão), e a ficha dele para o [catálogo](indice-applets.qmd#catalogo) |
-| `applet de autoria fora dos modelos e da parte Autoria` | uma página de `capitulos/`, de `em-teste/` ou do livro usa um applet de `applets/autoria/`: num capítulo, só valem os de `applets/`. Escolha um applet didático do [catálogo](indice-applets.qmd#catalogo) ou passe o applet para `applets/`, com os `import` em `../src/` e a ficha na seção "Didáticos" |
+| `applet de autoria fora das partes Autoria e Componentes` | uma página de `capitulos/`, de `em-teste/` ou do livro usa um applet de `applets/autoria/`: num capítulo, só valem os de `applets/`. Escolha um applet didático do [catálogo](indice-applets.qmd#catalogo) ou passe o applet para `applets/`, com os `import` em `../src/` e a ficha na seção "Didáticos" |
 | `applet de autoria ou de rascunho no site público` | só sem `--autoria`: `docs/` tem um arquivo de uma subpasta de `applets/`. O site público leva só os de `applets/`: confira o `resources` de `_quarto.yml` e rode `quarto render --to html` de novo |
 | `id repetido` | dois blocos ou seções com o mesmo nome na página, como `#def-norma` duas vezes: troque um deles |
 | `salto de título` | um nível pulado, como `####` logo depois de `##` |
 | `que saiu com a questão E15`, `que saiu em 2026-11-25`, `um aviso do Quarto, que saiu` | um bloco que não existe mais: `.resolution` ou `.answer`, que deixariam a solução à vista, `.checkpoint`, `#exrr-…`, `.prerequisites`, `.interaction`, `.pitfall` ou um aviso do Quarto (`.callout-note` e os outros); a mensagem diz a forma nova |
-| `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova. Só `modelos/` e `autoria/` a mostram, de propósito |
+| `de antes do livro-base` | a marcação de um capítulo antigo do `livro-quarto`, como `.solucao` ou o shortcode `applet`, que nenhum filtro conhece; a mensagem diz a forma nova. Só `autoria/` e `componentes/` a mostram, de propósito |
 | `depende de outro servidor` | uma imagem ou um vídeo vem de outro site: ponha o arquivo no projeto, em `assets/`. Numa folha de estilo, é uma fonte ou imagem pedida pelo tema: confira `_brand.yml` e `styles/` |
 | `não chegou ao site: confira resources, em _quarto.yml` | um arquivo que os applets carregam (o do applet, o JSXGraph, o KaTeX, as macros) não foi copiado para o site: a lista `resources` de `_quarto.yml` não o inclui |
-| `página do site de autoria no site público` | uma página de `modelos/`, `autoria/`, `em-teste/` ou `rascunhos/` em `docs/`: ela só entra pelo perfil `autoria`. Apague `docs/` e rode `quarto render --to html` de novo |
+| `página do site de autoria no site público` | uma página de `componentes/`, `autoria/`, `em-teste/` ou `rascunhos/` em `docs/`: ela só entra pelo perfil `autoria`. Apague `docs/` e rode `quarto render --to html` de novo |

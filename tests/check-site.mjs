@@ -4,7 +4,7 @@
 //   --autoria: o site de autoria, que não é publicado. Lê o site do perfil autoria
 //              (_quarto-autoria.yml), depois de `quarto render --profile autoria --to
 //              html`, e confere todas as páginas dele; das fontes, só as dos rascunhos
-//              (as outras são conferidas sem --autoria). Uma página de modelos/,
+//              (as outras são conferidas sem --autoria). Uma página de componentes/,
 //              autoria/ ou em-teste/ que o perfil não gerou é erro.
 //   Rascunhos: em rascunhos/ (fora do git, com o perfil rascunhos), todo erro vira
 //             aviso: um rascunho só precisa deixar o site de autoria ser gerado. Um
@@ -15,7 +15,7 @@
 //             alt e um applet sem spoken são avisos: eles ficam fora das regras de
 //             acessibilidade (diretrizes técnicas, §1.2).
 //   Applets:  os de applets/ são os didáticos e os únicos que vão ao site público; os de
-//             applets/autoria/ só aparecem em modelos/ e autoria/ (e em rascunhos/), e
+//             applets/autoria/ só aparecem em autoria/ e componentes/ (e em rascunhos/), e
 //             nenhuma subpasta de applets/ vai para docs/.
 //   Fontes:   imagens que não existem, títulos usados como definições, TeX mal escrito,
 //             cor sem #, nomes do código na prosa (board, slider, handle, glider,
@@ -49,7 +49,7 @@ const siteName = autoria ? outputDir('_quarto-autoria.yml', 'docs-autoria') : ou
 const site = join(root, siteName);
 
 // As pastas do site de autoria. Nenhuma página delas vai ao site público.
-const authoring = ['modelos', 'autoria', 'em-teste', 'rascunhos'];
+const authoring = ['componentes', 'autoria', 'em-teste', 'rascunhos'];
 
 const errors = [];
 const warnings = [];
@@ -84,7 +84,7 @@ const withoutComments = (text) => text.replace(/<!--[\s\S]*?-->/g, blank);
 // No texto do site, os nomes do código vão em português (questão E16, 2026-11-16): o board
 // é quadro, o slider é faixa de valores, o handle é ponto livre, o glider é ponto restrito
 // e o state é estado. Os nomes de antes (ponto móvel, ponto deslizante) também não voltam.
-// "Ponto móvel" só vale onde o texto fala dos applets (modelos/, autoria/ e as páginas
+// "Ponto móvel" só vale onde o texto fala dos applets (componentes/, autoria/ e as páginas
 // da raiz): no texto didático, em capitulos/, em-teste/ e rascunhos/, é o ponto variável
 // da geometria analítica, e não o elemento do JSXGraph (o autor, em 2026-11-26).
 // O código fica de fora: cercas (também as recuadas ou abertas logo depois do `:` de
@@ -123,9 +123,9 @@ const removedBlocks = [
 // fase 7 do plano de migração e os applets de antes da fase 5 (os shortcodes applet e
 // geogebra, o bloco com nome=, as partes .quadro, .controles e .leitura). Uma .solucao
 // sairia com a solução à vista, e um shortcode, como texto na página. É erro também nos
-// exemplos de código; só modelos/ e autoria/ a mostram, de propósito (a coluna "antes"
-// de modelos/blocos.qmd). A mensagem de cada um diz a troca.
-const showsOldSyntax = (file) => /^(?:modelos|autoria)\//.test(rel(file));
+// exemplos de código; só componentes/ e autoria/ a mostram, de propósito (a coluna
+// "antes" de componentes/blocos.qmd). A mensagem de cada um diz a troca.
+const showsOldSyntax = (file) => /^(?:componentes|autoria)\//.test(rel(file));
 const oldSyntax = [
   ...[
     ['\\.bloco-objetivo', '::: {.objective}'],
@@ -145,7 +145,7 @@ const oldSyntax = [
 
 // Os avisos do Quarto, de antes da decisão E3 do livro-base, saíram na fase 7 do plano de
 // migração: a folha dos blocos não os desenha, e um aviso sairia com a aparência padrão do
-// Quarto, fora do sistema dos blocos. Erro em toda fonte, menos em modelos/ e autoria/,
+// Quarto, fora do sistema dos blocos. Erro em toda fonte, menos em componentes/ e autoria/,
 // que os mostram como "antes".
 const callout = /^:{3,}\s*\{[^}\n]*?\.(callout-[a-z]+)\b/gm;
 
@@ -165,7 +165,7 @@ const oldWidth = /\{[^{}\n]*?\.w(\d{2,3})(?=[\s}])/g;
 // as dos rascunhos, que ficam fora do git e só existem no computador de quem escreve.
 const sources = autoria
   ? list(join(root, 'rascunhos'), '.qmd')
-  : [join(root, 'index.qmd'), join(root, 'acessibilidade.qmd'), ...['capitulos', 'modelos', 'em-teste', 'autoria'].flatMap((folder) => list(join(root, folder), '.qmd'))];
+  : [join(root, 'index.qmd'), join(root, 'acessibilidade.qmd'), ...['capitulos', 'componentes', 'em-teste', 'autoria'].flatMap((folder) => list(join(root, folder), '.qmd'))];
 
 for (const file of sources.filter(existsSync)) {
   const text = withoutComments(readFileSync(file, 'utf8'));
@@ -223,7 +223,7 @@ if (pages.length === 0) {
   else warn(`${siteName}/`, 'nenhuma página: rode `quarto render` antes');
 }
 
-// Cada arquivo de modelos/, autoria/ e em-teste/ tem a sua página no site de autoria. Sem
+// Cada arquivo de componentes/, autoria/ e em-teste/ tem a sua página no site de autoria. Sem
 // ela, o arquivo não está na lista de _quarto-autoria.yml e nunca é gerado nem conferido.
 // Um arquivo de nome começado por "_", como autoria/_aviso.qmd, não é página: o Quarto não
 // o gera, e ele entra em outras páginas pelo shortcode include. Um rascunho fora de
@@ -294,7 +294,7 @@ for (const file of pages) {
     withApplet.push(name);
     if (/^(?:capitulos|em-teste)\//.test(relative(site, file))) chapterApplets.add(m[1]);
     if (m[1].startsWith('rascunhos/') && !inDrafts(name)) errors.push(`${name}: applet de rascunho fora dos rascunhos: passe applets/${m[1]}.js para applets/ (didático) ou para applets/autoria/ (demonstração ou ferramenta), com a ficha no catálogo`);
-    if (m[1].startsWith('autoria/') && !/^(?:modelos|autoria|rascunhos)\//.test(relative(site, file))) errors.push(`${name}: applet de autoria fora dos modelos e da parte Autoria: num capítulo, use um applet de applets/ (ou passe ${m[1]}.js para applets/, com os import do sistema em ../src/ e a ficha no catálogo)`);
+    if (m[1].startsWith('autoria/') && !/^(?:autoria|componentes|rascunhos)\//.test(relative(site, file))) errors.push(`${name}: applet de autoria fora das partes Autoria e Componentes: num capítulo, use um applet de applets/ (ou passe ${m[1]}.js para applets/, com os import do sistema em ../src/ e a ficha no catálogo)`);
     if (!appletFiles.has(m[1])) fail(name, `applet sem arquivo: applets/${m[1]}.js`);
     else if (!existsSync(join(site, 'applets', `${m[1]}.js`))) fail(name, `applets/${m[1]}.js não chegou ao site: confira resources, em _quarto.yml`);
     if (!/\saria-label="[^"]+"/.test(m[0])) failAccess(name, `applet sem spoken (o nome lido): ${m[1]}`);
@@ -460,7 +460,7 @@ if (theme) {
 }
 
 // Num capítulo (e em em-teste/, a caminho de um), a cor de um applet vem de um role; as
-// cores de teste ficam nos modelos e nos rascunhos. blue-cb e orange-cb, do IBM Carbon,
+// cores de teste ficam nos applets de autoria e nos rascunhos. blue-cb e orange-cb, do IBM Carbon,
 // são cores do livro (as do contraste alto) e passam, como as outras do livro.
 const testColor = /\bcolor:\s*['"](?!(?:blue|orange)-cb['"])[a-z-]+-(?:ds|oi|tb|tm|td|cb|d2)['"]/;
 for (const name of chapterApplets) {

@@ -109,7 +109,7 @@ local function prepare_applet(div)
   div.attributes.name = nil
   div.attributes.role = 'group'
   -- `controls` quer dizer outra coisa em HTML, e o Pandoc o deixaria como está.
-  -- show="fields": num modelo, mostra uma alternativa de acessibilidade sem que o
+  -- show="fields": num exemplo (partes Autoria e Componentes), mostra uma alternativa de acessibilidade sem que o
   -- leitor precise escolhê-la.
   if div.attributes.reset then
     warn('reset= não existe mais: os botões de reiniciar e de acessibilidade ficam acima de cada quadro')

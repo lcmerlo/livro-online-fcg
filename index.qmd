@@ -31,25 +31,13 @@ Este trecho só aparece no site de autoria, que fica no computador de quem escre
 
 | Parte | Página | O que ela mostra |
 |---|---|---|
-| Modelos | [Modelo de capítulo](modelos/capitulo.qmd) | todos os blocos didáticos, para copiar |
-| | [Esqueleto de capítulo](modelos/esqueleto.qmd) | as quatro ênfases do §22 dos Princípios, com colchetes para preencher |
-| | [Blocos](modelos/blocos.qmd) | as quatro formas de dicas e soluções; os blocos de antes ao lado dos de agora |
-| | [Fórmulas](modelos/formulas.qmd) | as macros do livro, a seta de `\vet` e as referências cruzadas |
-| | [Fórmulas comentadas](modelos/formulas-comentadas.qmd) | quatro maneiras de ligar partes de uma fórmula a comentários |
-| | [Arranjos](modelos/arranjos.qmd) | cada arranjo de um applet na página, com o que se escreve |
-| | [Interação](modelos/interacao.qmd) | o que todo applet tem sem escrever nada: botões, campos, reinício, figuras que se arrastam, números na animação, valores exatos |
-| | [Elementos novos](modelos/elementos.qmd) | os elementos que o livro acrescenta ao JSXGraph |
-| | [Elementos nativos](modelos/elementos-nativos.qmd) | os elementos do próprio JSXGraph que os applets usam |
-| | [Teste de cores](modelos/teste-cores.qmd) | o modelo de cor do livro ao lado de duas alternativas |
-| Capítulos de exemplo | [Múltiplo de um vetor](modelos/multiplo-escalar.qmd) | o applet mais simples e uma expressão no meio do texto |
-| | [Combinação linear](modelos/combinacao-linear.qmd) | três quadros de um mesmo applet, em lugares diferentes da página |
-| | [Seno e cosseno](modelos/seno-cosseno.qmd) | quadros de formatos diferentes, com escalas livres |
 | Autoria | [Organização do material](autoria/organizacao.qmd) | as partes, as pastas e as camadas do código |
 | | [Autoria de capítulos](autoria/autoria-de-capitulos.qmd) | o esqueleto, os blocos, as fórmulas e os applets no texto |
 | | [JavaScript e JSXGraph](autoria/javascript-e-jsxgraph.qmd) | os termos e um applet passo a passo, para quem começa |
 | | [Autoria de applets](autoria/autoria-de-applets.qmd) | como projetar e escrever um applet |
 | | [Índice dos applets](autoria/indice-applets.qmd) | cada elemento, atributo, método e função, e os applets que já existem |
 | | [Cores](autoria/cores.qmd), [Migração](autoria/migracao.qmd) | as cores e as tabelas de conversão |
+| Componentes | as páginas dos testes automáticos | cada componente que o estudante vê, com todas as regras do livro, para os testes do navegador (`tests/browser.mjs`); os exemplos para quem escreve estão nos capítulos de Autoria |
 
 Os rascunhos ficam em `rascunhos/`, com os applets em `applets/rascunhos/`, fora do git; a lista deles, no menu, está em `_quarto-rascunhos.yml`. Os applets destas páginas, de demonstração e de ferramenta, estão em `applets/autoria/` e também são só deste site: o site publicado leva só os de `applets/`, os didáticos.
 :::

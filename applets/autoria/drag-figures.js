@@ -1,4 +1,5 @@
-// Figuras que se arrastam inteiras (modelos/interacao.qmd). Arrastar pela figura a
+// Figuras que se arrastam inteiras (Autoria de applets, "Arrastar a figura inteira", e
+// componentes/interacao.qmd, para os testes). Arrastar pela figura a
 // leva para outro lugar, sem mudá-la; arrastar por um ponto muda a figura.
 // Partes: vector (um vetor livre e um múltiplo dele), triangle, e as expressões
 // components e area.

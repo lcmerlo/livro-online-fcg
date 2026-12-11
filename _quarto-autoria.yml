@@ -1,6 +1,6 @@
 # Perfil "autoria": o site de autoria, para quem escreve, só neste computador. É o livro
-# com as partes que o estudante não vê: os modelos (cada recurso funcionando, com o que se
-# escreve), os capítulos de exemplo e a parte Autoria (as instruções). O site publicado é o
+# com as partes que o estudante não vê: a parte Autoria (as instruções, com os exemplos
+# funcionando) e as páginas dos testes automáticos (Componentes). O site publicado é o
 # docs/, gerado sem perfil, e não tem essas páginas.
 #   quarto preview --profile autoria              prévia, em docs-autoria/
 #   quarto preview --profile autoria,rascunhos    também com os rascunhos
@@ -42,27 +42,6 @@ book:
     # "Em teste", que entra aqui com a primeira página (vazia, ela apareceria no menu sem
     # nada dentro); um capítulo aprovado passa a _quarto.yml.
     #
-    # Exemplos de uso: cada recurso funcionando, com o que se escreve para tê-lo. As
-    # explicações ficam na parte Autoria. Os rótulos daqui começam por "modelo-", para nunca
-    # coincidir com os de um capítulo, que valem para o livro inteiro.
-    - part: "Modelos"
-      chapters:
-        - modelos/capitulo.qmd
-        - modelos/esqueleto.qmd
-        - modelos/blocos.qmd
-        - modelos/formulas.qmd
-        - modelos/formulas-comentadas.qmd
-        - modelos/arranjos.qmd
-        - modelos/interacao.qmd
-        - modelos/elementos.qmd
-        - modelos/elementos-nativos.qmd
-        - modelos/teste-cores.qmd
-    # Capítulos curtos, como o estudante os leria, com os applets do catálogo (Índice dos applets).
-    - part: "Capítulos de exemplo"
-      chapters:
-        - modelos/multiplo-escalar.qmd
-        - modelos/combinacao-linear.qmd
-        - modelos/seno-cosseno.qmd
     # As instruções para quem escreve, na ordem da leitura: como o material está
     # organizado, a autoria de capítulos, o JavaScript e o JSXGraph para quem começa, a
     # autoria de applets, o índice dos applets, as cores e as tabelas da migração. Um
@@ -77,3 +56,24 @@ book:
         - autoria/indice-applets.qmd
         - autoria/cores.qmd
         - autoria/migracao.qmd
+    # As páginas dos testes automáticos (tests/browser.mjs): cada componente que o
+    # estudante vê, com todas as regras do livro, também as de acessibilidade, que a parte
+    # Autoria não segue. Os exemplos que servem a quem escreve estão copiados na parte
+    # Autoria, que não aponta para estas páginas (até 2026-12-11, a parte Modelos e os
+    # capítulos de exemplo). Ficam no menu porque o Quarto só gera uma página de livro que
+    # esteja nele. Os rótulos daqui começam por "componente-", para nunca coincidir com
+    # os de um capítulo, que valem para o livro inteiro.
+    - part: "Componentes"
+      chapters:
+        - componentes/capitulo.qmd
+        - componentes/esqueleto.qmd
+        - componentes/blocos.qmd
+        - componentes/formulas.qmd
+        - componentes/formulas-comentadas.qmd
+        - componentes/arranjos.qmd
+        - componentes/interacao.qmd
+        - componentes/elementos.qmd
+        - componentes/elementos-nativos.qmd
+        - componentes/multiplo-escalar.qmd
+        - componentes/combinacao-linear.qmd
+        - componentes/seno-cosseno.qmd

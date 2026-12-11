@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Múltiplo de um vetor
 
 ::: {.objective}

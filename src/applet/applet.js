@@ -31,7 +31,8 @@ export function createApplet(block, JXG, customElements) {
   let currentState = null;
   let describe = null;
 
-  // O que o leitor escolheu no painel de acessibilidade. Num modelo, show="fields"
+  // O que o leitor escolheu no painel de acessibilidade. Num exemplo (partes Autoria e
+  // Componentes), show="fields"
   // no bloco mostra uma alternativa sem mexer nas preferências de quem está lendo.
   const wants = (key) => isOn(key) || (block.dataset.show ?? '').split(' ').includes(key);
 

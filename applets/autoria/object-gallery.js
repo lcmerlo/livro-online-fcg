@@ -1,4 +1,5 @@
-// Um board pequeno para cada objeto do livro (modelos/elementos.qmd). A página
+// Um board pequeno para cada objeto do livro (Autoria de applets, "Elementos novos", e
+// componentes/elementos.qmd, para os testes). A página
 // escolhe quais mostrar; cada parte é opcional.
 
 import { tex } from '../../src/math/format.js';

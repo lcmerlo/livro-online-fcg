@@ -1,4 +1,5 @@
-// Números numa animação (modelos/interacao.qmd): o ponto P percorre uma curva, e
+// Números numa animação (Autoria de applets, "Números que não tremem na animação", e
+// componentes/interacao.qmd, para os testes): o ponto P percorre uma curva, e
 // as coordenadas dele mudam de sinal e de tamanho o tempo todo. Com a checkbox marcada
 // (o padrão do livro), os números são escritos de modo que as expressões não tremam;
 // desmarcada, mostram o que aconteceria sem esse cuidado.

@@ -60,7 +60,7 @@ format:
     # fora do site publicado.
     # Fórmulas: o KaTeX de vendor/katex/, que vem com o site, e não de outro
     # servidor; o verificador desenha as fórmulas com o mesmo arquivo. O caminho é
-    # relativo à página: as páginas de uma pasta (capitulos/, modelos/, autoria/…)
+    # relativo à página: as páginas de uma pasta (capitulos/, componentes/, autoria/…)
     # sobem um nível, no _metadata.yml de cada pasta.
     html-math-method:
       method: katex

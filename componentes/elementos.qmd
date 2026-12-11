@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Elementos novos
 
 Os sete elementos que o livro acrescenta ao JSXGraph, lado a lado, cada um com o que se escreve. Todos usam a mesma forma de qualquer elemento do JSXGraph, `board.create(type, parents, attributes)`. Os pais e os atributos de cada um estão no Índice dos applets, "[Elementos](../autoria/indice-applets.qmd#elementos)".

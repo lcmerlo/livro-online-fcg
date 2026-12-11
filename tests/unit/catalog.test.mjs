@@ -24,8 +24,10 @@ const appletNames = appletFiles.map(({ name }) => name);
 const folderOf = new Map(appletFiles.map(({ folder, name }) => [name, folder]));
 const pageName = (name) => (folderOf.get(name) === 'applets/' ? name : `${posix.basename(folderOf.get(name))}/${name}`);
 // As páginas do livro e as do site de autoria que estão no git; os rascunhos (e os applets
-// deles, em applets/rascunhos/) ficam de fora: não precisam de ficha.
-const pages = ['index.qmd', 'acessibilidade.qmd', ...['capitulos/', 'em-teste/', 'modelos/', 'autoria/'].flatMap((folder) => list(folder, '.qmd'))];
+// deles, em applets/rascunhos/) ficam de fora: não precisam de ficha. As de componentes/,
+// só para os testes do navegador, também: a parte Autoria, e com ela o catálogo, não
+// aponta para elas (o autor, em 2026-12-11).
+const pages = ['index.qmd', 'acessibilidade.qmd', ...['capitulos/', 'em-teste/', 'autoria/'].flatMap((folder) => list(folder, '.qmd'))];
 
 const sorted = (values) => [...new Set(values)].sort();
 const ticked = (text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1]);

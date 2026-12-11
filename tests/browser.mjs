@@ -4,7 +4,8 @@
 //   node browser.mjs fields     só as verificações cujo nome contém "fields"
 //   PARALLEL=1 node browser.mjs uma página de cada vez (o padrão é até 4 juntas)
 // Lê o site de autoria (docs-autoria/): ele tem as páginas do site público e as de
-// modelos/, autoria/ e em-teste/, onde estão os applets, os blocos e as fórmulas. Os
+// componentes/ (as páginas destes testes), autoria/ e em-teste/, onde estão os applets,
+// os blocos e as fórmulas. Os
 // rascunhos (rascunhos/, se o site foi gerado com o perfil rascunhos) ficam de fora: um
 // rascunho só precisa deixar o site ser gerado. Os capítulos de Autoria passam só pelo que
 // não é de acessibilidade (abaixo, em `authoringPart`). Veio do livro-base com a fusão dos
@@ -31,16 +32,17 @@ const only = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
 
 // As páginas que o site de autoria gerou, quaisquer que sejam: as da raiz e as de cada
 // pasta, menos os rascunhos.
-if (!existsSync(join(site, 'modelos'))) throw new Error('sem docs-autoria/modelos/: rode `quarto render --profile autoria --to html` antes');
+if (!existsSync(join(site, 'componentes'))) throw new Error('sem docs-autoria/componentes/: rode `quarto render --profile autoria --to html` antes');
 const pagesIn = (folder) => (existsSync(join(site, folder)) ? readdirSync(join(site, folder)).filter((name) => name.endsWith('.html')).sort().map((name) => `${folder}/${name}`) : []);
-const pages = ['index.html', 'acessibilidade.html', ...['capitulos', 'em-teste', 'modelos', 'autoria'].flatMap(pagesIn)];
+const pages = ['index.html', 'acessibilidade.html', ...['capitulos', 'em-teste', 'componentes', 'autoria'].flatMap(pagesIn)];
 // Os capítulos de Autoria (autoria/), as instruções para quem escreve, ficam fora das regras
 // de acessibilidade (diretrizes técnicas, §1.2, desde 2026-12-06): o estudante não os lê, e
 // uma falha só de acessibilidade num deles não deve parar a publicação. Entram numa largura só, 1280 px,
 // com o console, os pedidos a outros servidores, os quadros desenhados e o painel; ficam
 // fora das outras larguras, da rolagem para o lado, do botão a 320 px e do axe-core. As
-// outras páginas passam por tudo, também os modelos, onde se testam os componentes que o
-// estudante vê nos capítulos.
+// outras páginas passam por tudo, também as de componentes/, feitas para estes testes,
+// onde se testam os componentes que o estudante vê nos capítulos (até 2026-12-11, os
+// modelos).
 const authoringPart = pages.filter((path) => path.startsWith('autoria/'));
 const accessiblePages = pages.filter((path) => !authoringPart.includes(path));
 const widths = [320, 375, 600, 768, 1024, 1280, 1440, 1920];
@@ -240,7 +242,7 @@ await check('largura 320: o botão de acessibilidade está visível em todas as 
 });
 
 await check('um quadro de escalas livres continua legível no celular', async () => {
-  const page = await open('modelos/seno-cosseno.html', { width: 320, height: 640, touch: true });
+  const page = await open('componentes/seno-cosseno.html', { width: 320, height: 640, touch: true });
   await appletReady(page);
   const height = await page.locator('.board[data-part="graph"]').evaluate((b) => b.getBoundingClientRect().height);
   assert(height >= 120, `o quadro do gráfico ficou com ${height} px de altura`);
@@ -249,7 +251,7 @@ await check('um quadro de escalas livres continua legível no celular', async ()
 
 await check('em tela larga, o applet largo usa a margem e o texto mantém a largura de leitura', async () => {
   // Seno e cosseno: em Combinação linear, o arranjo largo ficou comentado no capítulo.
-  const page = await open('modelos/seno-cosseno.html', { width: 1440 });
+  const page = await open('componentes/seno-cosseno.html', { width: 1440 });
   await appletReady(page);
   const applet = await page.locator('.applet').evaluate((el) => el.getBoundingClientRect().width);
   const text = await page.locator('main p').last().evaluate((el) => el.getBoundingClientRect().width);
@@ -259,7 +261,7 @@ await check('em tela larga, o applet largo usa a margem e o texto mantém a larg
 });
 
 await check('as colunas se desfazem pela largura do applet, não pela da janela', async () => {
-  const page = await open('modelos/arranjos.html', { width: 1024 });
+  const page = await open('componentes/arranjos.html', { width: 1024 });
   const grid = page.locator('.applet .cols').first();
   await grid.scrollIntoViewIfNeeded();
   const columns = async () => grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
@@ -282,18 +284,18 @@ await check('larguras em % da coluna do computador: figuras, legendas e quadros,
         column: box('main').width,
         widths: Object.fromEntries(
           [
-            ['#fig-modelo img', 70],
-            ['#fig-modelo figcaption', 70],
-            ['#fig-modelo-estreita img', 30],
-            ['#fig-modelo-estreita figcaption', 30],
-            ['#fig-modelo-legenda img', 50],
-            ['#fig-modelo-legenda figcaption', 80],
+            ['#fig-componente img', 70],
+            ['#fig-componente figcaption', 70],
+            ['#fig-componente-estreita img', 30],
+            ['#fig-componente-estreita figcaption', 30],
+            ['#fig-componente-legenda img', 50],
+            ['#fig-componente-legenda figcaption', 80],
           ].map(([selector, percent]) => [selector, { percent, width: box(selector).width }]),
         ),
       };
     });
   for (const [width, prefs] of [[1280], [1280, { textSize: '130' }], [390]]) {
-    const page = await open('modelos/capitulo.html', { width, prefs });
+    const page = await open('componentes/capitulo.html', { width, prefs });
     const { unit, column, widths } = await read(page);
     for (const [selector, { percent, width: measured }] of Object.entries(widths)) {
       const expected = Math.min(percent * unit, column);
@@ -301,9 +303,9 @@ await check('larguras em % da coluna do computador: figuras, legendas e quadros,
     }
     await page.context().close();
 
-    // Os quadros: 85% sem width, e o width="45%" do modelo, os dois no centro da coluna.
+    // Os quadros: 85% sem width, e o width="45%" da página Arranjos, os dois no centro da coluna.
     // A medida é a do desenho; o frame tem também a moldura, de 1 px de cada lado.
-    const lab = await open('modelos/arranjos.html', { width, prefs });
+    const lab = await open('componentes/arranjos.html', { width, prefs });
     for (const [label, percent] of [['Exemplo: o caso mais simples', 85], ['Exemplo: quadro estreito', 45]]) {
       const selector = `.applet[aria-label="${label}"]`;
       await appletReady(lab, selector);
@@ -325,7 +327,7 @@ await check('larguras em % da coluna do computador: figuras, legendas e quadros,
 console.log('\nPadrão enxuto');
 
 await check('por padrão, nenhuma alternativa aparece', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   assert((await page.locator('.applet-fields').count()) === 0, 'campos à vista');
   assert((await page.locator('.applet-hint').count()) === 0, 'dica de toque à vista');
@@ -336,7 +338,7 @@ await check('por padrão, nenhuma alternativa aparece', async () => {
 });
 
 await check('o leitor de tela recebe a descrição mesmo com ela escondida', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   const status = page.locator('.applet-status');
   assert((await status.getAttribute('role')) === 'status', 'sem role=status');
@@ -346,7 +348,7 @@ await check('o leitor de tela recebe a descrição mesmo com ela escondida', asy
 
 await check('o que o leitor vê está em português: nomes, títulos, botões e rótulos dos blocos', async () => {
   const english = /\b(toggle|search|copy|previous|next|reader|menu|close|open|the|sidebar|navigation|chapter|reset|play|pause|breadcrumb|checkpoint|board|slider|handle|glider|state)\b/i;
-  for (const path of ['index.html', 'modelos/multiplo-escalar.html', 'modelos/capitulo.html']) {
+  for (const path of ['index.html', 'componentes/multiplo-escalar.html', 'componentes/capitulo.html']) {
     for (const prefs of [undefined, { fields: 'on', tapMove: 'on' }]) {
       const page = await open(path, { prefs });
       await mountAll(page);
@@ -366,7 +368,7 @@ await check('o que o leitor vê está em português: nomes, títulos, botões e 
 });
 
 await check('uma página sem applet não baixa JSXGraph', async () => {
-  const page = await open('modelos/capitulo.html', { height: 300 });
+  const page = await open('componentes/capitulo.html', { height: 300 });
   const requests = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => r.name));
   assert(!requests.some((name) => name.includes('jsxgraph')), 'JSXGraph baixado no carregamento');
   await page.context().close();
@@ -404,7 +406,7 @@ await check('a 320 px, com o texto a 150% e mais espaço, o título do painel ca
 });
 
 await check('pelo teclado: a primeira parada do Tab leva ao painel, e Esc fecha', async () => {
-  const page = await open('modelos/capitulo.html');
+  const page = await open('componentes/capitulo.html');
   await page.keyboard.press('Tab');
   assert((await page.evaluate(() => document.activeElement.textContent)) === 'Ir para o conteúdo', 'primeira parada');
   const shortcuts = await page.evaluate(() => [...document.querySelectorAll('a')].filter((a) => a.hash === '#quarto-document-content').length);
@@ -421,22 +423,22 @@ await check('pelo teclado: a primeira parada do Tab leva ao painel, e Esc fecha'
 });
 
 await check('a escolha vale na hora, em outra página e depois de recarregar', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
   await page.locator('input[data-pref="fields"]').check();
   await page.locator('.settings-close').click();
   await appletReady(page);
   await page.waitForSelector('.applet-fields');
-  await page.goto(`${base}/modelos/seno-cosseno.html`);
+  await page.goto(`${base}/componentes/seno-cosseno.html`);
   assert((await page.evaluate(() => document.documentElement.dataset.fields)) === 'on', 'não valeu em outra página');
-  await page.goto(`${base}/modelos/multiplo-escalar.html`);
+  await page.goto(`${base}/componentes/multiplo-escalar.html`);
   await appletReady(page);
   await page.waitForSelector('.applet-fields');
   await page.context().close();
 });
 
 await check('Restaurar o padrão desfaz tudo', async () => {
-  const page = await open('modelos/multiplo-escalar.html', { prefs: { fields: 'on', tapMove: 'on', contrast: 'on', textSize: '130', describe: 'on' } });
+  const page = await open('componentes/multiplo-escalar.html', { prefs: { fields: 'on', tapMove: 'on', contrast: 'on', textSize: '130', describe: 'on' } });
   await appletReady(page);
   await page.getByRole('button', { name: 'Opções de acessibilidade', exact: true }).click();
   await page.locator('.settings-reset').click();
@@ -448,7 +450,7 @@ await check('Restaurar o padrão desfaz tudo', async () => {
 });
 
 await check('mudar uma opção não apaga o que o estudante fez', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   await page.locator('.control.slider input').fill('-0.5');
   const before = await handleInfo(page);
@@ -466,7 +468,7 @@ await check('mudar uma opção não apaga o que o estudante fez', async () => {
 });
 
 await check('contraste alto, texto maior e descrição visível mudam o que devem', async () => {
-  const plain = await open('modelos/multiplo-escalar.html');
+  const plain = await open('componentes/multiplo-escalar.html');
   await appletReady(plain);
   const normal = await plain.evaluate(() => ({
     font: getComputedStyle(document.documentElement).fontSize,
@@ -474,7 +476,7 @@ await check('contraste alto, texto maior e descrição visível mudam o que deve
   }));
   await plain.context().close();
 
-  const page = await open('modelos/multiplo-escalar.html', { prefs: { contrast: 'on', textSize: '130', describe: 'on', wideSpacing: 'on' } });
+  const page = await open('componentes/multiplo-escalar.html', { prefs: { contrast: 'on', textSize: '130', describe: 'on', wideSpacing: 'on' } });
   await appletReady(page);
   const chosen = await page.evaluate(() => ({
     font: getComputedStyle(document.documentElement).fontSize,
@@ -488,7 +490,7 @@ await check('contraste alto, texto maior e descrição visível mudam o que deve
 });
 
 await check('com o cabeçalho escondido pela rolagem, o Tab o traz de volta', async () => {
-  const page = await open('modelos/capitulo.html', { width: 375, height: 667, touch: true });
+  const page = await open('componentes/capitulo.html', { width: 375, height: 667, touch: true });
   await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
   await page.mouse.wheel(0, 200);
   await page.waitForTimeout(500);
@@ -501,7 +503,7 @@ await check('com o cabeçalho escondido pela rolagem, o Tab o traz de volta', as
 });
 
 await check('a preferência do sistema por menos movimento marca a opção', async () => {
-  const page = await open('modelos/multiplo-escalar.html', { reducedMotion: true });
+  const page = await open('componentes/multiplo-escalar.html', { reducedMotion: true });
   await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
   assert(await page.locator('input[data-pref="reduceMotion"]').isChecked(), 'a opção não veio marcada');
   await page.context().close();
@@ -518,7 +520,7 @@ await check('sem armazenamento (janela privada restrita), o site funciona', asyn
   page.on('pageerror', (error) => {
     if (String(error.stack).includes('/src/')) problems.push(String(error.stack));
   });
-  await page.goto(`${base}/modelos/multiplo-escalar.html`);
+  await page.goto(`${base}/componentes/multiplo-escalar.html`);
   await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
   await page.locator('input[data-pref="fields"]').check();
   await page.locator('.settings-close').click();
@@ -532,7 +534,7 @@ await check('sem armazenamento (janela privada restrita), o site funciona', asyn
 console.log('\nMover os pontos');
 
 await check('arrastar com o mouse move o ponto, e ele não sai do quadro', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   const start = await handleInfo(page);
   await page.mouse.move(start.left, start.top);
@@ -558,7 +560,7 @@ await check('arrastar com o mouse move o ponto, e ele não sai do quadro', async
 });
 
 await check('o teclado sempre funciona: Tab até o ponto e setas', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   const label = await page.evaluate(() => {
     const node = [...window.bookApplets.values()][0].boards[0].handles[0].rendNode;
@@ -621,7 +623,7 @@ await check('Índice dos applets: um termo abre e fecha, sozinho na linha; um li
 });
 
 await check('o leitor de tela diz "ponto livre" e, preso a uma curva, "ponto restrito"', async () => {
-  const page = await open('modelos/elementos.html');
+  const page = await open('componentes/elementos.html');
   const gallery = '.applet[aria-label="Galeria dos elementos novos"]';
   await appletReady(page, gallery);
   const kinds = await page.evaluate((selector) => {
@@ -633,7 +635,7 @@ await check('o leitor de tela diz "ponto livre" e, preso a uma curva, "ponto res
 });
 
 await check('fields: digitar coordenadas (com vírgula) e usar ▲ e ▼ move o ponto; cada fileira é "u = (campo, campo)"', async () => {
-  const page = await open('modelos/multiplo-escalar.html', { prefs: { fields: 'on' } });
+  const page = await open('componentes/multiplo-escalar.html', { prefs: { fields: 'on' } });
   await appletReady(page);
   // O nome, sem "coordenadas de", e depois "= (", o campo de x, ",", o de y e ")", nessa
   // ordem, da esquerda para a direita.
@@ -681,7 +683,7 @@ await check('fields: digitar coordenadas (com vírgula) e usar ▲ e ▼ move o 
 });
 
 await check('fields: valem também para um applet que nada sabe sobre eles', async () => {
-  const page = await open('modelos/combinacao-linear.html', { prefs: { fields: 'on' } });
+  const page = await open('componentes/combinacao-linear.html', { prefs: { fields: 'on' } });
   await appletReady(page);
   const rows = await page.locator('.field-row').count();
   assert(rows === 6, `${rows} linhas, e o applet tem 6 pontos livres`);
@@ -689,7 +691,7 @@ await check('fields: valem também para um applet que nada sabe sobre eles', asy
 });
 
 await check('tocar no ponto e depois no destino move o ponto, sem arrastar', async () => {
-  const page = await open('modelos/combinacao-linear.html', { prefs: { tapMove: 'on' } });
+  const page = await open('componentes/combinacao-linear.html', { prefs: { tapMove: 'on' } });
   await appletReady(page);
   const start = await handleInfo(page, 1);
   await page.mouse.click(start.left, start.top);
@@ -713,7 +715,7 @@ await check('tocar no ponto e depois no destino move o ponto, sem arrastar', asy
 });
 
 await check('pontos maiores têm área de captura maior', async () => {
-  const page = await open('modelos/multiplo-escalar.html', { prefs: { bigTargets: 'on' } });
+  const page = await open('componentes/multiplo-escalar.html', { prefs: { bigTargets: 'on' } });
   await appletReady(page);
   const info = await handleInfo(page);
   assert(info.size >= 6, `raio ${info.size}`);
@@ -729,7 +731,7 @@ await check('pontos maiores têm área de captura maior', async () => {
 });
 
 await check('toque: o dedo fora dos pontos rola a página; sobre um ponto, arrasta só o ponto', async () => {
-  const page = await open('modelos/multiplo-escalar.html', { width: 375, height: 667, touch: true });
+  const page = await open('componentes/multiplo-escalar.html', { width: 375, height: 667, touch: true });
   await appletReady(page);
   const cdp = await page.context().newCDPSession(page);
   const swipe = async (x, y, dx, dy) => {
@@ -768,7 +770,7 @@ await check('toque: o dedo fora dos pontos rola a página; sobre um ponto, arras
 console.log('\nVários quadros e expressões');
 
 await check('mexer num quadro atualiza os outros e as expressões no texto', async () => {
-  const page = await open('modelos/combinacao-linear.html');
+  const page = await open('componentes/combinacao-linear.html');
   await appletReady(page);
   assert((await page.locator('.board svg').count()) >= 3, 'faltam quadros');
   const before = await liveText(page, 'answer');
@@ -787,32 +789,8 @@ await check('mexer num quadro atualiza os outros e as expressões no texto', asy
   await page.context().close();
 });
 
-// O applet de teste das cores (color-models): três quadros com os mesmos dois vetores.
-await check('mexer num quadro atualiza os outros e a descrição', async () => {
-  const page = await open('modelos/teste-cores.html');
-  await appletReady(page);
-  assert((await page.locator('.board svg').count()) >= 3, 'faltam quadros');
-  await page.waitForTimeout(500);
-  const before = await page.locator('.applet-status').textContent();
-  const tip = await handleInfo(page, 0);
-  const target = await boardPoint(page, 2, 3);
-  await page.mouse.move(tip.left, tip.top);
-  await page.mouse.down();
-  await page.mouse.move(target.left, target.top, { steps: 5 });
-  await page.waitForTimeout(60);
-  await page.mouse.move(target.left + 1, target.top);
-  await page.waitForTimeout(60);
-  await page.mouse.up();
-  await page.waitForTimeout(150);
-  const tips = await page.evaluate(() => [...window.bookApplets.values()][0].boards.map((board) => [board.handles[0].X(), board.handles[0].Y()]));
-  assert(tips.length === 3 && tips.every(([x, y]) => near(x, 2) && near(y, 3)), `as pontas de u: ${JSON.stringify(tips)}`);
-  await page.waitForTimeout(500);
-  assert((await page.locator('.applet-status').textContent()) !== before, 'a descrição não acompanhou');
-  await page.context().close();
-});
-
 await check('casos especiais: vetores múltiplos e vetor nulo dão a resposta decidida', async () => {
-  const page = await open('modelos/combinacao-linear.html', { prefs: { fields: 'on' } });
+  const page = await open('componentes/combinacao-linear.html', { prefs: { fields: 'on' } });
   await appletReady(page);
   const set = async (name, value) => {
     const field = page.getByLabel(name, { exact: true });
@@ -852,7 +830,7 @@ await check('casos especiais: vetores múltiplos e vetor nulo dão a resposta de
 });
 
 await check('uma expressão fora do bloco, no meio de uma frase, acompanha o applet', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   assert((await liveText(page, 'a')) === '\\tfrac{3}{2}', `valor inicial: ${await liveText(page, 'a')}`);
   await page.locator('.control.slider input').fill('-1');
@@ -864,7 +842,7 @@ await check('uma expressão fora do bloco, no meio de uma frase, acompanha o app
 });
 
 await check('o capítulo escolhe as partes: só o quadro, sem controles', async () => {
-  const page = await open('modelos/arranjos.html');
+  const page = await open('componentes/arranjos.html');
   await mountAll(page);
   const block = page.locator('.applet[aria-label="Exemplo: só o quadro"]');
   await block.scrollIntoViewIfNeeded();
@@ -891,7 +869,7 @@ await check('controles presos ao quadro, embaixo ou ao lado, e soltos; do mesmo 
       ),
     );
   for (const width of [1280, 390]) {
-    const page = await open('modelos/arranjos.html', { width });
+    const page = await open('componentes/arranjos.html', { width });
     await mountAll(page);
     const parts = await read(page);
     const show = (label) => `${label}: ${JSON.stringify(parts[label])}`;
@@ -932,7 +910,7 @@ await check('quadros com a mesma escala: um vetor tem o mesmo tamanho nos três 
   const same = (list) => list.every((s) => near(s.unitX, list[0].unitX, 1e-6) && near(s.unitY, list[0].unitX, 1e-6));
   const units = (list) => list.map((s) => s.unitX.toFixed(1)).join(', ');
   for (const width of [375, 600, 1024, 1440]) {
-    const page = await open('modelos/combinacao-linear.html', { width });
+    const page = await open('componentes/combinacao-linear.html', { width });
     await appletReady(page);
     let list = await scales(page);
     assert(list.length === 3 && same(list), `largura ${width}: ${units(list)} px por unidade`);
@@ -955,7 +933,7 @@ await check('quadros com a mesma escala: um vetor tem o mesmo tamanho nos três 
 });
 
 await check('quadros de formatos diferentes no mesmo applet', async () => {
-  const page = await open('modelos/seno-cosseno.html', { width: 1440 });
+  const page = await open('componentes/seno-cosseno.html', { width: 1440 });
   await appletReady(page);
   const shape = (part) => page.locator(`.board[data-part="${part}"]`).evaluate((b) => b.getBoundingClientRect().width / b.getBoundingClientRect().height);
   assert(near(await shape('circle'), 1, 0.03), `círculo ${await shape('circle')}`);
@@ -964,7 +942,7 @@ await check('quadros de formatos diferentes no mesmo applet', async () => {
 });
 
 await check('a faixa aparece sozinha: nenhum campo de digitar por padrão; Reiniciar volta a faixa e a caixa', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   assert((await page.locator('.applet input[type="text"]').count()) === 0, 'há um campo de digitar sem o leitor pedir');
   assert((await page.locator('.applet .stepper').count()) === 0, 'campo com ▲ e ▼ sem o leitor pedir');
@@ -978,7 +956,7 @@ await check('a faixa aparece sozinha: nenhum campo de digitar por padrão; Reini
 });
 
 await check('fields: cada faixa vira "a =" e um campo com ▲ e ▼, de acordo com ela', async () => {
-  const page = await open('modelos/multiplo-escalar.html', { prefs: { fields: 'on' } });
+  const page = await open('componentes/multiplo-escalar.html', { prefs: { fields: 'on' } });
   await appletReady(page);
   const slider = page.locator('.control.slider input[type="range"]');
   const field = page.getByRole('spinbutton', { name: 'Valor de a', exact: true });
@@ -1013,7 +991,7 @@ await check('fields: cada faixa vira "a =" e um campo com ▲ e ▼, de acordo c
 });
 
 await check('fields: o campo de uma faixa mostra o que o leitor vê (graus ou pi/6), e os coeficientes a e b também têm campo', async () => {
-  const page = await open('modelos/seno-cosseno.html', { prefs: { fields: 'on' } });
+  const page = await open('componentes/seno-cosseno.html', { prefs: { fields: 'on' } });
   await appletReady(page);
   const angle = page.getByRole('spinbutton', { name: 'Valor de ângulo x', exact: true });
   assert((await angle.inputValue()) === '36°', `o campo mostra ${await angle.inputValue()}, e não 36°`);
@@ -1033,7 +1011,7 @@ await check('fields: o campo de uma faixa mostra o que o leitor vê (graus ou pi
   assert((await liveText(page, 'cos')) === '\\cos x = \\tfrac{\\sqrt{3}}{2}', `cosseno de pi/6: ${await liveText(page, 'cos')}`);
   await page.context().close();
 
-  const other = await open('modelos/combinacao-linear.html', { prefs: { fields: 'on' } });
+  const other = await open('componentes/combinacao-linear.html', { prefs: { fields: 'on' } });
   await appletReady(other);
   const b = other.getByRole('spinbutton', { name: 'Valor de b', exact: true });
   await b.fill('2');
@@ -1044,7 +1022,7 @@ await check('fields: o campo de uma faixa mostra o que o leitor vê (graus ou pi
 });
 
 await check('a animação só começa a pedido, e para quando o estudante mexe', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   const slider = page.locator('.control.slider input');
   const initial = await slider.inputValue();
@@ -1062,7 +1040,7 @@ await check('a animação só começa a pedido, e para quando o estudante mexe',
 });
 
 await check('com menos movimento, o botão avança em passos', async () => {
-  const page = await open('modelos/multiplo-escalar.html', { prefs: { reduceMotion: 'on' } });
+  const page = await open('componentes/multiplo-escalar.html', { prefs: { reduceMotion: 'on' } });
   await appletReady(page);
   const slider = page.locator('.control.slider input');
   const before = Number(await slider.inputValue());
@@ -1080,7 +1058,7 @@ await check('com menos movimento, o botão avança em passos', async () => {
 console.log('\nMenu lateral e blocos');
 
 await check('menu lateral: as seções de cada capítulo são subitens que se recolhem, e a coluna da direita saiu', async () => {
-  const page = await open('modelos/capitulo.html', { width: 1440 });
+  const page = await open('componentes/capitulo.html', { width: 1440 });
   assert((await page.locator('#TOC').count()) === 0, 'a coluna "Neste capítulo" continua na página');
 
   const current = page.locator('#quarto-sidebar details[open]');
@@ -1088,12 +1066,12 @@ await check('menu lateral: as seções de cada capítulo são subitens que se re
   const links = current.locator('a');
   assert((await links.count()) === 6, `${await links.count()} seções do capítulo no menu, e ele tem 6`);
 
-  // As seções de outro capítulo da mesma parte (Modelos) ficam fechadas até o leitor
+  // As seções de outro capítulo da mesma parte (Componentes) ficam fechadas até o leitor
   // pedir, também pelo teclado; as outras partes do menu ficam recolhidas. Pelo link do
   // capítulo, e não pelo texto: o item do Catálogo dos applets também tem uma seção com
   // "combinação linear" e outra com "múltiplo de um vetor".
   const chapter = (file) => page.locator(`a[href$="${file}"]`);
-  const other = page.locator('#quarto-sidebar li.has-sections').filter({ has: chapter('modelos/formulas.html') });
+  const other = page.locator('#quarto-sidebar li.has-sections').filter({ has: chapter('componentes/formulas.html') });
   assert(!(await other.locator('details a').first().isVisible()), 'as seções de outro capítulo já estão abertas');
   await other.locator('summary').focus();
   await page.keyboard.press('Enter');
@@ -1116,7 +1094,7 @@ await check('página: o menu preso à esquerda, a coluna da direita com 240 px, 
   // A margem do menu não cresce com a janela, e o texto fica no mesmo lugar.
   const places = [];
   for (const width of [1280, 1440, 1920]) {
-    const page = await open('modelos/capitulo.html', { width });
+    const page = await open('componentes/capitulo.html', { width });
     const sidebar = await page.locator('#quarto-sidebar').boundingBox();
     const text = await page.locator('main p').first().boundingBox();
     places.push({ width, menu: Math.round(sidebar.x), text: Math.round(text.x) });
@@ -1126,7 +1104,7 @@ await check('página: o menu preso à esquerda, a coluna da direita com 240 px, 
 
   // A coluna da direita, com 240 px (margin-width em _quarto.yml), medida pelo applet
   // largo: ele passa do texto 1.5rem ($margin-gap em styles/page.scss) mais a coluna.
-  const page = await open('modelos/arranjos.html', { width: 1440 });
+  const page = await open('componentes/arranjos.html', { width: 1440 });
   const applet = page.locator('.applet.column-page-right').first();
   const geometry = async () => ({
     applet: await applet.boundingBox(),
@@ -1163,7 +1141,7 @@ await check('página: o menu preso à esquerda, a coluna da direita com 240 px, 
 });
 
 await check('cabeçalho: o ícone do menu, o título, a lupa e o ícone de acessibilidade, a lupa e o ícone à mesma distância', async () => {
-  const page = await open('modelos/capitulo.html', { width: 1440 });
+  const page = await open('componentes/capitulo.html', { width: 1440 });
   await page.waitForTimeout(300);
   const at = await page.evaluate(() => {
     const box = (selector) => document.querySelector(selector).getBoundingClientRect();
@@ -1194,7 +1172,7 @@ await check('a busca, com resultados, não baixa a fonte inteira de ícones', as
   // Cada resultado tem um ícone (bi-file-richtext, U+f3b1); um ícone fora do recorte de
   // vendor/icons/ faz o navegador baixar a fonte inteira (176 KB), sem erro nem aviso. O
   // endereço dela termina num ?hash.
-  const page = await open('modelos/capitulo.html');
+  const page = await open('componentes/capitulo.html');
   await page.locator('#quarto-header .aa-DetachedSearchButton').first().click();
   await page.locator('.aa-Input').fill('vetor');
   await page.locator('.aa-Item').first().waitFor();
@@ -1206,7 +1184,7 @@ await check('a busca, com resultados, não baixa a fonte inteira de ícones', as
 });
 
 await check('menu lateral, no celular: escolhida uma seção, o menu se fecha', async () => {
-  const page = await open('modelos/capitulo.html', { width: 375, height: 667, touch: true });
+  const page = await open('componentes/capitulo.html', { width: 375, height: 667, touch: true });
   await page.locator('.quarto-btn-toggle').click();
   await page.waitForTimeout(500);
   const link = page.locator('#quarto-sidebar details[open] a').nth(3);
@@ -1219,7 +1197,7 @@ await check('menu lateral, no celular: escolhida uma seção, o menu se fecha', 
 });
 
 await check('dicas e soluções em abas: tudo fechado; abrir uma fecha as outras; um segundo toque recolhe', async () => {
-  const page = await open('modelos/capitulo.html');
+  const page = await open('componentes/capitulo.html');
   const group = page.locator('.reveals').nth(2);
   await group.scrollIntoViewIfNeeded();
   const tabs = group.locator('.reveal-tab');
@@ -1254,7 +1232,7 @@ await check('dicas e soluções em abas: tudo fechado; abrir uma fecha as outras
 });
 
 await check('dicas e soluções: as outras formas (em linha, uma a uma, sanfona) saem do mesmo texto', async () => {
-  const page = await open('modelos/blocos.html');
+  const page = await open('componentes/blocos.html');
   assert(await page.locator('.reveals').nth(1).evaluate((el) => el.classList.contains('inline')), 'a forma em linha não foi aplicada');
 
   // Uma a uma: a segunda dica só depois que o leitor pede, e ela recebe o foco.
@@ -1272,7 +1250,7 @@ await check('dicas e soluções: as outras formas (em linha, uma a uma, sanfona)
 
   // Sanfona: o <details> do navegador; abrir um fecha os outros do grupo.
   // Os quatro itens do grupo têm o mesmo `name`; as duas dicas ficam dentro do primeiro.
-  const accordion = page.locator('#exr-modelo-blocos-sanfona details.reveal[name]');
+  const accordion = page.locator('#exr-componente-blocos-sanfona details.reveal[name]');
   assert((await accordion.count()) === 4, `${await accordion.count()} itens na sanfona`);
   assert((await accordion.nth(0).locator('details.reveal').count()) === 2, 'as duas dicas não estão dentro do primeiro item');
   await accordion.nth(0).locator(':scope > summary').click();
@@ -1282,7 +1260,7 @@ await check('dicas e soluções: as outras formas (em linha, uma a uma, sanfona)
 });
 
 await check('menos blocos: o bloco .note, com o título que o trecho pede; o rótulo acima do texto ou na linha dele; o objetivo em duas partes', async () => {
-  const page = await open('modelos/blocos.html', { width: 1440 });
+  const page = await open('componentes/blocos.html', { width: 1440 });
   // A forma do livro (block-labels: above): o rótulo numa linha só dele, com a primeira
   // letra maior; também o título de um enunciado do Quarto.
   const labels = await page.locator('.note .block-label').evaluateAll((list) => list.slice(0, 2).map((el) => [el.textContent, getComputedStyle(el).display, el.parentElement.textContent.trim() === el.textContent]));
@@ -1315,7 +1293,7 @@ console.log('\nInteração');
 const applet = (name) => `.applet[data-applet="${name}"]`;
 
 await check('botões com ícones: sem texto, com nome; Reiniciar e Acessibilidade logo acima do quadro, nessa ordem', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   for (const name of ['Animar', 'Reiniciar', 'Opções de acessibilidade']) {
     const button = page.locator('.applet').getByRole('button', { name, exact: true });
@@ -1335,7 +1313,7 @@ await check('botões com ícones: sem texto, com nome; Reiniciar e Acessibilidad
   assert(place.names.join('|') === 'Reiniciar|Opções de acessibilidade', `ordem: ${place.names.join(', ')}`);
   assert(place.sibling && place.gap >= 0 && place.gap < 8 && place.right < 2, `os botões não estão logo acima do quadro: ${JSON.stringify(place)}`);
   // Também num applet sem controles.
-  const lab = await open('modelos/arranjos.html');
+  const lab = await open('componentes/arranjos.html');
   const bare = lab.locator('.applet[aria-label="Exemplo: só o quadro"]');
   await appletReady(lab, '.applet[aria-label="Exemplo: só o quadro"]');
   assert((await bare.locator('.board-tools button').count()) === 2, 'um applet sem controles ficou sem os dois botões');
@@ -1344,7 +1322,7 @@ await check('botões com ícones: sem texto, com nome; Reiniciar e Acessibilidad
 });
 
 await check('reiniciar em cada quadro: num applet de vários quadros, o botão de qualquer quadro reinicia todos', async () => {
-  const page = await open('modelos/combinacao-linear.html');
+  const page = await open('componentes/combinacao-linear.html');
   await appletReady(page);
   const buttons = page.getByRole('button', { name: 'Reiniciar todos os quadros', exact: true });
   assert((await buttons.count()) === 3, `${await buttons.count()} botões para 3 quadros`);
@@ -1374,7 +1352,7 @@ await check('reiniciar em cada quadro: num applet de vários quadros, o botão d
 });
 
 await check('reiniciar em cada quadro: com "tocar e destino", o botão não é tomado por um toque no plano', async () => {
-  const page = await open('modelos/combinacao-linear.html', { prefs: { tapMove: 'on' } });
+  const page = await open('componentes/combinacao-linear.html', { prefs: { tapMove: 'on' } });
   await appletReady(page);
   const start = await handleInfo(page, 1);
   await page.mouse.click(start.left, start.top);
@@ -1410,7 +1388,7 @@ const dragBy = async (page, from, dx, dy, steps = 8) => {
 };
 
 await check('figura inteira: arrastar pela seta muda o vetor de lugar sem mudá-lo; contra a borda, ele para inteiro', async () => {
-  const page = await open('modelos/interacao.html');
+  const page = await open('componentes/interacao.html');
   await appletReady(page, applet('autoria/drag-figures'));
   await page.locator(`${applet('autoria/drag-figures')} .board`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(200);
@@ -1441,7 +1419,7 @@ await check('figura inteira: arrastar pela seta muda o vetor de lugar sem mudá-
 });
 
 await check('figura inteira: o teclado chega à figura e a move; o triângulo se arrasta pelo meio; Reiniciar volta tudo', async () => {
-  const page = await open('modelos/interacao.html');
+  const page = await open('componentes/interacao.html');
   await appletReady(page, applet('autoria/drag-figures'));
   await page.locator(`${applet('autoria/drag-figures')} .board`).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(200);
@@ -1487,7 +1465,7 @@ await check('figura inteira: o teclado chega à figura e a move; o triângulo se
 });
 
 await check('animação: enquanto ela roda, os números têm largura fixa e mudam poucas vezes; parada, voltam ao normal', async () => {
-  const page = await open('modelos/interacao.html');
+  const page = await open('componentes/interacao.html');
   const selector = applet('autoria/steady-numbers');
   await appletReady(page, selector);
   const read = () =>
@@ -1532,7 +1510,7 @@ await check('animação: enquanto ela roda, os números têm largura fixa e muda
 });
 
 await check('arraste: enquanto o leitor mexe, a expressão acompanha sem empurrar a frase; parado, volta ao tamanho', async () => {
-  const page = await open('modelos/interacao.html');
+  const page = await open('componentes/interacao.html');
   const selector = applet('autoria/steady-numbers');
   await appletReady(page, selector);
   const read = () =>
@@ -1576,7 +1554,7 @@ await check('arraste: enquanto o leitor mexe, a expressão acompanha sem empurra
 });
 
 await check('valores exatos: raiz, fração ou inteiro quando as coordenadas permitem; decimal com ≈ quando não', async () => {
-  const page = await open('modelos/interacao.html');
+  const page = await open('componentes/interacao.html');
   const selector = applet('autoria/exact-values');
   await appletReady(page, selector);
   const at = (x, y) =>
@@ -1619,7 +1597,7 @@ await check('valores exatos: raiz, fração ou inteiro quando as coordenadas per
 });
 
 await check('expressões sem pular: a linha não muda de altura quando um número vira fração ou raiz', async () => {
-  const page = await open('modelos/interacao.html');
+  const page = await open('componentes/interacao.html');
   const selector = applet('autoria/exact-values');
   await appletReady(page, selector);
   // O parágrafo depois de [norm] e o depois do applet não podem subir e descer.
@@ -1646,7 +1624,7 @@ await check('expressões sem pular: a linha não muda de altura quando um númer
 });
 
 await check('números: a malha dos décimos em fração, \\tfrac, e a·u com o vetor pelo nome', async () => {
-  const page = await open('modelos/multiplo-escalar.html');
+  const page = await open('componentes/multiplo-escalar.html');
   await appletReady(page);
   const slider = page.locator('.control.slider input[type="range"]');
   assert((await liveText(page, 'product')) === 'a\\vec{u} = \\tfrac{3}{2}\\vec{u} = \\left(3,\\,\\tfrac{3}{2}\\right)', `a·u: ${await liveText(page, 'product')}`);
@@ -1665,7 +1643,7 @@ await check('números: a malha dos décimos em fração, \\tfrac, e a·u com o v
   await page.context().close();
 
   // A malha padrão: um ponto livre se prende aos décimos.
-  const lab = await open('modelos/interacao.html');
+  const lab = await open('componentes/interacao.html');
   await appletReady(lab, applet('autoria/drag-figures'));
   const c = await lab.evaluate(async (s) => {
     const board = window.bookApplets.get(document.querySelector(s)).boards[0];
@@ -1679,7 +1657,7 @@ await check('números: a malha dos décimos em fração, \\tfrac, e a·u com o v
 });
 
 await check('seno e cosseno: passos de 3°, valores exatos nos ângulos notáveis e a malha de pi/2 no gráfico', async () => {
-  const page = await open('modelos/seno-cosseno.html');
+  const page = await open('componentes/seno-cosseno.html');
   await appletReady(page);
   const slider = page.locator('.control.slider input[type="range"]');
   assert(near(Number(await slider.getAttribute('step')), 1 / 120, 1e-9), `passo: ${await slider.getAttribute('step')}`);
@@ -1741,7 +1719,7 @@ for (const [title, options] of [
 }
 
 await check('axe, painel aberto: nenhuma violação', async () => {
-  const page = await open('modelos/capitulo.html');
+  const page = await open('componentes/capitulo.html');
   await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
   const violations = await axeRun(page);
   assert(violations.length === 0, violations.join('\n'));
@@ -1753,7 +1731,7 @@ await check('axe, painel aberto: nenhuma violação', async () => {
 console.log('\nFórmulas');
 
 await check('as fórmulas chegam prontas: nenhum TeX cru na página, nem KaTeX baixado sem applet', async () => {
-  const page = await open('modelos/capitulo.html', { height: 300 });
+  const page = await open('componentes/capitulo.html', { height: 300 });
   assert((await page.locator('span.math').count()) === 0, 'sobrou fórmula em TeX');
   assert((await page.locator('.katex').count()) > 5, 'sem fórmulas desenhadas');
   const scripts = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => r.name));
@@ -1762,7 +1740,7 @@ await check('as fórmulas chegam prontas: nenhum TeX cru na página, nem KaTeX b
 });
 
 await check('as macros do livro valem no texto, nas prévias e nos quadros', async () => {
-  const page = await open('modelos/capitulo.html');
+  const page = await open('componentes/capitulo.html');
   const annotations = await page.locator('.katex-mathml annotation').allTextContents();
   assert(annotations.some((a) => a.includes('\\overrightarrow{AB}')), 'macro no texto');
   assert(!annotations.some((a) => a.includes('\\vet')), 'macro sem expandir');
@@ -1772,7 +1750,7 @@ await check('as macros do livro valem no texto, nas prévias e nos quadros', asy
   await page.waitForSelector('.tippy-content', { timeout: 5000 });
   await page.context().close();
 
-  const gallery = await open('modelos/elementos.html');
+  const gallery = await open('componentes/elementos.html');
   await appletReady(gallery);
   const inBoard = await gallery.locator('.board[data-part="vector"] .katex-mathml annotation').allTextContents();
   assert(inBoard.some((a) => a.includes('\\vet')) || (await gallery.locator('.board[data-part="vector"] .katex').count()) > 0, 'macro no quadro');
@@ -1782,7 +1760,7 @@ await check('as macros do livro valem no texto, nas prévias e nos quadros', asy
 });
 
 await check('a seta de \\vet acompanha a expressão, com a ponta menor que a do KaTeX, e vale também nos quadros', async () => {
-  const page = await open('modelos/formulas.html');
+  const page = await open('componentes/formulas.html');
   const measure = (selector) =>
     page.locator(selector).first().evaluate((arrow) => {
       const size = parseFloat(getComputedStyle(arrow).fontSize);
@@ -1798,7 +1776,7 @@ await check('a seta de \\vet acompanha a expressão, com a ponta menor que a do 
   assert(Math.abs(tuned.offset) < 0.03, `a seta está ${tuned.offset} em fora do centro`);
   await page.context().close();
 
-  const gallery = await open('modelos/elementos.html');
+  const gallery = await open('componentes/elementos.html');
   await appletReady(gallery);
   const inBoard = await gallery.locator('.board[data-part="vector"] .katex-accent .hide-tail').first().evaluate((arrow) => arrow.getBoundingClientRect().height / parseFloat(getComputedStyle(arrow).fontSize));
   assert(inBoard < 0.9 * 0.522, `no quadro, a seta mede ${inBoard} em`);
@@ -1806,7 +1784,7 @@ await check('a seta de \\vet acompanha a expressão, com a ponta menor que a do 
 });
 
 await check('o símbolo de paralelo tem o desenho do livro, e as barras da norma, o do KaTeX', async () => {
-  const page = await open('modelos/formulas.html');
+  const page = await open('componentes/formulas.html');
   await page.locator('#paralelo').scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready);
   const fonts = await page.locator('#paralelo .katex-html').first().evaluate((formula) => {
@@ -1878,7 +1856,7 @@ const annotatedReport = (page) =>
 
 await check('fórmula comentada, linhas: cada comentário perto da sua parte, ligado à caixa por uma linha da mesma cor, e o conjunto no centro', async () => {
   for (const [width, prefs] of [[1440], [1024], [768], [1280, { textSize: '150' }], [1280, { wideSpacing: 'on', contrast: 'on' }]]) {
-    const page = await open('modelos/formulas-comentadas.html', { width, prefs });
+    const page = await open('componentes/formulas-comentadas.html', { width, prefs });
     await page.waitForSelector('.annotated.is-drawn');
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(100);
@@ -1902,7 +1880,7 @@ await check('fórmula comentada, linhas: cada comentário perto da sua parte, li
 });
 
 await check('fórmula comentada, no celular: vira a lista, com a caixa colorida e os comentários que começam pela parte; ao alargar, volta às linhas', async () => {
-  const page = await open('modelos/formulas-comentadas.html', { width: 320, height: 640, touch: true });
+  const page = await open('componentes/formulas-comentadas.html', { width: 320, height: 640, touch: true });
   await page.waitForTimeout(300);
   const narrow = await page.evaluate(() => {
     const block = document.querySelector('#tres-linhas');
@@ -1934,7 +1912,7 @@ await check('fórmula comentada, no celular: vira a lista, com a caixa colorida 
 });
 
 await check('fórmula comentada, ao lado: a lista ao lado, uma linha de cada caixa até o número, e o cursor não realça nada', async () => {
-  const page = await open('modelos/formulas-comentadas.html', { width: 1440 });
+  const page = await open('componentes/formulas-comentadas.html', { width: 1440 });
   await page.waitForSelector('.annotated.beside.is-beside');
   const block = page.locator('#comparacao-ao-lado');
   await block.scrollIntoViewIfNeeded();
@@ -2041,7 +2019,7 @@ await check('fórmula comentada, ao lado: a lista ao lado, uma linha de cada cai
 
 await check('fórmula comentada, legenda: só os números em volta da fórmula, ligados às caixas por linhas, e os comentários na lista embaixo', async () => {
   for (const [width, prefs] of [[1440], [768], [1280, { textSize: '150' }]]) {
-    const page = await open('modelos/formulas-comentadas.html', { width, prefs });
+    const page = await open('componentes/formulas-comentadas.html', { width, prefs });
     const where = `${width} px${prefs ? ' ' + JSON.stringify(prefs) : ''}`;
     await page.waitForSelector('.annotated.legend.is-labeled');
     await page.evaluate(() => document.fonts.ready);
@@ -2112,7 +2090,7 @@ await check('fórmula comentada, legenda: só os números em volta da fórmula, 
 
 await check('fórmula comentada: com as linhas, ao lado ou a legenda, a fórmula nunca rola para o lado (o axe acusa uma região que rola sem nada a focar)', async () => {
   for (const width of [320, 340, 360, 375, 414, 480, 600]) {
-    const page = await open('modelos/formulas-comentadas.html', { width, height: 800 });
+    const page = await open('componentes/formulas-comentadas.html', { width, height: 800 });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
     const rolling = await page.evaluate(() =>
@@ -2129,7 +2107,7 @@ await check('fórmula comentada: com as linhas, ao lado ou a legenda, a fórmula
 });
 
 await check('fórmula comentada: o leitor de tela lê cada comentário com a sua parte, também com as linhas', async () => {
-  const page = await open('modelos/formulas-comentadas.html', { width: 1440 });
+  const page = await open('componentes/formulas-comentadas.html', { width: 1440 });
   await page.waitForSelector('.annotated.is-drawn');
   const items = await page.evaluate(() =>
     [...document.querySelectorAll('.annotated > ol > li')].map((li) => {
@@ -2150,8 +2128,8 @@ await check('só a página com fórmula comentada baixa o script das linhas', as
     await page.context().close();
     return names.some((name) => name.endsWith('/annotations.js'));
   };
-  assert(!(await loaded('modelos/capitulo.html')), 'baixado numa página sem fórmula comentada');
-  assert(await loaded('modelos/formulas-comentadas.html'), 'não baixado onde é preciso');
+  assert(!(await loaded('componentes/capitulo.html')), 'baixado numa página sem fórmula comentada');
+  assert(await loaded('componentes/formulas-comentadas.html'), 'não baixado onde é preciso');
 });
 
 // ---------- Cores ----------
@@ -2244,19 +2222,19 @@ console.log('\nSem JavaScript');
 await check('sem JavaScript, o texto se lê e o applet avisa', async () => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto(`${base}/modelos/multiplo-escalar.html`);
+  await page.goto(`${base}/componentes/multiplo-escalar.html`);
   assert((await page.locator('h1').first().textContent()).includes('Múltiplo'), 'sem título');
   assert((await page.locator('.applet noscript').count()) === 1, 'o applet não avisa');
   assert((await page.locator('.katex').count()) > 0, 'as fórmulas dependem de JavaScript');
   // Uma expressão que o applet escreveria mostra reticências, e não o nome dela no código.
   const unwritten = await page.locator('.live').allTextContents();
   assert(unwritten.length > 0 && unwritten.every((text) => text.trim() === '…'), `expressões sem JavaScript: ${unwritten.join(' | ')}`);
-  await page.goto(`${base}/modelos/formulas-comentadas.html`);
+  await page.goto(`${base}/componentes/formulas-comentadas.html`);
   assert((await page.locator('.annotated.is-drawn, .annotated.is-labeled, .annotated.is-beside').count()) === 0, 'fórmula comentada desenhada sem JavaScript');
   assert((await page.locator('.annotated > .note-label').count()) === 0, 'rótulos em volta da fórmula sem JavaScript');
   assert((await page.locator('.annotated > ol > li .note-part:has(.katex)').count()) === 27, 'a lista de comentários não mostra as partes');
   // Sem JavaScript nada se abre: dicas e soluções ficam à vista, cada uma com o nome.
-  await page.goto(`${base}/modelos/capitulo.html`);
+  await page.goto(`${base}/componentes/capitulo.html`);
   const panel = page.locator('.reveal-panel').first();
   assert(await panel.isVisible(), 'sem JavaScript, a dica não aparece');
   assert((await panel.evaluate((el) => getComputedStyle(el, '::before').content)) === '"Dica"', 'a dica à vista não diz o que é');
@@ -2270,18 +2248,17 @@ await check('sem JavaScript, o texto se lê e o applet avisa', async () => {
 
 await check('capturas de tela', async () => {
   const shots = [
-    ['modelos/combinacao-linear.html', 'combinacao-linear', {}],
-    ['modelos/multiplo-escalar.html', 'multiplo-escalar', {}],
-    ['modelos/seno-cosseno.html', 'seno-cosseno', {}],
-    ['modelos/arranjos.html', 'arranjos', {}],
-    ['modelos/elementos.html', 'elementos', {}],
+    ['componentes/combinacao-linear.html', 'combinacao-linear', {}],
+    ['componentes/multiplo-escalar.html', 'multiplo-escalar', {}],
+    ['componentes/seno-cosseno.html', 'seno-cosseno', {}],
+    ['componentes/arranjos.html', 'arranjos', {}],
+    ['componentes/elementos.html', 'elementos', {}],
     ['autoria/cores.html', 'cores', {}],
-    ['modelos/capitulo.html', 'capitulo', {}],
-    ['modelos/formulas-comentadas.html', 'formulas-comentadas', {}],
-    ['modelos/interacao.html', 'interacao', {}],
-    ['modelos/blocos.html', 'blocos', {}],
-    ['modelos/teste-cores.html', 'teste-cores', {}],
-    ['modelos/multiplo-escalar.html', 'multiplo-escalar-alternativas', { prefs: { fields: 'on', tapMove: 'on', describe: 'on', bigTargets: 'on' } }],
+    ['componentes/capitulo.html', 'capitulo', {}],
+    ['componentes/formulas-comentadas.html', 'formulas-comentadas', {}],
+    ['componentes/interacao.html', 'interacao', {}],
+    ['componentes/blocos.html', 'blocos', {}],
+    ['componentes/multiplo-escalar.html', 'multiplo-escalar-alternativas', { prefs: { fields: 'on', tapMove: 'on', describe: 'on', bigTargets: 'on' } }],
   ];
   const cases = shots.flatMap(([path, name, options]) => [320, 768, 1440].map((width) => ({ path, name, options, width })));
   await inParallel(cases, async ({ path, name, options, width }) => {
@@ -2292,7 +2269,7 @@ await check('capturas de tela', async () => {
     await page.context().close();
   });
   for (const width of [320, 1280]) {
-    const page = await open('modelos/multiplo-escalar.html', { width, height: width < 500 ? 640 : 800, touch: width < 500 });
+    const page = await open('componentes/multiplo-escalar.html', { width, height: width < 500 ? 640 : 800, touch: width < 500 });
     await page.locator('#quarto-header a[href$="acessibilidade.html"]').first().click();
     await page.waitForTimeout(100);
     await page.screenshot({ path: join(output, `painel-${width}.png`) });

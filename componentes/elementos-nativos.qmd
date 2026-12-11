@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Elementos nativos
 
 Os elementos do próprio JSXGraph que os applets do livro usam, cada um com o que se escreve. Os pais e os atributos de cada um estão no Índice dos applets, "[Elementos](../autoria/indice-applets.qmd#elementos)".

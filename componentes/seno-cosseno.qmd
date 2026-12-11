@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Seno e cosseno
 
 O ponto $P$ percorre o círculo trigonométrico conforme o ângulo $x$. O cosseno de $x$ é a abscissa de $P$, e o seno é a ordenada. O ângulo pode ser negativo ou passar de uma volta: a espiral junto ao vértice mostra o giro total.

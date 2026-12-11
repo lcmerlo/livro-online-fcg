@@ -1,4 +1,5 @@
-// Valores exatos numa fórmula que muda (modelos/interacao.qmd): a norma de
+// Valores exatos numa fórmula que muda (Autoria de applets, "Valores exatos", e
+// componentes/interacao.qmd, para os testes): a norma de
 // u = (a, b) é \sqrt{a^2 + b^2}. Com a ponta de u presa à malha dos décimos (a malha
 // padrão do livro), a e b são frações simples, e a norma aparece exata: \sqrt{2}, e
 // não 1.41. Solta, a e b são decimais quaisquer, e a norma volta a ser um valor

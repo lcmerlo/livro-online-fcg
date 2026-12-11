@@ -15,7 +15,7 @@ const elementFiles = list('src/elements/', '.js');
 const appletFiles = [...list('applets/', '.js'), ...list('applets/autoria/', '.js')];
 const codeFiles = [...list('src/applet/', '.js'), ...list('src/site/', '.js'), ...list('src/math/', '.js'), ...elementFiles, ...appletFiles];
 // Sem os rascunhos, fora do git: as regras valem neles como orientação.
-const textFiles = ['autoria/', 'modelos/', 'em-teste/', 'capitulos/'].flatMap((folder) => list(folder, '.qmd'));
+const textFiles = ['autoria/', 'componentes/', 'em-teste/', 'capitulos/'].flatMap((folder) => list(folder, '.qmd'));
 // O Índice dos applets: as funções, os elementos e os atributos, um termo para cada um.
 const indexFile = 'autoria/indice-applets.qmd';
 

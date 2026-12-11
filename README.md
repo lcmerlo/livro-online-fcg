@@ -37,7 +37,7 @@ Exercícios de fixação
 index.qmd 		- Página inicial
 acessibilidade.qmd 	- O que cada opção do painel de acessibilidade faz (o ícone do cabeçalho leva a ela sem JavaScript)
 _quarto.yml 	- Configuração principal do livro
-_quarto-autoria.yml - Perfil autoria: o site de autoria, com os modelos, os capítulos de exemplo e a parte Autoria (as instruções), gerado em docs-autoria/ e fora do site publicado
+_quarto-autoria.yml - Perfil autoria: o site de autoria, com a parte Autoria (as instruções, com os exemplos funcionando) e as páginas dos testes automáticos (Componentes), gerado em docs-autoria/ e fora do site publicado
 _quarto-rascunhos.yml - Perfil rascunhos (fora do git): a lista dos rascunhos de rascunhos/, usada junto com o perfil autoria
 copiar-rascunhos.sh - Copia os rascunhos (rascunhos/, applets/rascunhos/ e _quarto-rascunhos.yml), que ficam fora do git, para o repositório privado lcmerlo/livro-fcg-rascunhos, a cópia de segurança deles
 _brand.yml 		- Identidade visual
@@ -56,8 +56,8 @@ filters/ 		- Filtros Lua: as macros (macros.lua), os blocos (blocks.lua: objetiv
 capitulos/ 		- Capítulos listados em '_quarto.yml'
 em-teste/ 		- O que sai de um rascunho e se prepara para o livro, com todas as verificações; só no site de autoria
 rascunhos/ 		- Textos em andamento, fora do git (só o _metadata.yml vai para o git); um rascunho só precisa deixar o site de autoria ser gerado
-modelos/ 		- Cada recurso funcionando, com o que se escreve (o modelo de capítulo, o esqueleto, blocos, fórmulas, arranjos, interação, elementos, cores) e os três capítulos de exemplo; só no site de autoria
 autoria/ 		- A parte Autoria, as instruções para quem escreve: organização do material, autoria de capítulos, o JavaScript e o JSXGraph para quem começa, autoria de applets, o índice dos applets, cores e as tabelas de conversão; só no site de autoria
+componentes/ 		- As páginas dos testes do navegador (tests/browser.mjs): cada componente que o estudante vê, com todas as regras do livro, e três capítulos de exemplo; só no site de autoria (até 2026-12-11, modelos/)
 vendor/ 		- KaTeX, JSXGraph, fontes e um recorte da fonte de ícones, copiados para que o site não dependa de outro servidor (versões e licenças em vendor/VERSIONS.md)
 docs/ 			- Site gerado por 'quarto render' (não versionado)
 docs-autoria/ 	- Site de autoria (não versionado nem publicado)
@@ -68,7 +68,7 @@ AGENTS.md 		- Modo de trabalho dos assistentes de IA com o autor (as regras fica
 ### Comandos principais
 quarto preview      - preview local
 quarto preview --profile axe - preview local com a verificação de acessibilidade do Quarto (resultado no console do navegador)
-quarto preview --profile autoria - preview local do site de autoria (modelos, capítulos de exemplo, parte Autoria); com `--profile autoria,rascunhos`, também os rascunhos; com `--profile autoria,axe`, também a verificação de acessibilidade
+quarto preview --profile autoria - preview local do site de autoria (partes Autoria e Componentes); com `--profile autoria,rascunhos`, também os rascunhos; com `--profile autoria,axe`, também a verificação de acessibilidade
 quarto render       - gera o site HTML completo em docs/ (o projeto não tem saída em PDF)
 node tests/check-site.mjs - verifica fontes e docs/ após o render, também os links internos e as âncoras (--strict trata avisos como erros)
 node --test "tests/unit/*.test.mjs" - testes de unidade (a paleta, as fórmulas comentadas e as contas e a escrita dos números dos applets, src/math/)
@@ -81,7 +81,7 @@ quarto render --profile autoria --to html e node tests/check-site.mjs --autoria 
 
 Os applets são JSXGraph próprios: um arquivo em `applets/`, com o que vem pronto em `src/` (o sistema que veio do livro-base na fase 5 da migração, sem compilação: os arquivos são servidos como estão). Os didáticos, para o estudante, ficam em `applets/`, e só eles vão ao site publicado; as demonstrações e as ferramentas, em `applets/autoria/`, só no site de autoria. Um applet novo nasce num rascunho, em `applets/rascunhos/`, e passa a uma das duas pastas com a ficha dele no catálogo (Índice dos applets).
 
-- Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Autoria de capítulos, "Um applet no capítulo", e a página Arranjos dos modelos, no site de autoria.
+- Como inserir um applet num capítulo (o bloco `::: {.applet}`, as partes, os arranjos): Autoria de capítulos, "Um applet no capítulo", com os arranjos funcionando, no site de autoria.
 - O que cada applet garante, como é aceito e por quê: `_interno/diretrizes/diretrizes-tecnicas.md`, §4.
 - Como criar um applet, passo a passo: Autoria de applets, "Um applet novo", no site de autoria.
 

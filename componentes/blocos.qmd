@@ -1,6 +1,10 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Blocos
 
-Os blocos que têm mais de uma forma, funcionando, com o que se escreve: as quatro formas de dicas e soluções, os blocos do `livro-quarto` ao lado dos de agora e o rótulo na linha do texto, a forma de antes. Todos os outros blocos estão no [modelo de capítulo](capitulo.qmd). O que cada bloco é, para que serve e quando não usar está em Autoria de capítulos, "[Blocos](../autoria/autoria-de-capitulos.qmd#blocos)".
+Os blocos que têm mais de uma forma, funcionando, com o que se escreve: as quatro formas de dicas e soluções, os blocos do `livro-quarto` ao lado dos de agora e o rótulo na linha do texto, a forma de antes. Todos os outros blocos estão no [capítulo com todos os componentes](capitulo.qmd). O que cada bloco é, para que serve e quando não usar está em Autoria de capítulos, "[Blocos](../autoria/autoria-de-capitulos.qmd#blocos)".
 
 ## Dicas e soluções {#dicas}
 
@@ -10,7 +14,7 @@ O mesmo exercício nas quatro formas de `reveal`. Cada dica pertence à soluçã
 
 Uma linha de botões e, embaixo, a parte aberta. Tudo começa fechado; abrir uma parte fecha as outras. As duas dicas da primeira solução viram uma sanfona dentro da aba.
 
-::: {#exr-modelo-blocos-abas}
+::: {#exr-componente-blocos-abas}
 Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
 
 ::: {.hint}
@@ -63,7 +67,7 @@ O mesmo exercício, escrito do mesmo jeito, com um bloco em volta que troca a fo
 **Em linha** (`reveal="inline"`). As partes são palavras sublinhadas logo abaixo do enunciado, sem a linha das abas; o que está aberto fica marcado por um fio à esquerda.
 
 :::: {reveal="inline"}
-::: {#exr-modelo-blocos-linha}
+::: {#exr-componente-blocos-linha}
 Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
 
 ::: {.hint}
@@ -91,7 +95,7 @@ Uma solução alternativa.
 **Dicas uma a uma** (`reveal="steps"`). Como as abas, mas as dicas de uma solução aparecem em sequência: a segunda só depois que o estudante pede mais uma.
 
 :::: {reveal="steps"}
-::: {#exr-modelo-blocos-passos}
+::: {#exr-componente-blocos-passos}
 Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
 
 ::: {.hint}
@@ -119,7 +123,7 @@ Uma solução alternativa.
 **Sanfona** (`reveal="accordion"`). Um item embaixo do outro, uma linha por parte.
 
 :::: {reveal="accordion"}
-::: {#exr-modelo-blocos-sanfona}
+::: {#exr-componente-blocos-sanfona}
 Um exercício com duas soluções. A primeira tem duas dicas; a segunda, uma.
 
 ::: {.hint}
@@ -221,14 +225,14 @@ A troca de cada bloco de antes pelo de agora está em Autoria de capítulos, "[Q
 
 ## O rótulo na linha do texto {#rotulo-na-linha}
 
-O livro põe o rótulo numa linha só dele, acima do texto, e divide o objetivo em duas partes, Objetivo e Pré-Requisitos: é a escolha `block-labels: above`, uma linha de `_quarto.yml`. Com `block-labels="run-in"` num bloco em volta, o rótulo fica na linha do texto, como "Definição 1.1" e "Objetivo.", e o objetivo fica num bloco só, com a frase "Antes de começar: ..." à vista: a forma do livro até 2026-12-06. Os modelos de aparência que não foram escolhidos estão em `_interno/modelos-visuais/`.
+O livro põe o rótulo numa linha só dele, acima do texto, e divide o objetivo em duas partes, Objetivo e Pré-Requisitos: é a escolha `block-labels: above`, uma linha de `_quarto.yml`. Com `block-labels="run-in"` num bloco em volta, o rótulo fica na linha do texto, como "Definição 1.1" e "Objetivo.", e o objetivo fica num bloco só, com a frase "Antes de começar: ..." à vista: a forma do livro até 2026-12-06.
 
 :::: {block-labels="run-in"}
 ::: {.objective}
 Reconhecer cada componente de um capítulo; escrever um capítulo sem formatar nada à mão. Antes de começar: vetores no plano e a norma de um vetor.
 :::
 
-::: {#def-modelo-rotulo-na-linha}
+::: {#def-componente-rotulo-na-linha}
 O **conceito** é a definição precisa, com o título na linha do texto.
 :::
 

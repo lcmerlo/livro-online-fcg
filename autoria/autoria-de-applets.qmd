@@ -6,11 +6,11 @@ subtitle: "Para quem programa os applets: como projetar um applet, as diretrizes
 
 {{< include _aviso.qmd >}}
 
-Um applet é um arquivo de JavaScript em `applets/` (os didáticos, para o estudante) ou em `applets/autoria/` (demonstrações e ferramentas, só para os modelos e a parte Autoria). Ele desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. Este capítulo se lê em ordem. Para consultar um elemento, um atributo, um método ou uma função, o lugar é o [Índice dos applets](indice-applets.qmd), que tem também os applets que já existem. Um link para um nome do índice, em qualquer capítulo de Autoria, mostra o começo da explicação quando o cursor passa sobre ele.
+Um applet é um arquivo de JavaScript em `applets/` (os didáticos, para o estudante) ou em `applets/autoria/` (demonstrações e ferramentas, só para as partes Autoria e Componentes). Ele desenha com o JSXGraph e recebe do livro o quadro, o estado, os controles e o texto. Este capítulo se lê em ordem. Para consultar um elemento, um atributo, um método ou uma função, o lugar é o [Índice dos applets](indice-applets.qmd), que tem também os applets que já existem. Um link para um nome do índice, em qualquer capítulo de Autoria, mostra o começo da explicação quando o cursor passa sobre ele.
 
 Quem nunca escreveu um applet começa por [JavaScript e JSXGraph](javascript-e-jsxgraph.qmd), com os termos do JavaScript e do JSXGraph, exemplos comentados e um applet passo a passo. O que o capítulo escreve para pôr um applet na página está em Autoria de capítulos, "[Um applet no capítulo](autoria-de-capitulos.qmd#applet-no-capitulo)"; as camadas do código, em Organização do material, "[As camadas do código](organizacao.qmd#camadas)".
 
-Os modelos mostram tudo funcionando: o que todo applet tem sem escrever nada, em [Interação](../modelos/interacao.qmd); os elementos lado a lado, em [Elementos novos](../modelos/elementos.qmd) e [Elementos nativos](../modelos/elementos-nativos.qmd); e os arranjos na página, em [Arranjos](../modelos/arranjos.qmd).
+Os exemplos funcionam na própria página: o que todo applet tem sem escrever nada, em [O que vem pronto, funcionando](#no-applet-funcionando); os elementos, em [Os elementos lado a lado](#elementos-funcionando); e os arranjos na página, em Autoria de capítulos, "[Os arranjos funcionando](autoria-de-capitulos.qmd#arranjos)".
 
 ## Como projetar um applet {#projetar}
 
@@ -128,7 +128,7 @@ A figura, a expressão e a descrição leem a mesma função, `au`. Os atributos
 
 ## O que o applet não precisa escrever {#no-applet}
 
-Tudo isto vem pronto, e está funcionando em [Interação](../modelos/interacao.qmd), nos modelos.
+Tudo isto vem pronto, e está funcionando no fim desta seção, em [O que vem pronto, funcionando](#no-applet-funcionando).
 
 [Botões]{#botoes}
 :   Animar, Pausar, Avançar, Reiniciar e Acessibilidade mostram só o desenho (`src/applet/icons.js`). O nome vai em `aria-label` e em `title`: o leitor de tela o lê, e ele aparece com o cursor parado sobre o botão. Um botão do applet pode ser assim também, com `icon` em [`addButton`](indice-applets.qmd#addbutton).
@@ -156,6 +156,563 @@ Tudo isto vem pronto, e está funcionando em [Interação](../modelos/interacao.
 
 [Alternativas ao arraste]{#alternativas}
 :   Quem as escolhe no painel recebe, em cada ponto livre e em cada faixa de valores, campos com ▲ e ▼ e o modo tocar-e-destino. O applet só escreve algo quando uma faixa de valores guarda um número diferente do que mostra (`field`, em [`addSlider`](indice-applets.qmd#addslider)).
+
+### O que vem pronto, funcionando {#no-applet-funcionando}
+
+Os botões, os campos para quem não arrasta, o reinício em cada quadro, as figuras que se arrastam inteiras, os números de uma animação e os valores exatos (até 2026-12-11, na página Interação, da parte Modelos). Onde o applet escreve alguma coisa, o trecho está aqui.
+
+#### Ícones nos botões
+
+Os botões que se repetem em todo applet têm um desenho, sem texto. O nome continua existindo: o leitor de tela o lê, o comando de voz o reconhece, e ele aparece quando o cursor para sobre o botão.
+
+| Desenho | Nome | Onde |
+|---|---|---|
+| triângulo | Animar | onde o applet o puser |
+| duas barras | Pausar | no mesmo botão, durante a animação |
+| triângulo com barra | Avançar um passo | no mesmo botão, para quem escolheu reduzir movimento |
+| seta em volta | Reiniciar | logo acima de cada quadro, à direita |
+| pessoa | Opções de acessibilidade | logo à direita de Reiniciar |
+
+Os dois últimos estão sempre lá, nesta ordem, logo acima do quadro, tenha o applet controles ou não.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: botões com ícones"}
+[]{.board name="board" width="60%"}
+
+[]{.controls}
+:::
+
+Um botão próprio de um applet também pode ter só o desenho: `addButton('Reiniciar', action, { icon: 'reset' })`. Os desenhos disponíveis estão em `src/applet/icons.js`.
+
+#### Faixas de valores sem arrastar {#exemplo-faixas}
+
+Uma faixa de valores já funciona com o teclado: Tab chega a ela, e as setas mudam o valor. Quem marca **Campos para digitar os pontos e os valores** no painel de acessibilidade troca, ao lado de cada faixa de valores, o valor escrito ($a = 1.5$) por um campo, com ▲ e ▼; e cada ponto ganha uma fileira de campos, $P = ($ campo $,$ campo $)$. O leitor pode digitar 1.5, 1,5, 3/2 e, num ângulo, pi/6. Este exemplo mostra a alternativa ligada, sem mexer nas suas preferências:
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: campos para a faixa de valores e para o ponto" show="fields"}
+[]{.board name="board" width="60%"}
+
+[]{.controls}
+:::
+
+Na ponta de um vetor que sai da origem, o campo leva o nome do vetor, $\vec{u}$. O nome vem do próprio ponto (`name`); o applet escolhe outro com `caption: '$\\vec{u}$'`. No applet [`linear-combination`](indice-applets.qmd#applet-linear-combination), com a opção marcada, os coeficientes $a$ e $b$ ganham campo.
+
+O applet só escreve alguma coisa quando o valor guardado não é o que o leitor vê. No applet [`sine-cosine`](indice-applets.qmd#applet-sine-cosine), a faixa de valores guarda voltas, e o campo mostra graus ou radianos:
+
+```js
+addSlider('turns', {
+  min: -3, max: 3, step: 1 / 120,
+  name: 'x',                 // o campo aparece como "x ="
+  field: {
+    read: (turns) => (s.unit === 'deg' ? 360 : tau) * turns,
+    write: (shown) => shown / (s.unit === 'deg' ? 360 : tau),
+    text: (shown) => ...,    // "36°", ou "π/6" em radianos
+    step: 1 / 24,            // os triângulos andam 15°
+  },
+});
+```
+
+#### Reiniciar e acessibilidade em cada quadro {#exemplo-reiniciar}
+
+Cada quadro tem, logo acima dele, os dois botões: reiniciar e as opções de acessibilidade. O de reiniciar de qualquer quadro reinicia **todos** os quadros e os valores.
+
+::: {.applet name="autoria/vector-multiple" spoken="Exemplo: os botões acima de cada quadro" cols="3fr 2fr"}
+[]{.board name="board"}
+
+[]{.board name="number"}
+:::
+
+Os botões ficam fora do desenho: nenhum ponto se esconde atrás deles. Nem o applet nem o capítulo escrevem nada para tê-los.
+
+#### Arrastar a figura inteira {#exemplo-figuras}
+
+No vetor $\vec{u}$ abaixo, arrastar pelo meio da seta leva o vetor para outro lugar, sem mudá-lo: é outro representante do mesmo vetor, e $2\vec{u}$ não se altera. Arrastar por uma das pontas muda o vetor. O triângulo faz o mesmo: pelo meio, muda de lugar; por um vértice, muda de forma. Também com o teclado: Tab chega à figura, e as setas a movem inteira.
+
+::::: {.applet name="autoria/drag-figures" spoken="Figuras que se arrastam inteiras: um vetor e um triângulo"}
+:::: {cols="2"}
+::: {}
+[]{.board name="vector"}
+
+[components]{.live}
+:::
+
+::: {}
+[]{.board name="triangle"}
+
+[area]{.live}
+:::
+::::
+:::::
+
+```js
+board.create('handlevector', [[0, 0.5], [1.5, 1.5]], { name: '\\vec{u}', translatable: true });
+board.create('polygon', [A, B, C], { role: 'given', translatable: true, spoken: 'triângulo ABC' });
+```
+
+O atributo é o [`translatable`](indice-applets.qmd#atributo-translatable), no Índice dos applets.
+
+#### Números que não tremem na animação {#exemplo-animacao}
+
+Numa animação, um número que muda de largura a cada passo faria a expressão tremer. Enquanto a animação roda, o livro escreve os números com as casas fixas, guarda o lugar do sinal, escreve menos vezes por segundo e não deixa a caixa da expressão encolher ([Números numa animação](#numeros-animacao), acima). Anime com a caixa marcada e, depois, desmarcada:
+
+::::: {.applet name="autoria/steady-numbers" spoken="Números numa animação, com e sem estabilização"}
+:::: {.middle cols="3fr 2fr"}
+[]{.board name="board"}
+
+::: {}
+[point]{.live}
+
+[distance]{.live}
+
+[]{.controls .stack}
+:::
+::::
+
+Numa frase também: agora [point]{.live}, e este resto da frase não deve andar para os lados enquanto o ponto se move.
+:::::
+
+Quem marcou **Reduzir movimento** não vê nada disso: a animação avança em passos, um por toque.
+
+#### Valores exatos {#exemplo-exatos}
+
+Com $a = 1$ e $b = -1$, a fórmula $\sqrt{a^2 + b^2}$ deve mostrar $\sqrt{2}$, e não $1.41$. A norma usa o primeiro método, a conta de dentro da raiz; o vetor unitário, o segundo, que reconhece o valor. Arraste a ponta de $\vec{u}$; depois, desmarque a caixa, que solta a ponta da malha dos décimos, e arraste de novo.
+
+::::: {.applet name="autoria/exact-values" spoken="A norma de um vetor, exata quando as coordenadas permitem"}
+:::: {.middle cols="2fr 3fr"}
+[]{.board name="board"}
+
+::: {}
+[vector]{.live}
+
+[norm]{.live}
+
+O vetor unitário de mesma direção e sentido:
+[unit]{.live}
+[]{.controls}
+:::
+::::
+:::::
+
+O trecho de `applets/autoria/exact-values.js` que escreve as duas expressões:
+
+```js
+// Primeiro método: o applet sabe que a norma é a raiz de a² + b².
+addLive('norm', () => {
+  const [a, b] = u();
+  const inside = expr.write(expr.sum(expr.power(a, 2), expr.power(b, 2)));
+  return `\\norm{\\vec{u}} = \\sqrt{${inside}} ${tex.equalsSqrt(a * a + b * b)}`;
+});
+
+// Segundo método: só o valor é conhecido, e ele é reconhecido como fração ou raiz.
+addLive('unit', () => {
+  if (isNull()) return '\\text{não existe: } \\vec{u} \\text{ é nulo}';
+  const [x, y] = u().map((c) => c / norm(u()));
+  return `\\left(${tex.exact(x)},\\, ${tex.exact(y)}\\right)`;
+});
+```
+
+Os dois métodos, quando um valor é tratado como exato e como os números são escritos, estão em [Valores exatos](#valores-exatos).
+
+## Os elementos lado a lado {#elementos-funcionando}
+
+Cada elemento funcionando, com o que se escreve (até 2026-12-11, nas páginas Elementos novos e Elementos nativos, da parte Modelos).
+
+### Elementos novos {#elementos-novos}
+
+Os sete elementos que o livro acrescenta ao JSXGraph, lado a lado, cada um com o que se escreve. Todos usam a mesma forma de qualquer elemento do JSXGraph, `board.create(type, parents, attributes)`. Os pais e os atributos de cada um estão no Índice dos applets, "[Elementos](indice-applets.qmd#elementos)".
+
+::::: {.applet .column-page-right name="autoria/object-gallery" spoken="Galeria dos elementos novos" cols="auto"}
+
+:::: {}
+#### `handle` {.unnumbered .unlisted}
+
+O ponto livre, que o estudante move, ou, preso a uma reta ou curva, o ponto restrito. A forma diz que ele se move; o teclado, o nome lido pelo leitor de tela, a volta ao início, a permanência dentro do quadro e as alternativas ao arraste vêm junto.
+
+[]{.board name="handle"}
+
+```js
+board.create('handle', [1, 1], { name: 'A' });
+board.create('handle', [3, 1], { face: '[]', color: 'result' });
+board.create('handle', [2, 3, line], { name: 'P' });
+```
+::::
+
+:::: {}
+#### `vector` {.unnumbered .unlisted}
+
+A seta com nome. O nome nunca encosta na seta, qualquer que seja a inclinação.
+
+[]{.board name="vector"}
+
+```js
+board.create('vector', [A, B], { name: '\\vec{a}' });
+board.create('vector', [A, B], { role: 'result', side: 'right' });
+```
+::::
+
+:::: {}
+#### `handlevector` {.unnumbered .unlisted}
+
+Um vetor com as duas extremidades móveis. Na ponta, a própria seta faz o papel do ponto. Quando as duas extremidades coincidem, o nome passa para o ponto. Com `translatable: true`, a seta também se arrasta inteira, e o vetor muda de lugar sem mudar: veja em [Arrastar a figura inteira](#exemplo-figuras).
+
+[]{.board name="handlevector"}
+
+```js
+const u = board.create('handlevector', [[0, 0], [3, 2]],
+  { name: '\\vec{u}' });
+```
+::::
+
+:::: {}
+#### `parallelvector` {.unnumbered .unlisted}
+
+Um vetor, ou um múltiplo dele, desenhado a partir de outro ponto. Acompanha o original.
+
+[]{.board name="parallelvector"}
+
+```js
+board.create('parallelvector', [u, [2, 2.5]], { name: '\\vec{u}' });
+board.create('parallelvector', [u, O, 2], { role: 'result' });
+```
+::::
+
+:::: {}
+#### `rightangle` {.unnumbered .unlisted}
+
+A marca de ângulo reto, com o mesmo tamanho em qualquer escala. Some quando o ângulo não existe.
+
+[]{.board name="rightangle"}
+
+```js
+board.create('rightangle', [A, V, C]);
+```
+::::
+
+:::: {}
+#### `measure` {.unnumbered .unlisted}
+
+Um texto preso a um ponto, ao meio de um segmento ou à bissetriz de um ângulo.
+
+[]{.board name="measure"}
+
+```js
+board.create('measure', [A, B], {
+  tex: () => `\\dist(A,B) \\approx ${tex.number(A.Dist(B))}`,
+});
+```
+::::
+
+:::: {}
+#### `leaders` {.unnumbered .unlisted}
+
+As linhas de um ponto até os eixos, com as marcas e os valores.
+
+[]{.board name="leaders"}
+
+```js
+board.create('leaders', [P]);
+```
+::::
+
+:::::
+
+### Elementos nativos {#elementos-nativos}
+
+Os elementos do próprio JSXGraph que os applets do livro usam, cada um com o que se escreve. Os pais e os atributos de cada um estão no Índice dos applets, "[Elementos](indice-applets.qmd#elementos)".
+
+Nos trechos, os pontos que se movem ($A$, $B$, $C$, $V$ e, na tangente, $P$) são pontos livres ou restritos, criados com o [`handle`](#elementos-novos). Para trazer um exemplo da documentação do JSXGraph, veja [o que muda nele](javascript-e-jsxgraph.qmd#trazer-um-exemplo), em JavaScript e JSXGraph. O `visible` da bissetriz, do círculo por três pontos e do ângulo os esconde [quando eles não existem](#construcao-que-nao-existe).
+
+#### Pontos e linhas
+
+::::: {.applet .column-page-right name="autoria/native-gallery" spoken="Pontos e linhas do JSXGraph" cols="2"}
+
+:::: {}
+##### `point` {.unnumbered .unlisted}
+
+Um ponto que o estudante não move: parado, vazado ou calculado a partir de outros.
+
+[]{.board name="point" width="45%"}
+
+```js
+board.create('point', [1, 1],
+  { name: 'P', withLabel: true });
+board.create('point', [1, 3], { open: true });
+board.create('point', [() => A.X(), 0],
+  { color: 'result' });
+```
+::::
+
+:::: {}
+##### `segment` e `line` {.unnumbered .unlisted}
+
+O segmento, a reta e a semirreta, por dois pontos.
+
+[]{.board name="line" width="45%"}
+
+```js
+board.create('line', [A, B],
+  { role: 'support' });
+board.create('segment', [A, B],
+  { role: 'given' });
+board.create('line', [A, C],
+  { role: 'result', straightFirst: false });
+```
+::::
+
+:::: {}
+##### `midpoint` {.unnumbered .unlisted}
+
+O ponto médio.
+
+[]{.board name="midpoint" width="45%"}
+
+```js
+board.create('midpoint', [A, B],
+  { name: 'M', color: 'result',
+    withLabel: true });
+```
+::::
+
+:::: {}
+##### `intersection` {.unnumbered .unlisted}
+
+O ponto em que duas linhas se cortam. Uma reta e um círculo podem ter dois: o último pai, 0 ou 1, diz qual.
+
+[]{.board name="intersection" width="45%"}
+
+```js
+const r = board.create('line', [A, B],
+  { role: 'given' });
+const c = board.create('circle',
+  [[2.2, 1.5], 1.3], { role: 'given' });
+board.create('intersection', [r, c, 0],
+  { name: 'P', color: 'result',
+    withLabel: true });
+board.create('intersection', [r, c, 1],
+  { name: 'Q', color: 'result',
+    withLabel: true });
+```
+::::
+
+:::: {}
+##### `perpendicular` {.unnumbered .unlisted}
+
+A perpendicular a uma reta, por um ponto.
+
+[]{.board name="perpendicular" width="45%"}
+
+```js
+const r = board.create('line', [A, B],
+  { role: 'given' });
+board.create('perpendicular', [r, C],
+  { role: 'result' });
+```
+::::
+
+:::: {}
+##### `parallel` {.unnumbered .unlisted}
+
+A paralela a uma reta, por um ponto.
+
+[]{.board name="parallel" width="45%"}
+
+```js
+const r = board.create('line', [A, B],
+  { role: 'given' });
+board.create('parallel', [r, C],
+  { role: 'result' });
+```
+::::
+
+:::: {}
+##### `bisector` {.unnumbered .unlisted}
+
+A reta que divide um ângulo ao meio. O vértice é o segundo pai.
+
+[]{.board name="bisector" width="45%"}
+
+```js
+board.create('bisector', [A, V, C], {
+  role: 'result',
+  visible: () =>
+    A.Dist(V) > 0 && C.Dist(V) > 0,
+});
+```
+::::
+
+:::: {}
+##### `circle` {.unnumbered .unlisted}
+
+O círculo, pelo centro e por um ponto dele, ou pelo centro e pelo raio.
+
+[]{.board name="circle" width="45%"}
+
+```js
+board.create('circle', [C, P],
+  { role: 'given' });
+board.create('circle', [C, 1],
+  { role: 'support' });
+```
+::::
+
+:::: {}
+##### `circumcircle` {.unnumbered .unlisted}
+
+O círculo que passa por três pontos.
+
+[]{.board name="circumcircle" width="45%"}
+
+```js
+const isFlat = () => Math.abs(
+  det(vectorCoords(A, B), vectorCoords(A, C))) < 1e-9;
+board.create('circumcircle', [A, B, C], {
+  role: 'result',
+  visible: () => !isFlat(),
+});
+```
+::::
+
+:::::
+
+#### Regiões e ângulos
+
+::::: {.applet .column-page-right name="autoria/native-gallery" spoken="Regiões e ângulos do JSXGraph" cols="2"}
+
+:::: {}
+##### `polygon` {.unnumbered .unlisted}
+
+O polígono, com os vértices em ordem.
+
+[]{.board name="polygon" width="45%"}
+
+```js
+board.create('polygon', [A, B, C],
+  { role: 'given' });
+```
+::::
+
+:::: {}
+##### `angle` {.unnumbered .unlisted}
+
+O ângulo de vértice $V$, de $VA$ até $VB$, no sentido anti-horário.
+
+[]{.board name="angle" width="45%"}
+
+```js
+board.create('angle', [A, V, B], {
+  color: 'result',
+  name: '\\alpha',
+  visible: () =>
+    A.Dist(V) > 0 && B.Dist(V) > 0,
+});
+```
+::::
+
+:::::
+
+#### Curvas e textos {#curvas-e-textos}
+
+Nos três primeiros quadros, `f` é a função `(x) => 2 + Math.sin(x)`.
+
+::::: {.applet .column-page-right name="autoria/native-gallery" spoken="Curvas e textos do JSXGraph" cols="2"}
+
+:::: {}
+##### `functiongraph` {.unnumbered .unlisted}
+
+O gráfico de uma função, no quadro inteiro ou só num intervalo.
+
+[]{.board name="functiongraph" width="45%"}
+
+```js
+board.create('functiongraph', [f],
+  { role: 'given' });
+board.create('functiongraph', [f, 1, 3],
+  { role: 'result' });
+```
+::::
+
+:::: {}
+##### `tangent` {.unnumbered .unlisted}
+
+A tangente a um gráfico, num ponto preso a ele. A derivada, embaixo, é numérica.
+
+[]{.board name="tangent" width="45%"}
+
+[slope]{.live}
+
+```js
+const g = board.create('functiongraph', [f],
+  { role: 'given' });
+const P = board.create('handle', [2, f(2), g],
+  { name: 'P' });
+board.create('tangent', [P],
+  { role: 'result' });
+
+const slope = JXG.Math.Numerics.D(f);
+slope(P.X());
+```
+::::
+
+:::: {}
+##### `riemannsum` {.unnumbered .unlisted}
+
+Os retângulos de uma soma de Riemann: aqui, seis, com a altura dada pela ponta esquerda. A soma $S$ e a integral estão embaixo.
+
+[]{.board name="riemannsum" width="45%"}
+
+[sum]{.live}
+
+[integral]{.live}
+
+```js
+const B = board.create('handle',
+  [4, 0, board.defaultAxes.x], { name: 'b' });
+const sum = board.create('riemannsum',
+  [f, 6, 'left', 0, () => B.X()],
+  { role: 'result' });
+
+sum.Value();
+JXG.Math.Numerics.I([0, B.X()], f);
+```
+::::
+
+:::: {}
+##### `curve` {.unnumbered .unlisted}
+
+A curva paramétrica: $x(t)$, $y(t)$ e o intervalo de $t$.
+
+[]{.board name="curve" width="45%"}
+
+```js
+board.create('curve', [
+  (t) => 2 + 1.5 * Math.cos(t),
+  (t) => 1.5 + Math.sin(t),
+  0, 2 * Math.PI,
+], { role: 'given' });
+```
+::::
+
+:::: {}
+##### `text` {.unnumbered .unlisted}
+
+Um texto, em TeX, num lugar dado por coordenadas.
+
+[]{.board name="text" width="45%"}
+
+```js
+board.create('text',
+  [0.3, 3.5, '\\text{um texto}']);
+board.create('text',
+  [
+    () => A.X(),
+    () => A.Y() - 0.5,
+    () => tex.point(A),
+  ],
+  { anchorX: 'middle' });
+```
+::::
+
+:::::
+
+As contas numéricas, `D` e `I`, estão em [Cálculo](indice-applets.qmd#numerics-d), no Índice dos applets.
 
 ## Quando a construção não existe {#construcao-que-nao-existe}
 
@@ -196,7 +753,7 @@ Com $a = 1$ e $b = -1$, $\sqrt{a^2 + b^2}$ deve aparecer como $\sqrt{2}$, e não
 | **A conta de dentro da raiz** | [`tex.sqrt(a * a + b * b)`](indice-applets.qmd#tex-sqrt) | o applet sabe que o valor é uma raiz: nada é adivinhado |
 | **Reconhecer o valor** | [`tex.exact(v)`](indice-applets.qmd#tex-exact) | só o resultado é conhecido: o livro procura a fração, a raiz ou o múltiplo de $\pi$ que ele é |
 
-Os dois têm uma versão que escreve também o sinal, [`tex.equalsSqrt`](indice-applets.qmd#tex-equalssqrt) e [`tex.equalsExact`](indice-applets.qmd#tex-equalsexact): $=$ quando o que aparece é exato, $\approx$ quando é um decimal arredondado. Os dois métodos estão funcionando em [Valores exatos](../modelos/interacao.qmd#exatos), nos modelos.
+Os dois têm uma versão que escreve também o sinal, [`tex.equalsSqrt`](indice-applets.qmd#tex-equalssqrt) e [`tex.equalsExact`](indice-applets.qmd#tex-equalsexact): $=$ quando o que aparece é exato, $\approx$ quando é um decimal arredondado. Os dois métodos estão funcionando em [O que vem pronto, funcionando](#exemplo-exatos).
 
 Quando um valor é exato
 :   Quando é uma fração de denominador até 100, a menos do erro de arredondamento do computador. É o caso das coordenadas da malha dos décimos e dos números das faixas de valores de passo decimal. Por isso a malha dos décimos é o padrão de todo ponto livre: uma ponta solta em $1.2347$ faria aparecer $\approx$ numa conta que o estudante espera exata.
@@ -227,7 +784,7 @@ node --test "tests/unit/*.test.mjs"
 
 Os testes do navegador, que leem o site de autoria e levam alguns minutos, rodam no GitHub a cada envio, e o site só é publicado se eles passarem. No computador, rode só um trecho deles, para reproduzir uma falha: `(cd tests && npm ci && node browser.mjs "trecho do nome")`. Com `quarto preview` aberto, não salve arquivos enquanto ele roda: a prévia refaz as páginas que ele lê.
 
-Um applet de rascunho (`applets/rascunhos/`) não passa por essas verificações: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Elas passam a valer quando o applet vai para `applets/` (com a página em `em-teste/`) ou para `applets/autoria/` (com a página em `modelos/` ou `autoria/`), com a ficha no [catálogo](indice-applets.qmd#catalogo).
+Um applet de rascunho (`applets/rascunhos/`) não passa por essas verificações: basta o site de autoria ser gerado, com `--profile autoria,rascunhos`. Elas passam a valer quando o applet vai para `applets/` (com a página em `em-teste/`) ou para `applets/autoria/` (com a página em `autoria/` ou `componentes/`), com a ficha no [catálogo](indice-applets.qmd#catalogo).
 
 Depois, à mão, a ficha de aceitação (`diretrizes-tecnicas.md`, §4.6):
 

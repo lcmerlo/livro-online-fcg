@@ -1,3 +1,7 @@
+---
+subtitle: "Página dos testes automáticos: os testes do navegador conferem aqui os componentes que o estudante vê. As instruções para quem escreve estão na parte Autoria."
+---
+
 # Combinação linear
 
 <!-- Exemplo da base. Reproduz, na sintaxe nova, o piloto que o livro-quarto teve até
@@ -12,7 +16,7 @@ Decompor um vetor como combinação linear a partir de dois vetores fixos.
 Antes de começar: produto de vetor por escalar e soma de vetores.
 :::
 
-::: {#def-modelo-combinacao-linear}
+::: {#def-componente-combinacao-linear}
 ## Combinação linear
 Dizemos que um vetor $\vec{w}$ é uma **combinação linear** de vetores $\vec{v}_1, \dots, \vec{v}_n$ se existem números reais $a_1, \dots, a_n$ tais que 
      $$ \vec{w} = a_1\vec{v}_1 + \dots + a_n\vec{v}_n. $$
@@ -20,7 +24,7 @@ Dizemos que um vetor $\vec{w}$ é uma **combinação linear** de vetores $\vec{v
 
 INSERIR FIGURA. 
 
-::: {#prp-modelo-combinacao-linear-2-vetores}
+::: {#prp-componente-combinacao-linear-2-vetores}
 ## Combinação linear de dois vetores
 
 Sejam $\vec{u}$ e $\vec{v}$ dois vetores não nulos  fixados do plano.  
